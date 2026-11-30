@@ -1,0 +1,163 @@
+def _dual_margin_has_time():
+    started = globals().get('NB_T0')
+    now = time()
+    return type(started) in (int, float) and isfinite(started) and started <= now < started + 9 * 3600 - 120
+
+
+def _dual_margin_valid_list(values):
+    return (isinstance(values, list) and 1 <= len(values) <= 25
+            and all(isinstance(s, str) and s and ';' not in s for s in values))
+
+
+def _dual_margin_stock(mid, npx, e180x, tower, joint, pc, vt, identify):
+    """Reconstruct the author's stock and independently verify the consumed v4 row."""
+    records, active, library, pre_apex, pre_uniq, positive, failed, rule, merge = vt
+    if (mid in failed or mid not in records or mid not in library or mid not in pre_apex or mid not in positive
+            or rule != DUAL_MARGIN_VT_RULE):
+        return None
+    cands, probabilities, natural = npx
+    ex_cands, keys, tier_a, tier_b, use_b = e180x
+    if (cands != ex_cands or not _dual_margin_valid_list(cands)
+            or not len(cands) == len(keys) == len(probabilities) == len(natural)):
+        return None
+    if tower != ex_reorder(cands, keys, tier_a, tier_b, use_b):
+        return None
+    author_npx = npx_reorder(cands, probabilities, natural)
+    by_literal = dict(zip(cands, keys, strict=True))
+    stock_tower = ex_reorder(author_npx, [by_literal[s] for s in author_npx], tier_a, tier_b, use_b)
+    record = records[mid]
+    aligned = align_overlay(record, tower, stock_tower)
+    stock_first = pre_uniq.get(mid, ';'.join(stock_tower)).split(';')[0]
+    stock_active = library[mid] >= .825 or pre_apex[mid].split(';')[0] != stock_first or not bool(positive[mid])
+    stock = merge(stock_tower, aligned, {**rule, 'fill': [3, 8]}) if stock_active else stock_tower
+    v4_tower = merge(tower, record, rule) if mid in active else tower
+    if joint != consensus_allocation(v4_tower, dict(enumerate(pc, 1)), identify):
+        return None
+    return stock if _dual_margin_valid_list(stock) and len(stock) == len(joint) else None
+
+
+def _dual_margin_choice(mid, stock, joint, pc, requests, scores, strength, identify):
+    if type(strength) not in (int, float) or not isfinite(strength) or strength >= .825:
+        return joint, 'native_library_guard'
+    nominee = next((key for s in pc if (key := identify(s)) is not None), None)
+    _, stock_slot = swap(stock, nominee, identify)
+    if not stock_slot:
+        return joint, 'not_original_stock_near'
+    swapped, slot = swap(joint, nominee, identify)
+    if not slot:
+        return joint, 'not_joint_near'
+    ice, gl = (requests[model].get(mid, {}).get('spectra') for model in MODELS)
+    if not ice or not gl or packed_json(ice) != packed_json(gl):
+        return joint, 'missing_common_scans'
+    finite = {model: {s: value for s, value in scores[model].get(mid, {}).items()
+                      if type(value) in (int, float) and isfinite(value)} for model in MODELS}
+    evidence = dict(stock=stock, library=strength, scores=finite,
+                    scan_ids=[digest(packed_json(scan)) for scan in ice], energy_sha256=digest(packed_json(ice)))
+    comparator = dict(joint=joint, joint_pc_stock_near=swapped, slots=(0, 0, slot), protected=False)
+    decision = assess(mid, comparator, evidence, identify)
+    if decision['reason'] != 'paired':
+        return joint, decision['reason']
+    if (all(gap > 0 for gap in decision['gaps'].values()) and len(decision['normalized']) == len(MODELS)
+            and min(decision['normalized'].values()) >= MARGIN):
+        return swapped, 'swapped'
+    return joint, 'margin_abstained'
+
+
+def _dual_margin_read_slate(path):
+    reader = csv.DictReader(StringIO(path.read_text(encoding='utf-8')))
+    if reader.fieldnames != ['molecule_id', 'smiles']:
+        raise ValueError('The stage table schema changed')
+    rows = list(reader)
+    slates = {row['molecule_id']: row['smiles'].split(';') for row in rows}
+    if not slates or len(slates) != len(rows) or not all(_dual_margin_valid_list(s) for s in slates.values()):
+        raise ValueError('The v4 stage roster changed')
+    return rows, slates
+
+
+def _dual_margin_commit(path, original, rows):
+    stream = StringIO(newline='')
+    writer = csv.DictWriter(stream, fieldnames=['molecule_id', 'smiles'], lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+    with NamedTemporaryFile(prefix='.v4-dual-margin-', dir=path.parent, delete=False, mode='wb') as handle:
+        temporary = Path(handle.name)
+        try:
+            handle.write(stream.getvalue().encode('utf-8'))
+            handle.flush()
+            os.fsync(handle.fileno())
+            if path.read_bytes() != original or not _dual_margin_has_time():
+                raise ValueError('V4 bytes or remaining time changed before publication')
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def apply_v80_dual_margin(work):
+    path = work / 'submission.csv'
+    audit = dict(status='kept_v4', new_model_requests=0, margin=MARGIN, minimum_common_support=MIN_SUPPORT)
+    try:
+        original = path.read_bytes()
+        audit['v4_sha256'] = digest(original)
+        if not _dual_margin_has_time():
+            raise ValueError('No verified remaining runtime')
+        if not (_dual_margin_npx and _dual_margin_e180x and _dual_margin_vt and _v4_guarded):
+            raise ValueError('The native pipeline did not expose the exact stock shadow inputs')
+        c41 = json.loads((work / 'v80_nofill_c41_production_receipt.json').read_bytes())
+        if c41['status'] != 'applied' or c41['output_sha256'] != audit['v4_sha256']:
+            raise ValueError('The v4 candidate baseline is incomplete')
+        evidence_path = work / 'e004_candidate_inputs.json'
+        evidence = json.loads(evidence_path.read_bytes())['pubchem']
+        engine = json.loads((work / 'v43_execution_receipt.json').read_bytes())
+        provenance = json.loads((work / 'final_top5_c41_provenance.json').read_bytes())
+        rows, joint = _dual_margin_read_slate(path)
+        _, towers = _dual_margin_read_slate(work / 'submission_before_vt.csv')
+        processed = set(engine['processed_ids'])
+        if (len(processed) != len(engine['processed_ids']) or processed != set(evidence)
+                or not _v4_guarded <= processed <= set(joint) or joint.keys() != towers.keys()
+                or c41['processed'] != len(processed) or c41['rows'] != len(joint)):
+            raise ValueError('C41 evidence and v4 tables do not share the same roster')
+        requests, scores, lanes = {}, {}, {}
+        for model in MODELS:
+            requests[model], scores[model], lanes[model] = load_native_lane(work, model, provenance['file_sha256'])
+        identify = identity_function()
+        counts = Counter()
+        stock_shadows = {}
+        for row in rows:
+            if not _dual_margin_has_time():
+                raise TimeoutError('The final replay reached the session guard')
+            mid = row['molecule_id']
+            if mid not in _v4_guarded:
+                counts['v4_protected'] += 1
+                continue
+            pc = evidence[mid].get('pc', []) if isinstance(evidence[mid], dict) else []
+            if mid not in _dual_margin_npx or mid not in _dual_margin_e180x or not _dual_margin_valid_list(pc):
+                counts['missing_candidate_or_stage_evidence'] += 1
+                continue
+            try:
+                stock = _dual_margin_stock(mid, _dual_margin_npx[mid], _dual_margin_e180x[mid], towers[mid],
+                                           joint[mid], pc, _dual_margin_vt, identify)
+                if stock is None:
+                    counts['unproved_stock'] += 1
+                    continue
+                stock_shadows[mid] = digest(packed_json(stock))
+                changed, status = _dual_margin_choice(mid, stock, joint[mid], pc, requests, scores,
+                                                      provenance['library'].get(mid), identify)
+            except (ValueError, TypeError, KeyError, IndexError, OSError, RuntimeError):
+                counts['invalid_literal_or_lane_evidence'] += 1
+                continue
+            row['smiles'] = ';'.join(changed)
+            counts[status] += 1
+        if counts['swapped']:
+            _dual_margin_commit(path, original, rows)
+        audit.update(status='applied', actions=dict(counts), lane_status=lanes,
+                     lane_sha256=provenance['file_sha256'], stock_shadow_sha256_by_query=stock_shadows,
+                     processed=len(processed))
+    except Exception as error:
+        audit['reason'] = f'{type(error).__name__}: {str(error)[:300]}'
+    if path.is_file():
+        audit['submission_sha256'] = digest(path.read_bytes())
+    (work / 'v80_dual_margin_receipt.json').write_text(json.dumps(audit, indent=2) + '\n')
+    print(audit, flush=True)
+
+
+apply_v80_dual_margin(Path('/kaggle/working'))

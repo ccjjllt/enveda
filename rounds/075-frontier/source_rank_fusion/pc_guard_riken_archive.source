@@ -1,0 +1,191 @@
+
+
+def pc_guard_rankings(path, ids):
+    import csv
+
+    with path.open(newline='') as stream:
+        rows = csv.DictReader(stream)
+        if rows.fieldnames != ['molecule_id', 'smiles']:
+            raise ValueError(f'Changed stage table schema in {path.name}')
+        slates = {}
+        for row in rows:
+            mid, slate = row['molecule_id'], row['smiles'].split(';')
+            if mid in slates or not 1 <= len(slate) <= 25 or not all(slate):
+                raise ValueError(f'Invalid prediction in {path.name}')
+            slates[mid] = slate
+    if slates.keys() != ids:
+        raise ValueError(f'Incorrect roster in {path.name}')
+    return slates
+
+
+def pc_guard_archive(work, bridge):
+    from collections import Counter
+    import math
+    from rdkit import rdBase
+    import vt_core
+
+    if not (IS_RERUN and PIPELINE_DONE and NEURAL_OK and rdBase.rdkitVersion == '2026.03.3'):
+        raise ValueError('The authored full scoring path did not complete with the official chemistry')
+    ids = set(SAMPLE_IDS)
+    if len(ids) != bridge['cases'] or len(SAMPLE_IDS) != len(ids):
+        raise ValueError('Unexpected number of predictions')
+
+    def read(name):
+        return json.loads((work / name).read_bytes())
+
+    def write(name, obj):
+        (work / name).write_text(json.dumps(obj, indent=2, allow_nan=False) + '\n')
+
+    def digest(name):
+        with (work / name).open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+    def slate(name):
+        return pc_guard_rankings(work / name, ids)
+
+    def read_author_backup(stage, expected):
+        path = f'submission_pre_{stage}.csv'
+        if (work / path).is_file() and slate(path) != expected:
+            raise ValueError(f'The observed author backup disagrees at {stage}')
+
+    outer = read('execution_receipt.json')
+    engine = read('v43_execution_receipt.json')
+    device = read('e004_verification.json')
+    query_sha = bridge['output_sha256']['test.parquet']
+    if (not outer['is_full_run'] or outer['processed_molecules'] != len(ids)
+            or not engine['scoring_rerun'] or engine['main_errors'] or engine['placeholder_rows']
+            or set(engine['processed_ids']) != ids or engine['test']['sha256'] != query_sha
+            or engine['processed_test']['sha256'] != query_sha or device['main_rdkit'] != '2026.03.3'
+            or 'Tesla T4' not in device['gpu']):
+        raise ValueError('The sealed RIKEN query bytes were not fully processed by the original T4 path')
+
+    pre_apex = slate('submission_pre_apex_extlib.csv')
+    post_apex = slate('pc_guard_post_apex.csv')
+    pre_uniq = slate('pc_guard_pre_uniq.csv')
+    pre_npx = slate('pc_guard_pre_npx.csv')
+    pre_e180x = slate('pc_guard_pre_e180x.csv')
+    pre_vt = slate('submission_before_vt.csv')
+    stock = slate('koushik_stock.csv')
+    for stage, expected in (('uniq', pre_uniq), ('npx', pre_npx), ('e180x', pre_e180x)):
+        read_author_backup(stage, expected)
+    cmp_uniq = (work / 'submission_pre_uniq.csv').is_file()
+    raw_score = read('vt_lists.json')
+    vt = read('pc_guard_vt_route.json')
+    c41 = read('e004_candidate_inputs.json')['pubchem']
+    if (set(c41) != ids or not set(raw_score) <= ids or set(vt['active']) - ids or vt['failures']
+            or vt['neural_weights'] != [0.125, 0.375, 0.15] or vt['prior'] != 0.25
+            or VT_RULE.get('fill') != [3, 8] or VT_RULE.get('strat') != 'notrestpos'
+            or VT_RULE.get('cmp1') is not True or VT_RULE.get('kmax') != 1):
+        raise ValueError('Incomplete or changed VT and PubChem candidate evidence')
+
+    seen_apex = _v4_apex if isinstance(_v4_apex, dict) else {}
+    if any(mid not in ids or flag != (pre_apex[mid][0] != post_apex[mid][0])
+           for mid, flag in seen_apex.items()):
+        raise ValueError('The observed source A/B APEX promotion disagrees with the actual stage lists')
+    source_reference = read('four_reference_audit.json')
+    external_reference = read('four_inner_reference.json')
+    if (not source_reference['retained'] or not source_reference['source_removed']
+            or source_reference['excluded_identities'] or source_reference['excluded_scaffolds']
+            or external_reference['error'] is not None):
+        raise ValueError('Unexpected measured reference filtering')
+    library = (pd.read_parquet(work / 'frozen_candidate_evidence.parquet', columns=['molecule_id', 'library_max'])
+               .groupby('molecule_id').library_max.max().to_dict())
+    guarded = v4_eligible(ids, library, _v4_apex)
+    statuses = {stage: read(f'{stage}_audit.json')['status'] if (work / f'{stage}_audit.json').is_file() else 'missing'
+                for stage in ('npx', 'e180x', 'uniq')}
+    stages_applied = statuses['npx'] == statuses['e180x'] == 'applied'
+    if stages_applied and _pc_guard_e180_tiers is None:
+        raise ValueError('Missing live E180X tier membership')
+
+    identify, e180_key = identity_function(), ex_keyer()
+    no_fill = {name: value for name, value in VT_RULE.items() if name != 'fill'}
+    active = set(vt['active'])
+    cases, actions = {}, {}
+    for mid, original in stock.items():
+        reference = library.get(mid, 0.0)
+        route_list = pre_uniq[mid] if cmp_uniq else pre_vt[mid]
+        stock_active = reference >= .825 or pre_apex[mid][0] != route_list[0]
+        scores = raw_score.get(mid)
+        replayed = vt_core.merge(pre_vt[mid], scores, VT_RULE) if stock_active and scores is not None else pre_vt[mid]
+        if stock_active != (mid in active) or replayed != original:
+            raise ValueError(f'The authored VT route or rank replay disagrees for {mid}')
+
+        pc = c41[mid]['pc']
+        if (not isinstance(pc, list) or len(pc) > 25
+                or any(not isinstance(s, str) or not s or ';' in s for s in pc)):
+            raise ValueError(f'Invalid physical PubChem slate for {mid}')
+        challenger = next((s for s in pc if identify(s) is not None), None)
+        protected = mid not in guarded or not stages_applied or scores is None
+        joint, shadow_active = original, stock_active
+        if stages_applied:
+            if not Counter(pre_npx[mid]) == Counter(pre_e180x[mid]) == Counter(pre_vt[mid]):
+                raise ValueError(f'An authored stage changed the pre-VT candidate budget for {mid}')
+            tiers = _pc_guard_e180_tiers
+            pre_tower = pre_e180x[mid]
+            if ex_reorder(pre_tower, list(map(e180_key, pre_tower)), *tiers) != pre_vt[mid]:
+                raise ValueError(f'The authored E180X rank replay disagrees for {mid}')
+            if not protected:
+                bypass = pre_npx[mid]
+                alternate = ex_reorder(bypass, list(map(e180_key, bypass)), *tiers)
+                cmp_list = pre_uniq[mid] if cmp_uniq else alternate
+                shadow_active = reference >= .825 or pre_apex[mid][0] != cmp_list[0]
+                no_fill_slate = (vt_core.merge(alternate, align_overlay(scores, pre_vt[mid], alternate), no_fill)
+                                 if shadow_active else alternate)
+                joint = consensus_allocation(no_fill_slate, dict(enumerate(pc, 1)), identify)
+
+        stock_keys, joint_keys = list(map(identify, original)), list(map(identify, joint))
+        requested = set(pre_vt[mid]) | set(scores['smiles'] if scores is not None else ()) | set(pc)
+        if (len(joint) != len(original) or None in stock_keys or None in joint_keys
+                or len(stock_keys) != len(set(stock_keys)) or len(joint_keys) != len(set(joint_keys))
+                or not set(joint) <= requested):
+            raise ValueError(f'Candidate budget, official identity uniqueness or request provenance failed for {mid}')
+        eligible = not protected
+        candidate_key = identify(challenger) if challenger is not None else None
+        locked, unguarded = joint[:], joint[:]
+        if eligible and candidate_key is not None and candidate_key in joint_keys[1:5]:
+            pos = joint_keys.index(candidate_key)
+            unguarded[0], unguarded[pos] = unguarded[pos], unguarded[0]
+            if candidate_key in stock_keys[1:5]:
+                locked = unguarded[:]
+
+        cases[mid] = dict(stock=original, joint=joint, locked=locked, unguarded=unguarded,
+                          protected=protected, eligible=eligible, challenger=challenger)
+        actions[mid] = dict(apex_promotion=seen_apex.get(mid),
+                            library_max=reference if mid in library and math.isfinite(reference) else None,
+                            stock_vt_active=stock_active, joint_vt_active=shadow_active,
+                            guarded_no_apex_weak=mid in guarded,
+                            complete_stages=stages_applied and scores is not None)
+
+    apex_audit_name = 'apex_extlib_audit.json'
+    apex_audit = read(apex_audit_name) if (work / apex_audit_name).is_file() else None
+    write('pc_guard_apex_provenance.json', dict(
+        verified_both_sources=isinstance(_v4_apex, dict), observed=seen_apex,
+        original_audit=apex_audit, filters=_pc_guard_apex_filter))
+    write('pc_guard_blind_predictions.json', cases)
+    write('pc_guard_blind_actions.json', actions)
+    artifacts = ['acquisition_bridge_seal.json', 'submission_pre_apex_extlib.csv', 'pc_guard_post_apex.csv',
+                 'pc_guard_pre_uniq.csv', 'pc_guard_pre_npx.csv', 'pc_guard_pre_e180x.csv',
+                 'submission_before_vt.csv', 'koushik_stock.csv', 'vt_lists.json', 'pc_guard_vt_route.json',
+                 'frozen_candidate_evidence.parquet', 'e004_candidate_inputs.json', 'four_reference_audit.json',
+                 'four_inner_reference.json', 'v43_execution_receipt.json', 'e004_verification.json',
+                 'execution_receipt.json', 'pc_guard_apex_provenance.json',
+                 'pc_guard_blind_predictions.json', 'pc_guard_blind_actions.json']
+    if apex_audit is not None:
+        artifacts.append(apex_audit_name)
+    artifacts += [name for stage in statuses for name in (f'{stage}_audit.json', f'submission_pre_{stage}.csv')
+                  if (work / name).is_file()]
+    write('pc_guard_gpu_archive.json', dict(
+        status='sealed', cases=len(ids), scans=bridge['scans'], query_sha256=query_sha, device=device['gpu'],
+        original_vt_rule=VT_RULE, used_author_pre_uniq=cmp_uniq, stage_status=statuses,
+        source_sha256=PC_GUARD_SOURCE_SHA, identity_audit_sha256=bridge['identity_audit_sha256'],
+        hashes={name: digest(name) for name in artifacts}))
+    write('pc_guard_blind_seal.json', dict(
+        status='sealed', cases=len(ids), scans=bridge['scans'], query_sha256=query_sha,
+        identity_audit_sha256=bridge['identity_audit_sha256'], audited_queries_sha256=bridge['audited_queries_sha256'],
+        bridge_sha256=digest('acquisition_bridge_seal.json'),
+        gpu_archive_sha256=digest('pc_guard_gpu_archive.json'),
+        predictions_sha256=digest('pc_guard_blind_predictions.json'),
+        new_model_requests=0, stock_last=True))
+
+
+pc_guard_archive(Path('/kaggle/working'), _pc_guard_bridge)

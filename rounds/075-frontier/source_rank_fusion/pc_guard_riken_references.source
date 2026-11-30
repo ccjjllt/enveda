@@ -1,0 +1,49 @@
+
+
+from bisect import bisect_left
+
+_reference_copy = copied_spectrum
+_query_precursors = sorted(set(pq.read_table(PANEL / 'test.parquet', columns=['precursor_mz'])
+                               .column(0).to_pylist()))
+
+
+def copied_spectrum(precursor, mz, intensity):
+    if not np.isfinite(precursor) or precursor <= 0:
+        return False
+    i = bisect_left(_query_precursors, precursor)
+    nearby = _query_precursors[max(0, i - 1):i + 1]
+    if not any(abs(mass - precursor) <= max(.01, mass * 20e-6) for mass in nearby):
+        return False
+    return _reference_copy(precursor, mz, intensity)
+
+
+def reference_origin_allowed(*origins):
+    return not any(blocked_source(value) for value in origins)
+
+
+def filter_train(raw, _structure_index):
+    pf = pq.ParquetFile(raw)
+    masses = np.asarray(_query_precursors)
+    stats = Counter()
+    with pq.ParquetWriter(PANEL / 'train.parquet', pf.schema_arrow) as writer:
+        for batch in pf.iter_batches(batch_size=16384):
+            source = batch.column('ingest_lib')
+            banned = [v for v in pc.unique(source).to_pylist() if not reference_origin_allowed(v)]
+            by_source = pc.is_in(source, value_set=pa.array(banned, type=pa.string())).to_numpy(zero_copy_only=False)
+            keep = ~by_source
+            prec = batch.column('precursor_mz').to_numpy(zero_copy_only=False)
+            idx = np.searchsorted(masses, prec)
+            delta = np.minimum(abs(masses[np.clip(idx, 0, len(masses) - 1)] - prec),
+                               abs(masses[np.clip(idx - 1, 0, len(masses) - 1)] - prec))
+            match_columns = (batch.column('ms2_mzs'), batch.column('ms2_normalized_intensities'))
+            for j in np.flatnonzero(keep & (delta <= np.maximum(.01001, prec * 20.01e-6))):
+                if copied_spectrum(prec[j], *(column[int(j)].as_py() for column in match_columns)):
+                    keep[j] = False
+                    stats['near_copy_removed'] += 1
+            writer.write_batch(batch.filter(pa.array(keep)))
+            stats.update(total=len(batch), retained=int(keep.sum()), source_removed=int(by_source.sum()))
+    if not stats['retained'] or not stats['source_removed']:
+        raise ValueError('The frozen train library did not retain independent spectra or remove the queried source')
+    for filename in ('blocked_raw.json', 'blocked_scorer.json'):
+        (PANEL / filename).write_text('[]')
+    return dict(stats, excluded_identities=0, excluded_scaffolds=0)
