@@ -1,0 +1,375 @@
+{
+  "ref": "jiyujia/enveda-075-riken619-library-simile-score/1",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-30T04:08:14.411637+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-riken-cross-source-library/1",
+    "jiyujia/enveda-075-riken-hcd-source-modes/1",
+    "jiyujia/enveda-075-riken619-library-simile-blind/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "87701ed89449d680ac8b65f3eb6fb257ea3c3313f50865ea00b89502cfdd0e2d",
+  "metadata_sha256": "22c97710b2b7e8c768c2c72738eedfed8ae413b5cfaffceb83d1be1130172d72",
+  "observer_output": "riken619_library_simile_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-riken619-library-simile-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "0ef918f670cf224e7d24f62fb813baaf9563220fad897f6d2a4683c842163f4a",
+  "result": {
+    "status": "scored",
+    "policy": "Start from the exact archived RIKEN619 cross-source cosine order. Keep leaders with cosine at least 0.90 and keep every member of the stock top 25. Among the first six positions, select one native acquisition with the most eligible slots, including slot one and at least one challenger. Use the same adduct, original precursor window, no query copies, up to two references per identity by original full-peak cosine, and exactly 16 intensity-selected core peaks in every comparison. Cosine and deterministic SIMILE use exactly the same selected peaks and references. SIMILE uses the article m/z graph, pseudoinverse, and zero-gap ordered alignment score, with 0.01 Da full difference-count interval. The wrong donor has a different structure and scaffold, identical recorded instrument, adduct, and native collision-energy setting, and precursor within 10 Da. The donor changes only the 16 query peaks. Permutations reorder only the selected positions. Output all eligible, matched, and close-precursor matched results and a detached coverage oracle.",
+    "method": "https://doi.org/10.1038/s41467-022-30118-9",
+    "competition_submission": false,
+    "input_cases": 619,
+    "original_rank_parity": 619,
+    "blind_seal_sha256": "192253595d28688e7c5fd7f38d23e201c24b876d7758b2b7149b09ee2e7e1966",
+    "individual_labels_exported": false,
+    "panels": {
+      "all": {
+        "cases": 619,
+        "scaffold_groups": 491,
+        "oracle_raw_true_present": 299,
+        "oracle_capped_true_present": 85,
+        "oracle_capped_recoverable": 21,
+        "arms": {
+          "stock": {
+            "mrr25": 0.44626011955670797,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "top1": 260,
+            "top25": 299,
+            "new_first": 0,
+            "lost_first": 0
+          },
+          "cosine_budget": {
+            "mrr25": 0.44984116425245385,
+            "delta_mrr25": 0.0035810446957458266,
+            "paired_scaffold_ci95": [
+              -0.003096439494359526,
+              0.010680616172069245
+            ],
+            "top1": 264,
+            "top25": 299,
+            "new_first": 10,
+            "lost_first": 6
+          },
+          "simile": {
+            "mrr25": 0.4455062154102351,
+            "delta_mrr25": -0.0007539041464728058,
+            "paired_scaffold_ci95": [
+              -0.007591278812920663,
+              0.006332987807280179
+            ],
+            "top1": 260,
+            "top25": 299,
+            "new_first": 8,
+            "lost_first": 8
+          }
+        },
+        "simile_vs_budgeted_cosine": {
+          "mrr25": 0.4455062154102351,
+          "delta_mrr25": -0.0043349488422186324,
+          "paired_scaffold_ci95": [
+            -0.010464903013949698,
+            0.0015181489637583333
+          ],
+          "top1": 260,
+          "top25": 299,
+          "new_first": 4,
+          "lost_first": 8
+        }
+      },
+      "weak": {
+        "cases": 293,
+        "scaffold_groups": 247,
+        "oracle_raw_true_present": 192,
+        "oracle_capped_true_present": 85,
+        "oracle_capped_recoverable": 21,
+        "arms": {
+          "stock": {
+            "mrr25": 0.5943743367654228,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "top1": 162,
+            "top25": 192,
+            "new_first": 0,
+            "lost_first": 0
+          },
+          "cosine_budget": {
+            "mrr25": 0.601939752010019,
+            "delta_mrr25": 0.007565415244596132,
+            "paired_scaffold_ci95": [
+              -0.007033823175862484,
+              0.02206741236809485
+            ],
+            "top1": 166,
+            "top25": 192,
+            "new_first": 10,
+            "lost_first": 6
+          },
+          "simile": {
+            "mrr25": 0.5927816177665605,
+            "delta_mrr25": -0.0015927189988623439,
+            "paired_scaffold_ci95": [
+              -0.016902775427314266,
+              0.013333894500561171
+            ],
+            "top1": 162,
+            "top25": 192,
+            "new_first": 8,
+            "lost_first": 8
+          }
+        },
+        "simile_vs_budgeted_cosine": {
+          "mrr25": 0.5927816177665605,
+          "delta_mrr25": -0.009158134243458476,
+          "paired_scaffold_ci95": [
+            -0.02226039214532329,
+            0.003526905775515865
+          ],
+          "top1": 162,
+          "top25": 192,
+          "new_first": 4,
+          "lost_first": 8
+        }
+      },
+      "eligible": {
+        "cases": 115,
+        "scaffold_groups": 105,
+        "oracle_raw_true_present": 88,
+        "oracle_capped_true_present": 85,
+        "oracle_capped_recoverable": 21,
+        "arms": {
+          "stock": {
+            "mrr25": 0.6390001217878456,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "top1": 64,
+            "top25": 88,
+            "new_first": 0,
+            "lost_first": 0
+          },
+          "cosine_budget": {
+            "mrr25": 0.6582754841066861,
+            "delta_mrr25": 0.01927536231884058,
+            "paired_scaffold_ci95": [
+              -0.01622023809523809,
+              0.05469804698359745
+            ],
+            "top1": 68,
+            "top25": 88,
+            "new_first": 10,
+            "lost_first": 6
+          },
+          "simile": {
+            "mrr25": 0.6349421507733528,
+            "delta_mrr25": -0.004057971014492755,
+            "paired_scaffold_ci95": [
+              -0.042566442147034256,
+              0.03435119940029987
+            ],
+            "top1": 64,
+            "top25": 88,
+            "new_first": 8,
+            "lost_first": 8
+          }
+        },
+        "simile_vs_budgeted_cosine": {
+          "mrr25": 0.6349421507733528,
+          "delta_mrr25": -0.023333333333333334,
+          "paired_scaffold_ci95": [
+            -0.05589208520739631,
+            0.008627174554032143
+          ],
+          "top1": 64,
+          "top25": 88,
+          "new_first": 4,
+          "lost_first": 8
+        }
+      },
+      "matched": {
+        "cases": 101,
+        "scaffold_groups": 92,
+        "oracle_raw_true_present": 78,
+        "oracle_capped_true_present": 75,
+        "oracle_capped_recoverable": 18,
+        "arms": {
+          "stock": {
+            "mrr25": 0.6450661452699892,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "top1": 57,
+            "top25": 78,
+            "new_first": 0,
+            "lost_first": 0
+          },
+          "cosine_budget": {
+            "mrr25": 0.6670133399894612,
+            "delta_mrr25": 0.021947194719471944,
+            "paired_scaffold_ci95": [
+              -0.015109895833333331,
+              0.059076633357780226
+            ],
+            "top1": 61,
+            "top25": 78,
+            "new_first": 8,
+            "lost_first": 4
+          },
+          "simile": {
+            "mrr25": 0.6404456832237845,
+            "delta_mrr25": -0.004620462046204621,
+            "paired_scaffold_ci95": [
+              -0.04545736621534494,
+              0.03500157232704403
+            ],
+            "top1": 57,
+            "top25": 78,
+            "new_first": 7,
+            "lost_first": 7
+          }
+        },
+        "simile_vs_budgeted_cosine": {
+          "mrr25": 0.6404456832237845,
+          "delta_mrr25": -0.026567656765676566,
+          "paired_scaffold_ci95": [
+            -0.06173544417767107,
+            0.006842873937420874
+          ],
+          "top1": 57,
+          "top25": 78,
+          "new_first": 3,
+          "lost_first": 7
+        },
+        "simile_vs_wrong": {
+          "mrr25": 0.6404456832237845,
+          "delta_mrr25": 0.16518151815181517,
+          "paired_scaffold_ci95": [
+            0.1066658163265306,
+            0.22452205882352944
+          ],
+          "top1": 57,
+          "top25": 78,
+          "new_first": 29,
+          "lost_first": 2
+        },
+        "cosine_vs_wrong": {
+          "mrr25": 0.6670133399894612,
+          "delta_mrr25": 0.1528052805280528,
+          "paired_scaffold_ci95": [
+            0.09148611970040542,
+            0.2147276294498382
+          ],
+          "top1": 61,
+          "top25": 78,
+          "new_first": 30,
+          "lost_first": 4
+        }
+      },
+      "close": {
+        "cases": 44,
+        "scaffold_groups": 40,
+        "oracle_raw_true_present": 35,
+        "oracle_capped_true_present": 34,
+        "oracle_capped_recoverable": 6,
+        "arms": {
+          "stock": {
+            "mrr25": 0.698306595365419,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "top1": 28,
+            "top25": 35,
+            "new_first": 0,
+            "lost_first": 0
+          },
+          "cosine_budget": {
+            "mrr25": 0.7172459893048129,
+            "delta_mrr25": 0.018939393939393936,
+            "paired_scaffold_ci95": [
+              -0.03571428571428572,
+              0.06976744186046512
+            ],
+            "top1": 30,
+            "top25": 35,
+            "new_first": 3,
+            "lost_first": 1
+          },
+          "simile": {
+            "mrr25": 0.6657308377896614,
+            "delta_mrr25": -0.032575757575757584,
+            "paired_scaffold_ci95": [
+              -0.09058605072463768,
+              0.024604037267080745
+            ],
+            "top1": 27,
+            "top25": 35,
+            "new_first": 2,
+            "lost_first": 3
+          }
+        },
+        "simile_vs_budgeted_cosine": {
+          "mrr25": 0.6657308377896614,
+          "delta_mrr25": -0.051515151515151514,
+          "paired_scaffold_ci95": [
+            -0.10075847763347764,
+            -0.007142857142857143
+          ],
+          "top1": 27,
+          "top25": 35,
+          "new_first": 0,
+          "lost_first": 3
+        },
+        "simile_vs_wrong": {
+          "mrr25": 0.6657308377896614,
+          "delta_mrr25": 0.16098484848484848,
+          "paired_scaffold_ci95": [
+            0.07682714123652863,
+            0.252921269379845
+          ],
+          "top1": 27,
+          "top25": 35,
+          "new_first": 12,
+          "lost_first": 0
+        },
+        "cosine_vs_wrong": {
+          "mrr25": 0.7172459893048129,
+          "delta_mrr25": 0.20757575757575755,
+          "paired_scaffold_ci95": [
+            0.11589962121212122,
+            0.2937512112403101
+          ],
+          "top1": 30,
+          "top25": 35,
+          "new_first": 16,
+          "lost_first": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,872 @@
+{
+  "status": "VERIFIED",
+  "phase": "grade",
+  "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-grade/1",
+  "blind": {
+    "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+    "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+  },
+  "runtime_sha256": "63dc5d8af178377c87da823b0663cac50eb783cf6915cf3c5d5d287dfdbd2754",
+  "metadata_sha256": "b13726a6f32ac6d08e38998fef748e762d550e7e76a7881b2ca838ba3603e88a",
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "competition_submission": false,
+  "checked_utc": "2026-11-29T18:59:05+00:00",
+  "stages": {
+    "blind": {
+      "phase": "blind",
+      "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+      "kernel_status": "COMPLETE",
+      "status": "VERIFIED_BLIND",
+      "checked_utc": "2026-11-29T18:56:40+00:00",
+      "prediction_seal_sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378",
+      "blind_seal": {
+        "blind": {
+          "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+          "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+        },
+        "competition_submission": false,
+        "label_columns": [],
+        "outputs": {
+          "peak_pairs_ft_candidates.json": "aa47becd12ecb4b127b62b0e99910739c6caa06ecf9f848d5057b98ff3c81567"
+        },
+        "queries": 1335,
+        "reference_bank": {
+          "candidate_reference_rows": 8542,
+          "extra_near_copies_removed": 39,
+          "query_candidate_identities": 1850,
+          "under_original_match_minimum": 1847,
+          "unusable_or_original_copy": 216
+        },
+        "scope": "Freeze the 1335 source-held FT query spectra. Search FT references only from the original five bank sources under the existing adduct, mass, four-reference and 25-slot rules. Require separate source and raw scan. Reject the original copy criterion. The sensitivity arm additionally removes core cosine at least .95 with at least .7 of the smaller core aligned. Score filling empty lists and a 25-slot union with original non-FT candidates, preserving the original entire slate when cosine is at least .90. The union can use up to eight references per identity across the separate device banks. Interpret as source-held retrieval of known structures.",
+        "source_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "status": "sealed"
+      }
+    },
+    "grade": {
+      "phase": "grade",
+      "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-grade/1",
+      "prediction_seal_sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378",
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T18:59:05+00:00",
+      "kernel_status": "COMPLETE",
+      "result": {
+        "blind": {
+          "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+          "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+        },
+        "competition_submission": false,
+        "prediction": {
+          "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+          "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+        },
+        "reference_bank": {
+          "candidate_reference_rows": 8542,
+          "extra_near_copies_removed": 39,
+          "query_candidate_identities": 1850,
+          "under_original_match_minimum": 1847,
+          "unusable_or_original_copy": 216
+        },
+        "results": {
+          "overall": {
+            "empty_rescue_standard": {
+              "delta_mrr25": 0.05258426966292135,
+              "mrr25": 0.2316800428036383,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.041228329698153286,
+                0.06574508226859085
+              ],
+              "top1": 297,
+              "top1_gain": 67,
+              "top1_loss": 0,
+              "top25": 325
+            },
+            "empty_rescue_strict": {
+              "delta_mrr25": 0.05108614232209738,
+              "mrr25": 0.23018191546281433,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.04018939882099558,
+                0.06351895628902764
+              ],
+              "top1": 295,
+              "top1_gain": 65,
+              "top1_loss": 0,
+              "top25": 323
+            },
+            "ft_only_standard": {
+              "delta_mrr25": 0.00909398965578741,
+              "mrr25": 0.18818976279650437,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                -0.012317103086816909,
+                0.03146709535856162
+              ],
+              "top1": 240,
+              "top1_gain": 104,
+              "top1_loss": 94,
+              "top25": 264
+            },
+            "ft_only_strict": {
+              "delta_mrr25": 0.004599607633315499,
+              "mrr25": 0.18369538077403244,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                -0.01651077678815579,
+                0.027095969180913126
+              ],
+              "top1": 234,
+              "top1_gain": 99,
+              "top1_loss": 95,
+              "top25": 258
+            },
+            "stock": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.17909577314071698,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 230,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 251
+            },
+            "union_standard": {
+              "delta_mrr25": 0.07384519350811486,
+              "mrr25": 0.2529409666488318,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.058103738772657496,
+                0.08921208739177487
+              ],
+              "top1": 321,
+              "top1_gain": 99,
+              "top1_loss": 8,
+              "top25": 358
+            },
+            "union_strict": {
+              "delta_mrr25": 0.07122347066167291,
+              "mrr25": 0.25031924380238985,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.056261900448801215,
+                0.08637501277566081
+              ],
+              "top1": 318,
+              "top1_gain": 95,
+              "top1_loss": 7,
+              "top25": 354
+            }
+          },
+          "pluskal_ms2": {
+            "empty_rescue_standard": {
+              "delta_mrr25": 0.09479166666666668,
+              "mrr25": 0.2495535714285714,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0739171787534345,
+                0.11744440262350746
+              ],
+              "top1": 165,
+              "top1_gain": 61,
+              "top1_loss": 0,
+              "top25": 171
+            },
+            "empty_rescue_strict": {
+              "delta_mrr25": 0.09330357142857143,
+              "mrr25": 0.24806547619047617,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0728809300740993,
+                0.11584353528088512
+              ],
+              "top1": 164,
+              "top1_gain": 60,
+              "top1_loss": 0,
+              "top25": 170
+            },
+            "ft_only_standard": {
+              "delta_mrr25": 0.084375,
+              "mrr25": 0.23913690476190474,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.05520279150160418,
+                0.11376288414692128
+              ],
+              "top1": 156,
+              "top1_gain": 82,
+              "top1_loss": 30,
+              "top25": 166
+            },
+            "ft_only_strict": {
+              "delta_mrr25": 0.0761904761904762,
+              "mrr25": 0.23095238095238094,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.04723197049089906,
+                0.10533375040800778
+              ],
+              "top1": 150,
+              "top1_gain": 78,
+              "top1_loss": 32,
+              "top25": 161
+            },
+            "stock": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.15476190476190477,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 104,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 104
+            },
+            "union_standard": {
+              "delta_mrr25": 0.12380952380952381,
+              "mrr25": 0.2785714285714286,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.09947904150702097,
+                0.14693482205105377
+              ],
+              "top1": 183,
+              "top1_gain": 80,
+              "top1_loss": 1,
+              "top25": 192
+            },
+            "union_strict": {
+              "delta_mrr25": 0.1193452380952381,
+              "mrr25": 0.2741071428571428,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0955431350902852,
+                0.1421789975739469
+              ],
+              "top1": 180,
+              "top1_gain": 77,
+              "top1_loss": 1,
+              "top25": 189
+            }
+          },
+          "riken": {
+            "empty_rescue_standard": {
+              "delta_mrr25": 0.00980392156862745,
+              "mrr25": 0.21356388709329888,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.003316339096596227,
+                0.01693998564020174
+              ],
+              "top1": 132,
+              "top1_gain": 6,
+              "top1_loss": 0,
+              "top25": 154
+            },
+            "empty_rescue_strict": {
+              "delta_mrr25": 0.008295625942684766,
+              "mrr25": 0.2120555914673562,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.0017953321364452424,
+                0.014610514485514484
+              ],
+              "top1": 131,
+              "top1_gain": 5,
+              "top1_loss": 0,
+              "top25": 153
+            },
+            "ft_only_standard": {
+              "delta_mrr25": -0.06720893485599368,
+              "mrr25": 0.13655103066867771,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                -0.10032529078064793,
+                -0.03986062060830059
+              ],
+              "top1": 84,
+              "top1_gain": 22,
+              "top1_loss": 64,
+              "top25": 98
+            },
+            "ft_only_strict": {
+              "delta_mrr25": -0.06796308266896502,
+              "mrr25": 0.13579688285570637,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                -0.10026851580948898,
+                -0.041658576407192685
+              ],
+              "top1": 84,
+              "top1_gain": 21,
+              "top1_loss": 63,
+              "top25": 97
+            },
+            "stock": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.20375996552467143,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 126,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 147
+            },
+            "union_standard": {
+              "delta_mrr25": 0.023202614379084968,
+              "mrr25": 0.22696257990375637,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.007116001451916381,
+                0.03971044950591003
+              ],
+              "top1": 138,
+              "top1_gain": 19,
+              "top1_loss": 7,
+              "top25": 166
+            },
+            "union_strict": {
+              "delta_mrr25": 0.02244846656611363,
+              "mrr25": 0.22620843209078503,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.006856986682568077,
+                0.037972201338701043
+              ],
+              "top1": 138,
+              "top1_gain": 18,
+              "top1_loss": 6,
+              "top25": 165
+            }
+          },
+          "stock_empty": {
+            "empty_rescue_standard": {
+              "delta_mrr25": 0.08041237113402062,
+              "mrr25": 0.08041237113402062,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.06296661443855876,
+                0.09857931595403076
+              ],
+              "top1": 67,
+              "top1_gain": 67,
+              "top1_loss": 0,
+              "top25": 74
+            },
+            "empty_rescue_strict": {
+              "delta_mrr25": 0.07812142038946163,
+              "mrr25": 0.07812142038946163,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.0616105143277438,
+                0.09602719611990211
+              ],
+              "top1": 65,
+              "top1_gain": 65,
+              "top1_loss": 0,
+              "top25": 72
+            },
+            "ft_only_standard": {
+              "delta_mrr25": 0.08041237113402062,
+              "mrr25": 0.08041237113402062,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.06296661443855876,
+                0.09857931595403076
+              ],
+              "top1": 67,
+              "top1_gain": 67,
+              "top1_loss": 0,
+              "top25": 74
+            },
+            "ft_only_strict": {
+              "delta_mrr25": 0.07812142038946163,
+              "mrr25": 0.07812142038946163,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.0616105143277438,
+                0.09602719611990211
+              ],
+              "top1": 65,
+              "top1_gain": 65,
+              "top1_loss": 0,
+              "top25": 72
+            },
+            "stock": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.0,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 0,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 0
+            },
+            "union_standard": {
+              "delta_mrr25": 0.08041237113402062,
+              "mrr25": 0.08041237113402062,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.06296661443855876,
+                0.09857931595403076
+              ],
+              "top1": 67,
+              "top1_gain": 67,
+              "top1_loss": 0,
+              "top25": 74
+            },
+            "union_strict": {
+              "delta_mrr25": 0.07812142038946163,
+              "mrr25": 0.07812142038946163,
+              "n": 873,
+              "paired_scaffold_ci95": [
+                0.0616105143277438,
+                0.09602719611990211
+              ],
+              "top1": 65,
+              "top1_gain": 65,
+              "top1_loss": 0,
+              "top25": 72
+            }
+          }
+        },
+        "scope": "Freeze the 1335 source-held FT query spectra. Search FT references only from the original five bank sources under the existing adduct, mass, four-reference and 25-slot rules. Require separate source and raw scan. Reject the original copy criterion. The sensitivity arm additionally removes core cosine at least .95 with at least .7 of the smaller core aligned. Score filling empty lists and a 25-slot union with original non-FT candidates, preserving the original entire slate when cosine is at least .90. The union can use up to eight references per identity across the separate device banks. Interpret as source-held retrieval of known structures.",
+        "source_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "status": "verified"
+      },
+      "output_sha256": "c6af3546e506cb17bf0df15c4e6bc1cc7140dff0b9eca98225c6a3709671920f"
+    }
+  },
+  "kernel_status": "COMPLETE",
+  "prediction_seal_sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378",
+  "blind_seal": {
+    "blind": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+      "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+    },
+    "competition_submission": false,
+    "label_columns": [],
+    "outputs": {
+      "peak_pairs_ft_candidates.json": "aa47becd12ecb4b127b62b0e99910739c6caa06ecf9f848d5057b98ff3c81567"
+    },
+    "queries": 1335,
+    "reference_bank": {
+      "candidate_reference_rows": 8542,
+      "extra_near_copies_removed": 39,
+      "query_candidate_identities": 1850,
+      "under_original_match_minimum": 1847,
+      "unusable_or_original_copy": 216
+    },
+    "scope": "Freeze the 1335 source-held FT query spectra. Search FT references only from the original five bank sources under the existing adduct, mass, four-reference and 25-slot rules. Require separate source and raw scan. Reject the original copy criterion. The sensitivity arm additionally removes core cosine at least .95 with at least .7 of the smaller core aligned. Score filling empty lists and a 25-slot union with original non-FT candidates, preserving the original entire slate when cosine is at least .90. The union can use up to eight references per identity across the separate device banks. Interpret as source-held retrieval of known structures.",
+    "source_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "status": "sealed"
+  },
+  "result": {
+    "blind": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+      "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+    },
+    "competition_submission": false,
+    "prediction": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+      "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+    },
+    "reference_bank": {
+      "candidate_reference_rows": 8542,
+      "extra_near_copies_removed": 39,
+      "query_candidate_identities": 1850,
+      "under_original_match_minimum": 1847,
+      "unusable_or_original_copy": 216
+    },
+    "results": {
+      "overall": {
+        "empty_rescue_standard": {
+          "delta_mrr25": 0.05258426966292135,
+          "mrr25": 0.2316800428036383,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            0.041228329698153286,
+            0.06574508226859085
+          ],
+          "top1": 297,
+          "top1_gain": 67,
+          "top1_loss": 0,
+          "top25": 325
+        },
+        "empty_rescue_strict": {
+          "delta_mrr25": 0.05108614232209738,
+          "mrr25": 0.23018191546281433,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            0.04018939882099558,
+            0.06351895628902764
+          ],
+          "top1": 295,
+          "top1_gain": 65,
+          "top1_loss": 0,
+          "top25": 323
+        },
+        "ft_only_standard": {
+          "delta_mrr25": 0.00909398965578741,
+          "mrr25": 0.18818976279650437,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            -0.012317103086816909,
+            0.03146709535856162
+          ],
+          "top1": 240,
+          "top1_gain": 104,
+          "top1_loss": 94,
+          "top25": 264
+        },
+        "ft_only_strict": {
+          "delta_mrr25": 0.004599607633315499,
+          "mrr25": 0.18369538077403244,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            -0.01651077678815579,
+            0.027095969180913126
+          ],
+          "top1": 234,
+          "top1_gain": 99,
+          "top1_loss": 95,
+          "top25": 258
+        },
+        "stock": {
+          "delta_mrr25": 0.0,
+          "mrr25": 0.17909577314071698,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 230,
+          "top1_gain": 0,
+          "top1_loss": 0,
+          "top25": 251
+        },
+        "union_standard": {
+          "delta_mrr25": 0.07384519350811486,
+          "mrr25": 0.2529409666488318,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            0.058103738772657496,
+            0.08921208739177487
+          ],
+          "top1": 321,
+          "top1_gain": 99,
+          "top1_loss": 8,
+          "top25": 358
+        },
+        "union_strict": {
+          "delta_mrr25": 0.07122347066167291,
+          "mrr25": 0.25031924380238985,
+          "n": 1335,
+          "paired_scaffold_ci95": [
+            0.056261900448801215,
+            0.08637501277566081
+          ],
+          "top1": 318,
+          "top1_gain": 95,
+          "top1_loss": 7,
+          "top25": 354
+        }
+      },
+      "pluskal_ms2": {
+        "empty_rescue_standard": {
+          "delta_mrr25": 0.09479166666666668,
+          "mrr25": 0.2495535714285714,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.0739171787534345,
+            0.11744440262350746
+          ],
+          "top1": 165,
+          "top1_gain": 61,
+          "top1_loss": 0,
+          "top25": 171
+        },
+        "empty_rescue_strict": {
+          "delta_mrr25": 0.09330357142857143,
+          "mrr25": 0.24806547619047617,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.0728809300740993,
+            0.11584353528088512
+          ],
+          "top1": 164,
+          "top1_gain": 60,
+          "top1_loss": 0,
+          "top25": 170
+        },
+        "ft_only_standard": {
+          "delta_mrr25": 0.084375,
+          "mrr25": 0.23913690476190474,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.05520279150160418,
+            0.11376288414692128
+          ],
+          "top1": 156,
+          "top1_gain": 82,
+          "top1_loss": 30,
+          "top25": 166
+        },
+        "ft_only_strict": {
+          "delta_mrr25": 0.0761904761904762,
+          "mrr25": 0.23095238095238094,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.04723197049089906,
+            0.10533375040800778
+          ],
+          "top1": 150,
+          "top1_gain": 78,
+          "top1_loss": 32,
+          "top25": 161
+        },
+        "stock": {
+          "delta_mrr25": 0.0,
+          "mrr25": 0.15476190476190477,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 104,
+          "top1_gain": 0,
+          "top1_loss": 0,
+          "top25": 104
+        },
+        "union_standard": {
+          "delta_mrr25": 0.12380952380952381,
+          "mrr25": 0.2785714285714286,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.09947904150702097,
+            0.14693482205105377
+          ],
+          "top1": 183,
+          "top1_gain": 80,
+          "top1_loss": 1,
+          "top25": 192
+        },
+        "union_strict": {
+          "delta_mrr25": 0.1193452380952381,
+          "mrr25": 0.2741071428571428,
+          "n": 672,
+          "paired_scaffold_ci95": [
+            0.0955431350902852,
+            0.1421789975739469
+          ],
+          "top1": 180,
+          "top1_gain": 77,
+          "top1_loss": 1,
+          "top25": 189
+        }
+      },
+      "riken": {
+        "empty_rescue_standard": {
+          "delta_mrr25": 0.00980392156862745,
+          "mrr25": 0.21356388709329888,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            0.003316339096596227,
+            0.01693998564020174
+          ],
+          "top1": 132,
+          "top1_gain": 6,
+          "top1_loss": 0,
+          "top25": 154
+        },
+        "empty_rescue_strict": {
+          "delta_mrr25": 0.008295625942684766,
+          "mrr25": 0.2120555914673562,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            0.0017953321364452424,
+            0.014610514485514484
+          ],
+          "top1": 131,
+          "top1_gain": 5,
+          "top1_loss": 0,
+          "top25": 153
+        },
+        "ft_only_standard": {
+          "delta_mrr25": -0.06720893485599368,
+          "mrr25": 0.13655103066867771,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            -0.10032529078064793,
+            -0.03986062060830059
+          ],
+          "top1": 84,
+          "top1_gain": 22,
+          "top1_loss": 64,
+          "top25": 98
+        },
+        "ft_only_strict": {
+          "delta_mrr25": -0.06796308266896502,
+          "mrr25": 0.13579688285570637,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            -0.10026851580948898,
+            -0.041658576407192685
+          ],
+          "top1": 84,
+          "top1_gain": 21,
+          "top1_loss": 63,
+          "top25": 97
+        },
+        "stock": {
+          "delta_mrr25": 0.0,
+          "mrr25": 0.20375996552467143,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 126,
+          "top1_gain": 0,
+          "top1_loss": 0,
+          "top25": 147
+        },
+        "union_standard": {
+          "delta_mrr25": 0.023202614379084968,
+          "mrr25": 0.22696257990375637,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            0.007116001451916381,
+            0.03971044950591003
+          ],
+          "top1": 138,
+          "top1_gain": 19,
+          "top1_loss": 7,
+          "top25": 166
+        },
+        "union_strict": {
+          "delta_mrr25": 0.02244846656611363,
+          "mrr25": 0.22620843209078503,
+          "n": 663,
+          "paired_scaffold_ci95": [
+            0.006856986682568077,
+            0.037972201338701043
+          ],
+          "top1": 138,
+          "top1_gain": 18,
+          "top1_loss": 6,
+          "top25": 165
+        }
+      },
+      "stock_empty": {
+        "empty_rescue_standard": {
+          "delta_mrr25": 0.08041237113402062,
+          "mrr25": 0.08041237113402062,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.06296661443855876,
+            0.09857931595403076
+          ],
+          "top1": 67,
+          "top1_gain": 67,
+          "top1_loss": 0,
+          "top25": 74
+        },
+        "empty_rescue_strict": {
+          "delta_mrr25": 0.07812142038946163,
+          "mrr25": 0.07812142038946163,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.0616105143277438,
+            0.09602719611990211
+          ],
+          "top1": 65,
+          "top1_gain": 65,
+          "top1_loss": 0,
+          "top25": 72
+        },
+        "ft_only_standard": {
+          "delta_mrr25": 0.08041237113402062,
+          "mrr25": 0.08041237113402062,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.06296661443855876,
+            0.09857931595403076
+          ],
+          "top1": 67,
+          "top1_gain": 67,
+          "top1_loss": 0,
+          "top25": 74
+        },
+        "ft_only_strict": {
+          "delta_mrr25": 0.07812142038946163,
+          "mrr25": 0.07812142038946163,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.0616105143277438,
+            0.09602719611990211
+          ],
+          "top1": 65,
+          "top1_gain": 65,
+          "top1_loss": 0,
+          "top25": 72
+        },
+        "stock": {
+          "delta_mrr25": 0.0,
+          "mrr25": 0.0,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 0,
+          "top1_gain": 0,
+          "top1_loss": 0,
+          "top25": 0
+        },
+        "union_standard": {
+          "delta_mrr25": 0.08041237113402062,
+          "mrr25": 0.08041237113402062,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.06296661443855876,
+            0.09857931595403076
+          ],
+          "top1": 67,
+          "top1_gain": 67,
+          "top1_loss": 0,
+          "top25": 74
+        },
+        "union_strict": {
+          "delta_mrr25": 0.07812142038946163,
+          "mrr25": 0.07812142038946163,
+          "n": 873,
+          "paired_scaffold_ci95": [
+            0.0616105143277438,
+            0.09602719611990211
+          ],
+          "top1": 65,
+          "top1_gain": 65,
+          "top1_loss": 0,
+          "top25": 72
+        }
+      }
+    },
+    "scope": "Freeze the 1335 source-held FT query spectra. Search FT references only from the original five bank sources under the existing adduct, mass, four-reference and 25-slot rules. Require separate source and raw scan. Reject the original copy criterion. The sensitivity arm additionally removes core cosine at least .95 with at least .7 of the smaller core aligned. Score filling empty lists and a 25-slot union with original non-FT candidates, preserving the original entire slate when cosine is at least .90. The union can use up to eight references per identity across the separate device banks. Interpret as source-held retrieval of known structures.",
+    "source_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "status": "verified"
+  },
+  "output_sha256": "c6af3546e506cb17bf0df15c4e6bc1cc7140dff0b9eca98225c6a3709671920f"
+}

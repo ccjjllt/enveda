@@ -1,0 +1,159 @@
+{
+  "status": "PUBLIC_ASSETS_VERIFIED_AND_KAGGLE_PACKAGES_PREPARED",
+  "competition_submission": false,
+  "hypothesis": "Additional scaffold-isolated spectrum-structure pairs can improve position-isomer ranking on a real-spectrum holdout. Compare matched compute and candidate rosters before modifying final ranks.",
+  "primary_study": {
+    "paper": "https://arxiv.org/html/2610.37979v1#S6",
+    "methods_and_statistics": "https://arxiv.org/html/2610.37979v1#A11",
+    "code": "https://github.com/autonlab/msms-retrieval/tree/936dab65ae87c74730f444f6f83eb499b720db01",
+    "code_license": "MIT",
+    "fresh_real_only_global_mrr": 0.232,
+    "fresh_real_only_maxsim_mrr": 0.241,
+    "fresh_sim_then_real_global_mrr": 0.369,
+    "fresh_sim_then_real_maxsim_mrr": 0.463,
+    "fresh_sim_then_real_maxsim_recall1": 0.334,
+    "simulated_molecules": 5877712,
+    "simulated_spectra_approximately": 98200000,
+    "simulators": [
+      "Published MassSpecGym non-contrastive GLACIER",
+      "FraGNNet retrained on the MassSpecGym training fold"
+    ],
+    "limits": "Paper uses four A100 80 GB GPUs and about 29 GB plus a 42 GB prepared synthetic store. The repository covers retrieval training/evaluation only. No matching trained retrieval checkpoints or simulated-store download were found in this publication."
+  },
+  "public_frigid_iceberg_simulations": {
+    "author_archive": "https://zenodo.org/records/20671842",
+    "author_download_script": "https://raw.githubusercontent.com/coleygroup/FRIGID/MIST-FRIGID/data/download_msg_processed_data.sh",
+    "author_training_provenance": "https://github.com/coleygroup/FRIGID/tree/MIST-FRIGID#data",
+    "generator_training": "https://arxiv.org/html/2604.16648v2#A2.SS1",
+    "dataset": "MassSpecGym-only ICEBERG",
+    "generator_training_structures": 13543,
+    "generator_training_spectra": 101573,
+    "filename": "msg_aug_filt.tar.gz",
+    "published_archive_md5": "32d8813d84d06364fc318e81f9cb4416",
+    "license": "MIT",
+    "caveat": "FRIGID v3 Appendix B.2.3 describes test-analog-enriched sampling for the old MassSpecGym augmentation. The archived PubChem population is biased toward some other benchmark structures. Any CASMI use needs independent identity and generic-scaffold exclusion, and the old MassSpecGym metrics do not quantify generalization.",
+    "author_correction": "https://arxiv.org/html/2604.16648v3#A2.SS3",
+    "repacked_release": "https://huggingface.co/datasets/Corning/ai4sci-massspecgym-retrieval/commit/3e34ce31b4871de3a043dd92f28d790e4ff193a5",
+    "repacked_manifest": "https://huggingface.co/datasets/Corning/ai4sci-massspecgym-retrieval/blob/3e34ce31b4871de3a043dd92f28d790e4ff193a5/release-manifest.json",
+    "published_rows_after_sanitation": 2333485,
+    "published_unique_raw_2d_structures": 435064,
+    "repacked_files": {
+      "development/synthetic_augmentation/labels.tsv": {
+        "bytes": 398064763,
+        "sha256": "8d6506976f9105bd49fc12c14e7fab2ddfb6d1130d871a10b651ece59c833705"
+      },
+      "development/synthetic_augmentation/subformulae.sqlite": {
+        "bytes": 36743610368,
+        "sha256": "d0ede6aa7162e4d12dcc2b7166e6d4b7f545d00ee047e4b816edd20234e62d77"
+      }
+    },
+    "ingestion": "Stage labels separately and inspect the first 32 MiB of the original compressed archive, reporting observed schema. Follow with bounded streaming extractor only after native m/z and intensity fields are confirmed. Mark missing exact collision energy and instrument explicitly. A model that uses the input precursor mass alone is a separate evaluation control."
+  },
+  "excluded_direct_synthetic_substitute": {
+    "archive": "https://zenodo.org/records/23303289",
+    "field_contract": "https://github.com/coleygroup/MIST/blob/48e339be6535546c87ba4f6b81a0f787c2e4ac40/docs/data.md#compact-feature-contract",
+    "filename": "msg_synthetic.tar.gz",
+    "published_archive_md5": "18414289155f67e4a44eb9a2dfecdd81",
+    "published_feature_rows": 78450500,
+    "license": "MIT",
+    "reason": "The compact synthetic store provides assigned formulas, intensity, ion, instrument and packed 4096-bit fingerprints. The source contract marks names and structure identifiers as real-cache-only. It does not support a standalone SMILES-token objective or a CASMI identity/scaffold exclusion audit."
+  },
+  "throughput_package": {
+    "ref": "zhuating/enveda-075-glacier-training-throughput/1",
+    "runtime_sha256": "348a5285c0c71ae392d9df59934a7765cea0099dd9796c8d97767e9329a048d5",
+    "metadata_sha256": "6a2b015b0f41eba14f483fb91dfe15fe529cc19054dcf17048f63055baa930a6",
+    "requested_molecules": 512,
+    "requested_spectra": 1536,
+    "scope": "Native timing and successful numerically valid exported simulated rows only. QTOF model token at 20/40/60 eV, using published Kaggle GLACIER/1 and ICEBERG/1 solely for its wheels.",
+    "prior_cpu_case": {
+      "ref": "jiyujia/enveda-075-whuf-catalog-glacier-rank/1",
+      "complete_simulations": 5119,
+      "wall_seconds": 530.87934686,
+      "scope": "One 40 eV condition per structure. Does not establish T4 or broader-catalog throughput."
+    }
+  },
+  "inventory_package": {
+    "ref": "jiyujia/enveda-075-frigid-synthetic-inventory/1",
+    "runtime_sha256": "60f1685a6109292645203bd216e9f70bfeac2dbfb4120c702186eb5e3ee698cf",
+    "metadata_sha256": "bef8f894f0034b78f12c884ecceb349c3ccd411aa70c5679458dbc7139e51d86",
+    "held_scope": "MassBank 110 exact held structures, CASMI2022 entire 177-row roster, native head 256 validation. Exclude their raw connectivity, metric-canonical connectivity, original and tautomerized generic Murcko cores. No denied structure or label export.",
+    "candidate_selection": "Deterministic 8,192 and 32,768 identity prefixes. Select up to three published spectrum rows per structural identity with deterministic hashes. This first package exports indices and labels for selected public simulated targets and checks physical peak schema on a bounded archive prefix."
+  },
+  "native_peak_extraction": {
+    "builder": "rounds/075-frontier/source_rank_fusion/frigid_synthetic_extract.py",
+    "required_receipt": "data/references/075-frigid-synthetic-inventory-2026-11-30.json",
+    "required_observation": "EXPLICIT_MZ_WITNESSED",
+    "requested_ref_after_build": "jiyujia/enveda-075-frigid-synthetic-raw-peaks/1",
+    "prefix_structures": 8192,
+    "maximum_requested_synthetic_rows": 24576,
+    "inputs": ["exact approved inventory output", "original public compressed archive"],
+    "outputs": ["frigid_synthetic_peaks_seal.json", "frigid_synthetic_peaks.parquet"],
+    "invariants": "Require remote exact inventory /1 COMPLETE, its independent local receipt VERIFIED, equality with exact remote report bytes by SHA-256, and a named explicit m/z array observed paired with ms2_inten. Recheck exact candidate catalog SHA-256 before constructing the extractor. Stream all compressed bytes for author MD5, retaining only selected JSON spectra with exact ID/formula binding and protonated finite physical peaks. This step uses synthetic peaks already present in the archive and retains no evaluation inputs. If the bounded read does not establish explicit m/z, record fallback to a fresh independently sourced GLACIER simulation before requesting full archive bytes.",
+    "conditional_admission_watcher": "/private/tmp/enveda-frigid-native-extract-chain-1130e.py",
+    "conditional_admission_receipt": "data/references/075-frigid-synthetic-extract-chain-2026-11-30.json"
+  },
+  "independent_glacier_fallback": {
+    "builder": "rounds/075-frontier/source_rank_fusion/sim_to_real_glacier_catalog.py",
+    "state": "BUILDER_ONLY",
+    "requested_first_prefix": 8192,
+    "scope": "Use only the independently screened public SMILES, exact source report and source catalog hashes. Run published GLACIER independently at [M+H]+, QTOF 20/40/60 eV on a private offline Kaggle T4. The builder requires the native throughput receipt and a declared minute budget, with a 35% reserve applied to the measured projection. The resulting peaks, not the source annotation or throughput diagnostic, furnish the fit stream.",
+    "outputs": ["glacier_isolated_peaks_seal.json", "glacier_isolated_peaks.parquet"]
+  },
+  "independent_glacier_cpu_fallback": {
+    "builder": "rounds/075-frontier/source_rank_fusion/sim_to_real_glacier_catalog_cpu.py",
+    "state": "STATIC_COMPILE_ONLY",
+    "ref_after_build": "jiyujia/enveda-075-glacier-isolated-catalog-cpu-8192/1",
+    "required_observation": "MZ_SCHEMA_NOT_VERIFIED on independently verified inventory /1",
+    "admission_scope": "Use only if the exact GPU generation branch has not been admitted and a jiyujia CPU slot is available. The T4 throughput diagnostic is a separate exact job.",
+    "input_access": {
+      "method": "Owner-scoped Kaggle SDK calls to get status, list outputs and request the small report for the exact private inventory /1. Finished WHUF GLACIER /1 small seal served as a control.",
+      "jiyujia": "Inventory RUNNING with output-list access and report 404. Finished control seal accessible.",
+      "ccjjllt": "403 for inventory status, list and report, and for the finished control seal.",
+      "qingyu1232": "403 for inventory status, list and report, and for the finished control seal.",
+      "zhuating": "403 for inventory status, list and report, and for the finished control seal."
+    },
+    "scope": "Same pinned runner, weights, wheel, two Torch threads, 24 model batch limit, ordered catalog selection and QTOF [M+H]+ at 20, 40 and 60 eV. The first 256 catalog structures provide an in-run timing projection and their usable spectra are kept. The caller declares the execution budget before admission.",
+    "historical_single_energy_projection_minutes": 42.48,
+    "historical_projection_with_35_pct_reserve_minutes": 57.35,
+    "outputs": ["glacier_isolated_peaks_seal.json", "glacier_isolated_peaks.parquet"]
+  },
+  "proposed_paired_run": {
+    "state": "DESIGN_ONLY",
+    "fit_input": {
+      "measured_source": "Competition train.parquet; SHA-256 9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98. Use positive [M+H]+ Enveda-180 only, with undeclared source or ion rejected.",
+      "synthetic_source": "Exact verified extraction seal and Parquet for the first 8,192 inventoried structures, or a separate GLACIER simulation of a sealed scaffold-isolated catalog. The 512-case GLACIER throughput diagnostic is not an eligible training catalog.",
+      "required_per_scan": ["spectrum_id", "source_ref", "molecule_official_key", "raw_key", "smiles", "scaffold_group", "precursor_formula", "adduct", "mz", "intensity"],
+      "retained_acquisition_metadata": ["native_precursor_mz_or_null", "instrument_or_null", "collision_energy_value_units_or_null"],
+      "common_transform": "At least four sorted finite positive peak pairs, keep at most 64 by intensity, stable m/z tie break, relative intensity scaled from the scan maximum. First pilot disables precursor, instrument, energy, source embedding and formula tokens at network input in both arms. Do not substitute formula-derived peaks or formula-derived precursor for missing native values. Feed stereo-free metric identity structure as atom-aware SMILES tokens, and use formula only to sample decoys and constrain evaluation.",
+      "exclusions": "Build fit shards before training. Exclude raw and metric-tautomer held connectivities, both generic-scaffold variants and held acquisition sources. Split measured warmup and shared adaptation by full structural group, and exclude shared adaptation groups from the synthetic warmup. Freeze the retained spectrum IDs, structural groups, source versions and content hashes. The fit kernel mounts only the fit shards and gets no held truth."
+    },
+    "equal_budget": {
+      "real_only": ["512 optimizer steps on a sealed measured warmup shard", "256 optimizer steps on the shared measured adaptation shard"],
+      "sim_then_real": ["512 optimizer steps on a sealed synthetic warmup shard", "256 optimizer steps on the identical shared measured adaptation shard"],
+      "examples_per_step": 64,
+      "examples_per_arm": 49152,
+      "warmup_unique_identity_target": 8192,
+      "minimum_matched_warmup_identity_count": 4096,
+      "measurement_rule": "Match warmup identity count, acquisitions per identity and precursor-mass/heavy-atom distribution where common support permits; acquire at most three scans per identity then use deterministic shuffled repeats with identical per-identity cap in both arms. If fewer than 4,096 per arm are available on support, record a corpus limitation before fitting. Match periodic in-fit formula hard-negative selection, random initialization seed, target multiplicity, batch size, architecture, temperature, learning-rate schedule and checkpoint update number. Keep wall time and peak GPU memory for each arm.",
+      "learned_score": "Shared design of a small 2-layer width-128 spectrum/molecular token encoder with masked peak-to-molecule-token cosine MaxSim and symmetric contrastive loss. Use the same hard-negative availability policy in both arms. Optional shuffled-pair warmup is a separate identically budgeted arm, with pairs permuted only among fit structures in compatible formula/mass bins."
+    },
+    "candidate_scope": "MassBank110 exact 0.511 archive, CASMI2022 42 eligible exact v4 measured archive and native-head 256 validation. Keep original candidate lists, identity dedup rules, first-formula positions and strong-library/APEX protection fixed.",
+    "controls": "In the blind rank stage load only archived query spectra, candidate lists and masks, with hashes pinned. Same adduct and compatible condition near-mass donors replace peak arrays only, retaining the original query metadata. Use a zero-peak view with matching metadata. Join truths only in a scorer after sealing both predictions. Unmatched cases retain the full cohort denominator and are separate from per-pair comparisons. Report exact-rank MRR@25, correct heads gained/lost and scaffold bootstrap with source groups.",
+    "scale_decision": "Advance to the 32,768 prefix only after sim-to-real improves per-panel anchored MRR on both source holds and expands the real-minus-wrong contrast without a similar wrong/zero gain. Consider 131,072 only if the direction replicates, valid spectral support is known, and measured throughput fits the operating Kaggle quota."
+  },
+  "other_external_asset": {
+    "model": "JESTR author MassSpecGym release",
+    "repository": "https://github.com/HassounLab/JESTR1/tree/a5619c18a85a49171d60ead079684ae667cc0dd0",
+    "paper": "https://academic.oup.com/bioinformatics/article/41/7/btaf354/8165426",
+    "license": "MIT",
+    "blob_and_bytes": {
+      "data/MassSpecGym/pretrained_inter_model_1741546103623_best.pt": ["a96e27969be80ec0bf66f4c0a55c191c1d933178", 2793311],
+      "data/MassSpecGym/pretrained_mol_enc_model_1741546103623_best.pt": ["dcc502ddfda09ea632c7a9c36bc496f21683bfb4", 7743984],
+      "data/MassSpecGym/pretrained_spec_enc_model_1741546103623_best.pt": ["c5e81e643b75e043eadee2605282af3aeea63dfd", 10400383],
+      "data/MassSpecGym/split.pkl": ["7862dc775bf941599722e035c6b7fa90d358e027", 1946289]
+    },
+    "digest_scope": "GitHub git blob SHA-1 and byte lengths from the exact commit tree. A Kaggle asset job still needs to check bytes, compute SHA-256 and join the split against held-out data.",
+    "priority": "Lower. A first-party repository reproducibility issue reports the released checkpoint does not rank the current public benchmark candidate set correctly. No held CASMI validation was run.",
+    "reproduction_issue": "https://github.com/HassounLab/JESTR1/issues/5"
+  }
+}

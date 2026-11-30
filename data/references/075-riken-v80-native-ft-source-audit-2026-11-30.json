@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED_SOURCE_AUDIT",
+  "notebook": "koushikrudra/lb-0-511-casmi-v80/1",
+  "notebook_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+  "archive": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+  "archive_manifest_sha256": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+  "cases": 80,
+  "scans": 212,
+  "source_channels": {
+    "train_cache": {
+      "notebook_section": "embedded notebook cell 36",
+      "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "ft_study_bank_sources_already_in_train": ["gnps", "massbank", "mona", "msdial", "spectraverse"],
+      "riken_archive_file": "four_reference_audit.json",
+      "riken_archive_sha256": "a8ee9513680773b1a9dd68aaff27fe538b0dba771131aa58d4dd370f232ddf62",
+      "riken_archive_counts": {
+        "total": 2539608,
+        "retained": 2192058,
+        "riken_nist_origin_removed": 347171,
+        "native_near_copy_removed": 379,
+        "excluded_identities": 0,
+        "excluded_scaffolds": 0
+      }
+    },
+    "trained_sid_extension": {
+      "notebook_section": "embedded notebook cell 36",
+      "dataset": "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "sources": ["MassBank", "MoNA", "GNPS", "MSnLib"],
+      "input_sha256": {
+        "external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41",
+        "external_record_quality.parquet": "4f5b227d1c874624182c76e8f8406ba3ee86521744831cb461d6198c898b6c9e",
+        "external_scorer_sid_links.parquet": "8cd61b8f110bfd6686684d330609a1d0f0d7cc96eab32b9cdd3352939ef443ef"
+      },
+      "original_extension": {"added_spectra": 751, "added_keys": 469},
+      "riken_archive_file": "four_inner_reference.json",
+      "riken_archive_sha256": "85bb83afbdfb86f95de90bcd0c03d850159cdd8ed835a68b5e058e11e1d0f9ad",
+      "riken_archive_counts": {"base_rows": 2192058, "added_spectra": 716, "added_keys": 434, "validation_removed": 35}
+    },
+    "outer_apex": {
+      "notebook_section": "outer notebook cell 15",
+      "sources": ["taeyangg4/casmi26-extlib-gnps-full/1", "samartalwar/casmi-2026-spectral-library-massbankharmonized/1"],
+      "match": "Recorded precursor for GNPS or neutral-mass-derived precursor for MassBank, same ion polarity, no instrument restriction.",
+      "original_internal_library_lock": 0.9,
+      "riken_archive_file": "apex_extlib_audit.json",
+      "riken_archive_sha256": "73104d280f6e675718455f1e7a7fa6cb9fc7196764ef56bb251c2e17222d815a",
+      "riken_archive_counts": {"molecules": 80, "hits": 6, "promoted": 1, "tier2_hits": 3, "tier2_moved": 0}
+    }
+  },
+  "scope": "The independent FT arm re-queries mask-eligible spectra already offered through the train input. It changes acquisition selection and reference ranking. Candidate novelty is measured relative to the archived pre-APEX, post-APEX and final lists. Individual reference use by the native engine and exact cross-dataset record identity are unobserved.",
+  "remote_replay": "075-riken-v80-ft-terminal-transfer-2026-11-30.json",
+  "competition_submission": false
+}

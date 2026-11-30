@@ -1,0 +1,71 @@
+{
+  "ref": "qingyu1232/enveda-075-pluskal-v80-vt-score-only/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-29T23:20:48+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "qingyu1232/enveda-075-pluskal-v80-source-held/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "4fdcb5c7d580ef792c609b1d55b0cb92d2973801bca9da3bb9fed002b5e2ab27",
+  "metadata_sha256": "4c7a82cf1edf230b45802f217d6c28c870da72877065254b8b69c2d1b458ee17",
+  "observer_output": "pluskal_v80_vt_score_only_blind_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-pluskal-v80-vt-score-only",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "cb73b785e9e4ab958ff68c43def57d5aed772f335e22a54a0ab5d85c583f60cd",
+  "result": {
+    "status": "sealed",
+    "no_labels": true,
+    "new_model_requests": 0,
+    "competition_submission": false,
+    "individual_structures_exported": false,
+    "orders_sha256": "eff793a4094b26cf83cb41dc468fcf7cad152c1e625c93f57f8b9dbbadb00058",
+    "arms": [
+      "stock",
+      "score_only",
+      "pre_vt",
+      "score_only_protected",
+      "pre_vt_protected"
+    ],
+    "panels": {
+      "pluskal64": {
+        "ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+        "seal_sha256": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+        "gpu_archive_sha256": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+        "query_sha256": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+        "cases": 64,
+        "scans": 128,
+        "stock_sha256": "5785e4ec41b2fc16cad12c6e600e5e3babf33d5295484339d9088e3f1f48d04a",
+        "pre_vt_sha256": "8c58d08400fb2af47c9adc5ea116ab4db468be6bc2bcdd1d99af8a4bba27d8d8",
+        "stock_csv_byte_parity": true,
+        "actions": {
+          "stock": 0,
+          "score_only": 10,
+          "pre_vt": 10,
+          "score_only_protected": 10,
+          "pre_vt_protected": 6
+        },
+        "strata": {
+          "active": 10,
+          "strong_library": 1,
+          "apex_promoted": 0,
+          "observed_no_apex": 64,
+          "unobserved_apex": 0,
+          "budget_abstentions_score_only": 0,
+          "budget_abstentions_pre_vt": 0
+        }
+      }
+    },
+    "policy": "Replay the sealed original VT route and exact terminal CSV on the 64 source-held Pluskal Orbitrap identities and 128 measured spectra. Score-only removes only bulk fill. Pre-VT omits the interval as a diagnostic. The protected arms additionally require observed no APEX promotion, complete earlier stages and the original literal terminal head. All five arms retain original per-case candidate widths."
+  }
+}

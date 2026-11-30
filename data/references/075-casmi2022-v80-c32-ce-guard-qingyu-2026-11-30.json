@@ -1,0 +1,106 @@
+{
+  "status": "REMOTE_ERROR",
+  "observed_utc": "2026-11-29T18:36:16.745Z",
+  "mirror_ref": "qingyu1232/enveda-075-casmi2022-holdout-blind/1",
+  "mirror_package": {
+    "ref": "qingyu1232/enveda-075-casmi2022-holdout-blind/1",
+    "source_runtime_sha256": "e682c5e6130a9654d0f5a901dc73b98c4f26d02228161a4c1454817fc2bf4b95",
+    "runtime_sha256": "d2df60b8856844a66de2d2245ac69fd738ae9e8058989877a589ed5f69d60bff",
+    "metadata_sha256": "156c535a503da16922b74f9728305de3a2cc6d832d63295dd2173601ddd2349c",
+    "expected_outputs": {
+      "test.parquet": "f4dd0615164b26c8b710e930bf06a50d27f623d2866727c265e178dbc73de804",
+      "sample_submission.csv": "5e3012532bd46be01736bbf0747a57892d195b1018f51f6a9a948f5937e32dfe",
+      "casmi2022_holdout_blind_manifest.json": "f2e7fb9ff25d717234e589dcf783aa2d1a68fc3affc8fb1af223986086cda4b7"
+    }
+  },
+  "original_blind_ref": "jiyujia/enveda-075-casmi2022-holdout-blind/1",
+  "immutable_stock_ref": "jiyujia/enveda-075-casmi2022-v4-missing-ce/1",
+  "immutable_stock_seal_sha256": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb",
+  "predecessor": "jiyujia/enveda-075-casmi2022-v80-c32-ce-guard/1",
+  "predecessor_observation": "Authenticated exact /1 returned 404 while admission watcher was waiting for the J GPU slot.",
+  "exact_other_owner_access": {
+    "qingyu1232": {
+      "original_blind_manifest_http": 403,
+      "stock_seal_sha256_matches": true
+    },
+    "zhuating": {
+      "original_blind_manifest_http": 403,
+      "stock_seal_sha256_matches": true
+    },
+    "ccjjllt": {
+      "original_blind_manifest_http": 403,
+      "stock_seal_sha256_matches": true
+    }
+  },
+  "blind": {
+    "cases": 177,
+    "scans": 177,
+    "labels_exported": false,
+    "competition_submission": false
+  },
+  "scope": "Anonymous CASMI public acquisition mirror before handover of the staged finite collision-energy guard. No model forwards at this stage.",
+  "mirror_status": "COMPLETE",
+  "manifest_verified_sha256": "f2e7fb9ff25d717234e589dcf783aa2d1a68fc3affc8fb1af223986086cda4b7",
+  "cross_owner_stock_lists_verified_sha256": "d05c3367729a978a6178defcc3dc7cd178aea553bc951ae2e9005a24a0c55d5e",
+  "checked_utc": "2026-11-29T20:50:41+00:00",
+  "ref": "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/1",
+  "kernel_status": "ERROR",
+  "device": "T4x2",
+  "internet": false,
+  "private": true,
+  "competition_submission": false,
+  "notebook_sha256": "13c1a904086209d0a2ea4e00a3bece83a22edd25c237e7940d1edbbb60afe0bb",
+  "metadata_sha256": "3d41a4e6f009f97460c6d17892eb1e976fcd93d41c4e4cb5c13b11f42eaaad77",
+  "j_exact_status_after_local_handover": 404,
+  "active_ref": "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/2",
+  "terminal_diagnosis": {
+    "source": "Kaggle exact v1 session log authenticated as qingyu1232",
+    "engine_list_rows": 177,
+    "engine_cell_reported_seconds": 1461,
+    "root_error": "write_trial_rows: TypeError: Object of type int64 is not JSON serializable",
+    "following_error": "export_trial: JSONDecodeError while reading the incomplete eng_lists.json.guarded.json",
+    "cause": "Pandas reads Arrow float64 nulls as scalar NaN. Testing only for None miscounts missing CE, and summing NumPy booleans yields a NumPy integer rejected by strict JSON encoding."
+  },
+  "repair_package": {
+    "status": "PACKAGED_LOCALLY",
+    "expected_ref_on_next_push": "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/2",
+    "notebook_sha256": "bc29d1c5e7a07f7917091bc9e3e3b920631c10e8df6e602778238346399282e9",
+    "metadata_sha256": "3d41a4e6f009f97460c6d17892eb1e976fcd93d41c4e4cb5c13b11f42eaaad77",
+    "manual_checks": [
+      "exact metadata and other notebook cells",
+      "pinned Arrow null representation",
+      "mixed and finite CE controls",
+      "strict guarded JSON write"
+    ],
+    "remote_run_started": true,
+    "competition_submission": false
+  },
+  "retry_observer": {
+    "state": "REMOTE_TERMINAL",
+    "pid": 16535,
+    "target": "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/2",
+    "push_attempt_count": 1,
+    "competition_submission": false,
+    "updated_utc": "2026-11-29T22:01:52+00:00",
+    "latest_exact_statuses": {
+      "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/2": "COMPLETE"
+    },
+    "exact_v2_status": "COMPLETE",
+    "last_status_error": null,
+    "admission_exact_statuses": {
+      "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/2": "ABSENT",
+      "qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard/1": "ERROR",
+      "qingyu1232/enveda-075-v80-c45-ft-terminal/1": "COMPLETE",
+      "qingyu1232/enveda-075-pluskal-v80-source-held/1": "RUNNING"
+    },
+    "admission_utc": "2026-11-29T21:29:18+00:00",
+    "freed_gpu_peers": [
+      "qingyu1232/enveda-075-v80-c45-ft-terminal/1"
+    ],
+    "cli_accepted": true,
+    "cli_response": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-casmi2022-v80-c32-ce-guard",
+    "existing_v2_observed": false,
+    "finished_utc": "2026-11-29T22:01:52+00:00",
+    "cleaned_up_utc": "2026-11-29T22:01:52+00:00"
+  }
+}

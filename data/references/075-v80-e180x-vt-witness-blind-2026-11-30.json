@@ -1,0 +1,84 @@
+{
+  "ref": "jiyujia/enveda-075-v80-e180x-vt-witness-blind/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T03:06:52.013528+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-e18096-v80-source-held/1",
+    "jiyujia/enveda-075-e18096-v80-acquisition-bridge/1",
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+    "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "685de8a0309a4693eab47b99de07db53207aeac1da6bcae42b59eee8ddfbd73e",
+  "metadata_sha256": "3d4aaa78c2d00804a6f23194d76d749b3434073d9000087770d222349debccff",
+  "observer_output": "v80_e180x_vt_witness_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-e180x-vt-witness-blind",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "e7c496747318570a2d0dc7c0400c68751c0257260dff1c1036580c82e292b066",
+  "result": {
+    "status": "sealed",
+    "cases": 176,
+    "panels": {
+      "riken80": {
+        "cases": 80,
+        "archive": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "stock_csv_byte_parity": true,
+        "input_hash": "b113c1e5fbcef5e72d320e71b8a749022a22fc7a9fa86e83378d1286a0892f24",
+        "output_hash": "66d4aa9f99f003f235c0b9abdcda492072c7b2c287d3aeb498f8afbafa3109f5",
+        "counters": {
+          "phase_changed": 25,
+          "phase_head": 0,
+          "apex_guard": 25,
+          "strong": 39,
+          "phase_changed_guarded": 18,
+          "no_e180x_same_order": 3,
+          "physical_no_pair": 14,
+          "no_e180x_changed": 13,
+          "physical_margin": 2,
+          "physical_formula": 1,
+          "no_e180x_terminal_member_guard": 2,
+          "physical_witness": 1,
+          "spectral_witness_terminal_member_guard": 1
+        }
+      },
+      "e18096": {
+        "cases": 96,
+        "archive": "ccjjllt/enveda-075-e18096-v80-source-held/1",
+        "stock_csv_byte_parity": true,
+        "input_hash": "5b50f4306a2601e050a1fa3c0ed1f9129ff4e85d788f3f202fa2dc6d77ef8314",
+        "output_hash": "9cb312c70e4adbb7f72a2baa7967bbf20ab014ada1a551fd63da2f14df7eca65",
+        "counters": {
+          "phase_changed": 95,
+          "phase_head": 43,
+          "apex_guard": 0,
+          "strong": 0,
+          "phase_changed_guarded": 52,
+          "no_e180x_changed": 52,
+          "physical_score_coverage": 5,
+          "physical_no_pair": 6,
+          "physical_witness": 4,
+          "spectral_witness_changed": 4,
+          "physical_margin": 31,
+          "physical_formula": 6
+        }
+      }
+    },
+    "no_labels": true,
+    "new_model_requests": 0,
+    "competition_submission": false,
+    "individual_rows_exported": false,
+    "orders_sha256": "8cea223ba461ddb354cb99cbccc94ee89d8b61acc9a4d6a277a7328a48fc048f",
+    "policy": "Reproduce the exact frozen E180X input, output and original terminal stock; then replay the same fixed VT route, virtual candidates, scores and author rules. The diagnostic bypasses the E180X permutation. The witness instead picks once, before scores, the earliest old rank 2–5 candidate demoted beyond rank 5; compare it to the new occupant of its old slot. Both structures must share one valid molecular formula and have unambiguous exact-structure scores from both original CUDA lanes on the identical observed acquisitions. Each archived score gap must be at least 5% of that lane’s original interdecile span. Transpose the pair only. Original first ranks, terminal membership and width, and known APEX-protected or unknown-APEX slates are conserved. Independent labels score stage loss and both interventions."
+  }
+}

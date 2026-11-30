@@ -1,0 +1,99 @@
+{
+  "ref": "jiyujia/enveda-075-v80-vt-score-only-blind/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-29T23:12:33+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+    "ccjjllt/enveda-075-e18096-v80-source-held/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "26eece66589f9479a4383078683e93882916a8d364301b727bf5fa28c5019198",
+  "metadata_sha256": "41f43e5ca71dc10743dbd35896c55dd0ef51186b8a0c9a7542c723fe9e8c1f2f",
+  "observer_output": "v80_vt_score_only_blind_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-vt-score-only-blind",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "b3c22d13ce7f26630a191c44d5d9e258125a401b73ba9bd583f430256d2c15ad",
+  "result": {
+    "status": "sealed",
+    "no_labels": true,
+    "new_model_requests": 0,
+    "competition_submission": false,
+    "individual_structures_exported": false,
+    "orders_sha256": "f41224b5f4d5f5cbcc7e0f43a4edb2de0167d4be7c831f36414a627169fce11b",
+    "arms": [
+      "stock",
+      "score_only",
+      "pre_vt",
+      "score_only_protected",
+      "pre_vt_protected"
+    ],
+    "panels": {
+      "riken80": {
+        "ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "seal_sha256": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+        "gpu_archive_sha256": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+        "query_sha256": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+        "cases": 80,
+        "scans": 212,
+        "stock_sha256": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305",
+        "pre_vt_sha256": "66d4aa9f99f003f235c0b9abdcda492072c7b2c287d3aeb498f8afbafa3109f5",
+        "stock_csv_byte_parity": true,
+        "actions": {
+          "stock": 0,
+          "score_only": 40,
+          "pre_vt": 40,
+          "score_only_protected": 15,
+          "pre_vt_protected": 13
+        },
+        "strata": {
+          "active": 40,
+          "strong_library": 39,
+          "apex_promoted": 1,
+          "observed_no_apex": 55,
+          "unobserved_apex": 24,
+          "budget_abstentions_score_only": 0,
+          "budget_abstentions_pre_vt": 0
+        }
+      },
+      "e18096": {
+        "ref": "ccjjllt/enveda-075-e18096-v80-source-held/1",
+        "seal_sha256": "ca5613837ad85553d6a7591c63fbc7d13ef954dd17e31879ef6acc4b8eefeaab",
+        "gpu_archive_sha256": "40308c6ac72130d298906c498012ac5ce128868c8255c75e20e5fe79e836a46a",
+        "query_sha256": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+        "cases": 96,
+        "scans": 241,
+        "stock_sha256": "2ddee81855e085d9bd46c24866e42b58752d07da184b713b355ec6efaeb9747f",
+        "pre_vt_sha256": "9cb312c70e4adbb7f72a2baa7967bbf20ab014ada1a551fd63da2f14df7eca65",
+        "stock_csv_byte_parity": true,
+        "actions": {
+          "stock": 0,
+          "score_only": 43,
+          "pre_vt": 43,
+          "score_only_protected": 0,
+          "pre_vt_protected": 0
+        },
+        "strata": {
+          "active": 43,
+          "strong_library": 0,
+          "apex_promoted": 0,
+          "observed_no_apex": 96,
+          "unobserved_apex": 0,
+          "budget_abstentions_score_only": 0,
+          "budget_abstentions_pre_vt": 0
+        }
+      }
+    },
+    "policy": "Replay the sealed native VT route, official v80 merge and exact original stock CSV before any alternative. Score-only removes only bulk fill. Pre-VT omits the entire interval as a diagnostic. Protected diagnostics additionally require archived observed false APEX promotion, completed earlier stages and a literal match to the original terminal head. All arms retain the original candidate count. The fixed RIKEN80 and E18096 archives contain no labels; only normalized identity digests are written."
+  }
+}

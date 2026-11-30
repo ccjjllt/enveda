@@ -1,0 +1,114 @@
+{
+  "ref": "jiyujia/enveda-075-sim-pair-candidate-adapt/1",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-30T02:17:40.670065+00:00",
+  "device": "NvidiaTeslaT4",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 600,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": 1137.349,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-sim-real-equal-match-glacier-matched/1",
+    "jiyujia/enveda-075-sim-pair-late-fit-glacier/1",
+    "jiyujia/enveda-075-sim-pair-candidate-inventory/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "623dd7cefa7100ed6328ddc857779584a75304e4719c018c8a280e6f50b749e6",
+  "metadata_sha256": "d514b4da03e8f726a37c26322592653a094d4a7b7e0d110e73242cfa0551a429",
+  "observer_output": "sim_pair_candidate_adapt_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-sim-pair-candidate-adapt",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "db9fb0b679e1813101058bb80afb3c24e687b15eb59a0a848fae363b9c5ab2ca",
+  "result": {
+    "status": "sealed",
+    "competition_submission": false,
+    "scope": "Continue both arms from the same sealed sim-to-real weights. Use only measured spectra and isomers in the matched adaptation shard. The hard arm uses ECFP4-ranked same-formula negatives. The control permutes complete negative sets across different-formula queries in the same batch and preserves the exact per-step negative identity counts. Share positive scans, optimizer setup, update count, token/scoring architecture and loss. Export original weights for a frozen third comparison. No benchmark candidates, spectra or labels are mounted for adaptation.",
+    "model_sha256": "4386f1e56ced37d0bf9edc9c831dff59aa86108827aee66500f4a4c9ec1df9be",
+    "source": {
+      "matched": {
+        "ref": "jiyujia/enveda-075-sim-real-equal-match-glacier-matched/1",
+        "sha256": "b50508196cb7b5c90432f16f91e449311cb831333088e8ce6c974a687a3eceb8"
+      },
+      "fit": {
+        "ref": "jiyujia/enveda-075-sim-pair-late-fit-glacier/1",
+        "sha256": "b0d7b93f51790e38b867f288c2b1810ebd6903c207ef91ed9a0094f8e175c53c"
+      },
+      "candidate_inventory": {
+        "ref": "jiyujia/enveda-075-sim-pair-candidate-inventory/1",
+        "sha256": "78b250d3c77f60917c0d55913acca957f255becb2e081c5407373c6af55d5220"
+      }
+    },
+    "adaptation": {
+      "identities": 8192,
+      "paired_any": 5621,
+      "eligible": 4217,
+      "formulas": 857
+    },
+    "batch_size": 32,
+    "steps_per_arm": 256,
+    "negatives_per_query": 2,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "temperature": 0.07,
+    "seed": 751131,
+    "actual_device": "Tesla T4",
+    "arms": {
+      "candidate_hard": {
+        "updates": 256,
+        "positive_exposures": 8192,
+        "negative_exposures": 16384,
+        "mean_loss_per_64_steps": [
+          0.849212646484375,
+          0.8082019686698914,
+          0.8004973530769348,
+          0.7930946350097656
+        ],
+        "seconds": 6.460628352000015,
+        "peak_cuda_bytes": 195904512
+      },
+      "candidate_permuted": {
+        "updates": 256,
+        "positive_exposures": 8192,
+        "negative_exposures": 16384,
+        "mean_loss_per_64_steps": [
+          0.267700731754303,
+          0.2632847726345062,
+          0.2864416539669037,
+          0.257843941450119
+        ],
+        "seconds": 4.236579723999995,
+        "peak_cuda_bytes": 196346880
+      }
+    },
+    "outputs": {
+      "sim_pair_candidate_hard.pt": {
+        "bytes": 6443342,
+        "sha256": "3a1186b6a10c7d5da6f7aa1cfa90085ce2c985370ecafe938858b2fbae7d9c71"
+      },
+      "sim_pair_candidate_permuted.pt": {
+        "bytes": 6443586,
+        "sha256": "63f5178f45fd762752977d7e6e123be1f9f7f95616d32acbc2e5daeca39bb48d"
+      },
+      "sim_pair_sim_to_real.pt": {
+        "bytes": 6443095,
+        "sha256": "d763482f55214933245916617fd94923969df7016189fbb66d049f896f058f7f"
+      }
+    },
+    "batch_plan_sha256": {
+      "positive_scans": "e6ebec27c30e2f0461d8fb99be0f4e61905907a5dbee21503f0a5a9f4f557714",
+      "candidate_hard": "db1bdb6fc982aab563cf9882fc9500b84fd512b6ec8eacc01d270f05c0ffd760",
+      "candidate_permuted": "052ad4fa9ebb8d45c8471291d840bfa8accd7cb66355e8472671cb1cca559d9d"
+    },
+    "support_used": {
+      "positive_identities": 3616,
+      "positive_scans": 7259
+    },
+    "seconds": 28.103204275999985
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "核对新公开 Kaggle Notebook 的精确源码、公开日志、实际输出覆盖和版本绑定公榜证据。未运行模型、未发起提交。",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "checked_date_asia_shanghai": "2026-11-30",
+  "source_digest": "UTF-8 编码的 Kaggle get_notebook_info blob.source 字段",
+  "official_leaderboard": {
+    "url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard",
+    "rows_checked": 400,
+    "first": {"team": "pjmathematician", "score": 0.569},
+    "last_checked_score": 0.511,
+    "verified_baseline_submission": {"ref": 59042751, "score": 0.511, "source": "koushikrudra/lb-0-511-casmi-v80/1"},
+    "audited_version_bound_submission_refs": [],
+    "scope": "公榜队伍和成绩无法绑定这三份 Notebook 的精确版本。400 名内的检索无充分证据建立版本关联。"
+  },
+  "stock": {
+    "ref": "koushikrudra/lb-0-511-casmi-v80/1",
+    "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+    "v8_preset": "MASS",
+    "rr8_enabled": false
+  },
+  "audited": [
+    {
+      "ref": "listenj/casmi26-pub511-rr8both-v1/1",
+      "url": "https://www.kaggle.com/code/listenj/casmi26-pub511-rr8both-v1/versions/1",
+      "source_bytes": 979529,
+      "source_sha256": "cd97d88520b6498ca7fe9aa9eb30d71a8559916514932b7f258037327bfc9f71",
+      "v8_preset": "BOTH",
+      "rank_fusion_offset_unchanged": 3.0,
+      "rr8": {
+        "features_sha256": "aec9012e72324095308af81c1408aa36f6a44cb00f6d4389e87529a68329d176",
+        "overlay_sha256": "e83b7986c46d0ef02bc6cfde17e891c9e7ee66a0eed8c716f5e3474e5663ccf7",
+        "lightgbm_text_sha256": "3b80e1c9adf90721c99bb4e817a05379dd8b26e0988a001bd112330a66d9122b",
+        "weight": 1.0,
+        "library_max_exclusion_at_or_above": 0.9,
+        "rule": "仅重排与当前榜首同分子式的名单位置，保留训练集中同 InChIKey14 的候选原位。对可移动候选等权合并 z(-log 原位) 与 z(LightGBM 分数)，原首位满足移动条件时可被替换。候选成员固定。",
+        "weight_training_provenance": "该版本内含固定 booster，未从本次三个版本确认训练数据和精确分折。"
+      },
+      "other_differences_from_stock": ["新增 NPF 阶段", "嵌入的 runner 增加 nvidia-smi 失败时的 Tesla T4 返回值", "VT 模块内嵌方式改变，公开日志的 kmax 仍为 1"],
+      "visible_run": {
+        "placeholder_rows": 400,
+        "rr8_status": "off: no pipeline answer in this run",
+        "mass_leader_status": "off: no mass table",
+        "visible_vt_cases": 12,
+        "independent_score": null
+      },
+      "official_version_bound_score": null
+    },
+    {
+      "ref": "orel1986/mrr25-recall-ceiling-rank-cliff-slots/2",
+      "url": "https://www.kaggle.com/code/orel1986/mrr25-recall-ceiling-rank-cliff-slots/versions/2",
+      "source_bytes": 15715,
+      "source_sha256": "e6a662ffc9ac036f6dafc624c3f0a660ae99db7c7c3bd80160d5508ded42b4fb",
+      "identical_source_version": 1,
+      "visible_run": {"demo_rows": 2, "uses_competition_spectra_or_labels": false, "output_files": 0},
+      "conclusion": "展示 MRR@25 的排名杠杆和独立候选槽的理论示例。去重 linter 仅运行人造样例。现有 v80 归档已做官方身份槽核对。",
+      "official_version_bound_score": null
+    },
+    {
+      "ref": "ozertuu/0-509-casmi26-dual-neural-physical-isomer/141",
+      "url": "https://www.kaggle.com/code/ozertuu/0-509-casmi26-dual-neural-physical-isomer/versions/141",
+      "source_bytes": 929014,
+      "source_sha256": "b64db5ac7a18a16c81d37f13437e311d4e8a13846195cc310dae9a2578bdf953",
+      "previous_version": 140,
+      "previous_source_sha256": "594e32f308e404036c73328eaaa9f6806dc2f45866ae52e454330a6b21ea457c",
+      "changed_source_cells": [1],
+      "change": "只更新同一行 active-pulse 的时间和 Loop 编号。输入列表、设备与 Docker 镜像相同。",
+      "visible_run": {
+        "placeholder_rows": 400,
+        "physical_overlay_error": "FileNotFoundError: neural_candidate_features.parquet",
+        "restored_control": true,
+        "merged_leader_moves": 0,
+        "visible_vt_cases": 12,
+        "visible_vt_kmax": 10
+      },
+      "official_version_bound_score": null
+    }
+  ],
+  "prior_rr8": {
+    "archive_revision": "pre-cleanup-2026-11-19",
+    "archive_path": "rounds/072-scale/progress.md",
+    "same_shipped_model_used_in_068a_preclean_archive": true,
+    "previous_proxy_cases": 120,
+    "original_rr8_without_train_freeze_delta": -0.0071,
+    "original_rr8_without_train_freeze_ci95": [-0.0292, 0.0139],
+    "previous_top1_protection_ablation_delta": 0.0042,
+    "previous_top1_protection_ablation_ci95": [-0.0001, 0.0099],
+    "previous_production_guard_actually_enabled_rr8": false,
+    "interpretation": "保留旧面板的不同选择口径。现版区别是基于精确 v80 同采集实谱归档做冻结候选的早段替换和晚段复验；无需重复旧权重训练。"
+  },
+  "possible_followup": {
+    "priority": "低于已获正证据的 MSG 与 C45+FT 复验",
+    "scope": "仅在已有 Kaggle 断网 CPU 归档用单项 MASS→BOTH 归因，不更换 NPF、VT 或 runner。原候选逐题及集合保持，保留原训练身份与库分保护。分别读 exact pre_rr8 和原终榜的同式候选，对照重排和同谱近质量错谱。预先固定原首保护臂，报告真值移动、动作数、MRR@25 与逐来源区间。当前没有 v80 精确迁移增益。",
+    "existing_pre_rr8_evidence": [
+      "data/references/075-np60-real-stage-replay-2026-11-28.json",
+      "data/references/075-mb110-real-stage-replay-2026-11-28.json"
+    ],
+    "limits": "同一固定终榜的诊断不代表把 RR8 放回中段后的完整级联；如果有增益，需另做后续流程精确回放。权重训练来源仍未核定。"
+  }
+}

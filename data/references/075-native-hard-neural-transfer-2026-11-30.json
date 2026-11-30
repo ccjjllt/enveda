@@ -1,0 +1,895 @@
+{
+  "phase": "audit_score",
+  "ref": "jiyujia/enveda-075-hard-neural-transfer/1",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "held": {
+    "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+    "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+  },
+  "fit": {
+    "ref": "jiyujia/enveda-075-native-reciprocal-assignment-fit/1",
+    "sha256": "e44f438871bf63813f7c3313bace5b120edb8ffcbf2a707dc92034e51c191957"
+  },
+  "audit": {
+    "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+    "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+  },
+  "package": {
+    "owner": "jiyujia",
+    "path": "/private/tmp/enveda-native-hard-neural-transfer-1130a",
+    "label": "local.enveda.native-hard-neural-transfer-watch-1130a",
+    "report": "075-native-hard-neural-transfer-2026-11-30.json",
+    "fit": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-assignment-fit/1",
+      "sha256": "e44f438871bf63813f7c3313bace5b120edb8ffcbf2a707dc92034e51c191957"
+    },
+    "held": {
+      "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+      "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+    },
+    "audit": {
+      "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+      "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+    },
+    "runtime_sha256": "c5d355328dfc910dd4626408f95627d00099c88f8f341a5beb8abb0c349bca1b",
+    "metadata_sha256": "bb13c3f1c0a49bd17b85cc9499b6fd4d4a69aee16c16120fa3feb27c657574ba",
+    "mounts": [
+      "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2",
+      "jiyujia/enveda-075-native-head-training-roster-labels/1",
+      "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+      "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+      "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+      "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+      "jiyujia/enveda-075-native-reciprocal-assignment-fit/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1",
+      "jiyujia/enveda-075-native-contrast-colab-weights/1"
+    ],
+    "competition": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ]
+  },
+  "checked_utc": "2026-11-29T17:08:01+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "held_pairs": 51,
+    "within_pair_shared_scaffold": 45,
+    "fits": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-assignment-fit/1",
+      "sha256": "e44f438871bf63813f7c3313bace5b120edb8ffcbf2a707dc92034e51c191957"
+    },
+    "held": {
+      "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+      "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+    },
+    "policy": "Same measured formula, source, ion, instrument and recorded energy. Use one shared measured precursor for the two spectra. Compare mean endpoint logistic loss with the logistic loss of their mean margin. Both objectives use identical spectra, candidates, schedule and starting state.",
+    "metrics": {
+      "parent": {
+        "real": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.52,
+            "mrr2": 0.74,
+            "both_correct": 0.08,
+            "average_margin": 0.0009625108540058136
+          },
+          "assignment_interval95": [
+            0.38,
+            0.66
+          ]
+        },
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.46,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": -7.450580596923829e-10
+          },
+          "assignment_interval95": [
+            0.36,
+            0.57
+          ]
+        },
+        "residual": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.52,
+            "mrr2": 0.745,
+            "both_correct": 0.1,
+            "average_margin": 0.0009625115990638733
+          },
+          "assignment_interval95": [
+            0.38,
+            0.66
+          ]
+        }
+      },
+      "cold_per_scan": {
+        "real": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.45,
+            "mrr2": 0.75,
+            "both_correct": 0.02,
+            "average_margin": 7.462866604328155e-05
+          },
+          "assignment_interval95": [
+            0.32,
+            0.59
+          ]
+        },
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.525,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 4.4703483581542967e-10
+          },
+          "assignment_interval95": [
+            0.435,
+            0.61
+          ]
+        },
+        "residual": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.45,
+            "mrr2": 0.755,
+            "both_correct": 0.06,
+            "average_margin": 7.462821900844574e-05
+          },
+          "assignment_interval95": [
+            0.32,
+            0.59
+          ]
+        }
+      },
+      "cold_reciprocal": {
+        "real": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.44,
+            "mrr2": 0.75,
+            "both_correct": 0.02,
+            "average_margin": 7.908038794994354e-05
+          },
+          "assignment_interval95": [
+            0.3,
+            0.58
+          ]
+        },
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.485,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": -9.685754776000977e-10
+          },
+          "assignment_interval95": [
+            0.385,
+            0.585
+          ]
+        },
+        "residual": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.44,
+            "mrr2": 0.765,
+            "both_correct": 0.1,
+            "average_margin": 7.908135652542115e-05
+          },
+          "assignment_interval95": [
+            0.3,
+            0.58
+          ]
+        }
+      },
+      "warm_per_scan": {
+        "real": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.46,
+            "mrr2": 0.75,
+            "both_correct": 0.1,
+            "average_margin": 0.0005716510862112046
+          },
+          "assignment_interval95": [
+            0.32,
+            0.6
+          ]
+        },
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.445,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": -1.1920928955078125e-09
+          },
+          "assignment_interval95": [
+            0.36,
+            0.53
+          ]
+        },
+        "residual": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.46,
+            "mrr2": 0.765,
+            "both_correct": 0.08,
+            "average_margin": 0.0005716522783041
+          },
+          "assignment_interval95": [
+            0.32,
+            0.6
+          ]
+        }
+      },
+      "warm_reciprocal": {
+        "real": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.5,
+            "mrr2": 0.745,
+            "both_correct": 0.1,
+            "average_margin": 0.0006780989468097686
+          },
+          "assignment_interval95": [
+            0.36,
+            0.64
+          ]
+        },
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.48,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": -2.9802322387695313e-10
+          },
+          "assignment_interval95": [
+            0.39,
+            0.57
+          ]
+        },
+        "residual": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.5,
+            "mrr2": 0.755,
+            "both_correct": 0.06,
+            "average_margin": 0.0006780992448329926
+          },
+          "assignment_interval95": [
+            0.36,
+            0.64
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "cold_reciprocal": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": -0.01,
+          "mrr2": 0.0,
+          "both_correct": 0.0,
+          "average_margin": 4.451721906661987e-06
+        },
+        "assignment_interval95": [
+          -0.04,
+          0.0
+        ]
+      },
+      "warm_reciprocal": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": 0.04,
+          "mrr2": -0.005,
+          "both_correct": 0.0,
+          "average_margin": 0.00010644786059856415
+        },
+        "assignment_interval95": [
+          0.0,
+          0.1
+        ]
+      }
+    },
+    "rows": {
+      "bytes": 59864,
+      "sha256": "adb32a00de55059b0eab6811bee86c4e04d55e048c4d7218b6a77c12017294d5"
+    },
+    "competition_submission": false,
+    "scope": "Transfer only the five frozen neural models onto the exact measured 40 eV high-similarity pairs. Assignment is conditional on the two measured candidate structures. Compare real, zero-spectrum, and real-minus-zero margins without training or choosing a model on these labels.",
+    "models_trained": 0,
+    "scored_arms": [
+      "parent",
+      "cold_per_scan",
+      "cold_reciprocal",
+      "warm_per_scan",
+      "warm_reciprocal"
+    ],
+    "isolation": {
+      "held_identities": 102,
+      "held_formula_count": 50,
+      "old_fit_identity_or_scaffold_closure_overlap": 0,
+      "old_fit_identity_alias_keys": 3364,
+      "old_fit_generic_scaffold_hashes": 4505,
+      "union_formula_overlap": 22,
+      "roles": {
+        "hplus": {
+          "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+          "seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+          "identities": 3336,
+          "measured_formula_overlap": 22
+        },
+        "reciprocal": {
+          "ref": "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+          "seal_sha256": "3e45e7635582e968b0a0de4bdf093cd1649d4984b057dbc05ddb7264f8f01ce3",
+          "identities": 1330,
+          "measured_formula_overlap": 11
+        }
+      }
+    },
+    "audit": {
+      "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+      "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+    },
+    "original_easy_score": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-assignment-score/1",
+      "sha256": "9a470c2298281c56380c0a6fe08dd694f877faca7b367c243ac00770f62ac111"
+    },
+    "cohorts": {
+      "same_scaffold": {
+        "parent": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5227272727272727,
+              "mrr2": 0.7443181818181818,
+              "both_correct": 0.06818181818181818,
+              "average_margin": 0.0006211027503013611
+            },
+            "assignment_interval95": [
+              0.38636363636363635,
+              0.6818181818181818
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4318181818181818,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -1.3546510176225142e-09
+            },
+            "assignment_interval95": [
+              0.3181818181818182,
+              0.5340909090909091
+            ]
+          },
+          "residual": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5227272727272727,
+              "mrr2": 0.7386363636363636,
+              "both_correct": 0.09090909090909091,
+              "average_margin": 0.0006211041049523787
+            },
+            "assignment_interval95": [
+              0.38636363636363635,
+              0.6818181818181818
+            ]
+          }
+        },
+        "cold_per_scan": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4431818181818182,
+              "mrr2": 0.75,
+              "both_correct": 0.022727272727272728,
+              "average_margin": 6.044173443859274e-05
+            },
+            "assignment_interval95": [
+              0.29545454545454547,
+              0.5909090909090909
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5397727272727273,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 6.773255088112571e-10
+            },
+            "assignment_interval95": [
+              0.4431818181818182,
+              0.6363636363636364
+            ]
+          },
+          "residual": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4431818181818182,
+              "mrr2": 0.7556818181818182,
+              "both_correct": 0.06818181818181818,
+              "average_margin": 6.044105711308393e-05
+            },
+            "assignment_interval95": [
+              0.29545454545454547,
+              0.5909090909090909
+            ]
+          }
+        },
+        "cold_reciprocal": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4318181818181818,
+              "mrr2": 0.75,
+              "both_correct": 0.022727272727272728,
+              "average_margin": 6.224206564101306e-05
+            },
+            "assignment_interval95": [
+              0.29545454545454547,
+              0.5681818181818182
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5170454545454546,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -5.9265982020985e-10
+            },
+            "assignment_interval95": [
+              0.4090909090909091,
+              0.625
+            ]
+          },
+          "residual": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4318181818181818,
+              "mrr2": 0.7556818181818182,
+              "both_correct": 0.06818181818181818,
+              "average_margin": 6.224265830083327e-05
+            },
+            "assignment_interval95": [
+              0.29545454545454547,
+              0.5681818181818182
+            ]
+          }
+        },
+        "warm_per_scan": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.45454545454545453,
+              "mrr2": 0.7556818181818182,
+              "both_correct": 0.09090909090909091,
+              "average_margin": 0.00041651480238546026
+            },
+            "assignment_interval95": [
+              0.3181818181818182,
+              0.6136363636363636
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4602272727272727,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -8.466568860140713e-10
+            },
+            "assignment_interval95": [
+              0.36363636363636365,
+              0.5568181818181818
+            ]
+          },
+          "residual": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.45454545454545453,
+              "mrr2": 0.7613636363636364,
+              "both_correct": 0.06818181818181818,
+              "average_margin": 0.00041651564904234624
+            },
+            "assignment_interval95": [
+              0.3181818181818182,
+              0.6136363636363636
+            ]
+          }
+        },
+        "warm_reciprocal": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.7443181818181818,
+              "both_correct": 0.09090909090909091,
+              "average_margin": 0.0006274294785477898
+            },
+            "assignment_interval95": [
+              0.36363636363636365,
+              0.6363636363636364
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4659090909090909,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -3.3866275440562856e-10
+            },
+            "assignment_interval95": [
+              0.36363636363636365,
+              0.5681818181818182
+            ]
+          },
+          "residual": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.045454545454545456,
+              "average_margin": 0.0006274298172105442
+            },
+            "assignment_interval95": [
+              0.36363636363636365,
+              0.6363636363636364
+            ]
+          }
+        }
+      },
+      "unseen_formula_in_both_training_roles": {
+        "parent": {
+          "real": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.5357142857142857,
+              "mrr2": 0.7321428571428571,
+              "both_correct": 0.0,
+              "average_margin": 0.00034496281296014786
+            },
+            "assignment_interval95": [
+              0.35714285714285715,
+              0.7142857142857143
+            ]
+          },
+          "zero": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.4642857142857143,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -5.32184328351702e-10
+            },
+            "assignment_interval95": [
+              0.32142857142857145,
+              0.6071428571428571
+            ]
+          },
+          "residual": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.5357142857142857,
+              "mrr2": 0.7410714285714286,
+              "both_correct": 0.07142857142857142,
+              "average_margin": 0.0003449633451444762
+            },
+            "assignment_interval95": [
+              0.35714285714285715,
+              0.7142857142857143
+            ]
+          }
+        },
+        "cold_per_scan": {
+          "real": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.42857142857142855,
+              "mrr2": 0.7410714285714286,
+              "both_correct": 0.0,
+              "average_margin": 2.953117447240012e-05
+            },
+            "assignment_interval95": [
+              0.25,
+              0.6071428571428571
+            ]
+          },
+          "zero": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.5714285714285714,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 1.330460820879255e-09
+            },
+            "assignment_interval95": [
+              0.44642857142857145,
+              0.6964285714285714
+            ]
+          },
+          "residual": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.42857142857142855,
+              "mrr2": 0.7589285714285714,
+              "both_correct": 0.07142857142857142,
+              "average_margin": 2.9529844011579242e-05
+            },
+            "assignment_interval95": [
+              0.25,
+              0.6071428571428571
+            ]
+          }
+        },
+        "cold_reciprocal": {
+          "real": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.42857142857142855,
+              "mrr2": 0.7410714285714286,
+              "both_correct": 0.0,
+              "average_margin": 3.310798534325191e-05
+            },
+            "assignment_interval95": [
+              0.25,
+              0.6071428571428571
+            ]
+          },
+          "zero": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.5357142857142857,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.39285714285714285,
+              0.6785714285714286
+            ]
+          },
+          "residual": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.42857142857142855,
+              "mrr2": 0.75,
+              "both_correct": 0.07142857142857142,
+              "average_margin": 3.310798534325191e-05
+            },
+            "assignment_interval95": [
+              0.25,
+              0.6071428571428571
+            ]
+          }
+        },
+        "warm_per_scan": {
+          "real": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.42857142857142855,
+              "mrr2": 0.7410714285714286,
+              "both_correct": 0.03571428571428571,
+              "average_margin": -6.933856223310743e-05
+            },
+            "assignment_interval95": [
+              0.25,
+              0.6071428571428571
+            ]
+          },
+          "zero": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.4107142857142857,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -1.862645149230957e-09
+            },
+            "assignment_interval95": [
+              0.2857142857142857,
+              0.5357142857142857
+            ]
+          },
+          "residual": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.42857142857142855,
+              "mrr2": 0.75,
+              "both_correct": 0.03571428571428571,
+              "average_margin": -6.93366995879582e-05
+            },
+            "assignment_interval95": [
+              0.25,
+              0.6071428571428571
+            ]
+          }
+        },
+        "warm_reciprocal": {
+          "real": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.4642857142857143,
+              "mrr2": 0.7232142857142857,
+              "both_correct": 0.03571428571428571,
+              "average_margin": 0.00014766318989651545
+            },
+            "assignment_interval95": [
+              0.2857142857142857,
+              0.6428571428571429
+            ]
+          },
+          "zero": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.44642857142857145,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": -7.98276492527553e-10
+            },
+            "assignment_interval95": [
+              0.30357142857142855,
+              0.5892857142857143
+            ]
+          },
+          "residual": {
+            "pairs": 28,
+            "formula_count": 28,
+            "metrics": {
+              "assignment": 0.4642857142857143,
+              "mrr2": 0.7410714285714286,
+              "both_correct": 0.0,
+              "average_margin": 0.00014766398817300797
+            },
+            "assignment_interval95": [
+              0.2857142857142857,
+              0.6428571428571429
+            ]
+          }
+        }
+      }
+    },
+    "measured_minus_zero": {
+      "parent": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": 0.06,
+          "mrr2": -0.01,
+          "both_correct": 0.08,
+          "average_margin": 0.0009625115990638733
+        },
+        "assignment_interval95": [
+          -0.09,
+          0.21
+        ]
+      },
+      "cold_per_scan": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": -0.075,
+          "mrr2": 0.0,
+          "both_correct": 0.02,
+          "average_margin": 7.462821900844574e-05
+        },
+        "assignment_interval95": [
+          -0.235,
+          0.09
+        ]
+      },
+      "cold_reciprocal": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": -0.045,
+          "mrr2": 0.0,
+          "both_correct": 0.02,
+          "average_margin": 7.908135652542115e-05
+        },
+        "assignment_interval95": [
+          -0.215,
+          0.13
+        ]
+      },
+      "warm_per_scan": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": 0.015,
+          "mrr2": 0.0,
+          "both_correct": 0.1,
+          "average_margin": 0.0005716522783041
+        },
+        "assignment_interval95": [
+          -0.145,
+          0.18
+        ]
+      },
+      "warm_reciprocal": {
+        "pairs": 51,
+        "formula_count": 50,
+        "metrics": {
+          "assignment": 0.02,
+          "mrr2": -0.005,
+          "both_correct": 0.1,
+          "average_margin": 0.0006780992448329926
+        },
+        "assignment_interval95": [
+          -0.13,
+          0.17
+        ]
+      }
+    },
+    "seconds": 182.883
+  },
+  "result_sha256": "31ec18954ac1a9b86e62bd50c64a5695a2319195b6e9698e546fbfd7ffd80328",
+  "rows": "075-native-hard-neural-transfer-2026-11-30-rows.json"
+}

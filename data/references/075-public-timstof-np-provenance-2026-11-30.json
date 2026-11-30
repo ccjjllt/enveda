@@ -1,0 +1,85 @@
+{
+  "scope": "核对公开权重、训练谱系和推理特征。内部验证分数与公共排行榜分数单独记录。",
+  "source_rules": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules",
+  "organizer_licensing_clarification": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330",
+  "shared_training_sources": {
+    "competition_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "identity_folds": "dmitriigluzdov/casmi26-identity-disjoint-validation-folds/3",
+    "identity_folds_role": "只含官方训练结构和身份折，数据承接比赛条款。验证使用折 0。",
+    "panel": "dmitriigluzdov/casmi26-natural-product-panel-benchmark/10",
+    "panel_role": "读取 molecule 标识，从拟合与验证身份清单排除 250 个已知训练结构。",
+    "knowledge": "dmitriigluzdov/casmi26-natural-product-knowledge-table/10",
+    "knowledge_role": "读取自然产物身份集合，用来调整官方谱的采样权重。未读取知识表的参考谱，不扩大训练身份集合。卡片要求非商业使用与署名，包含 LOTUS CC BY 4.0 和 NPAtlas CC BY-NC 4.0 的来源约束。",
+    "rdkit": "metric/rdkit-2026-3-3-wheel/1",
+    "other_weights": "公开训练代码从随机初始化开始，训练路径不加载附件 sanpier 或 CR1 权重。"
+  },
+  "v1": {
+    "dataset": "srinath2495/casmi26-timstof-np-model-weights/3",
+    "dataset_id": 13634487,
+    "dataset_release_utc": "2026-11-24T11:15:18.677Z",
+    "notebook": "srinath2495/casmi26-timstof-dual-encoder-training-v1/1",
+    "notebook_id": 147415135,
+    "notebook_status": "CANCEL_ACKNOWLEDGED",
+    "license_label": "CC0-1.0",
+    "weight": "best_model.pt",
+    "same_bytes": "final_model.pt",
+    "weight_bytes": 20090741,
+    "weight_sha256": "c0aa5f6b27d8fb31af7821bb5686fb00ac2962d50125da1cf964503a2e2dcc85",
+    "weight_tensor_storages": 69,
+    "model_sha256": "da369ea86fad554f7faa61a8ccad1280342695a4bcf6a25c80d57488c1340179",
+    "standalone_features_sha256": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455",
+    "training_source_sha256": "ddccd1809e159e9723957e26fc811f5709b4cde716836943f4349bf5d7405787",
+    "training_prepare_sha256": "2de0b9ae0b12db643f6d4ee9f4532c14a06f6ddc352583e4423af0b85d433a7d",
+    "training_notebook_log_sha256": "b77f24daa45d8e054a53cb2ff1dbb164dde9d8a66d97fe987bc8ecc60d31b8d3",
+    "training_result_sha256": "9f706ea807bec1f20f74a2b988e88f459df47906a8e12ec599b670c92077b5dd",
+    "public_observation": "Notebook 内嵌训练脚本与权重包 model_architecture.py 字节相同。公开运行确认官方 train 哈希、身份折和 RDKit 后取消，未输出训练缓存或 checkpoint。权重较公开 Notebook 的运行更早发布，训练谱系未完成字节绑定。",
+    "author_asset_cv": {
+      "queries": 400,
+      "mrr25": 0.41443,
+      "epoch": 10
+    },
+    "schema": {
+      "training": "最多 96 个峰按强度降序。峰通道为原始 mz 截幅、强度平方根、强度对数、mz/前体比。保存时按 float16 量化。质子化 adduct=0；meta 为 log1p(precursor)、首碰撞能/100、正离子指示、timsTOF 指示。结构塔输入 2048 位 Morgan 计数。",
+      "exp352": "峰按 mz 升序，使用 mz/1000 与前体减 mz/1000。质子化 adduct=1；meta 为前体/1000、碰撞能/100、能量已知、极性。结构塔输入去立体及互变异构标准化的 2048 位二值 Morgan。"
+    },
+    "downstream_exact": {
+      "notebook": "adityaraj0612/casmi26-exp352-0511-kmax1-dual-r1/1",
+      "notebook_id": 148345420,
+      "published_run": "400 个可见查询的 fast commit 执行了两塔融合，日志记录 337 行改动及 1 个首位互换，无法作为正式评测。",
+      "official_public_score_at_audit": 0.509,
+      "official_submission_ref": 58826898
+    }
+  },
+  "v2": {
+    "notebook": "hukumjailer/casmi26-step-b-v2-multifp-timstof-dual-encoder/1",
+    "notebook_status": "COMPLETE",
+    "exact_output": "timstof_v2_scorer/final_model.pt",
+    "weight_bytes": 71449419,
+    "weight_sha256": "28fe9c1d2da5c61502ccdfe50a8474fc3e2b76b6cf293b78a582fb62a46b9b10",
+    "model_sha256": "b570f46e8054fe55be035b96f6968245f0dc0eaae4e0c68430b52a69ae22e23f",
+    "features_sha256": "33bcae019fc44f84d9c3057d144735a95c688ecad70951b50b977a0264aa8710",
+    "training_prepare_sha256": "f8a269703b62ed7baa9d12f18baec935784fc37d64ff40c504f62df15a13edfc",
+    "training_notebook_log_sha256": "d44fbb2785b99087bda97cce334a86654860f519ae1d751dad249ff8b4d13a4c",
+    "training_result_sha256": "f2dd8e3720a4bd23f56916b7da13a278e2f0db92c439d90c8240ef1b809d309f",
+    "fingerprint_bits": [2048, 1024, 1024, 167],
+    "peak_channels": 6,
+    "state_tensor_storages": 101,
+    "model_parameters": 17854247,
+    "selected": "swa",
+    "swa_count": 11,
+    "valid_cached_spectra": 2390383,
+    "valid_cached_timstof_spectra": 1153872,
+    "fit_structure_count_after_cache_validity": 220159,
+    "author_cv": {
+      "queries": 2000,
+      "cosine_mrr25": 0.57842,
+      "combined_mrr25": 0.57937,
+      "scope": "用真结构公式及质量成池的训练身份折内验证。"
+    },
+    "custody": "精确 Notebook 实际运行从官方 train SHA 制作缓存，完成训练并直接导出此权重。公开输出的模型、特征和配置已逐字节固定。组织者明确允许公开可重分发的非商业外部数据，仍需保留上游署名并核对公开模型附件的再分发适用条款。"
+  },
+  "local_builders": {
+    "v1": "rounds/075-frontier/source_rank_fusion/timstof_np_e180121.py",
+    "v2": "rounds/075-frontier/source_rank_fusion/timstof_np_v2_e180121.py"
+  }
+}

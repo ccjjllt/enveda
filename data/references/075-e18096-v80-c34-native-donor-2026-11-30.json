@@ -1,0 +1,452 @@
+{
+  "ref": "jiyujia/enveda-075-e18096-v80-c34-native-donor/1",
+  "phase": "grade",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-29T19:51:14+00:00",
+  "cases": 96,
+  "scans": 241,
+  "package": {
+    "ref": "jiyujia/enveda-075-e18096-v80-c34-native-donor/1",
+    "inputs": [
+      "jiyujia/enveda-075-e18096-v80-c34-formula-supply/1",
+      "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+      "jiyujia/enveda-075b-e180-d3-fresh-c41/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+    ],
+    "outputs": [
+      "e18096_v80_c34_native_donor_grade.json"
+    ],
+    "pins": {
+      "qualification_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+      "qualification_seal": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+      "qualification_data": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4",
+      "native_chemistry": {
+        "chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+        "fpnet.py": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+        "spectra.py": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74"
+      }
+    },
+    "runtime_sha256": "254d8f59efec2b3d8c34c3d7879ba70da56ed7ffd689c6dd0a4f74d0d7a12db2",
+    "metadata_sha256": "540eb77bab51407e9d8ce7e0535b9b524f59944903fd11964a066796da8a14a4"
+  },
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "competition_submission": false,
+  "new_model_requests": 0,
+  "stages": {
+    "grade": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T19:51:14+00:00",
+      "ref": "jiyujia/enveda-075-e18096-v80-c34-native-donor/1",
+      "kaggle_status": "COMPLETE",
+      "result_sha256": "fd28da5caa01a0ddccbcb0c764fe7d4d80346604863d5635ae31d014345f3440",
+      "result": {
+        "status": "scored",
+        "competition_submission": false,
+        "prediction_ref": "jiyujia/enveda-075-e18096-v80-c34-formula-supply/1",
+        "prediction_seal_sha256": "46c308122399d51d81ca48aaffc64adfce317cf8dad041b5ac0f274944050dd3",
+        "coverage_only": false,
+        "audit": {
+          "excluded": {},
+          "scan_eV": {
+            "20.0": 55,
+            "40.0": 96,
+            "60.0": 90
+          },
+          "original_c41": {
+            "mrr25": 0.46920354864433816,
+            "top1": 38,
+            "recall25": 59
+          },
+          "source_hashes": {
+            "e180_fresh_d3_panel.parquet": "0bfb5787b17b4123161daf9ec1b5784c6975e0384a9c37a8330f7b7aa8518b7a",
+            "e180_scan_pipeline_queries_ce.parquet": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+            "e180_fresh_d3_c41_locked.jsonl": "bb9309b4a4fd45a721422539c20b33a1e54c4f6c9ca3be32937037cb65d16fc8"
+          },
+          "prior_scaffold_disjoint": 74,
+          "both_scaffold_disjoint": 7
+        },
+        "historical_c41_stock": {
+          "mrr25": 0.46920354864433816,
+          "top1": 38,
+          "recall25": 59
+        },
+        "candidate_budget": 2400,
+        "all96": {
+          "cases": 96,
+          "unchanged_first_formula": 89,
+          "stock_top25": 84,
+          "stock_mrr25": 0.6601416903637298,
+          "control_new_native": 3,
+          "control_new_both_lists": 2,
+          "expanded_new_native": 5,
+          "expanded_new_both_lists": 4,
+          "expanded_only_native_misses": 2,
+          "control_only_native_misses": 0
+        },
+        "both_scaffold_disjoint": {
+          "cases": 7,
+          "unchanged_first_formula": 6,
+          "stock_top25": 5,
+          "stock_mrr25": 0.4149659863945578,
+          "control_new_native": 1,
+          "control_new_both_lists": 0,
+          "expanded_new_native": 1,
+          "expanded_new_both_lists": 0,
+          "expanded_only_native_misses": 0,
+          "control_only_native_misses": 0
+        },
+        "scope": "Paired conditional comparison of the exact standalone v80 C34 and historical C41 lists. The primary donor inserts previously absent C34 identities into the last five historical C41 slots, preserving original donation order, candidate budget and historical first 20. There are no new structures, spectrum scores, or terminal competition predictions.",
+        "groups": {
+          "all": {
+            "cases": 96,
+            "membership": {
+              "C34_only": 26,
+              "historical_C41_only": 1,
+              "both": 58,
+              "neither": 11
+            },
+            "historical_C41": {
+              "queries": 96,
+              "mrr25": 0.46920354864433816,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 38,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 56,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 59,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "native_C34": {
+              "queries": 96,
+              "mrr25": 0.6601416903637298,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 51,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 78,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 84,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "historical_keep20": {
+              "queries": 96,
+              "mrr25": 0.48046723363084914,
+              "delta_mrr25": 0.011263684986511072,
+              "paired_scaffold_ci95": [
+                0.007598566308243728,
+                0.01514582259131029
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 38,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 56,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 82,
+                  "gained": [
+                    "E96_0001",
+                    "E96_0002",
+                    "E96_0005",
+                    "E96_0018",
+                    "E96_0022",
+                    "E96_0030",
+                    "E96_0033",
+                    "E96_0034",
+                    "E96_0036",
+                    "E96_0044",
+                    "E96_0055",
+                    "E96_0058",
+                    "E96_0060",
+                    "E96_0062",
+                    "E96_0074",
+                    "E96_0075",
+                    "E96_0078",
+                    "E96_0083",
+                    "E96_0086",
+                    "E96_0088",
+                    "E96_0089",
+                    "E96_0093",
+                    "E96_0094"
+                  ],
+                  "lost": []
+                }
+              }
+            },
+            "historical_keep5": {
+              "queries": 96,
+              "mrr25": 0.5068989748677248,
+              "delta_mrr25": 0.03769542622338675,
+              "paired_scaffold_ci95": [
+                0.02461559349569554,
+                0.051788151097844556
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 38,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 56,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 83,
+                  "gained": [
+                    "E96_0001",
+                    "E96_0002",
+                    "E96_0005",
+                    "E96_0018",
+                    "E96_0022",
+                    "E96_0029",
+                    "E96_0030",
+                    "E96_0033",
+                    "E96_0034",
+                    "E96_0036",
+                    "E96_0044",
+                    "E96_0047",
+                    "E96_0055",
+                    "E96_0058",
+                    "E96_0060",
+                    "E96_0061",
+                    "E96_0062",
+                    "E96_0074",
+                    "E96_0075",
+                    "E96_0078",
+                    "E96_0083",
+                    "E96_0086",
+                    "E96_0088",
+                    "E96_0089",
+                    "E96_0093",
+                    "E96_0094"
+                  ],
+                  "lost": [
+                    "E96_0077",
+                    "E96_0090"
+                  ]
+                }
+              }
+            },
+            "native_keep20": {
+              "queries": 96,
+              "mrr25": 0.6601416903637298,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                -0.001488095238095238,
+                0.0014727540500736377
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 51,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 78,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 84,
+                  "gained": [
+                    "E96_0010"
+                  ],
+                  "lost": [
+                    "E96_0096"
+                  ]
+                }
+              }
+            }
+          },
+          "both_scaffold_disjoint": {
+            "cases": 7,
+            "membership": {
+              "C34_only": 2,
+              "historical_C41_only": 1,
+              "both": 3,
+              "neither": 1
+            },
+            "historical_C41": {
+              "queries": 7,
+              "mrr25": 0.36466165413533835,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "native_C34": {
+              "queries": 7,
+              "mrr25": 0.4149659863945578,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 5,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "historical_keep20": {
+              "queries": 7,
+              "mrr25": 0.37146437522377374,
+              "delta_mrr25": 0.006802721088435374,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.02040816326530612
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 5,
+                  "gained": [
+                    "E96_0074"
+                  ],
+                  "lost": []
+                }
+              }
+            },
+            "historical_keep5": {
+              "queries": 7,
+              "mrr25": 0.3888888888888889,
+              "delta_mrr25": 0.02422723475355054,
+              "paired_scaffold_ci95": [
+                -0.015037593984962405,
+                0.07936507936507935
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 5,
+                  "gained": [
+                    "E96_0061",
+                    "E96_0074"
+                  ],
+                  "lost": [
+                    "E96_0090"
+                  ]
+                }
+              }
+            },
+            "native_keep20": {
+              "queries": 7,
+              "mrr25": 0.4217687074829932,
+              "delta_mrr25": 0.006802721088435374,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.02040816326530612
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 6,
+                  "gained": [
+                    "E96_0010"
+                  ],
+                  "lost": []
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "observer": "enveda.e18096-v80-c34-native-donor-1130s"
+}

@@ -1,0 +1,493 @@
+{
+  "status": "VERIFIED",
+  "phase": "grade",
+  "checked_utc": "2026-11-29T21:34:33+00:00",
+  "private": true,
+  "competition_submission": false,
+  "source_limit": "Zenodo authors release CC-BY-4.0, explicit MassSpecGym only",
+  "overlap": {
+    "ref": "zhuating/enveda-075-harmonized-msg-metadata-overlap/1",
+    "sha256": "09d9a80962082476ca5edf34747c54b3b82b19fe5ed48d4f7baa3e8936f02303",
+    "strata": {
+      "all": {
+        "queries": 1335,
+        "protonated_queries": 1096,
+        "public_matches": 306,
+        "public_ft_matches": 274,
+        "public_without_old_five_source": 116,
+        "public_without_any_old_metadata_window": 96,
+        "public_ft_without_old_five_source": 116
+      },
+      "riken": {
+        "queries": 663,
+        "protonated_queries": 630,
+        "public_matches": 275,
+        "public_ft_matches": 255,
+        "public_without_old_five_source": 115,
+        "public_without_any_old_metadata_window": 95,
+        "public_ft_without_old_five_source": 115
+      },
+      "pluskal_ms2": {
+        "queries": 672,
+        "protonated_queries": 466,
+        "public_matches": 31,
+        "public_ft_matches": 19,
+        "public_without_old_five_source": 1,
+        "public_without_any_old_metadata_window": 1,
+        "public_ft_without_old_five_source": 1
+      }
+    }
+  },
+  "stages": {
+    "assets": {
+      "ref": "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+      "outputs": [
+        "msg_public_peaks.parquet",
+        "msg_public_peaks_seal.json"
+      ],
+      "mounts": [],
+      "runtime_sha256": "a0dd7f4a84c827060d09d68dccb3e69edd9e5eea1b357f4ccfed6ce8944cc6c4",
+      "metadata_sha256": "b06268be6ec71b44f06778ec271872ee1308053ecad7ed9e99f65e87bf1dca7c",
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T21:28:45+00:00",
+      "admission": "Kernel version 1 successfully pushed",
+      "compute": "CPU",
+      "internet": true,
+      "competition_sources": [],
+      "dataset_sources": [],
+      "kaggle_status": "COMPLETE",
+      "result_sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8",
+      "result": {
+        "status": "sealed",
+        "release_sha256": "aee5a595960ef1284fe9977b6560a1ff771c07bb28c4a8e2e2ef47020b35724e",
+        "release_md5": "e2b792e384a9c9f577b17daad6c4247d",
+        "license": "CC-BY-4.0",
+        "metadata": {
+          "status": "sealed",
+          "census_sha256": "9759a08c15f57477b7cbc51d7d199e72ef32b6a133f33c4378f6c66b98d22fd9",
+          "release_sha256": "aee5a595960ef1284fe9977b6560a1ff771c07bb28c4a8e2e2ef47020b35724e",
+          "source": "https://zenodo.org/records/20042904",
+          "release_md5": "e2b792e384a9c9f577b17daad6c4247d",
+          "compressed_bytes": 190059992,
+          "published_license": "CC-BY-4.0",
+          "authors_source": "MassSpecGym",
+          "source_counts": {
+            "GNPS": 389560,
+            "MassSpecGym": 54345
+          },
+          "adduct_counts": {
+            "[M+H]+": 46994,
+            "[M+Na]+": 7351
+          },
+          "metadata_sha256": "85741779f482c2d5a2ee5b69682bda8446ba632f3f721be3aa54c4b46a11b21b",
+          "rows": 54345,
+          "preserved_columns": [
+            "source_id",
+            "smiles",
+            "precursor_mz",
+            "adduct",
+            "source_instrument",
+            "peak_count"
+          ],
+          "includes_gnps_records": false,
+          "peak_arrays_exported": false,
+          "competition_inputs": false,
+          "competition_submission": false
+        },
+        "rows": 54345,
+        "sources": {
+          "GNPS": 389560,
+          "MassSpecGym": 54345
+        },
+        "adducts": {
+          "[M+H]+": 46994,
+          "[M+Na]+": 7351
+        },
+        "peaks_sha256": "da50af4ee0d07130534df921a455d84245fe484b95a179a420b63d197d8f615e",
+        "includes_gnps_records": false,
+        "competition_inputs": false,
+        "competition_submission": false
+      },
+      "files": [
+        "msg_public_peaks.parquet",
+        "msg_public_peaks_seal.json"
+      ],
+      "output_downloads": false
+    },
+    "blind": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T21:32:14+00:00",
+      "ref": "zhuating/enveda-075-harmonized-msg-peaks-blind/1",
+      "outputs": [
+        "msg_public_candidates.json",
+        "msg_public_candidates_seal.json"
+      ],
+      "mounts": [
+        "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+        "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-assets/1"
+      ],
+      "runtime_sha256": "20b4abe097677e8c5fb31b9e09a2535ce2d570b9614b460a97ea4269626f6976",
+      "metadata_sha256": "30c3f20880ff98a90973923306d1aec280c13fd1654c1be7f14cff0fb9797347",
+      "input_asset_sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8",
+      "input_blind_sha256": null,
+      "compute": "CPU",
+      "internet": false,
+      "output_downloads": false,
+      "admission": "Kernel version 1 successfully pushed",
+      "kaggle_status": "COMPLETE",
+      "result_sha256": "96cc4d514f86e89173cc1166def69cce707329572ae660ddd433480ae79bd66e",
+      "result": {
+        "status": "sealed",
+        "refs": {
+          "held": {
+            "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+            "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+          },
+          "ft": {
+            "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+            "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+          },
+          "asset": {
+            "ref": "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+            "sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8"
+          }
+        },
+        "queries": 1335,
+        "census": {
+          "public_physical_references": 5436,
+          "public_query_reference_pairs": 5389,
+          "public_unusable_core": 167,
+          "public_query_or_control_near_copies": 125,
+          "public_existing_ft_near_copies": 24,
+          "public_within_identity_near_copies": 292
+        },
+        "no_query_truth_projected": true,
+        "competition_submission": false,
+        "blind_sha256": "1e2661507088699c0da4b378e6ad49bdca76965deec52f2416683dfef764df33"
+      },
+      "files": [
+        "msg_public_candidates.json",
+        "msg_public_candidates_seal.json"
+      ]
+    },
+    "grade": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T21:34:33+00:00",
+      "ref": "zhuating/enveda-075-harmonized-msg-peaks-grade/1",
+      "outputs": [
+        "msg_public_grade.json"
+      ],
+      "mounts": [
+        "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+        "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-blind/1"
+      ],
+      "runtime_sha256": "c5e63c35751c31bc517a2adc7f15514c6d7b1ce9ae1fc5763d6f6d45b56c1fbd",
+      "metadata_sha256": "997c21e591f0d3169141c9298928489c8cf07b3bef9788d56359f13f41e17109",
+      "input_asset_sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8",
+      "input_blind_sha256": "96cc4d514f86e89173cc1166def69cce707329572ae660ddd433480ae79bd66e",
+      "compute": "CPU",
+      "internet": false,
+      "output_downloads": false,
+      "admission": "Kernel version 1 successfully pushed",
+      "kaggle_status": "COMPLETE",
+      "result_sha256": "5fca202b579b90fc690da410e964da8f392aa739a335db582b386eefbe89b3a3",
+      "result": {
+        "status": "verified",
+        "refs": {
+          "held": {
+            "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+            "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+          },
+          "ft": {
+            "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+            "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+          },
+          "asset": {
+            "ref": "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+            "sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8"
+          },
+          "blind": {
+            "ref": "zhuating/enveda-075-harmonized-msg-peaks-blind/1",
+            "sha256": "96cc4d514f86e89173cc1166def69cce707329572ae660ddd433480ae79bd66e"
+          }
+        },
+        "blinded": {
+          "public_existing_ft_near_copies": 24,
+          "public_physical_references": 5436,
+          "public_query_or_control_near_copies": 125,
+          "public_query_reference_pairs": 5389,
+          "public_unusable_core": 167,
+          "public_within_identity_near_copies": 292
+        },
+        "results": {
+          "all": {
+            "current": {
+              "n": 1335,
+              "mrr25": 0.25031924380238985,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 318,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 354
+            },
+            "empty_real": {
+              "n": 1335,
+              "mrr25": 0.29151774567504907,
+              "delta_mrr25": 0.04119850187265917,
+              "paired_scaffold_ci95": [
+                0.029735635954111914,
+                0.05516733549416062
+              ],
+              "top1": 373,
+              "top1_gain": 55,
+              "top1_loss": 0,
+              "top25": 409
+            },
+            "union_real": {
+              "n": 1335,
+              "mrr25": 0.30319065453896915,
+              "delta_mrr25": 0.05287141073657927,
+              "paired_scaffold_ci95": [
+                0.03949685978326402,
+                0.06884729235102648
+              ],
+              "top1": 390,
+              "top1_gain": 73,
+              "top1_loss": 1,
+              "top25": 424
+            }
+          },
+          "pluskal_ms2": {
+            "current": {
+              "n": 672,
+              "mrr25": 0.2741071428571428,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 180,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 189
+            },
+            "empty_real": {
+              "n": 672,
+              "mrr25": 0.27559523809523806,
+              "delta_mrr25": 0.001488095238095238,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.005089600374526962
+              ],
+              "top1": 181,
+              "top1_gain": 1,
+              "top1_loss": 0,
+              "top25": 190
+            },
+            "union_real": {
+              "n": 672,
+              "mrr25": 0.27559523809523806,
+              "delta_mrr25": 0.001488095238095238,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.005089600374526962
+              ],
+              "top1": 181,
+              "top1_gain": 1,
+              "top1_loss": 0,
+              "top25": 190
+            }
+          },
+          "riken": {
+            "current": {
+              "n": 663,
+              "mrr25": 0.22620843209078503,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 138,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 165
+            },
+            "empty_real": {
+              "n": 663,
+              "mrr25": 0.30765639589169,
+              "delta_mrr25": 0.08144796380090498,
+              "paired_scaffold_ci95": [
+                0.05713474025974026,
+                0.10980556468397414
+              ],
+              "top1": 192,
+              "top1_gain": 54,
+              "top1_loss": 0,
+              "top25": 219
+            },
+            "union_real": {
+              "n": 663,
+              "mrr25": 0.3311606693959635,
+              "delta_mrr25": 0.10495223730517847,
+              "paired_scaffold_ci95": [
+                0.07644962443698092,
+                0.13617905950460282
+              ],
+              "top1": 209,
+              "top1_gain": 72,
+              "top1_loss": 1,
+              "top25": 234
+            }
+          },
+          "current_empty": {
+            "current": {
+              "n": 706,
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 0,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 0
+            },
+            "empty_real": {
+              "n": 706,
+              "mrr25": 0.07790368271954674,
+              "delta_mrr25": 0.07790368271954674,
+              "paired_scaffold_ci95": [
+                0.058072194710550785,
+                0.1006309380436237
+              ],
+              "top1": 55,
+              "top1_gain": 55,
+              "top1_loss": 0,
+              "top25": 55
+            },
+            "union_real": {
+              "n": 706,
+              "mrr25": 0.07790368271954674,
+              "delta_mrr25": 0.07790368271954674,
+              "paired_scaffold_ci95": [
+                0.058072194710550785,
+                0.1006309380436237
+              ],
+              "top1": 55,
+              "top1_gain": 55,
+              "top1_loss": 0,
+              "top25": 55
+            }
+          },
+          "paired_wrong_protonated": {
+            "current": {
+              "n": 416,
+              "mrr25": 0.21915064102564102,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 89,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 94
+            },
+            "empty_real": {
+              "n": 416,
+              "mrr25": 0.23357371794871795,
+              "delta_mrr25": 0.014423076923076924,
+              "paired_scaffold_ci95": [
+                0.00470533131285301,
+                0.026526320173246704
+              ],
+              "top1": 95,
+              "top1_gain": 6,
+              "top1_loss": 0,
+              "top25": 100
+            },
+            "union_real": {
+              "n": 416,
+              "mrr25": 0.2389823717948718,
+              "delta_mrr25": 0.019831730769230768,
+              "paired_scaffold_ci95": [
+                0.007773543683349528,
+                0.033909859390693
+              ],
+              "top1": 97,
+              "top1_gain": 8,
+              "top1_loss": 0,
+              "top25": 103
+            },
+            "empty_wrong": {
+              "n": 416,
+              "mrr25": 0.21915064102564102,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 89,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 94
+            },
+            "union_wrong": {
+              "n": 416,
+              "mrr25": 0.21915064102564102,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                -0.005208333333333333,
+                0.006635971786833831
+              ],
+              "top1": 88,
+              "top1_gain": 1,
+              "top1_loss": 2,
+              "top25": 95
+            },
+            "empty_real_minus_wrong": {
+              "n": 416,
+              "mrr25": 0.23357371794871795,
+              "delta_mrr25": 0.014423076923076924,
+              "paired_scaffold_ci95": [
+                0.00470533131285301,
+                0.026526320173246704
+              ],
+              "top1": 95,
+              "top1_gain": 6,
+              "top1_loss": 0,
+              "top25": 100
+            },
+            "union_real_minus_wrong": {
+              "n": 416,
+              "mrr25": 0.2389823717948718,
+              "delta_mrr25": 0.019831730769230768,
+              "paired_scaffold_ci95": [
+                0.00790706275246262,
+                0.033784177534177534
+              ],
+              "top1": 97,
+              "top1_gain": 9,
+              "top1_loss": 0,
+              "top25": 103
+            }
+          }
+        },
+        "individual_rows_exported": false,
+        "competition_submission": false
+      },
+      "files": [
+        "msg_public_grade.json"
+      ]
+    }
+  },
+  "observer": "enveda.msg-peaks-chain-1130zc"
+}

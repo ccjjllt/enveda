@@ -1,0 +1,61 @@
+{
+  "status": "REMOTE_ERROR",
+  "phase": "prep-fit",
+  "checked_utc": "2026-11-29T17:59:05+00:00",
+  "owner": "zhuating",
+  "private": true,
+  "competition_submission": false,
+  "source": "rounds/075-frontier/library_support/learned_peak_pairs.py",
+  "model_source_sha256": "5ccf9294ae779debdf40ea5f62d19f2497cb66bfd6245611c7f865294bdd67d6",
+  "stages": {
+    "prep-fit": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-prep-fit/1",
+      "status": "REMOTE_ERROR",
+      "package": {
+        "path": "/private/tmp/enveda-library-peak-pairs-prep-fit-ready-1130e",
+        "runtime_sha256": "5e6841c4260acbf6c5c6ec313e975ff7ee63a7f5f8eb9213c44e6e020ef1ca9b"
+      },
+      "checked_utc": "2026-11-29T17:59:05+00:00",
+      "kernel_status": "ERROR",
+      "log_sha256": "016ebe07f399e6867034d445faf7e63faff7de66a25b01d74ff57b749fe587f3",
+      "details": [
+        "Traceback (most recent call last):",
+        "KeyError: 'spectrum_id'"
+      ]
+    },
+    "prep-blind": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/1",
+      "status": "ACKNOWLEDGED",
+      "package": {
+        "path": "/private/tmp/enveda-library-peak-pairs-prep-blind-ready-1130e",
+        "runtime_sha256": "a4352aa3bc2dc20725d628b81e53cce01ec6d5122b95206f40e5e271aaf2363f"
+      },
+      "checked_utc": "2026-11-29T17:37:32+00:00"
+    }
+  },
+  "official_inputs": {
+    "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+    "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "rdkit": "metric/rdkit-2026-3-3-wheel/1",
+    "private_other_owner_mounts": []
+  },
+  "coverage_justification": {
+    "historical_np_has_true_and_same_formula_competitor": 195,
+    "historical_riken_has_true_and_same_formula_competitor": 146,
+    "scope": "Historical candidate coverage only. New role-specific cohorts are independently sampled, restricted by their scaffold fold and source filters."
+  },
+  "scope": {
+    "fit": "Enveda-NP and Enveda-180 timsTOF query sources only. Same-formula hard negatives from a library candidate pool qualified by actual precursor, data-dependent mass window and measured noncopy spectra.",
+    "held": "Entire query sources RIKEN and Pluskal FT held out. Every query, wrong-spectrum donor and bank reference uses a disjoint generic scaffold assignment by role. Library reference source families are shared, with no query-source overlap.",
+    "baseline": "APEX-style greedy one-to-one within 0.015 Da with at least four matches. Score full selected spectra; cap measured reference selection at four per identity by input-only hash. Report fixed-pool activity, matched wrong spectra, and gate oracle.",
+    "model": "Equal-candidate listwise ranking residual on cosine. Compare scalar cosine/coverage and rarity against pooled aligned-peak evidence including intensities, ranks, mass residual and candidate-frequency weights.",
+    "controls": "Real, same-adduct and source/device measured wrong-spectrum at ±10 ppm with disjoint scaffold, and blank query peaks with locked raw candidate sets and reference-only features.",
+    "deployment": "One same-formula swap within original top five, candidate cosine within 0.15 of original leader, preserve all candidates and protect original cosine ≥0.90 order. Rank benchmark only; full author APEX pipeline transfer is a separate stage.",
+    "eligibility": "No spectra or chemistry computed on host. Held prediction mounts only derived anonymous features and sealed weights; independent grade resolves labels by official train row offsets."
+  },
+  "basis": [
+    "https://doi.org/10.1038/s41592-021-01331-z",
+    "https://arxiv.org/abs/2207.02980"
+  ],
+  "watcher": "/private/tmp/enveda-library-peak-pairs-watch-1130e.py"
+}

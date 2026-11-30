@@ -1,0 +1,300 @@
+{
+  "status": "E180_INDEPENDENT_SCORE_VERIFIED",
+  "competition_submission": false,
+  "primary_source": "https://doi.org/10.1021/acsomega.8b01649",
+  "builder": "rounds/075-frontier/source_rank_fusion/fragment_isotope_witness.py",
+  "hypothesis": "产物 ^13C 卫星与残余前体的 M+1/M0 约束产物碳数。比较相同产物单同位素峰上的质量匹配、匹配且碳数落在实测范围、匹配且使用谱内轮换碳数范围。此前结构切图与峰支持方法使用单同位素峰，未读取本实测约束。论文说明碎片的同位素分布取决于进入碰撞池的前体同位素比例，本实验基于残余前体的保守范围是待证伪的近似。没有卫星时不做排除。",
+  "census_rule": {
+    "adduct": "[M+H]+",
+    "precursor_match_floor_da": 0.002,
+    "precursor_match_ppm": 5,
+    "precursor_relative_to_base_peak_min": 0.05,
+    "shift_da": 1.00335483507,
+    "satellite_mass_tolerance_da": 0.00175,
+    "precursor_satellite_ratio_range": [
+      0.03,
+      0.55
+    ],
+    "control_shift_delta_da": [
+      -0.029,
+      0.029
+    ],
+    "product_constraints": "m/z ≥35，离前体 ≥15 Da，产物相对基峰 ≥3%，卫星相对基峰 ≥0.1%，卫星相对产物 ≥1.5% 且低于前体比例，产物上方有卫星且下方无相同位移峰。每张谱至少两个产物。此处没有使用候选分子碳数或真值，比正式诊断的可用性条件宽。"
+  },
+  "observability": {
+    "visible_competition_placeholder": {
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+      "instrument": "timsTOF",
+      "all_molecules": 400,
+      "all_scans": 1213,
+      "protonated_molecules": 366,
+      "protonated_scans": 959,
+      "precursor_m0_molecules": 262,
+      "precursor_m0_scans": 362,
+      "precursor_isotope_molecules": 252,
+      "precursor_isotope_scans": 349,
+      "precursor_plus_two_product_isotope_molecules": 246,
+      "precursor_plus_two_product_isotope_scans": 338,
+      "shifted_control_precursor_isotope_scans": [
+        0,
+        0
+      ],
+      "interpretation": "只审核公开占位峰表是否存在信号。未使用结构标签，未估计候选名次或隐藏测试覆盖。"
+    },
+    "mb110_anonymous": {
+      "sha256": "626d355e2c682172f9e49d5e0d6bc1153f56a10a3fef593c8de7919a20dfb7b0",
+      "molecules": 110,
+      "scans": 170,
+      "protonated_scans": 170,
+      "precursor_m0_molecules": 37,
+      "precursor_m0_scans": 45,
+      "precursor_isotope_scans": 0,
+      "shifted_control_precursor_isotope_scans": [
+        0,
+        0
+      ],
+      "interpretation": "在当前校准法下，本面板无可干预名次。"
+    }
+  },
+  "e180121_c41_diagnostic": {
+    "device": "CPU",
+    "private": true,
+    "internet": false,
+    "model_or_train_inputs": false,
+    "queries": 121,
+    "scans": 299,
+    "fixed_candidates_per_query": 25,
+    "original_c41_top_1_5_25": [
+      85,
+      105,
+      108
+    ],
+    "original_c41_rank_2_to_5": 20,
+    "blind_ref": "qingyu1232/enveda-075-e180-c41-isotope/1",
+    "blind_admission": "KAGGLE_CLI_VERSION_1_CONFIRMED",
+    "blind_runtime_sha256": "faf3dede82227f56fcd276ad3290fbec1e81ae4c9fd8aa01fec5ec1ec8747ee6",
+    "blind_path": "/private/tmp/enveda-isotope-1130h-e180-qingyu-blind",
+    "blind_source": "jiyujia/enveda-075-e180-full-blind-input/1",
+    "candidate_payload_sha256": "cc3427131e936266de8662c4ea3e72204d3e1b335269aa729fcd6c32c0fe1131",
+    "blind_sources_readable_as_qingyu1232": true,
+    "blind_push_by_builder": false,
+    "score_only_label_ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+    "score_only_labels_listable_as_qingyu1232": false,
+    "score_only_labels_listable_as_jiyujia": true,
+    "score_owner": "jiyujia",
+    "score_status": "VERIFIED",
+    "scope": "原 .511 的归档 C41 单分支，不是最终融合排名。分子名次从独立评分标签重算，并与已验证的 C41 逐分子名次核对。无训练。",
+    "blind_kernel_status": "COMPLETE",
+    "blind_seal_sha256": "2cbd859c6a1fcf2408b36fe72aa472dbbaedc21be4db02a7e582c1618dc3781b",
+    "blind_seal": {
+      "status": "sealed",
+      "source_pins": {},
+      "e180_blind": {
+        "ref": "jiyujia/enveda-075-e180-full-blind-input/1",
+        "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+        "c41_sha256": "cc3427131e936266de8662c4ea3e72204d3e1b335269aa729fcd6c32c0fe1131"
+      },
+      "source_cases": {
+        "e180121": 121
+      },
+      "summary": {
+        "e180121": {
+          "all_scans": 299,
+          "anchored_cases": 54,
+          "multiple_fragments_cases": 47,
+          "shift_0_anchored_cases": 0,
+          "shift_0_multiple_fragments_cases": 0,
+          "shift_1_anchored_cases": 0,
+          "shift_1_multiple_fragments_cases": 0,
+          "distinct_product_peaks_cases": 47,
+          "anchored_scans": 54,
+          "multiple_fragments_scans": 47,
+          "shift_0_anchored_scans": 0,
+          "shift_0_multiple_fragments_scans": 0,
+          "shift_1_anchored_scans": 0,
+          "shift_1_multiple_fragments_scans": 0,
+          "scoreable_weak_same_formula_cases": 45,
+          "guarded_measured_carbon_actions": 3,
+          "carbon_minus_mass_changes": 3,
+          "carbon_minus_permuted_changes": 2
+        }
+      },
+      "policy": "Reuse the same frozen single- and two-bond cuts and monoisotopic product peaks. Use the observed residual precursor +1/M0 as a transmission anchor for a bounded product carbon estimate. Compare mass alone, isotope-constrained support and rotated carbon ranges on the same fragment peaks. Require a unique supported same-formula top-five winner and keep strong reference/APEX protection on the frozen full slates. E180121 is a native-timsTOF test within the original C41 branch, whose scores do not measure the full route. No inference from absence of an isotope satellite; nearby shifted anchors measure accidental occupancy.",
+      "orders_sha256": "37a8a0915f59a5261c93ef8d7f1c0cbbfe0483c573b623f8049cca4ae49c3ea1",
+      "no_labels": true,
+      "competition_submission": false
+    },
+    "score_kernel_status": "COMPLETE",
+    "score_ref": "jiyujia/enveda-075-e180-c41-isotope-score/1",
+    "score_runtime_sha256": "f5f54e46057a5abb27bc82f531d45b25737edd5d8c5e50fa265445226a8d29b0",
+    "score_metadata_sha256": "d2199119325d1012624b62afc13d081e5a38d94bf8c83d92602e38fb25dba157",
+    "direct_score_mount_access": "KAGGLE_403",
+    "score_transfer": "Q exact v1 anonymous orders and seal verified. The J scorer rematches their SHA-256 and mounts its own existing exact label version.",
+    "checked_utc": "2026-11-29T18:23:28+00:00",
+    "result_sha256": "2e86cd7ef793add0f5bae31936fc16faf900212ffbddbbf168de71066b765cc9",
+    "result": {
+      "status": "scored",
+      "competition_submission": false,
+      "prediction_ref": "qingyu1232/enveda-075-e180-c41-isotope/1",
+      "prediction_seal_sha256": "2cbd859c6a1fcf2408b36fe72aa472dbbaedc21be4db02a7e582c1618dc3781b",
+      "policy": "Reuse the same frozen single- and two-bond cuts and monoisotopic product peaks. Use the observed residual precursor +1/M0 as a transmission anchor for a bounded product carbon estimate. Compare mass alone, isotope-constrained support and rotated carbon ranges on the same fragment peaks. Require a unique supported same-formula top-five winner and keep strong reference/APEX protection on the frozen full slates. E180121 is a native-timsTOF test within the original C41 branch, whose scores do not measure the full route. No inference from absence of an isotope satellite; nearby shifted anchors measure accidental occupancy.",
+      "summary": {
+        "e180121": {
+          "all_scans": 299,
+          "anchored_cases": 54,
+          "multiple_fragments_cases": 47,
+          "shift_0_anchored_cases": 0,
+          "shift_0_multiple_fragments_cases": 0,
+          "shift_1_anchored_cases": 0,
+          "shift_1_multiple_fragments_cases": 0,
+          "distinct_product_peaks_cases": 47,
+          "anchored_scans": 54,
+          "multiple_fragments_scans": 47,
+          "shift_0_anchored_scans": 0,
+          "shift_0_multiple_fragments_scans": 0,
+          "shift_1_anchored_scans": 0,
+          "shift_1_multiple_fragments_scans": 0,
+          "scoreable_weak_same_formula_cases": 45,
+          "guarded_measured_carbon_actions": 3,
+          "carbon_minus_mass_changes": 3,
+          "carbon_minus_permuted_changes": 2
+        }
+      },
+      "panels": {
+        "e180121": {
+          "metrics": {
+            "mass_only_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.7615172706081796,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 85,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 105,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 108,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "measured_carbon_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.7504979868616233,
+              "delta_mrr25": -0.011019283746556476,
+              "paired_scaffold_ci95": [
+                -0.02801120448179272,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 83,
+                  "gained": [],
+                  "lost": [
+                    "m_066dcb07d1964dec971731e0373385ef",
+                    "m_80a858e1e4de49c5b64d87b15fe6cc69"
+                  ]
+                },
+                "5": {
+                  "count": 105,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 108,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "measured_carbon_vs_mass_only": {
+              "queries": 121,
+              "mrr25": 0.7504979868616233,
+              "delta_mrr25": -0.011019283746556476,
+              "paired_scaffold_ci95": [
+                -0.02801120448179272,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 83,
+                  "gained": [],
+                  "lost": [
+                    "m_066dcb07d1964dec971731e0373385ef",
+                    "m_80a858e1e4de49c5b64d87b15fe6cc69"
+                  ]
+                },
+                "5": {
+                  "count": 105,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 108,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "measured_carbon_vs_permuted_carbon": {
+              "queries": 121,
+              "mrr25": 0.7504979868616233,
+              "delta_mrr25": -0.011019283746556476,
+              "paired_scaffold_ci95": [
+                -0.02801120448179272,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 83,
+                  "gained": [],
+                  "lost": [
+                    "m_066dcb07d1964dec971731e0373385ef",
+                    "m_80a858e1e4de49c5b64d87b15fe6cc69"
+                  ]
+                },
+                "5": {
+                  "count": 105,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 108,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            }
+          },
+          "eligible_truth_at_2_to_5": 7,
+          "perfect_promotion_upper_delta": 0.0371900826446281
+        }
+      },
+      "rows_sha256": "17ac54c14200e2bf3e4627003e8032d05f8a6f0a2986fcbf546df3574e13bec3"
+    }
+  },
+  "three_panel_diagnostic": {
+    "status": "PACKAGED_NOT_PUSHED",
+    "planned_owner": "jiyujia",
+    "blind_path": "/private/tmp/enveda-isotope-1130h-all-jiyujia-blind",
+    "blind_runtime_sha256": "d77b62f71f0c759d674c3b042b77f2d75aa8200ace51a1b047b9783dfeec1c4c",
+    "score_counts": {
+      "mb110_original_final": 110,
+      "casmi_strict_measured_v4": 42,
+      "e180121_c41": 121
+    },
+    "score_status": "WAITING_FOR_BLIND_SEAL",
+    "blocked_at_other_owners": "qingyu1232 与 zhuating 对固定 CASMI 原始匿名输入版本均收到 403。"
+  }
+}

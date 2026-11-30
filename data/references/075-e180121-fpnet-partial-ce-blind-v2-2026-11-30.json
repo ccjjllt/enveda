@@ -1,0 +1,1708 @@
+{
+  "ref": "zhuating/enveda-075-e180121-fpnet-partial-ce/2",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T05:45:23.429347+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "zhuating/enveda-075-e180121-v80-source-held/1",
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9"
+  ],
+  "competition_sources": [
+    "enveda-casmi26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "1160a447b8308ac5f007e30e6fbade5346a4b41e229f2d2c698baba736daf46d",
+  "metadata_sha256": "c9097cd8862a4cb39ed590313c80256db24b81ba7284d077e93b27f107329d49",
+  "observer_output": "e180121_fpnet_partial_ce_seal.json",
+  "admission": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-e180121-fpnet-partial-ce",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "e180257ab978ab80052a8d68d58396f04dba246bb917bd20bd2ab85d75bbc718",
+  "result": {
+    "arms": [
+      "archived",
+      "complete",
+      "unrepaired",
+      "fallback25",
+      "query_median"
+    ],
+    "cases": 121,
+    "competition_submission": false,
+    "elapsed_seconds": 163.14234154399998,
+    "finite": {
+      "complete": 121,
+      "fallback25": 121,
+      "query_median": 121,
+      "unrepaired": 7
+    },
+    "labels_mounted": false,
+    "masked_cases": 114,
+    "model_files": {
+      "bits_sha256": "a61e372fc41091bf5c7467e08134081266262665077cb9e2c56d73e4887f3013",
+      "merged": 1,
+      "paths": {
+        "fp_merged_m1.pt": "261529c823825cbe2028684bbf7214a95a7e631ca9f656336d577c507cce8294",
+        "fp_single_s2.pt": "c19aa29016ed4d7a67bac38105b8fa5076c696c29eb66a504558c9b2e52b614a"
+      },
+      "single": 1
+    },
+    "orders_sha256": "dd37551e2690211ea5fc8a0f3ef6815438f825b38c910207251b2c60649e2b60",
+    "pins": {
+      "archive_ref": "zhuating/enveda-075-e180121-v80-source-held/1",
+      "archive_sha256": "e8dc428c85d5242ff24859805857fa67adcfc927ca7a1b5be8d755795d2bb9cc",
+      "bridge_ref": "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+      "bridge_sha256": "3384743acdfa8b09420a352003c5cf691d02a21b6d6ce21e1581ea114455dd92",
+      "gpu_archive_sha256": "e8ba37b5aa68127e6ae3c0543565489af26866362e80b48c8807b443f0fd250f",
+      "model_assets": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+      "pv_fp_sha256": "86a760b10a75f3b527a75fca8533e030783c3fd542daaca4711e051734914bcd",
+      "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+      "training_inventory": true
+    },
+    "policy": "Use the original C32 fingerprint inference and fixed archived top-40 Engine2 candidate sets. Recompute the native 6930-bit candidate fingerprints and rank by the native raw fingerprint dot product only. On groups with at least two scans, remove the collision energy from exactly one scan chosen by a fixed digest of the opaque scan ID. Compare the recorded eV, original nonfinite encoding, per-missing-scan 25 eV fallback and median of the other scans. Unscoreable output abstains to the archived Engine2 order. The primary subset has at least two distinct recorded energies remaining after the mask. Only the detached score reads the independently checked public truth. This measures conditional fingerprint ranking, without replaying C32 learned fusion or the competition terminal.",
+    "primary_cases": 63,
+    "scans": 299,
+    "status": "sealed",
+    "training_coverage": {
+      "groups": [
+        {
+          "all_measured": 216924,
+          "all_missing": 37138,
+          "instrument": "(all)",
+          "molecules": 275810,
+          "partial_missing": 21748,
+          "source": "(all)"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2538,
+          "instrument": "(missing)",
+          "molecules": 2538,
+          "partial_missing": 0,
+          "source": "drug_plus"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "nan",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "drug_plus"
+        },
+        {
+          "all_measured": 182941,
+          "all_missing": 0,
+          "instrument": "timsTOF",
+          "molecules": 182941,
+          "partial_missing": 0,
+          "source": "enveda-180"
+        },
+        {
+          "all_measured": 250,
+          "all_missing": 0,
+          "instrument": "timsTOF",
+          "molecules": 250,
+          "partial_missing": 0,
+          "source": "enveda-np-examples"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "DIRECT INFUSION NANOESI-ION TRAP",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2206,
+          "instrument": "ESI-QFT",
+          "molecules": 2206,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 390,
+          "instrument": "ESI-QTOF",
+          "molecules": 390,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 159,
+          "instrument": "FAB-EBEB",
+          "molecules": 159,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 631,
+          "instrument": "Flow-injection QqQ/MS",
+          "molecules": 631,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1511,
+          "instrument": "Hybrid FT",
+          "molecules": 1511,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1028,
+          "instrument": "Ion Trap",
+          "molecules": 1028,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 145,
+          "instrument": "LC-ESI-ITFT",
+          "molecules": 145,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2,
+          "instrument": "LC-ESI-ITTOF",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 223,
+          "instrument": "LC-ESI-QFT",
+          "molecules": 223,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 9,
+          "instrument": "LC-ESI-QQ",
+          "molecules": 9,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 90,
+          "instrument": "LC-ESI-QTOF",
+          "molecules": 90,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 431,
+          "instrument": "LC-Q-TOF/MS",
+          "molecules": 431,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "LIT",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 43,
+          "instrument": "Linear Ion Trap",
+          "molecules": 43,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 93,
+          "instrument": "Maxis HD qTOF",
+          "molecules": 93,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 6,
+          "instrument": "Maxis II HD Q-TOF Bruker",
+          "molecules": 6,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 375,
+          "instrument": "N/A",
+          "molecules": 375,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 29108,
+          "instrument": "Orbitrap",
+          "molecules": 29108,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "Q-Exactive",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 42,
+          "instrument": "Q-Exactive Plus",
+          "molecules": 42,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 94,
+          "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+          "molecules": 94,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 100,
+          "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+          "molecules": 100,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 13,
+          "instrument": "Q-TOF",
+          "molecules": 13,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2,
+          "instrument": "QIT",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 408,
+          "instrument": "QQQ",
+          "molecules": 408,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2,
+          "instrument": "QqQ",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 10,
+          "instrument": "Qtof",
+          "molecules": 10,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 684,
+          "instrument": "Quattro_QQQ:10eV",
+          "molecules": 684,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 678,
+          "instrument": "Quattro_QQQ:25eV",
+          "molecules": 678,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 670,
+          "instrument": "Quattro_QQQ:40eV",
+          "molecules": 670,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 8853,
+          "instrument": "ToF",
+          "molecules": 8853,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 149,
+          "instrument": "impact HD",
+          "molecules": 149,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2,
+          "instrument": "qTOF",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 341,
+          "instrument": "qToF",
+          "molecules": 341,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 10837,
+          "instrument": "qTof",
+          "molecules": 10837,
+          "partial_missing": 0,
+          "source": "gnps"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 297,
+          "instrument": "(missing)",
+          "molecules": 297,
+          "partial_missing": 0,
+          "source": "masaryk"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 346,
+          "instrument": "LC-Orbitrap MS",
+          "molecules": 346,
+          "partial_missing": 0,
+          "source": "masaryk"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 8,
+          "instrument": "LC-Orbitrap MSLC-Orbitrap MS",
+          "molecules": 8,
+          "partial_missing": 0,
+          "source": "masaryk"
+        },
+        {
+          "all_measured": 116,
+          "all_missing": 0,
+          "instrument": "APCI-ITFT",
+          "molecules": 116,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "APCI-ITTOF",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 40,
+          "all_missing": 3,
+          "instrument": "ESI-ITFT",
+          "molecules": 43,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 3,
+          "instrument": "ESI-ITTOF",
+          "molecules": 5,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 3,
+          "all_missing": 0,
+          "instrument": "ESI-QQ",
+          "molecules": 3,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 888,
+          "all_missing": 0,
+          "instrument": "ESI-QTOF",
+          "molecules": 889,
+          "partial_missing": 1,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 26,
+          "all_missing": 0,
+          "instrument": "ESI-TOF",
+          "molecules": 512,
+          "partial_missing": 486,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 10,
+          "all_missing": 0,
+          "instrument": "LC-APCI-ITFT",
+          "molecules": 10,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 90,
+          "all_missing": 0,
+          "instrument": "LC-APCI-QFT",
+          "molecules": 90,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 22,
+          "instrument": "LC-APPI-QQ",
+          "molecules": 24,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 59,
+          "all_missing": 15,
+          "instrument": "LC-ESI-FT",
+          "molecules": 96,
+          "partial_missing": 22,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 294,
+          "instrument": "LC-ESI-IT",
+          "molecules": 294,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 1968,
+          "all_missing": 82,
+          "instrument": "LC-ESI-ITFT",
+          "molecules": 2087,
+          "partial_missing": 37,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 3,
+          "all_missing": 17,
+          "instrument": "LC-ESI-ITTOF",
+          "molecules": 20,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 18,
+          "all_missing": 0,
+          "instrument": "LC-ESI-Q",
+          "molecules": 18,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 3253,
+          "all_missing": 10,
+          "instrument": "LC-ESI-QFT",
+          "molecules": 3288,
+          "partial_missing": 25,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 21,
+          "instrument": "LC-ESI-QIT",
+          "molecules": 21,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 1349,
+          "all_missing": 2,
+          "instrument": "LC-ESI-QQ",
+          "molecules": 1352,
+          "partial_missing": 1,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 4896,
+          "all_missing": 7,
+          "instrument": "LC-ESI-QTOF",
+          "molecules": 4925,
+          "partial_missing": 22,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 3,
+          "all_missing": 0,
+          "instrument": "LC-ESI-TOF",
+          "molecules": 3,
+          "partial_missing": 0,
+          "source": "massbank"
+        },
+        {
+          "all_measured": 86,
+          "all_missing": 416,
+          "instrument": "(missing)",
+          "molecules": 508,
+          "partial_missing": 6,
+          "source": "mona"
+        },
+        {
+          "all_measured": 33,
+          "all_missing": 0,
+          "instrument": "APCI-ITFT",
+          "molecules": 33,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 4,
+          "all_missing": 0,
+          "instrument": "ESI-FT",
+          "molecules": 14,
+          "partial_missing": 10,
+          "source": "mona"
+        },
+        {
+          "all_measured": 29,
+          "all_missing": 2,
+          "instrument": "ESI-ITFT",
+          "molecules": 31,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 2236,
+          "all_missing": 0,
+          "instrument": "ESI-QFT",
+          "molecules": 2236,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 10,
+          "all_missing": 0,
+          "instrument": "ESI-QTOF",
+          "molecules": 10,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 32,
+          "instrument": "Hybrid FT",
+          "molecules": 32,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 4,
+          "instrument": "Hybrid Ft",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 129,
+          "instrument": "Ion Trap",
+          "molecules": 129,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 9,
+          "all_missing": 0,
+          "instrument": "LC-APCI-ITFT",
+          "molecules": 9,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 23,
+          "instrument": "LC-APPI-QQ",
+          "molecules": 25,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "LC-ESI-HRMS",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 3,
+          "all_missing": 0,
+          "instrument": "LC-ESI-HRMS-FT",
+          "molecules": 3,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 149,
+          "instrument": "LC-ESI-IT",
+          "molecules": 149,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 1053,
+          "all_missing": 5,
+          "instrument": "LC-ESI-ITFT",
+          "molecules": 1060,
+          "partial_missing": 2,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 29,
+          "instrument": "LC-ESI-ITTOF",
+          "molecules": 29,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 324,
+          "all_missing": 0,
+          "instrument": "LC-ESI-Orbitrap",
+          "molecules": 324,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 19,
+          "all_missing": 0,
+          "instrument": "LC-ESI-Q-Orbitrap",
+          "molecules": 19,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 57,
+          "instrument": "LC-ESI-QEHF",
+          "molecules": 59,
+          "partial_missing": 2,
+          "source": "mona"
+        },
+        {
+          "all_measured": 3188,
+          "all_missing": 10,
+          "instrument": "LC-ESI-QFT",
+          "molecules": 3221,
+          "partial_missing": 23,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 42,
+          "instrument": "LC-ESI-QIT",
+          "molecules": 42,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 613,
+          "all_missing": 0,
+          "instrument": "LC-ESI-QQ",
+          "molecules": 613,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 319,
+          "instrument": "LC-ESI-QQQ",
+          "molecules": 319,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 4318,
+          "all_missing": 2,
+          "instrument": "LC-ESI-QTOF",
+          "molecules": 4526,
+          "partial_missing": 206,
+          "source": "mona"
+        },
+        {
+          "all_measured": 132,
+          "all_missing": 0,
+          "instrument": "LC-Q-TOF/MS",
+          "molecules": 132,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 523,
+          "instrument": "Linear Ion Trap",
+          "molecules": 523,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 3,
+          "instrument": "MALDI-QITTOF",
+          "molecules": 3,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 70,
+          "instrument": "Maxis HD qTOF",
+          "molecules": 70,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 3274,
+          "instrument": "Maxis II HD Q-TOF Bruker",
+          "molecules": 3274,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 821,
+          "instrument": "Orbitrap",
+          "molecules": 822,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 7,
+          "instrument": "Q Exactive HF",
+          "molecules": 7,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 243,
+          "instrument": "Q-Exactive Plus",
+          "molecules": 243,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 64,
+          "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+          "molecules": 64,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 74,
+          "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+          "molecules": 74,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 9,
+          "all_missing": 0,
+          "instrument": "Q-TOF",
+          "molecules": 9,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 4,
+          "instrument": "QIT",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 10,
+          "instrument": "QQQ",
+          "molecules": 10,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 8,
+          "all_missing": 0,
+          "instrument": "SYNAPT QTOF, Waters",
+          "molecules": 8,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "Thermo LTQ",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "Waters SYNAPT",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 3,
+          "instrument": "orbitrap",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 134,
+          "instrument": "qTOF",
+          "molecules": 134,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 107,
+          "instrument": "qToF",
+          "molecules": 107,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2090,
+          "instrument": "qTof",
+          "molecules": 2090,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 4,
+          "all_missing": 10,
+          "instrument": "qtof",
+          "molecules": 14,
+          "partial_missing": 0,
+          "source": "mona"
+        },
+        {
+          "all_measured": 545,
+          "all_missing": 4949,
+          "instrument": "(missing)",
+          "molecules": 5495,
+          "partial_missing": 1,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 4,
+          "all_missing": 0,
+          "instrument": "APCI-ITFT",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "APCI-ITTOF",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 6,
+          "all_missing": 3,
+          "instrument": "ESI-ITFT",
+          "molecules": 9,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 0,
+          "instrument": "ESI-ITTOF",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 120,
+          "all_missing": 0,
+          "instrument": "ESI-QFT",
+          "molecules": 120,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 0,
+          "instrument": "ESI-QTOF",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 29,
+          "all_missing": 0,
+          "instrument": "ESI-TOF",
+          "molecules": 29,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 3,
+          "instrument": "FAB-EBEB",
+          "molecules": 3,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 623,
+          "all_missing": 0,
+          "instrument": "Flow-injection QqQ/MS",
+          "molecules": 623,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 4,
+          "all_missing": 0,
+          "instrument": "GC-APCI-QTOF",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 8,
+          "all_missing": 0,
+          "instrument": "LC-APCI-ITFT",
+          "molecules": 8,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 23,
+          "instrument": "LC-APPI-QQ",
+          "molecules": 25,
+          "partial_missing": 1,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 278,
+          "instrument": "LC-ESI-IT",
+          "molecules": 278,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 561,
+          "all_missing": 6,
+          "instrument": "LC-ESI-ITFT",
+          "molecules": 570,
+          "partial_missing": 3,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 3,
+          "all_missing": 34,
+          "instrument": "LC-ESI-ITTOF",
+          "molecules": 37,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 981,
+          "all_missing": 0,
+          "instrument": "LC-ESI-QFT",
+          "molecules": 982,
+          "partial_missing": 1,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 771,
+          "all_missing": 0,
+          "instrument": "LC-ESI-QQ",
+          "molecules": 771,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2,
+          "instrument": "LC-ESI-QQQ",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 2855,
+          "all_missing": 4,
+          "instrument": "LC-ESI-QTOF",
+          "molecules": 2859,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 199,
+          "all_missing": 3,
+          "instrument": "LC-ESI-TOF",
+          "molecules": 202,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 6,
+          "all_missing": 0,
+          "instrument": "LC-Q-TOF/MS",
+          "molecules": 6,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 0,
+          "instrument": "LC-QTOF",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 5,
+          "instrument": "LIT",
+          "molecules": 5,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1678,
+          "instrument": "Linear Ion Trap",
+          "molecules": 1678,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "MALDI-QIT",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "MALDI-TOFTOF",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 109,
+          "instrument": "Orbitrap",
+          "molecules": 109,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 71,
+          "all_missing": 0,
+          "instrument": "Q-TOF",
+          "molecules": 71,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 437,
+          "instrument": "QIT",
+          "molecules": 437,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 193,
+          "all_missing": 19,
+          "instrument": "QqQ",
+          "molecules": 216,
+          "partial_missing": 4,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "ToF",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 4,
+          "all_missing": 0,
+          "instrument": "in source CID",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "qTof",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "qtof",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "msdial"
+        },
+        {
+          "all_measured": 46821,
+          "all_missing": 0,
+          "instrument": "Orbitrap",
+          "molecules": 46821,
+          "partial_missing": 0,
+          "source": "pluskal_ms2"
+        },
+        {
+          "all_measured": 37,
+          "all_missing": 6879,
+          "instrument": "(missing)",
+          "molecules": 6916,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 44,
+          "all_missing": 0,
+          "instrument": "APCI-ITFT",
+          "molecules": 44,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "APCI-ITTOF",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 39,
+          "all_missing": 3,
+          "instrument": "ESI-ITFT",
+          "molecules": 42,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 0,
+          "instrument": "ESI-ITTOF",
+          "molecules": 2,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 2226,
+          "all_missing": 0,
+          "instrument": "ESI-QFT",
+          "molecules": 2226,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 36,
+          "all_missing": 0,
+          "instrument": "ESI-QTOF",
+          "molecules": 37,
+          "partial_missing": 1,
+          "source": "riken"
+        },
+        {
+          "all_measured": 17,
+          "all_missing": 0,
+          "instrument": "ESI-TOF",
+          "molecules": 17,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "FAB-BE",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 163,
+          "instrument": "FAB-EBEB",
+          "molecules": 163,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 574,
+          "all_missing": 0,
+          "instrument": "Flow-injection QqQ/MS",
+          "molecules": 574,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 21,
+          "all_missing": 0,
+          "instrument": "GC-APCI-QTOF",
+          "molecules": 21,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 30,
+          "instrument": "GC-EI-Q",
+          "molecules": 30,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 38,
+          "instrument": "Hybrid FT",
+          "molecules": 38,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "Hybrid Ft",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 16,
+          "instrument": "Ion Trap",
+          "molecules": 16,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 10,
+          "all_missing": 0,
+          "instrument": "LC-APCI-ITFT",
+          "molecules": 10,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 23,
+          "instrument": "LC-APPI-QQ",
+          "molecules": 25,
+          "partial_missing": 1,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 280,
+          "instrument": "LC-ESI-IT",
+          "molecules": 280,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 1323,
+          "all_missing": 8,
+          "instrument": "LC-ESI-ITFT",
+          "molecules": 1336,
+          "partial_missing": 5,
+          "source": "riken"
+        },
+        {
+          "all_measured": 2,
+          "all_missing": 41,
+          "instrument": "LC-ESI-ITTOF",
+          "molecules": 43,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 15,
+          "all_missing": 5,
+          "instrument": "LC-ESI-Q",
+          "molecules": 20,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 3154,
+          "all_missing": 10,
+          "instrument": "LC-ESI-QFT",
+          "molecules": 3189,
+          "partial_missing": 25,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 42,
+          "instrument": "LC-ESI-QIT",
+          "molecules": 42,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 873,
+          "all_missing": 0,
+          "instrument": "LC-ESI-QQ",
+          "molecules": 873,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 385,
+          "instrument": "LC-ESI-QQQ",
+          "molecules": 385,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 4956,
+          "all_missing": 4,
+          "instrument": "LC-ESI-QTOF",
+          "molecules": 4961,
+          "partial_missing": 1,
+          "source": "riken"
+        },
+        {
+          "all_measured": 179,
+          "all_missing": 7,
+          "instrument": "LC-ESI-TOF",
+          "molecules": 186,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 16,
+          "all_missing": 0,
+          "instrument": "LC-Q-TOF/MS",
+          "molecules": 16,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 386,
+          "all_missing": 0,
+          "instrument": "LC-QTOF",
+          "molecules": 386,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 5,
+          "instrument": "LIT",
+          "molecules": 5,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 2219,
+          "instrument": "Linear Ion Trap",
+          "molecules": 2219,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "MALDI-QIT",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 4,
+          "instrument": "MALDI-QITTOF",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 41,
+          "instrument": "MALDI-TOFTOF",
+          "molecules": 41,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 17,
+          "instrument": "Maxis HD qTOF",
+          "molecules": 17,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1275,
+          "instrument": "Maxis II HD Q-TOF Bruker",
+          "molecules": 1275,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 2447,
+          "all_missing": 603,
+          "instrument": "Orbitrap",
+          "molecules": 3099,
+          "partial_missing": 49,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 14,
+          "instrument": "Q-Exactive Plus",
+          "molecules": 14,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 3,
+          "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+          "molecules": 3,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 4,
+          "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+          "molecules": 4,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 92,
+          "all_missing": 3,
+          "instrument": "Q-TOF",
+          "molecules": 95,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 486,
+          "instrument": "QIT",
+          "molecules": 486,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 1,
+          "all_missing": 0,
+          "instrument": "QIT-FT",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 2524,
+          "all_missing": 0,
+          "instrument": "QTOF",
+          "molecules": 2524,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 161,
+          "all_missing": 25,
+          "instrument": "QqQ",
+          "molecules": 188,
+          "partial_missing": 2,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1,
+          "instrument": "SI-BE",
+          "molecules": 1,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 24,
+          "all_missing": 0,
+          "instrument": "in source CID",
+          "molecules": 24,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 17,
+          "instrument": "orbitrap",
+          "molecules": 17,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 7,
+          "instrument": "qTOF",
+          "molecules": 7,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 32,
+          "instrument": "qToF",
+          "molecules": 32,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1017,
+          "instrument": "qTof",
+          "molecules": 1017,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 61,
+          "instrument": "qtof",
+          "molecules": 61,
+          "partial_missing": 0,
+          "source": "riken"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 1195,
+          "instrument": "iontrap",
+          "molecules": 1195,
+          "partial_missing": 0,
+          "source": "spectraverse"
+        },
+        {
+          "all_measured": 0,
+          "all_missing": 427,
+          "instrument": "nan",
+          "molecules": 427,
+          "partial_missing": 0,
+          "source": "spectraverse"
+        },
+        {
+          "all_measured": 326,
+          "all_missing": 2186,
+          "instrument": "orbitrap",
+          "molecules": 2744,
+          "partial_missing": 232,
+          "source": "spectraverse"
+        },
+        {
+          "all_measured": 237,
+          "all_missing": 7029,
+          "instrument": "qtof",
+          "molecules": 7447,
+          "partial_missing": 181,
+          "source": "spectraverse"
+        }
+      ],
+      "identity_field": "inchikey14",
+      "scanned": 2539608,
+      "scans_without_identity": 0,
+      "scope": "Official training structures within acquisition strata",
+      "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+    }
+  }
+}

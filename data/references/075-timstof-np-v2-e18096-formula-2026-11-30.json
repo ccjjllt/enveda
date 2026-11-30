@@ -1,0 +1,3808 @@
+{
+  "status": "VERIFIED",
+  "cases": 96,
+  "scans": 241,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "historical_scope": "E18096 development panel. New comparison uses the same 2362 control and 2362 expanded candidate identities as the earlier equal-budget first-formula experiment; neither its results nor the prior fixed-slate V2 score constitute a current competition result.",
+  "qualify_package": {
+    "ref": "jiyujia/enveda-075-timstof-np-v2-e18096-formula-qualify/1",
+    "phase": "qualify",
+    "mounts": [
+      "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+      "jiyujia/enveda-075b-e180-d3-fresh-c41/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075b-e180-d3-first-formula-recall/1",
+      "jiyujia/enveda-075b-e180-d3-first-formula-c41/1"
+    ],
+    "runtime_sha256": "ff581fbef2896ec2277f5e8431681dc0375e34de1768e8e4ca3db418da6de6c0"
+  },
+  "checked_utc": "2026-11-29T19:07:44+00:00",
+  "qualify_kernel_status": "COMPLETE",
+  "qualification_sha256": "fb5d866c666682bde363fde1ccb32c03aebdd59066fa24cdaca10f6dbe1db95e",
+  "qualification": {
+    "status": "sealed",
+    "stage": "qualification",
+    "cases": 96,
+    "scans": 241,
+    "policy": "E18096 historical development panel. Keep original C41 rank 1 and every slot outside the first C34 formula. Fill the remaining formula slots using the frozen Step B V2 SWA mean cosine over native measured scans, with original same-formula candidates and one of the two equally sized archived control or expanded pools. Same-acquisition wrong spectra are controls, and historical ICEBERG/GLACIER protected results are scored independently. No tuning or competition submission.",
+    "qualification_input_sha256": "7eb2e3b1d419b4de77907948e404e4947177f4c6f64d06c2b3acaab3c3f7bb25",
+    "historical_pins": {
+      "tail": "8b094dbc6bcb03116c04efeda7c08c7aeb68f93bda92e0a0bae68d51d9d0247c",
+      "physical": "0d8a5673f5854fca83fc0f40d7dac35c6354395a4dc5a079a0012b4d0d5eb6ff"
+    },
+    "no_labels": true,
+    "competition_submission": false,
+    "audit": {
+      "excluded": {},
+      "scan_eV": {
+        "20.0": 55,
+        "40.0": 96,
+        "60.0": 90
+      },
+      "original_c41": {
+        "mrr25": 0.46920354864433816,
+        "top1": 38,
+        "recall25": 59
+      },
+      "source_hashes": {
+        "e180_fresh_d3_panel.parquet": "0bfb5787b17b4123161daf9ec1b5784c6975e0384a9c37a8330f7b7aa8518b7a",
+        "e180_scan_pipeline_queries_ce.parquet": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "e180_fresh_d3_c41_locked.jsonl": "bb9309b4a4fd45a721422539c20b33a1e54c4f6c9ca3be32937037cb65d16fc8"
+      },
+      "prior_scaffold_disjoint": 74,
+      "both_scaffold_disjoint": 7,
+      "added_candidates": {
+        "control": 2362,
+        "expanded": 2362
+      },
+      "cohorts": 96,
+      "scans": 241,
+      "editable_cases": 95,
+      "editable_slots": 1951
+    }
+  },
+  "predict_package": {
+    "ref": "jiyujia/enveda-075-timstof-np-v2-e18096-formula-predict/1",
+    "phase": "predict",
+    "mounts": [
+      "jiyujia/enveda-075-timstof-np-v2-e18096-formula-qualify/1",
+      "hukumjailer/casmi26-step-b-v2-multifp-timstof-dual-encoder/1"
+    ],
+    "runtime_sha256": "eca0a59e49cf34efc5fb4c1ac37a15de5aeea4f4e3a5b86d90d34620e6e4b641"
+  },
+  "predict_kernel_status": "COMPLETE",
+  "prediction_sha256": "9f1954412282e80b9fea88f96ed33c536d4810fc0e07526f2b2a50e690d93083",
+  "prediction": {
+    "status": "sealed",
+    "stage": "prediction",
+    "cases": 96,
+    "scans": 241,
+    "donors": 85,
+    "policy": "E18096 historical development panel. Keep original C41 rank 1 and every slot outside the first C34 formula. Fill the remaining formula slots using the frozen Step B V2 SWA mean cosine over native measured scans, with original same-formula candidates and one of the two equally sized archived control or expanded pools. Same-acquisition wrong spectra are controls, and historical ICEBERG/GLACIER protected results are scored independently. No tuning or competition submission.",
+    "qualification_sha256": "7eb2e3b1d419b4de77907948e404e4947177f4c6f64d06c2b3acaab3c3f7bb25",
+    "qualification_seal_sha256": "fb5d866c666682bde363fde1ccb32c03aebdd59066fa24cdaca10f6dbe1db95e",
+    "predictions_sha256": "aa370a03a5a711a250099dbb11f9d5826d8a012563a2038cf3a8054ec8eb1ee0",
+    "assets": {
+      "final_model.pt": "28fe9c1d2da5c61502ccdfe50a8474fc3e2b76b6cf293b78a582fb62a46b9b10",
+      "config_used.json": "73b06d5f80b3687bc99228538876ec53f1db6023b40c5df9d3375fbbcea37a83",
+      "model.py": "b570f46e8054fe55be035b96f6968245f0dc0eaae4e0c68430b52a69ae22e23f",
+      "features.py": "33bcae019fc44f84d9c3057d144735a95c688ecad70951b50b977a0264aa8710",
+      "training_result.json": "f2dd8e3720a4bd23f56916b7da13a278e2f0db92c439d90c8240ef1b809d309f"
+    },
+    "no_labels": true,
+    "competition_submission": false
+  },
+  "score_package": {
+    "ref": "jiyujia/enveda-075-timstof-np-v2-e18096-formula-score/1",
+    "phase": "score",
+    "mounts": [
+      "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+      "jiyujia/enveda-075b-e180-d3-fresh-c41/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075b-e180-d3-first-formula-recall/1",
+      "jiyujia/enveda-075b-e180-d3-first-formula-c41/1",
+      "jiyujia/enveda-075-timstof-np-v2-e18096-formula-predict/1"
+    ],
+    "runtime_sha256": "3c5786fc7d1da14070b4ff95d892bd624784cc77ae47e2b11329a087f5cc6eaf"
+  },
+  "score_kernel_status": "COMPLETE",
+  "score_sha256": "0aa5332a25caa570d0f8ef25e60d415e8aa5bbb9a17af803bdbbc16cda356172",
+  "score": {
+    "status": "scored",
+    "stage": "score",
+    "cases": 96,
+    "scans": 241,
+    "policy": "E18096 historical development panel. Keep original C41 rank 1 and every slot outside the first C34 formula. Fill the remaining formula slots using the frozen Step B V2 SWA mean cosine over native measured scans, with original same-formula candidates and one of the two equally sized archived control or expanded pools. Same-acquisition wrong spectra are controls, and historical ICEBERG/GLACIER protected results are scored independently. No tuning or competition submission.",
+    "blind_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-formula-predict/1",
+    "blind_seal_sha256": "9f1954412282e80b9fea88f96ed33c536d4810fc0e07526f2b2a50e690d93083",
+    "rows_sha256": "ba54d7b600db9d832963d324e809e0ab92fbf69356bd985c8925540b66e91787",
+    "history_reproduced": true,
+    "qualification": {
+      "excluded": {},
+      "scan_eV": {
+        "20.0": 55,
+        "40.0": 96,
+        "60.0": 90
+      },
+      "original_c41": {
+        "mrr25": 0.46920354864433816,
+        "top1": 38,
+        "recall25": 59
+      },
+      "source_hashes": {
+        "e180_fresh_d3_panel.parquet": "0bfb5787b17b4123161daf9ec1b5784c6975e0384a9c37a8330f7b7aa8518b7a",
+        "e180_scan_pipeline_queries_ce.parquet": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "e180_fresh_d3_c41_locked.jsonl": "bb9309b4a4fd45a721422539c20b33a1e54c4f6c9ca3be32937037cb65d16fc8"
+      },
+      "prior_scaffold_disjoint": 74,
+      "both_scaffold_disjoint": 7,
+      "added_candidates": {
+        "control": 2362,
+        "expanded": 2362
+      },
+      "cohorts": 96,
+      "scans": 241,
+      "editable_cases": 95,
+      "editable_slots": 1951
+    },
+    "reports": {
+      "all": {
+        "cases": 96,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.46920354864433816,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 56,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.5655577153110048,
+            "delta_mrr25": 0.09635416666666667,
+            "paired_scaffold_ci95": [
+              0.062032502863688437,
+              0.1339960984393758
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 76,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 80,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.4641239007398547,
+            "delta_mrr25": -0.0050796479044834305,
+            "paired_scaffold_ci95": [
+              -0.01842844694581014,
+              0.0062711676330456725
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.5409296470768511,
+            "delta_mrr25": 0.0717260984325129,
+            "paired_scaffold_ci95": [
+              0.03808951312193794,
+              0.10990052170162792
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 80,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 96,
+            "mrr25": 0.5409296470768511,
+            "delta_mrr25": 0.07680574633699634,
+            "paired_scaffold_ci95": [
+              0.044684106098579784,
+              0.1132409651497529
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 80,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 96,
+            "mrr25": 0.5409296470768511,
+            "delta_mrr25": -0.02462806823415376,
+            "paired_scaffold_ci95": [
+              -0.04521888688531484,
+              -0.005658739649677884
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079",
+                  "E96_0083"
+                ]
+              },
+              "25": {
+                "count": 80,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "editable": {
+        "cases": 95,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.4715109544195417,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 55,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 58,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.5688793754721733,
+            "delta_mrr25": 0.09736842105263158,
+            "paired_scaffold_ci95": [
+              0.0627147766323024,
+              0.1357411941580756
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 75,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 79,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.46637783653711634,
+            "delta_mrr25": -0.0051331178824253615,
+            "paired_scaffold_ci95": [
+              -0.01823249310072935,
+              0.006048454735452099
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 52,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 58,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.5439920644145021,
+            "delta_mrr25": 0.07248110999496041,
+            "paired_scaffold_ci95": [
+              0.03748930005891086,
+              0.10953681337665108
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 70,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 79,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 95,
+            "mrr25": 0.5439920644145021,
+            "delta_mrr25": 0.07761422787738577,
+            "paired_scaffold_ci95": [
+              0.04573825251868014,
+              0.1128413464614389
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 70,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 79,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 95,
+            "mrr25": 0.5439920644145021,
+            "delta_mrr25": -0.02488731105767117,
+            "paired_scaffold_ci95": [
+              -0.045181219937734524,
+              -0.006505851399039437
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 70,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079",
+                  "E96_0083"
+                ]
+              },
+              "25": {
+                "count": 79,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "e180121_disjoint": {
+        "cases": 74,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.44202982887193415,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 42,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 44,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.5354982973404026,
+            "delta_mrr25": 0.09346846846846847,
+            "paired_scaffold_ci95": [
+              0.051111111111111114,
+              0.13851351351351351
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 57,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 60,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.4369810300731354,
+            "delta_mrr25": -0.005048798798798799,
+            "paired_scaffold_ci95": [
+              -0.022246254906673077,
+              0.009444729832572302
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 39,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 44,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.5141455065797171,
+            "delta_mrr25": 0.07211567770778297,
+            "paired_scaffold_ci95": [
+              0.028680622586872588,
+              0.11732634239708861
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 60,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 74,
+            "mrr25": 0.5141455065797171,
+            "delta_mrr25": 0.07716447650658176,
+            "paired_scaffold_ci95": [
+              0.03683455880692723,
+              0.12089768339768339
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 60,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 74,
+            "mrr25": 0.5141455065797171,
+            "delta_mrr25": -0.021352790760685497,
+            "paired_scaffold_ci95": [
+              -0.04707170163584637,
+              0.0008924305975044997
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 60,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "both_disjoint": {
+        "cases": 7,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 4,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.41228070175438597,
+            "delta_mrr25": 0.047619047619047616,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.14285714285714285
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 4,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.3110902255639098,
+            "delta_mrr25": -0.05357142857142857,
+            "paired_scaffold_ci95": [
+              -0.16071428571428573,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 2,
+                "gained": [],
+                "lost": [
+                  "E96_0010"
+                ]
+              },
+              "25": {
+                "count": 4,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": -7.93016446160826e-18,
+            "paired_scaffold_ci95": [
+              -0.14285714285714285,
+              0.14285714285714285
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": [
+                  "E96_0010"
+                ]
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": 0.05357142857142857,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.1488095238095238
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": -0.04761904761904762,
+            "paired_scaffold_ci95": [
+              -0.14285714285714285,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [],
+                "lost": [
+                  "E96_0010"
+                ]
+              },
+              "25": {
+                "count": 5,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "distinct_donor": {
+        "cases": 85,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.47627450980392155,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.5850980392156863,
+            "delta_mrr25": 0.10882352941176471,
+            "paired_scaffold_ci95": [
+              0.0699200790229885,
+              0.15117836378737545
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.4718790849673203,
+            "delta_mrr25": -0.0043954248366013075,
+            "paired_scaffold_ci95": [
+              -0.01906498015873016,
+              0.008677761083529313
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 48,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": 0.08231548894861589,
+            "paired_scaffold_ci95": [
+              0.04327734063431427,
+              0.12426334063783251
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": 0.08671091378521718,
+            "paired_scaffold_ci95": [
+              0.0497174272331096,
+              0.12743312168892781
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": -0.02650804046314882,
+            "paired_scaffold_ci95": [
+              -0.04891867050228433,
+              -0.005664677942539386
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079",
+                  "E96_0083"
+                ]
+              },
+              "25": {
+                "count": 72,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_wrong_control": {
+            "queries": 85,
+            "mrr25": 0.4718790849673203,
+            "delta_mrr25": 0.044419273536920593,
+            "paired_scaffold_ci95": [
+              0.02055993122671902,
+              0.07216195237994937
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 48,
+                "gained": [
+                  "E96_0027",
+                  "E96_0028",
+                  "E96_0041",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0052",
+                  "E96_0084",
+                  "E96_0085",
+                  "E96_0087"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [
+                  "E96_0019",
+                  "E96_0028",
+                  "E96_0041",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0079"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_wrong_expanded": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": 0.12214693410496029,
+            "paired_scaffold_ci95": [
+              0.08518075461367236,
+              0.1623392204571833
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0027",
+                  "E96_0028",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0041",
+                  "E96_0042",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0052",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0084",
+                  "E96_0085",
+                  "E96_0086",
+                  "E96_0087",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0019",
+                  "E96_0022",
+                  "E96_0027",
+                  "E96_0028",
+                  "E96_0030",
+                  "E96_0041",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0062",
+                  "E96_0079",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "wrong_expanded_vs_wrong_control": {
+            "queries": 85,
+            "mrr25": 0.4364430646475772,
+            "delta_mrr25": 0.008983253217177503,
+            "paired_scaffold_ci95": [
+              0.0011688174075332315,
+              0.018155753997465524
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 39,
+                "gained": [
+                  "E96_0001"
+                ],
+                "lost": [
+                  "E96_0042"
+                ]
+              },
+              "25": {
+                "count": 56,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0060",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0027"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "donor_10ppm": {
+        "cases": 10,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.2866666666666667,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.3616666666666667,
+            "delta_mrr25": 0.075,
+            "paired_scaffold_ci95": [
+              -0.016666666666666663,
+              0.19999999999999998
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.28888888888888886,
+            "delta_mrr25": 0.0022222222222222227,
+            "paired_scaffold_ci95": [
+              -0.06222222222222222,
+              0.06666666666666668
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 5,
+                "gained": [],
+                "lost": [
+                  "E96_0019"
+                ]
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": 0.04192982456140351,
+            "paired_scaffold_ci95": [
+              -0.08807017543859649,
+              0.18859649122807015
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": [
+                  "E96_0019"
+                ]
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": 0.03970760233918129,
+            "paired_scaffold_ci95": [
+              -0.08036842105263155,
+              0.1830482456140351
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": -0.033070175438596486,
+            "paired_scaffold_ci95": [
+              -0.11807017543859648,
+              0.05
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [],
+                "lost": [
+                  "E96_0019"
+                ]
+              },
+              "25": {
+                "count": 8,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_wrong_control": {
+            "queries": 10,
+            "mrr25": 0.28888888888888886,
+            "delta_mrr25": 0.10277777777777777,
+            "paired_scaffold_ci95": [
+              0.01111111111111111,
+              0.20277777777777778
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 5,
+                "gained": [
+                  "E96_0050",
+                  "E96_0052"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [
+                  "E96_0019",
+                  "E96_0050"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_wrong_expanded": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": 0.13375522138680035,
+            "paired_scaffold_ci95": [
+              0.03359649122807017,
+              0.25310515873015876
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [
+                  "E96_0042",
+                  "E96_0048",
+                  "E96_0050",
+                  "E96_0052"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0019",
+                  "E96_0048",
+                  "E96_0050"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "wrong_expanded_vs_wrong_control": {
+            "queries": 10,
+            "mrr25": 0.19484126984126984,
+            "delta_mrr25": 0.00873015873015873,
+            "paired_scaffold_ci95": [
+              -0.032936507936507944,
+              0.06944444444444445
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [
+                  "E96_0001"
+                ],
+                "lost": [
+                  "E96_0042"
+                ]
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0001"
+                ],
+                "lost": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "competition_submission": false
+  },
+  "result_sha256": "0aa5332a25caa570d0f8ef25e60d415e8aa5bbb9a17af803bdbbc16cda356172",
+  "result": {
+    "status": "scored",
+    "stage": "score",
+    "cases": 96,
+    "scans": 241,
+    "policy": "E18096 historical development panel. Keep original C41 rank 1 and every slot outside the first C34 formula. Fill the remaining formula slots using the frozen Step B V2 SWA mean cosine over native measured scans, with original same-formula candidates and one of the two equally sized archived control or expanded pools. Same-acquisition wrong spectra are controls, and historical ICEBERG/GLACIER protected results are scored independently. No tuning or competition submission.",
+    "blind_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-formula-predict/1",
+    "blind_seal_sha256": "9f1954412282e80b9fea88f96ed33c536d4810fc0e07526f2b2a50e690d93083",
+    "rows_sha256": "ba54d7b600db9d832963d324e809e0ab92fbf69356bd985c8925540b66e91787",
+    "history_reproduced": true,
+    "qualification": {
+      "excluded": {},
+      "scan_eV": {
+        "20.0": 55,
+        "40.0": 96,
+        "60.0": 90
+      },
+      "original_c41": {
+        "mrr25": 0.46920354864433816,
+        "top1": 38,
+        "recall25": 59
+      },
+      "source_hashes": {
+        "e180_fresh_d3_panel.parquet": "0bfb5787b17b4123161daf9ec1b5784c6975e0384a9c37a8330f7b7aa8518b7a",
+        "e180_scan_pipeline_queries_ce.parquet": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "e180_fresh_d3_c41_locked.jsonl": "bb9309b4a4fd45a721422539c20b33a1e54c4f6c9ca3be32937037cb65d16fc8"
+      },
+      "prior_scaffold_disjoint": 74,
+      "both_scaffold_disjoint": 7,
+      "added_candidates": {
+        "control": 2362,
+        "expanded": 2362
+      },
+      "cohorts": 96,
+      "scans": 241,
+      "editable_cases": 95,
+      "editable_slots": 1951
+    },
+    "reports": {
+      "all": {
+        "cases": 96,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.46920354864433816,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 56,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.5655577153110048,
+            "delta_mrr25": 0.09635416666666667,
+            "paired_scaffold_ci95": [
+              0.062032502863688437,
+              0.1339960984393758
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 76,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 80,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.4641239007398547,
+            "delta_mrr25": -0.0050796479044834305,
+            "paired_scaffold_ci95": [
+              -0.01842844694581014,
+              0.0062711676330456725
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 96,
+            "mrr25": 0.5409296470768511,
+            "delta_mrr25": 0.0717260984325129,
+            "paired_scaffold_ci95": [
+              0.03808951312193794,
+              0.10990052170162792
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 80,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 96,
+            "mrr25": 0.5409296470768511,
+            "delta_mrr25": 0.07680574633699634,
+            "paired_scaffold_ci95": [
+              0.044684106098579784,
+              0.1132409651497529
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 80,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 96,
+            "mrr25": 0.5409296470768511,
+            "delta_mrr25": -0.02462806823415376,
+            "paired_scaffold_ci95": [
+              -0.04521888688531484,
+              -0.005658739649677884
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079",
+                  "E96_0083"
+                ]
+              },
+              "25": {
+                "count": 80,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "editable": {
+        "cases": 95,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.4715109544195417,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 55,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 58,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.5688793754721733,
+            "delta_mrr25": 0.09736842105263158,
+            "paired_scaffold_ci95": [
+              0.0627147766323024,
+              0.1357411941580756
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 75,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 79,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.46637783653711634,
+            "delta_mrr25": -0.0051331178824253615,
+            "paired_scaffold_ci95": [
+              -0.01823249310072935,
+              0.006048454735452099
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 52,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 58,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 95,
+            "mrr25": 0.5439920644145021,
+            "delta_mrr25": 0.07248110999496041,
+            "paired_scaffold_ci95": [
+              0.03748930005891086,
+              0.10953681337665108
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 70,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 79,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 95,
+            "mrr25": 0.5439920644145021,
+            "delta_mrr25": 0.07761422787738577,
+            "paired_scaffold_ci95": [
+              0.04573825251868014,
+              0.1128413464614389
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 70,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 79,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 95,
+            "mrr25": 0.5439920644145021,
+            "delta_mrr25": -0.02488731105767117,
+            "paired_scaffold_ci95": [
+              -0.045181219937734524,
+              -0.006505851399039437
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 70,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079",
+                  "E96_0083"
+                ]
+              },
+              "25": {
+                "count": 79,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "e180121_disjoint": {
+        "cases": 74,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.44202982887193415,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 42,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 44,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.5354982973404026,
+            "delta_mrr25": 0.09346846846846847,
+            "paired_scaffold_ci95": [
+              0.051111111111111114,
+              0.13851351351351351
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 57,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 60,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.4369810300731354,
+            "delta_mrr25": -0.005048798798798799,
+            "paired_scaffold_ci95": [
+              -0.022246254906673077,
+              0.009444729832572302
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 39,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 44,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 74,
+            "mrr25": 0.5141455065797171,
+            "delta_mrr25": 0.07211567770778297,
+            "paired_scaffold_ci95": [
+              0.028680622586872588,
+              0.11732634239708861
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 60,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 74,
+            "mrr25": 0.5141455065797171,
+            "delta_mrr25": 0.07716447650658176,
+            "paired_scaffold_ci95": [
+              0.03683455880692723,
+              0.12089768339768339
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 60,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0030",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 74,
+            "mrr25": 0.5141455065797171,
+            "delta_mrr25": -0.021352790760685497,
+            "paired_scaffold_ci95": [
+              -0.04707170163584637,
+              0.0008924305975044997
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 53,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 60,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "both_disjoint": {
+        "cases": 7,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 4,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.41228070175438597,
+            "delta_mrr25": 0.047619047619047616,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.14285714285714285
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 4,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.3110902255639098,
+            "delta_mrr25": -0.05357142857142857,
+            "paired_scaffold_ci95": [
+              -0.16071428571428573,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 2,
+                "gained": [],
+                "lost": [
+                  "E96_0010"
+                ]
+              },
+              "25": {
+                "count": 4,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": -7.93016446160826e-18,
+            "paired_scaffold_ci95": [
+              -0.14285714285714285,
+              0.14285714285714285
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": [
+                  "E96_0010"
+                ]
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": 0.05357142857142857,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.1488095238095238
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0074"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": -0.04761904761904762,
+            "paired_scaffold_ci95": [
+              -0.14285714285714285,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [],
+                "lost": [
+                  "E96_0010"
+                ]
+              },
+              "25": {
+                "count": 5,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "distinct_donor": {
+        "cases": 85,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.47627450980392155,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.5850980392156863,
+            "delta_mrr25": 0.10882352941176471,
+            "paired_scaffold_ci95": [
+              0.0699200790229885,
+              0.15117836378737545
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 71,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.4718790849673203,
+            "delta_mrr25": -0.0043954248366013075,
+            "paired_scaffold_ci95": [
+              -0.01906498015873016,
+              0.008677761083529313
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 48,
+                "gained": [],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": 0.08231548894861589,
+            "paired_scaffold_ci95": [
+              0.04327734063431427,
+              0.12426334063783251
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0079"
+                ]
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": 0.08671091378521718,
+            "paired_scaffold_ci95": [
+              0.0497174272331096,
+              0.12743312168892781
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": -0.02650804046314882,
+            "paired_scaffold_ci95": [
+              -0.04891867050228433,
+              -0.005664677942539386
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0010",
+                  "E96_0019",
+                  "E96_0058",
+                  "E96_0078",
+                  "E96_0079",
+                  "E96_0083"
+                ]
+              },
+              "25": {
+                "count": 72,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_wrong_control": {
+            "queries": 85,
+            "mrr25": 0.4718790849673203,
+            "delta_mrr25": 0.044419273536920593,
+            "paired_scaffold_ci95": [
+              0.02055993122671902,
+              0.07216195237994937
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 48,
+                "gained": [
+                  "E96_0027",
+                  "E96_0028",
+                  "E96_0041",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0052",
+                  "E96_0084",
+                  "E96_0085",
+                  "E96_0087"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [
+                  "E96_0019",
+                  "E96_0028",
+                  "E96_0041",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0079"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_wrong_expanded": {
+            "queries": 85,
+            "mrr25": 0.5585899987525375,
+            "delta_mrr25": 0.12214693410496029,
+            "paired_scaffold_ci95": [
+              0.08518075461367236,
+              0.1623392204571833
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 66,
+                "gained": [
+                  "E96_0005",
+                  "E96_0022",
+                  "E96_0027",
+                  "E96_0028",
+                  "E96_0030",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0041",
+                  "E96_0042",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0052",
+                  "E96_0055",
+                  "E96_0060",
+                  "E96_0062",
+                  "E96_0074",
+                  "E96_0084",
+                  "E96_0085",
+                  "E96_0086",
+                  "E96_0087",
+                  "E96_0088",
+                  "E96_0089",
+                  "E96_0093",
+                  "E96_0094"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 72,
+                "gained": [
+                  "E96_0019",
+                  "E96_0022",
+                  "E96_0027",
+                  "E96_0028",
+                  "E96_0030",
+                  "E96_0041",
+                  "E96_0044",
+                  "E96_0048",
+                  "E96_0049",
+                  "E96_0050",
+                  "E96_0055",
+                  "E96_0058",
+                  "E96_0062",
+                  "E96_0079",
+                  "E96_0089",
+                  "E96_0094"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "wrong_expanded_vs_wrong_control": {
+            "queries": 85,
+            "mrr25": 0.4364430646475772,
+            "delta_mrr25": 0.008983253217177503,
+            "paired_scaffold_ci95": [
+              0.0011688174075332315,
+              0.018155753997465524
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 39,
+                "gained": [
+                  "E96_0001"
+                ],
+                "lost": [
+                  "E96_0042"
+                ]
+              },
+              "25": {
+                "count": 56,
+                "gained": [
+                  "E96_0001",
+                  "E96_0005",
+                  "E96_0033",
+                  "E96_0034",
+                  "E96_0036",
+                  "E96_0060",
+                  "E96_0074",
+                  "E96_0078",
+                  "E96_0083",
+                  "E96_0086",
+                  "E96_0088",
+                  "E96_0093"
+                ],
+                "lost": [
+                  "E96_0027"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "donor_10ppm": {
+        "cases": 10,
+        "comparisons": {
+          "control_protected_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.2866666666666667,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "expanded_protected_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.3616666666666667,
+            "delta_mrr25": 0.075,
+            "paired_scaffold_ci95": [
+              -0.016666666666666663,
+              0.19999999999999998
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.28888888888888886,
+            "delta_mrr25": 0.0022222222222222227,
+            "paired_scaffold_ci95": [
+              -0.06222222222222222,
+              0.06666666666666668
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 5,
+                "gained": [],
+                "lost": [
+                  "E96_0019"
+                ]
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_baseline": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": 0.04192982456140351,
+            "paired_scaffold_ci95": [
+              -0.08807017543859649,
+              0.18859649122807015
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": [
+                  "E96_0019"
+                ]
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_measured_control": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": 0.03970760233918129,
+            "paired_scaffold_ci95": [
+              -0.08036842105263155,
+              0.1830482456140351
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0001",
+                  "E96_0048"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_expanded_protected": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": -0.033070175438596486,
+            "paired_scaffold_ci95": [
+              -0.11807017543859648,
+              0.05
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [],
+                "lost": [
+                  "E96_0019"
+                ]
+              },
+              "25": {
+                "count": 8,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_control_vs_wrong_control": {
+            "queries": 10,
+            "mrr25": 0.28888888888888886,
+            "delta_mrr25": 0.10277777777777777,
+            "paired_scaffold_ci95": [
+              0.01111111111111111,
+              0.20277777777777778
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 5,
+                "gained": [
+                  "E96_0050",
+                  "E96_0052"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [
+                  "E96_0019",
+                  "E96_0050"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "measured_expanded_vs_wrong_expanded": {
+            "queries": 10,
+            "mrr25": 0.32859649122807016,
+            "delta_mrr25": 0.13375522138680035,
+            "paired_scaffold_ci95": [
+              0.03359649122807017,
+              0.25310515873015876
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 7,
+                "gained": [
+                  "E96_0042",
+                  "E96_0048",
+                  "E96_0050",
+                  "E96_0052"
+                ],
+                "lost": []
+              },
+              "25": {
+                "count": 8,
+                "gained": [
+                  "E96_0019",
+                  "E96_0048",
+                  "E96_0050"
+                ],
+                "lost": []
+              }
+            }
+          },
+          "wrong_expanded_vs_wrong_control": {
+            "queries": 10,
+            "mrr25": 0.19484126984126984,
+            "delta_mrr25": 0.00873015873015873,
+            "paired_scaffold_ci95": [
+              -0.032936507936507944,
+              0.06944444444444445
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [
+                  "E96_0001"
+                ],
+                "lost": [
+                  "E96_0042"
+                ]
+              },
+              "25": {
+                "count": 5,
+                "gained": [
+                  "E96_0001"
+                ],
+                "lost": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "competition_submission": false
+  }
+}

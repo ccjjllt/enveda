@@ -1,0 +1,295 @@
+{
+  "status": "VERIFIED",
+  "phase": "archive",
+  "bridge_ref": "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/2",
+  "checked_utc": "2026-11-29T22:02:50+00:00",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "bridge_package": {
+    "runtime_sha256": "ac3d0f59713f4042304486ffbd43acc0454ac23d56db643826797b04b2e2710e",
+    "metadata_sha256": "0186a2e65f0df6f3f2ff7fba3c5b43d753464f735b9aa8e2083156527c19313b",
+    "mounts": [
+      "jiyujia/enveda-075-native-head-training-roster-blind/1",
+      "jiyujia/enveda-075-native-head-labels-validation/1"
+    ],
+    "directory": "/private/tmp/enveda-pluskal-v80-bridge-1130q-v2"
+  },
+  "cross_account_validation_label_acl": {
+    "jiyujia": 200,
+    "qingyu1232": 403,
+    "zhuating": 403
+  },
+  "scope": {
+    "source": "pluskal_ms2",
+    "instrument": "Orbitrap",
+    "cases": 64,
+    "blind_ref": "jiyujia/enveda-075-native-head-training-roster-blind/1",
+    "blind_seal_sha256": "8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8",
+    "label_ref": "jiyujia/enveda-075-native-head-labels-validation/1",
+    "label_seal_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7"
+  },
+  "observer": {
+    "label": "enveda.pluskal-v80-bridge-v2-watch-1130q",
+    "sha256": "bc6dd2358ead6b69cc5df3ebe8a644f1c1a80e102147c98e77d87dc3ba021a50",
+    "path": "/private/tmp/enveda-pluskal-v80-bridge-v2-watch-1130q.py"
+  },
+  "stages": {
+    "bridge": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T19:34:25+00:00",
+      "ref": "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/2",
+      "kernel_status": "COMPLETE",
+      "seal_sha256": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+      "seal": {
+        "status": "BRIDGED",
+        "policy": "Withhold native Pluskal spectra and acquisition aliases in spectral references. Remove native near copies from independent sources. Keep public structure supply unchanged.",
+        "source": "pluskal_ms2",
+        "instrument": "Orbitrap",
+        "cases": 64,
+        "scans": 128,
+        "blind_ref": "jiyujia/enveda-075-native-head-training-roster-blind/1",
+        "blind_seal_sha256": "8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8",
+        "label_partition": "jiyujia/enveda-075-native-head-labels-validation/1",
+        "identity_audit_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7",
+        "audited_queries_sha256": "3faa51166ceb5e8c70d626b1901d08c11bf8b9774b0f6da155fcc642b2abc9a3",
+        "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+        "source_holdout": [
+          "pluskal"
+        ],
+        "opaque_scan_ids_sha256": "2db0d152448df7f10f8258086820bfa05deea6d5342079e9c1476c5bacf11eca",
+        "input_fields": [
+          "molecule_id",
+          "spectrum_id",
+          "ms2_mzs",
+          "ms2_normalized_intensities",
+          "base_peak_intensity",
+          "adduct",
+          "ionization_mode",
+          "instrument_type",
+          "precursor_mz",
+          "collision_energy_orig",
+          "collision_energy_ev",
+          "collision_energy_orig_units"
+        ],
+        "labels_exported": false,
+        "competition_submission": false,
+        "output_sha256": {
+          "test.parquet": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+          "sample_submission.csv": "13de9814b9596b7fb031132eb0dff593b0b24dcb3cbac94892b27a205691078f"
+        }
+      }
+    },
+    "archive": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T22:02:50+00:00",
+      "packages": {
+        "jiyujia": {
+          "status": "PACKAGED",
+          "ref": "jiyujia/enveda-075-pluskal-v80-source-held/1",
+          "runtime_sha256": "b596ac6f61a42afa846ece8babce25ffd9d21414281b9f26745704a5f3c038c0",
+          "metadata_sha256": "8be15ccb1ade63ecac9f906b388f26c4b267201969f4b8adeaf0a2a3d5153a1e",
+          "private": true,
+          "internet": false,
+          "competition_submission": false,
+          "mounts": [
+            "popwenman/casmi26-scorer-train-v80",
+            "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/2"
+          ],
+          "device": "NvidiaTeslaT4",
+          "labels_mounted": false,
+          "bridge_sha256": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "cases": 64,
+          "scans": 128,
+          "policy": "Withhold native Pluskal spectra and acquisition aliases in spectral references. Remove native near copies from independent sources. Keep public structure supply unchanged.",
+          "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+          "source_metadata_sha256": "0d33c0ed54645788e26b8b2a939a8631b29737151220b68791966f3a89894c6d",
+          "outputs": [
+            "pc_guard_blind_seal.json",
+            "pc_guard_gpu_archive.json",
+            "koushik_stock.csv"
+          ],
+          "directory": "/private/tmp/enveda-pluskal-v80-gpu-jiyujia-1130q-v2"
+        },
+        "qingyu1232": {
+          "status": "PACKAGED",
+          "ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+          "runtime_sha256": "b596ac6f61a42afa846ece8babce25ffd9d21414281b9f26745704a5f3c038c0",
+          "metadata_sha256": "71805d20bb47b0132477b034d5316a42314a8d7fe246b16cdd225ec79f297f6d",
+          "private": true,
+          "internet": false,
+          "competition_submission": false,
+          "mounts": [
+            "popwenman/casmi26-scorer-train-v80",
+            "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1"
+          ],
+          "device": "NvidiaTeslaT4",
+          "labels_mounted": false,
+          "bridge_sha256": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "cases": 64,
+          "scans": 128,
+          "policy": "Withhold native Pluskal spectra and acquisition aliases in spectral references. Remove native near copies from independent sources. Keep public structure supply unchanged.",
+          "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+          "source_metadata_sha256": "0d33c0ed54645788e26b8b2a939a8631b29737151220b68791966f3a89894c6d",
+          "outputs": [
+            "pc_guard_blind_seal.json",
+            "pc_guard_gpu_archive.json",
+            "koushik_stock.csv"
+          ],
+          "directory": "/private/tmp/enveda-pluskal-v80-gpu-qingyu-1130r"
+        }
+      },
+      "checked_bridge_acl": {
+        "qingyu1232": 403,
+        "zhuating": 403
+      },
+      "bridge_seal_file": "/private/tmp/enveda-pluskal-v80-bridge-seal-1130q-v2.json",
+      "ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+      "kaggle_status": "COMPLETE",
+      "kernel_status": "COMPLETE",
+      "seal_sha256": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+      "seal": {
+        "status": "sealed",
+        "cases": 64,
+        "scans": 128,
+        "query_sha256": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+        "identity_audit_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7",
+        "audited_queries_sha256": "3faa51166ceb5e8c70d626b1901d08c11bf8b9774b0f6da155fcc642b2abc9a3",
+        "bridge_sha256": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+        "gpu_archive_sha256": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+        "predictions_sha256": "b6206c61658ad4d0725fd2ddbcabbd39041d1abd687c123a6ca91f453a9685b0",
+        "new_model_requests": 0,
+        "stock_last": true
+      },
+      "gpu_archive_sha256": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+      "gpu_archive": {
+        "status": "sealed",
+        "cases": 64,
+        "scans": 128,
+        "query_sha256": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+        "device": "Tesla T4\nTesla T4",
+        "original_vt_rule": {
+          "mode": "score",
+          "c": 1.0,
+          "c1": 1.5,
+          "pmin": 1,
+          "kmax": 1,
+          "strat": "notrestpos",
+          "fill": [
+            3,
+            8
+          ],
+          "cmp1": true
+        },
+        "used_author_pre_uniq": false,
+        "stage_status": {
+          "npx": "applied",
+          "e180x": "applied",
+          "uniq": "applied"
+        },
+        "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "identity_audit_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7",
+        "hashes": {
+          "acquisition_bridge_seal.json": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "submission_pre_apex_extlib.csv": "bac9b1aa77ef1b232a7e0fe0f45c65a93fc57a68c8db34e36ff805d5c8fb9a16",
+          "pc_guard_post_apex.csv": "bac9b1aa77ef1b232a7e0fe0f45c65a93fc57a68c8db34e36ff805d5c8fb9a16",
+          "baseline_submission.csv": "d5cb97f6bf3c09cd2986963a1b027511538c0cd3c9e4234f02ebdb30e5a636ba",
+          "candidate_audit.json": "cc71c75358e8cee06e045355f8a992071ac381f1e650b579c6f318e29e334f84",
+          "pc_guard_pre_uniq.csv": "71b0aaf9da02578e3c055c4d6a7918cef79bf82cbf58ae54cde3f4c13ce1525c",
+          "pc_guard_pre_npx.csv": "71b0aaf9da02578e3c055c4d6a7918cef79bf82cbf58ae54cde3f4c13ce1525c",
+          "pc_guard_pre_e180x.csv": "5d9ec3b3efcfb92432a4bbef5c7fdb089c00cdf379b0a340d17d8e456e77d449",
+          "submission_before_vt.csv": "8c58d08400fb2af47c9adc5ea116ab4db468be6bc2bcdd1d99af8a4bba27d8d8",
+          "koushik_stock.csv": "5785e4ec41b2fc16cad12c6e600e5e3babf33d5295484339d9088e3f1f48d04a",
+          "vt_lists.json": "7b09003d0953f2034ea387f666f3b7f51cc7f093f0d2ae8e4be6f5c9dc61f6e3",
+          "pc_guard_vt_route.json": "33cd634449a7494111309e4d7eda124cf6a4ca2e09fc72a3bb782929ce7c15d4",
+          "frozen_candidate_evidence.parquet": "85910042983d955021f28140d13676f3c8fd479c033a75e4ec968450fd2b9ad2",
+          "e004_candidate_inputs.json": "37cafc54c2519a30dbe0da42cbd3de0fbd12d7884a71e97e82395621fb92d9b2",
+          "four_reference_audit.json": "aa628735bc0daae767662f2fc14c5bba3df02066031bdecd949d80770e03b38f",
+          "four_inner_reference.json": "e71ca7a6debf6f7a46cb646ed286ea7349d5956afc9290ee82f6e86799f9bd77",
+          "v43_execution_receipt.json": "cc5f68cfcd4e791e63f6a7c209250cef0a1c8bbbb885082479191a2fadce208d",
+          "e004_verification.json": "e4db5211e7bb73b73e6ccfb580d47bb25d6cc63aee9bc0d9347b886fa659a4fd",
+          "execution_receipt.json": "4631e6ec5b32400cc9fe3ceb82f2f919b4a15746af799cea0655034c566fb7c7",
+          "pc_guard_apex_provenance.json": "47d27b4c06474dd5790075c3d618fd17daed0a424dd2dd875aae3937de01ecd4",
+          "pc_guard_blind_predictions.json": "b6206c61658ad4d0725fd2ddbcabbd39041d1abd687c123a6ca91f453a9685b0",
+          "pc_guard_blind_actions.json": "ee5acd22ffd8ec063e28df3786de1ffa4ec14a26dfc9422e1d519ad7b069b13e",
+          "apex_extlib_audit.json": "ab0c61b8818ce829cf589abb8a06dd6a50e97152f773e1dae030796d2909748d",
+          "npx_audit.json": "4b5865ffc209c86d37c64781c778b03d1265d2192d5ebd36d1d7a70e76d7cc84",
+          "submission_pre_npx.csv": "71b0aaf9da02578e3c055c4d6a7918cef79bf82cbf58ae54cde3f4c13ce1525c",
+          "e180x_audit.json": "d701f5fd50f89f8c46b2d8e38b3ab579c94ae3e66209762cf80483cc20821968",
+          "submission_pre_e180x.csv": "5d9ec3b3efcfb92432a4bbef5c7fdb089c00cdf379b0a340d17d8e456e77d449",
+          "uniq_audit.json": "6dc0400257f5f5633a4b4c115a3028e81d18b105677b4e15d11b15c11730444f"
+        }
+      }
+    },
+    "mirror": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T19:39:13+00:00",
+      "ref": "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1",
+      "package": {
+        "status": "PACKAGED",
+        "ref": "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1",
+        "runtime_sha256": "b27ae831d4ca29e089c4364015a143691141a22817520b31a34f6b987c189259",
+        "metadata_sha256": "cc4a0f45a11e3b3fb7f83cd148f72aa30f85a8ebb6b699dcebd69c34e7333f16",
+        "private": true,
+        "internet": false,
+        "competition_submission": false,
+        "mounts": [
+          "jiyujia/enveda-075-native-head-training-roster-blind/1"
+        ],
+        "device": "CPU",
+        "labels_mounted": false,
+        "bridge_sha256": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+        "outputs": {
+          "test.parquet": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+          "sample_submission.csv": "13de9814b9596b7fb031132eb0dff593b0b24dcb3cbac94892b27a205691078f",
+          "acquisition_bridge_seal.json": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798"
+        },
+        "cases": 64,
+        "scans": 128
+      },
+      "upstream_j_bridge_ref": "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/2",
+      "opaque_id_csv_bytes": 2003,
+      "kaggle_status": "COMPLETE",
+      "kernel_status": "COMPLETE",
+      "seal_sha256": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+      "outputs": {
+        "test.parquet": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+        "sample_submission.csv": "13de9814b9596b7fb031132eb0dff593b0b24dcb3cbac94892b27a205691078f",
+        "acquisition_bridge_seal.json": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798"
+      }
+    }
+  },
+  "predecessor": {
+    "ref": "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/1",
+    "package": {
+      "runtime_sha256": "2fb7a20fd603bfcf8631741e932f0ada8e9360dc1ac62a611be9f192defd9855",
+      "metadata_sha256": "0186a2e65f0df6f3f2ff7fba3c5b43d753464f735b9aa8e2083156527c19313b",
+      "mounts": [
+        "jiyujia/enveda-075-native-head-training-roster-blind/1",
+        "jiyujia/enveda-075-native-head-labels-validation/1"
+      ],
+      "directory": "/private/tmp/enveda-pluskal-v80-bridge-1130q"
+    },
+    "observer": {
+      "label": "enveda.pluskal-v80-bridge-watch-1130q",
+      "sha256": "50c844bb3732c6c4e32b14322894eabc2021936190da9bfe09b4ccb53bb2c9c2",
+      "path": "/private/tmp/enveda-pluskal-v80-bridge-watch-1130q.py"
+    },
+    "result": {
+      "status": "REMOTE_ERROR",
+      "exact_pre_admission_status": 403,
+      "ref": "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/1",
+      "checked_utc": "2026-11-29T19:29:57+00:00",
+      "kernel_status": "ERROR",
+      "log_sha256": "bfed4989c9fa18828a4dcf7ecafae2efc051d3809b8b8b193a3379a18b379d66",
+      "stderr_tail": "ster-blind/1', '8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8', 'jiyujia/enveda-075-native-head-labels-validation/1', '5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7')\n\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n  File \"/kaggle/src/script.py\", line 71, in project_queries\n\n    selected = partition_labels(inputs, label_ref, label_sha, seal['roster_sha256'])\n\n  File \"/kaggle/src/script.py\", line 50, in partition_labels\n\n    if len(selected) != CASES or len({tuple(row['official_identity']) for row in selected}) != CASES:\n\n                                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nTypeError: unhashable type: 'list'\n\n/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n\n  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n\n/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n\n  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n\n[NbConvertApp] Converting notebook __script__.ipynb to html\n\n[NbConvertApp] Writing 310471 bytes to __results__.html\n"
+    }
+  },
+  "archive_ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+  "archive_owner": "qingyu1232",
+  "archive_mirror": "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1",
+  "archive_observer": {
+    "label": "enveda.pluskal-q-archive-1130r",
+    "script_sha256": "1a7b4908987026a25ab0e124afc5380a687f641921f67ca86b5007b22305bcf0"
+  }
+}

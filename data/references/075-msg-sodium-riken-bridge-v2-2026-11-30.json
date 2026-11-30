@@ -1,0 +1,66 @@
+{
+  "ref": "qingyu1232/enveda-075-msg-sodium-riken-bridge/2",
+  "status": "VERIFIED_BRIDGE",
+  "checked_utc": "2026-11-29T22:23:19+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "qingyu1232/enveda-075-harmonized-msg-sodium-prep/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "a5d2c2516a0ad4c400b51efb340a86a9da878acbebb335f3b076ac949599b0fc",
+  "metadata_sha256": "de18254cc67958184a2784ba879d359f38bb5871ae8f5ddb304f08d57b7c8323",
+  "observer_output": "acquisition_bridge_seal.json",
+  "admission": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-msg-sodium-riken-bridge",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "67ded5938db38c6762d2427cd9f1478583ede59a68e7da3f179c05fc90de8c8b",
+  "result": {
+    "adduct": "[M+Na]+",
+    "audited_queries_sha256": "0946d5182a46314fadb8638698ed8ab25c7e2988901b0395303855c6c7ab2abf",
+    "cases": 64,
+    "competition_submission": false,
+    "identity_audit_sha256": "e6e095d4460467f0152fd3d1cb85791e44c8e87854b9001c1a1c3a76645e2fa4",
+    "input_fields": [
+      "molecule_id",
+      "spectrum_id",
+      "adduct",
+      "base_peak_intensity",
+      "collision_energy_ev",
+      "collision_energy_orig",
+      "collision_energy_orig_units",
+      "instrument_type",
+      "ionization_mode",
+      "ms2_mzs",
+      "ms2_normalized_intensities",
+      "precursor_mz"
+    ],
+    "labels_exported": false,
+    "output_sha256": {
+      "sample_submission.csv": "b0fc7b0c4784a3c1d8fbca6ec5de309331d395ad882df493d4e8ceb1e33f7c29",
+      "test.parquet": "01b07797b8ec477222c27aaadb5de3b81a226b7f498bf763abeae2a4fb821726"
+    },
+    "per_identity_scan_count": {
+      "1": 16,
+      "2": 48
+    },
+    "policy": "Run original v80 on the first lexicographically sorted frozen opaque sodium aliases per source. Use the bank-independent primary acquisition plus at most one same-identity same-device companion within 10 ppm with usable peaks and independent peak content, favor measured raw energy diversity then use a fixed row hash. Keep raw mass, device and collision-energy values/units. Keep public structure supply. Withhold the queried spectral source and copies from all reference paths. Do not read MSG or ranked outcomes when selecting the roster. No competition submission.",
+    "scans": 112,
+    "source": "riken",
+    "source_holdout": [
+      "riken",
+      "nist"
+    ],
+    "status": "BRIDGED",
+    "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "ref": "jiyujia/enveda-075-v80-split-acquisition-score/1",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-29T23:33:43+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-v80-split-acquisition/1",
+    "jiyujia/enveda-075-e18096-v80-native-stage-score/1",
+    "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+    "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+    "jiyujia/enveda-075b-e180-d3-fresh-c41/1",
+    "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark/10",
+    "aryanawasthiteykik/casmi26-e180-not-in-train/2"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "ef830d48c9a3a7fb1cdb69d3c5b187bd9ace2cabac0bffa78e2ad2b30513e412",
+  "metadata_sha256": "44ebfbeea9b45fd8213731e87125707e22e0471ddbd60c09e5cdfe52b5e0954b",
+  "observer_output": "v80_split_acquisition_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-split-acquisition-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "ecd4b8f7fef87b589e8e81cba0b6cc0d8a8500abefef86a094a20a18f6d4bfde",
+  "result": {
+    "status": "scored",
+    "competition_submission": false,
+    "blind_seal_sha256": "ec972c02eb195c646608ee282c56e80872ba28a4a02a7e2629cfddf188acd663",
+    "counts": {
+      "e18096": {
+        "no_early_supported_challenge": 66,
+        "scored": 27,
+        "wrong": 2,
+        "measured_energy_acquisitions": 68,
+        "head": 19,
+        "five": 9,
+        "no_measured_energy_pair": 3,
+        "head_common_support": 19,
+        "five_common_support": 9
+      },
+      "riken80": {
+        "no_measured_energy_pair": 31,
+        "protected": 40,
+        "no_early_supported_challenge": 5,
+        "scored": 4,
+        "wrong": 0,
+        "measured_energy_acquisitions": 12,
+        "head": 0,
+        "five": 4,
+        "head_common_support": 0,
+        "five_common_support": 4
+      }
+    },
+    "panels": {
+      "e18096": {
+        "cases": 96,
+        "wrong_pairs": {
+          "head": 1,
+          "five": 1
+        },
+        "original_rank_parity": 96,
+        "arms": {
+          "pooled_head": {
+            "queries": 96,
+            "mrr25": 0.7284685800310801,
+            "delta_mrr25": 0.04340277777777778,
+            "paired_scaffold_ci95": [
+              0.010638297872340425,
+              0.07986111111111112
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 64,
+                "gained": 9,
+                "lost": 1
+              },
+              "5": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 82,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_head": {
+            "queries": 96,
+            "mrr25": 0.7128435800310801,
+            "delta_mrr25": 0.02777777777777778,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.06
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 61,
+                "gained": 6,
+                "lost": 1
+              },
+              "5": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 82,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pooled_five": {
+            "queries": 96,
+            "mrr25": 0.6854130244755244,
+            "delta_mrr25": 0.00034722222222222245,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.001086956521739131
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 77,
+                "gained": 1,
+                "lost": 0
+              },
+              "25": {
+                "count": 82,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_five": {
+            "queries": 96,
+            "mrr25": 0.6854130244755244,
+            "delta_mrr25": 0.00034722222222222245,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.001086956521739131
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 77,
+                "gained": 1,
+                "lost": 0
+              },
+              "25": {
+                "count": 82,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "split_vs_pooled": {
+          "head": {
+            "queries": 96,
+            "mrr25": 0.7128435800310801,
+            "delta_mrr25": -0.015625,
+            "paired_scaffold_ci95": [
+              -0.03608247422680412,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 61,
+                "gained": 0,
+                "lost": 3
+              },
+              "5": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 82,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "five": {
+            "queries": 96,
+            "mrr25": 0.6854130244755244,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 82,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "real_vs_wrong": {
+          "pooled_head": {
+            "queries": 1,
+            "mrr25": 1.0,
+            "delta_mrr25": 0.5,
+            "paired_scaffold_ci95": [
+              0.5,
+              0.5
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_head": {
+            "queries": 1,
+            "mrr25": 1.0,
+            "delta_mrr25": 0.5,
+            "paired_scaffold_ci95": [
+              0.5,
+              0.5
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pooled_five": {
+            "queries": 1,
+            "mrr25": 0.2,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_five": {
+            "queries": 1,
+            "mrr25": 0.2,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 1,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "strict_scaffold": {
+          "pooled_head": {
+            "queries": 7,
+            "mrr25": 0.5476190476190477,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 3,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_head": {
+            "queries": 7,
+            "mrr25": 0.5476190476190477,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 3,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pooled_five": {
+            "queries": 7,
+            "mrr25": 0.5476190476190477,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 3,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_five": {
+            "queries": 7,
+            "mrr25": 0.5476190476190477,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 3,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 5,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "riken80": {
+        "cases": 80,
+        "wrong_pairs": {
+          "head": 0,
+          "five": 0
+        },
+        "original_rank_parity": 80,
+        "arms": {
+          "pooled_head": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_head": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pooled_five": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "split_five": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "split_vs_pooled": {
+          "head": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "five": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "real_vs_wrong": {}
+      }
+    },
+    "policy": "Leave the original slate unchanged unless there is verified no APEX promotion and finite original library strength below .825. Candidate identities must already be on the exact terminal slate and carry the same neutral formula as the incumbent. Head challenges are early top-five witnesses already at ranks 2–5. Separately consider the best early top-five witness at final ranks 6–10 to exchange with rank 5, leaving the head fixed. Freeze coverage before prediction. Select at most one measured scan per finite reported native energy for an identical instrument, ion mode and adduct. Require at least two distinct native energy values with the same units and mutually compatible precursor mass. Compare pooled evidence to agreement in every individual scan using the original ICEBERG and GLACIER workers and an identical literal pool. Candidate gaps are normalized to the frozen original p90–p10 span; each model must reach .05. A metadata-matched wrong control is reported only where eligible full matched spectra exist, and any same-scaffold control pairs are removed at detached scoring. No training, candidate insertion, or submission."
+  }
+}

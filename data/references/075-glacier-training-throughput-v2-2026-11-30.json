@@ -1,0 +1,315 @@
+{
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "previous_exact_ref": "zhuating/enveda-075-glacier-training-throughput/1",
+  "previous_exact_status": "ERROR",
+  "previous_log_sha256": "a3c401e48de1d28d24fc5d89ecec2800dd5472615308da8843f6afc7190b735f",
+  "previous_error": "Fixed structural quota unavailable: [0,128,128,0] before any spectrum inference.",
+  "training_scope": "Throughput only, no training or full catalog generation.",
+  "cross_account_catalog_acl": 403,
+  "stages": {
+    "projection": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T20:09:42+00:00",
+      "ref": "jiyujia/enveda-075-glacier-calibration-catalog/2",
+      "package": {
+        "ref": "jiyujia/enveda-075-glacier-calibration-catalog/2",
+        "outputs": [
+          "glacier_calibration_catalog_seal.json",
+          "glacier_calibration_catalog.json"
+        ],
+        "runtime_sha256": "137b234ed40e34ecd0b1d5936f7dbb794e8dc1dc9336eba127cfa42d3ee8ad2c",
+        "metadata_sha256": "4fc5e215417b74a99a3dc3b00c07040e3dffd36aa0495dcbc40269cf998479c1"
+      },
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "sealed",
+        "ref": "jiyujia/enveda-075-glacier-calibration-catalog/2",
+        "inventory_ref": "jiyujia/enveda-075-frigid-synthetic-inventory/1",
+        "inventory_report_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+        "inventory_catalog_sha256": "b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8",
+        "target": 8192,
+        "sample": 512,
+        "target_band_sizes": {
+          "0": 105,
+          "1": 3249,
+          "2": 3709,
+          "3": 1129
+        },
+        "selection_rejects": {
+          "incompatible_neutral_molecule": 29
+        },
+        "model_pins": {
+          "gl_runner.py": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+          "ckpt/glacier.pt": "9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+        },
+        "rdkit": "2025.03.6",
+        "rows_sha256": "126d9c459234dc4ea3381e13c4fc196f4bd578c6d0bc10a55f05153b58c71417",
+        "no_labels": true,
+        "competition_submission": false
+      },
+      "result_sha256": "2b66733d8656ef071972f92c5fa10cef79ea15e6f3cb85319b2a60307f15fbfb"
+    },
+    "pilot": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T20:54:39+00:00",
+      "ref": "zhuating/enveda-075-glacier-training-throughput/2",
+      "package": {
+        "ref": "zhuating/enveda-075-glacier-training-throughput/2",
+        "outputs": [
+          "glacier_training_throughput.json",
+          "glacier_training_spectra.parquet"
+        ],
+        "runtime_sha256": "d9c513f3f9e16c77737db7880d9c766215a6b0c8c679fbe1b9645c8353e84fd0",
+        "metadata_sha256": "e9574d48ea1093b02146c776c6ff8c90cceb09517e73ccbbe9642124e9897331"
+      },
+      "embedded_projection_sha256": "126d9c459234dc4ea3381e13c4fc196f4bd578c6d0bc10a55f05153b58c71417",
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "measured",
+        "ref": "zhuating/enveda-075-glacier-training-throughput/2",
+        "requested_molecules": 512,
+        "requested_spectra": 1536,
+        "model_pins": {
+          "gl_runner.py": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+          "ckpt/glacier.pt": "9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+        },
+        "actual_device": "Tesla T4",
+        "rdkit": "2025.03.6",
+        "valid_spectra": 1536,
+        "usable_spectra": 1536,
+        "measured_spectra_per_hour": 309140.78441910085,
+        "setup_seconds": 30.963503935000006,
+        "batch_seconds": 17.886996082999985,
+        "end_to_end_seconds": 50.31409787199999,
+        "batch_runs": [
+          {
+            "offset": 0,
+            "requested": 21,
+            "spectra": 21,
+            "seconds": 0.1376256220000016,
+            "heavy_atom_band": 0
+          },
+          {
+            "offset": 0,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 0.8931681640000022,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 32,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 0.8874476299999969,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 64,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 0.8564446429999748,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 96,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 0.8561512599999901,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 128,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 0.7952789160000009,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 160,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 0.8410333899999785,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 192,
+            "requested": 33,
+            "spectra": 33,
+            "seconds": 0.2807877909999945,
+            "heavy_atom_band": 1
+          },
+          {
+            "offset": 0,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.0923704740000062,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 32,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.1916416049999725,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 64,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.1260447960000022,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 96,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.1366073960000165,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 128,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.115179697000002,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 160,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.0954748050000092,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 192,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.0921355650000066,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 224,
+            "requested": 24,
+            "spectra": 24,
+            "seconds": 0.2901809479999997,
+            "heavy_atom_band": 2
+          },
+          {
+            "offset": 0,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.8288754730000107,
+            "heavy_atom_band": 3
+          },
+          {
+            "offset": 32,
+            "requested": 96,
+            "spectra": 96,
+            "seconds": 1.9884029260000204,
+            "heavy_atom_band": 3
+          },
+          {
+            "offset": 64,
+            "requested": 18,
+            "spectra": 18,
+            "seconds": 0.3821449819999998,
+            "heavy_atom_band": 3
+          }
+        ],
+        "per_band": {
+          "0": {
+            "sample_molecules": 7,
+            "target_molecules": 105,
+            "requested_spectra": 21,
+            "emitted_spectra": 21,
+            "usable_spectra": 21,
+            "usable_full_condition_molecules": 7,
+            "inference_seconds": 0.1376256220000016,
+            "attempted_spectra_per_hour": 549316.3184395934,
+            "usable_spectra_per_hour": 549316.3184395934,
+            "peak_cuda_bytes": 151065600
+          },
+          "1": {
+            "sample_molecules": 203,
+            "target_molecules": 3249,
+            "requested_spectra": 609,
+            "emitted_spectra": 609,
+            "usable_spectra": 609,
+            "usable_full_condition_molecules": 203,
+            "inference_seconds": 5.410311793999938,
+            "attempted_spectra_per_hour": 405226.18353185896,
+            "usable_spectra_per_hour": 405226.18353185896,
+            "peak_cuda_bytes": 242487808
+          },
+          "2": {
+            "sample_molecules": 232,
+            "target_molecules": 3709,
+            "requested_spectra": 696,
+            "emitted_spectra": 696,
+            "usable_spectra": 696,
+            "usable_full_condition_molecules": 232,
+            "inference_seconds": 8.139635286000015,
+            "attempted_spectra_per_hour": 307827.06005385454,
+            "usable_spectra_per_hour": 307827.06005385454,
+            "peak_cuda_bytes": 323407872
+          },
+          "3": {
+            "sample_molecules": 70,
+            "target_molecules": 1129,
+            "requested_spectra": 210,
+            "emitted_spectra": 210,
+            "usable_spectra": 210,
+            "usable_full_condition_molecules": 70,
+            "inference_seconds": 4.199423381000031,
+            "attempted_spectra_per_hour": 180024.71563607137,
+            "usable_spectra_per_hour": 180024.71563607137,
+            "peak_cuda_bytes": 340701696
+          }
+        },
+        "spectra_sha256": "a60ecc2073cddf37b01bc11e02375ab5a50803edd0a3a0d189c5f3af26c53b75",
+        "selection_ref": "jiyujia/enveda-075-glacier-calibration-catalog/2",
+        "selection_report_sha256": "2b66733d8656ef071972f92c5fa10cef79ea15e6f3cb85319b2a60307f15fbfb",
+        "selection_rows_sha256": "126d9c459234dc4ea3381e13c4fc196f4bd578c6d0bc10a55f05153b58c71417",
+        "inventory_ref": "jiyujia/enveda-075-frigid-synthetic-inventory/1",
+        "inventory_report_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+        "inventory_catalog_sha256": "b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8",
+        "condition": {
+          "adduct": "[M+H]+",
+          "instrument": "QTOF",
+          "energies": [
+            20.0,
+            40.0,
+            60.0
+          ]
+        },
+        "projection": {
+          "target_molecules": 8192,
+          "requested_spectra": 24576,
+          "calibration_sample": 512,
+          "reserve": 1.35,
+          "available_minutes": 300,
+          "generation_minutes": 6.446601797556315,
+          "all_conditions_as_usable_minutes": 6.446601797556315,
+          "meets_attempt_budget": true,
+          "meets_conservative_usable_budget": true
+        },
+        "competition_submission": false
+      },
+      "result_sha256": "15ecffdccef93d35017bc081af9e0a3e732c6a6fd96ea831f5ef656c8a3fe38a"
+    }
+  },
+  "observer": "enveda.glacier-catalog-calibration-retry-1130u",
+  "status": "VERIFIED",
+  "phase": "pilot",
+  "checked_utc": "2026-11-29T20:54:39+00:00",
+  "projection_predecessor": {
+    "status": "REMOTE_ERROR",
+    "checked_utc": "2026-11-29T20:06:30+00:00",
+    "ref": "jiyujia/enveda-075-glacier-calibration-catalog/1",
+    "kernel_status": "ERROR",
+    "log_sha256": "b74bce6feec6e3eca4df7175ad3355397dac6d40fc722be82115efb30e29b758",
+    "stderr_tail": "1db6913a438f0', 'b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8')\n  File \"/kaggle/src/script.py\", line 137, in profile_input\n    structures, _, rejected = select_catalog(source_catalog, TARGET, model)\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 75, in select_catalog\n    rows = pq.read_table(path, columns=columns).to_pylist()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pyarrow/parquet/core.py\", line 1959, in read_table\n    return dataset.read(columns=columns, use_threads=use_threads,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pyarrow/parquet/core.py\", line 1585, in read\n    table = self._dataset.to_table(\n            ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pyarrow/_dataset.pyx\", line 579, in pyarrow._dataset.Dataset.to_table\n  File \"pyarrow/_dataset.pyx\", line 415, in pyarrow._dataset.Dataset.scanner\n  File \"pyarrow/_dataset.pyx\", line 3704, in pyarrow._dataset.Scanner.from_dataset\n  File \"pyarrow/_dataset.pyx\", line 3617, in pyarrow._dataset.Scanner._make_scan_options\n  File \"pyarrow/_dataset.pyx\", line 3569, in pyarrow._dataset._populate_builder\nValueError: Expected a list or a dict for 'columns', got <class 'tuple'> instead.\n/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n[NbConvertApp] Converting notebook __script__.ipynb to html\n[NbConvertApp] Writing 311212 bytes to __results__.html\n"
+  }
+}

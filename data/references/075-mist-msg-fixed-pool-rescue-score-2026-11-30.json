@@ -1,0 +1,138 @@
+{
+  "ref": "jiyujia/enveda-075-mist-msg-fixed-pool-rescue-score/1",
+  "status": "BLOCKED_AUTO_REVIEW",
+  "checked_utc": "2026-11-29T21:46:55.137699+00:00",
+  "package": {
+    "ref": "jiyujia/enveda-075-mist-msg-fixed-pool-rescue-score/1",
+    "mounts": [
+      "jiyujia/enveda-075-mist-msg-fixed-pool/1",
+      "jiyujia/enveda-075-sim-pair-real-blind/1",
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "jiyujia/enveda-075b-massbank-pubchem-depth/2",
+      "jiyujia/enveda-075b-external-massbank-202611/1",
+      "jiyujia/enveda-075-mist-msg-fixed-pool-score/1"
+    ],
+    "outputs": [
+      "mist_msg_fixed_pool_rescue_score.json",
+      "mist_msg_fixed_pool_rescue_rows.csv"
+    ],
+    "rule": {
+      "version": "sealed-c34-augmentation-rescue-v1",
+      "c34_same_formula_stock_limits": [
+        4,
+        20
+      ],
+      "augmented_rank_limit": 3,
+      "minimum_gain_over_c34": 3,
+      "minimum_lead_over_other_view": 4,
+      "peak_mz_shift_da": 0.035,
+      "minimum_paired_scans": 1,
+      "terminal_budget": 25,
+      "insertion_ranks": [
+        6,
+        25
+      ],
+      "exclude_protected": true,
+      "require_terminal_head_formula": true,
+      "trigger": "either directional evidence nominates a new candidate; use C34 stock for a missing direction",
+      "stock_control": "first eligible same-formula candidate in the original C34 order",
+      "tie_break": "sealed order; original C34 position for model ties"
+    },
+    "provenance": {
+      "prediction": {
+        "ref": "jiyujia/enveda-075-mist-msg-fixed-pool/1",
+        "manifest_sha256": "d5f516c625dbf3a263b1799346fce7f3248b0e6fae801ad88cdcef3d36717768",
+        "predictions_sha256": "3f03ea8bfd563b51fc560b415c0307069d4073e1ce48e7dc48f606ec7f48d0fc"
+      },
+      "frozen_spectra": {
+        "ref": "jiyujia/enveda-075-sim-pair-real-blind/1",
+        "manifest_sha256": "566d7e2eb4a4769d4366e2bda517bac0ee72c6fe2614374ed3d2b4b1c75835cb",
+        "sha256": "8211eeb8f5dc1bb77bf46d46c2f6b3a30382fa402c75d2fc6d0c748181d5cc86"
+      },
+      "v80_terminal": {
+        "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+        "seal_sha256": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+        "file": "koushik_stock.csv",
+        "sha256": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3"
+      },
+      "c34": {
+        "ref": "jiyujia/enveda-075b-massbank-pubchem-depth/2",
+        "sha256": "ca1042629166b8935e1f08f726586246c763ee31f64de02865c41a19d5363f24"
+      },
+      "labels": {
+        "ref": "jiyujia/enveda-075b-external-massbank-202611/1",
+        "sha256": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+        "queries_sha256": "74929665fcceed3eb50e38f1bba500f7d208e21f7874c397b94df9071b6e75d5"
+      },
+      "original_grade": {
+        "ref": "jiyujia/enveda-075-mist-msg-fixed-pool-score/1",
+        "file": "mist_msg_fixed_pool_score.json",
+        "sha256": "a54ac9ecc93c49e1bc22a94e95808348674a1d677980d158a06bfddca60a1205",
+        "rows": "mist_msg_fixed_pool_score_rows.csv",
+        "rows_sha256": "9e1d0910c0ad976ccabb2c85607ce12dc55990b4405a27080bb4e1c9fe50d00f"
+      }
+    },
+    "runtime_sha256": "5c7eef4b7cffedd119bc412357c6c86ab62e0d138ba363b6207bb80ff67b9743",
+    "metadata_sha256": "f7ebf9eac3688027f433013002b01886698205efcd3b1b9e5c125a875a6e5bcb"
+  },
+  "input_read_access": {
+    "account": "jiyujia",
+    "kernel_sources": [
+      {
+        "ref": "jiyujia/enveda-075-mist-msg-fixed-pool/1",
+        "metadata_files": [
+          "mist_msg_fixed_pool_seal.json",
+          "mist_msg_fixed_pool_predictions.json"
+        ]
+      },
+      {
+        "ref": "jiyujia/enveda-075-sim-pair-real-blind/1",
+        "metadata_files": [
+          "sim_pair_evaluation_blind_seal.json",
+          "sim_pair_evaluation_spectra.json"
+        ]
+      },
+      {
+        "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+        "metadata_status": "COMPLETE",
+        "previously_verified_jiyujia_mount": "jiyujia/enveda-075-mist-msg-fixed-pool-score/1"
+      },
+      {
+        "ref": "jiyujia/enveda-075b-massbank-pubchem-depth/2",
+        "metadata_files": [
+          "pc_depth.json"
+        ]
+      },
+      {
+        "ref": "jiyujia/enveda-075b-external-massbank-202611/1",
+        "metadata_files": [
+          "labels.parquet",
+          "pipeline_queries.parquet"
+        ]
+      },
+      {
+        "ref": "jiyujia/enveda-075-mist-msg-fixed-pool-score/1",
+        "metadata_files": [
+          "mist_msg_fixed_pool_score.json",
+          "mist_msg_fixed_pool_score_rows.csv"
+        ]
+      }
+    ],
+    "dataset_sources": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "target_absent": true,
+    "target": "jiyujia/enveda-075-mist-msg-fixed-pool-rescue-score/1"
+  },
+  "private": true,
+  "internet": false,
+  "gpu": false,
+  "competition_submission": false,
+  "intended_remote_timeout_seconds": 2400,
+  "observer_state": "PREPARED_NOT_STARTED",
+  "kaggle_push_executed": false,
+  "denial": {
+    "action": "Kaggle CLI push of the private offline CPU scoring package and startup of the one-shot observer",
+    "reason": "The remote write would upload a local package and start persistent compute. The reviewer required explicit user authorization to supersede the preparation-only, no-push boundary."
+  }
+}

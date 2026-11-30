@@ -1,0 +1,77 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-nh4-teacher-shortlist/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T04:05:48.934609+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+    "jiyujia/enveda-075-pubchem-e18057-nh4-full/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "jiyujia/enveda-075-e18057-ammonium-teacher-fit/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet/5"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "4198e726246660623c72b32508a5087ee743c048d421aadeaa1ec445765e0efc",
+  "metadata_sha256": "315342618b2a8ac6b593fed074927eb0f4df37fdad5e79c6d09cfef78e9ac286",
+  "observer_output": "e18057_ammonium_teacher_external_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-nh4-teacher-shortlist",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "1f0cd63d59ccb7852c105cd0e2efdb94be4e98d132605811908211c3d1ac4150",
+  "result": {
+    "status": "sealed",
+    "no_labels": true,
+    "competition_submission": false,
+    "policy": "Use the 15 historically frozen dominant ammonium queries, the original four blind formula routes, the original mean-spectrum C34 logits and the original ±10 ppm neutral mass windows. Compare the correctly paired and reciprocal teacher mappings on exactly the same single-eV native inputs. Their frozen, half-strength logit residuals are averaged over all original query scans. Non-ammonium and unsupported scans contribute zero residual. Evaluate both the fixed archived C34 top100 membership and, in full scope, every fingerprintable literal routed to the 15 queries. For the input-peak control, swap only peaks from another identity with the same instrument, ammonium and measured eV within 10 Da. Apply both mappings to matched real and wrong inputs, retain the recipient precursor and the same C34 base, and report independently checked different-scaffold coverage and the 0.1 Da subset. Hold out labels until detached ranking and report top25/100/500 and original top20-protected retrieval.",
+    "scope": "shortlist",
+    "input_cases": 57,
+    "input_scans": 201,
+    "ammonium_scans": 53,
+    "cases": 15,
+    "source_file_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "stock_payload_sha256": "cded7ef840fdff13e824f33c4978049a1d6ff5c3772fbacaa767cf50f409f293",
+    "rankings_sha256": "80bf2f6e6eb113e9121572811de9070254e36a6158138bd4ccae499018f07e92",
+    "original_c34_top100_parity": 60,
+    "original_logits_max_error": 1.52587890625e-05,
+    "supported_cases": 15,
+    "supported_scans": 38,
+    "blind_matched_cases": 13,
+    "blind_matched_scans": 32,
+    "pins": {
+      "base": {
+        "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+        "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+        "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+        "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+        "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+        "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+        "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26"
+      },
+      "legacy_ref": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+      "legacy_pin": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+      "ammonium_ref": "jiyujia/enveda-075-pubchem-e18057-nh4-full/1",
+      "ammonium_pin": "6066a240b7ab3e19c1b1b3b94996d80de8269609e1fa1f3536229bd35ddcd869",
+      "fit": "a65b5dcbed24658562c16547197d386a29a54d9733be33cfc1a5f63069a7aad2"
+    },
+    "runtime": {
+      "routed_literals": 1788,
+      "fingerprinted_literals": 1788,
+      "candidate_query_pairs": 1788,
+      "rank_seconds": 15.374429772999974
+    }
+  }
+}

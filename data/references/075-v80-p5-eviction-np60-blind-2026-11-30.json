@@ -1,0 +1,78 @@
+{
+  "ref": "jiyujia/enveda-075-v80-p5-eviction-reserve/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T03:45:50.624786+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-0511-np60-native-top5/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "71bd79faaed5fb752e2f09ef1119c7d697364c48775ed0c3e7e9f9a1245aff06",
+  "metadata_sha256": "bd1a072e9a089ce651b0a32a2e4ecebc05a84497db34c08c76a2fa33c8f709f9",
+  "observer_output": "v80_p5_eviction_reserve_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-p5-eviction-reserve",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "28c2cc744392d632e92528efaf43668a2a8708369673d5154a3fe584766f0b92",
+  "result": {
+    "cases": 60,
+    "competition_submission": false,
+    "counts": {
+      "arm_disagreements": 4,
+      "canonical_donors": 122,
+      "canonical_entrants": 122,
+      "changed_queries": 12,
+      "eligible_slots": 30,
+      "literal_changed": 15,
+      "literal_inserted": 122,
+      "replacements_per_arm": 30
+    },
+    "new_model_requests": 0,
+    "no_labels": true,
+    "p5_fr_byte_chain": [
+      "d67d39462c3acb09965dc8c51208a5606f42e495260a7db5c16f617d7d8b0c71",
+      "1e17fadaf0b9ee941cab1527f8ac03d4fabf66d676d3b72edeb35312e8eaed84",
+      "3b335089daba3cc1fa205e2d772471bc7ef39c61f391b4515ea5172d2ee0ed7b"
+    ],
+    "plan_sha256": "fc849d2976443c9504092343a1a4fddced3153a222bf8000523c44249d827bf9",
+    "policy": "Use the same no-tier rule for every archived query. Bind the input to P5 and the output of FR to the exact stage bytes, with APEX excluded and FR preserving literal membership. At terminal, protect ranks 1–20 and replace only slots occupied by valid metric identities added at P5. Donors are valid metric identities present before P5 and absent after P5 and from terminal stock. Put up to five donors into ascending eligible slot order. Both arms use the same per-query budget. Order donors by original pre-P5 rank, or by decreasing count of C41 and Engine 2 witnesses with original pre-P5 rank as the only tie-breaker. Independently count each lane at most once per identity. The grade receives only sealed anonymous identity positions and previously scored stage ranks. No new model requests or competition submission.",
+    "source": "koushikrudra/lb-0-511-casmi-v80/1",
+    "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+    "source_spec": {
+      "archive": "jiyujia/enveda-075-0511-np60-native-top5/1",
+      "archive_seal": "np60_koushik_seal.json",
+      "archive_sha256": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+      "cases": 60,
+      "files": {
+        "e004_candidate_inputs.json": "ea00cf3fa475b00026f75f1db2568f8ccbb546610dbcb4003f7380b4267c1f5f",
+        "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+        "submission_pre_apex_extlib.csv": "d67d39462c3acb09965dc8c51208a5606f42e495260a7db5c16f617d7d8b0c71",
+        "submission_pre_aprior.csv": "3b335089daba3cc1fa205e2d772471bc7ef39c61f391b4515ea5172d2ee0ed7b"
+      },
+      "p5_counts": {
+        "identities": 722,
+        "inserted": 122,
+        "inserted_rank11_25": 89,
+        "inserted_rank3": 1,
+        "inserted_rank4_10": 32,
+        "max_inserted": 19,
+        "molecules": 60,
+        "molecules_changed": 15,
+        "new_rows": 291,
+        "parents_changed": 44,
+        "with_rerun": 60
+      },
+      "panel": "np60"
+    },
+    "status": "sealed"
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "status": "VERIFIED",
+  "phase": "grade",
+  "checked_utc": "2026-11-29T19:23:03+00:00",
+  "account": "qingyu1232",
+  "competition_submission": false,
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "new_model_requests": 0,
+  "blind_package": {
+    "ref": "qingyu1232/enveda-075-riken-v80-ft-terminal/1",
+    "config": {
+      "archive_ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+      "archive_pin": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+      "gpu_pin": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+      "bridge_ref": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+      "bridge_pin": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+      "query_pin": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+      "grade_ref": "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+      "grade_pin": "0de729c03395fd905bec571154e0d93db9a1787e6b1e0338ab2fccd2226e4690",
+      "grade_rows_pin": "bbe738e5c98fe39f14dc65b616baa6eed5adc2fdef9bce52f25d93706370065d"
+    },
+    "mounts": [
+      "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+      "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2"
+    ],
+    "runtime_sha256": "570a2e797a9d267d9337645c2058a1f28c4255351a6dd444eb8bc235ec06e0dc",
+    "metadata_sha256": "3265da62cc6c44f8c11bf8c3ac1c9a62396e79d9b7af1337652802c83b361dd1",
+    "outputs": [
+      "riken_v80_ft_terminal_seal.json",
+      "riken_v80_ft_terminal_predictions.json"
+    ]
+  },
+  "observer": {
+    "label": "enveda.riken-v80-ft-terminal-watch-1130n",
+    "path": "/private/tmp/enveda-riken-v80-ft-terminal-watch-1130n.py",
+    "sha256": "9a597104c1f19b8a10bca4b9a45975774b600dafb4c7b9d1735072a3d52e7de7",
+    "pre_admission_absence_status_verified": 403
+  },
+  "stages": {
+    "blind": {
+      "ref": "qingyu1232/enveda-075-riken-v80-ft-terminal/1",
+      "status": "VERIFIED_BLIND",
+      "checked_utc": "2026-11-29T19:13:44+00:00",
+      "kaggle_status": "COMPLETE",
+      "prediction_seal_sha256": "2440a5ea498fd9db42bbc380300a0d696a1373deb82bc5f2c5182780bf4ea0ea",
+      "seal": {
+        "status": "sealed",
+        "policy": "Independent source-held retrieval on the exact measured-source-suppressed RIKEN80 v80 stock. Use positive same-adduct FT references from the five official FT study bank sources. Reject original source-mask copies, FT study copy matches and core cosine >= .95 with >= 70% of the smaller core aligned. At most four sampled references per metric identity and 25 ranked identities. Permit terminal rank 1 at cosine >= .80 or rank 2 at cosine >= .72 only with finite original library_max < .825 and confirmed original APEX non-promotion. Never displace the rank 1 candidate in the separate rank-2-only arm.",
+        "config": {
+          "archive_ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+          "archive_pin": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+          "gpu_pin": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+          "bridge_ref": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+          "bridge_pin": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+          "query_pin": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+          "grade_ref": "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+          "grade_pin": "0de729c03395fd905bec571154e0d93db9a1787e6b1e0338ab2fccd2226e4690",
+          "grade_rows_pin": "bbe738e5c98fe39f14dc65b616baa6eed5adc2fdef9bce52f25d93706370065d"
+        },
+        "stock_sha256": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305",
+        "predictions_sha256": "07dc84ecd344fff7d7d12609126ab71fdfb4367cb3ab06817450c9e68d87cd03",
+        "cases": 80,
+        "scans": 212,
+        "usable_scans": 212,
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "bank_sources": [
+          "gnps",
+          "massbank",
+          "mona",
+          "msdial",
+          "spectraverse"
+        ],
+        "counters": {
+          "matched_source_rows": 748,
+          "indexed_metric_identities": 211,
+          "native_mask_removed": 21,
+          "below_four_matches": 141,
+          "unusable_reference": 34,
+          "near_copy_removed": 6
+        },
+        "eligible": 40,
+        "guarded_changes": 4,
+        "rank2_only_changes": 3,
+        "ft_nonempty": 58,
+        "no_labels": true,
+        "new_model_requests": 0,
+        "competition_submission": false
+      }
+    },
+    "grade": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T19:23:03+00:00",
+      "ref": "qingyu1232/enveda-075-riken-v80-ft-terminal-score/1",
+      "package": {
+        "ref": "qingyu1232/enveda-075-riken-v80-ft-terminal-score/1",
+        "config": {
+          "archive_ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+          "archive_pin": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+          "gpu_pin": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+          "bridge_ref": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+          "bridge_pin": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+          "query_pin": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+          "grade_ref": "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+          "grade_pin": "0de729c03395fd905bec571154e0d93db9a1787e6b1e0338ab2fccd2226e4690",
+          "grade_rows_pin": "bbe738e5c98fe39f14dc65b616baa6eed5adc2fdef9bce52f25d93706370065d"
+        },
+        "mounts": [
+          "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+          "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+          "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+          "jiyujia/enveda-075-riken-fp-uniq-freeze/1",
+          "jiyujia/enveda-075-riken-cross-source-library/1",
+          "qingyu1232/enveda-075-riken-v80-ft-terminal/1",
+          "jiyujia/enveda-075-riken-pc-guard-blind-score/1"
+        ],
+        "outputs": [
+          "riken_v80_ft_terminal_result.json",
+          "riken_v80_ft_terminal_rows.csv"
+        ],
+        "runtime_sha256": "a70c94b23c79b471eff71ca684c690bbc528751d31137ee1504c0203acf34f8c",
+        "metadata_sha256": "f2cb0b67ae7233e77853abdeb05464e2b8c8391b9635542735a5b3820636dac4"
+      },
+      "kaggle_status": "COMPLETE",
+      "result_sha256": "1026d7f7333bb06becfae498b4cd63bf709b769f73099e8dd5592fdb73cd3f59",
+      "result": {
+        "status": "scored",
+        "policy": "Independent source-held retrieval on the exact measured-source-suppressed RIKEN80 v80 stock. Use positive same-adduct FT references from the five official FT study bank sources. Reject original source-mask copies, FT study copy matches and core cosine >= .95 with >= 70% of the smaller core aligned. At most four sampled references per metric identity and 25 ranked identities. Permit terminal rank 1 at cosine >= .80 or rank 2 at cosine >= .72 only with finite original library_max < .825 and confirmed original APEX non-promotion. Never displace the rank 1 candidate in the separate rank-2-only arm.",
+        "prediction_seal_sha256": "2440a5ea498fd9db42bbc380300a0d696a1373deb82bc5f2c5182780bf4ea0ea",
+        "original_stock_rank_parity": 80,
+        "prediction_seal": {
+          "status": "sealed",
+          "policy": "Independent source-held retrieval on the exact measured-source-suppressed RIKEN80 v80 stock. Use positive same-adduct FT references from the five official FT study bank sources. Reject original source-mask copies, FT study copy matches and core cosine >= .95 with >= 70% of the smaller core aligned. At most four sampled references per metric identity and 25 ranked identities. Permit terminal rank 1 at cosine >= .80 or rank 2 at cosine >= .72 only with finite original library_max < .825 and confirmed original APEX non-promotion. Never displace the rank 1 candidate in the separate rank-2-only arm.",
+          "config": {
+            "archive_ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+            "archive_pin": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+            "gpu_pin": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+            "bridge_ref": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+            "bridge_pin": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+            "query_pin": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+            "grade_ref": "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+            "grade_pin": "0de729c03395fd905bec571154e0d93db9a1787e6b1e0338ab2fccd2226e4690",
+            "grade_rows_pin": "bbe738e5c98fe39f14dc65b616baa6eed5adc2fdef9bce52f25d93706370065d"
+          },
+          "stock_sha256": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305",
+          "predictions_sha256": "07dc84ecd344fff7d7d12609126ab71fdfb4367cb3ab06817450c9e68d87cd03",
+          "cases": 80,
+          "scans": 212,
+          "usable_scans": 212,
+          "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+          "bank_sources": [
+            "gnps",
+            "massbank",
+            "mona",
+            "msdial",
+            "spectraverse"
+          ],
+          "counters": {
+            "matched_source_rows": 748,
+            "indexed_metric_identities": 211,
+            "native_mask_removed": 21,
+            "below_four_matches": 141,
+            "unusable_reference": 34,
+            "near_copy_removed": 6
+          },
+          "eligible": 40,
+          "guarded_changes": 4,
+          "rank2_only_changes": 3,
+          "ft_nonempty": 58,
+          "no_labels": true,
+          "new_model_requests": 0,
+          "competition_submission": false
+        },
+        "rows_sha256": "66e9a8c978d36f95aeb6b6dd0425ed97af54150ffad9f8a3dee0299d35ba46a0",
+        "observed_ft_true_not_in_stock": 2,
+        "observed_ft_true_not_in_pre_apex": 0,
+        "true_ft_reference_sources": {
+          "gnps": 23,
+          "mona": 2,
+          "spectraverse": 3
+        },
+        "metrics": {
+          "all": {
+            "stock": {
+              "queries": 80,
+              "mrr25": 0.7632261488511489,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 51,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 71,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 77,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ft_only": {
+              "queries": 80,
+              "mrr25": 0.34375,
+              "delta_mrr25": -0.41947614885114887,
+              "paired_scaffold_ci95": [
+                -0.5471497564935065,
+                -0.28258511800699293
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 27,
+                  "gained": [
+                    "0f193ccafba3229b214e",
+                    "1f50da8a7538455824d7",
+                    "31964ebe1f6c121e90ff",
+                    "4375c2ba1dd2505b84b4",
+                    "743134ed2486fb2354a2",
+                    "80562d568e6b8cb276c8",
+                    "920823a6d5bfc5aaf961",
+                    "dbe4c6e8b8f433fd6c9d",
+                    "f38df459b62323f02fa5",
+                    "fac905f9ad75802d1379"
+                  ],
+                  "lost": [
+                    "008869e6ae80e5c1cf58",
+                    "03da1c5a62884f78411e",
+                    "0694c17d2c8d9a73e9fc",
+                    "0df4766a214a77b49dd7",
+                    "14dfe6baf19046d39685",
+                    "2d9b1446ddb008122cfa",
+                    "319bd23ee03c2c96ee50",
+                    "3c0e98eaeed3ac7a37bf",
+                    "490a600cba6cabddfce8",
+                    "4b7474b665e9599efa2d",
+                    "50a43f0efe7edff09a33",
+                    "58a7e4098da108a3c71e",
+                    "64dac769df370fd18c82",
+                    "685e1a34ac86c1a7ca56",
+                    "72153db2d6b71f8db166",
+                    "76542725f1cc1470b3c1",
+                    "765abd34ec50f87c4610",
+                    "a543e051c177d62cd012",
+                    "be3c9501a7b205fc45b6",
+                    "bf3d742be5f3e0bd0a21",
+                    "c2cabc70aeaa7d02102a",
+                    "c7fd75f9e8aa903ced6f",
+                    "cc4df25d1379c23cf8ac",
+                    "d2705e2bb11606195dde",
+                    "da43ed99a14fae96749e",
+                    "e561c115bdd2c8b9af68",
+                    "e56d3c488951b2d91c07",
+                    "e678080ae6f9ee3710ee",
+                    "ee9ba73b8911e42d4403",
+                    "ef2de280253e50cf79de",
+                    "ef3c9bcea71b02c6b4ee",
+                    "f3705b5a54ae488d792d",
+                    "f724d502de45c6d6aa19",
+                    "f852df62b162f9120112"
+                  ]
+                },
+                "5": {
+                  "count": 28,
+                  "gained": [
+                    "0f193ccafba3229b214e",
+                    "1f50da8a7538455824d7",
+                    "80562d568e6b8cb276c8",
+                    "920823a6d5bfc5aaf961",
+                    "fac905f9ad75802d1379"
+                  ],
+                  "lost": [
+                    "008869e6ae80e5c1cf58",
+                    "03da1c5a62884f78411e",
+                    "040dcdd56f0a130de278",
+                    "061ca5a108b964acda6c",
+                    "0694c17d2c8d9a73e9fc",
+                    "0df4766a214a77b49dd7",
+                    "14dfe6baf19046d39685",
+                    "1fd84bbe3856b8b9a141",
+                    "2d9b1446ddb008122cfa",
+                    "2e922045d26f1c9ea94c",
+                    "319bd23ee03c2c96ee50",
+                    "3c0e98eaeed3ac7a37bf",
+                    "42fe86a5e9e4cc60f937",
+                    "478d82b6e4d425b9816a",
+                    "490a600cba6cabddfce8",
+                    "4b7474b665e9599efa2d",
+                    "50a43f0efe7edff09a33",
+                    "58a7e4098da108a3c71e",
+                    "64dac769df370fd18c82",
+                    "6552855917bb4e9516f5",
+                    "685e1a34ac86c1a7ca56",
+                    "6e4d01e41a4e790c19d4",
+                    "72153db2d6b71f8db166",
+                    "76542725f1cc1470b3c1",
+                    "765abd34ec50f87c4610",
+                    "7dd0da5401e3ca748044",
+                    "9acc28aa017e60b7cd53",
+                    "a2fe389750c3fc02fe99",
+                    "a543e051c177d62cd012",
+                    "ac7339595e5f89877593",
+                    "b6648c2f82122a905f6d",
+                    "be3c9501a7b205fc45b6",
+                    "bf3d742be5f3e0bd0a21",
+                    "c2cabc70aeaa7d02102a",
+                    "c4331f22969b6c74d593",
+                    "c7fd75f9e8aa903ced6f",
+                    "cc4df25d1379c23cf8ac",
+                    "d2705e2bb11606195dde",
+                    "da43ed99a14fae96749e",
+                    "e561c115bdd2c8b9af68",
+                    "e56d3c488951b2d91c07",
+                    "e678080ae6f9ee3710ee",
+                    "ee9ba73b8911e42d4403",
+                    "ef2de280253e50cf79de",
+                    "ef3c9bcea71b02c6b4ee",
+                    "f3705b5a54ae488d792d",
+                    "f724d502de45c6d6aa19",
+                    "f852df62b162f9120112"
+                  ]
+                },
+                "25": {
+                  "count": 28,
+                  "gained": [
+                    "1f50da8a7538455824d7",
+                    "fac905f9ad75802d1379"
+                  ],
+                  "lost": [
+                    "008869e6ae80e5c1cf58",
+                    "03da1c5a62884f78411e",
+                    "040dcdd56f0a130de278",
+                    "061ca5a108b964acda6c",
+                    "0694c17d2c8d9a73e9fc",
+                    "0df4766a214a77b49dd7",
+                    "11882970e1f73df9822a",
+                    "14dfe6baf19046d39685",
+                    "1fd84bbe3856b8b9a141",
+                    "2d9b1446ddb008122cfa",
+                    "2e922045d26f1c9ea94c",
+                    "319bd23ee03c2c96ee50",
+                    "3c0e98eaeed3ac7a37bf",
+                    "42fe86a5e9e4cc60f937",
+                    "478d82b6e4d425b9816a",
+                    "490a600cba6cabddfce8",
+                    "4b7474b665e9599efa2d",
+                    "50a43f0efe7edff09a33",
+                    "58a7e4098da108a3c71e",
+                    "64dac769df370fd18c82",
+                    "6552855917bb4e9516f5",
+                    "66bd1d919a38a9ee2db3",
+                    "685e1a34ac86c1a7ca56",
+                    "6e4d01e41a4e790c19d4",
+                    "72153db2d6b71f8db166",
+                    "76542725f1cc1470b3c1",
+                    "765abd34ec50f87c4610",
+                    "7dd0da5401e3ca748044",
+                    "9acc28aa017e60b7cd53",
+                    "a2fe389750c3fc02fe99",
+                    "a543e051c177d62cd012",
+                    "ac7339595e5f89877593",
+                    "b6648c2f82122a905f6d",
+                    "bb577b276fb32bf5cd7f",
+                    "be3c9501a7b205fc45b6",
+                    "bf3d742be5f3e0bd0a21",
+                    "c2cabc70aeaa7d02102a",
+                    "c4331f22969b6c74d593",
+                    "c7fd75f9e8aa903ced6f",
+                    "cc4df25d1379c23cf8ac",
+                    "d2705e2bb11606195dde",
+                    "da43ed99a14fae96749e",
+                    "e561c115bdd2c8b9af68",
+                    "e56d3c488951b2d91c07",
+                    "e678080ae6f9ee3710ee",
+                    "ee9ba73b8911e42d4403",
+                    "ef2de280253e50cf79de",
+                    "ef3c9bcea71b02c6b4ee",
+                    "f3705b5a54ae488d792d",
+                    "f724d502de45c6d6aa19",
+                    "f852df62b162f9120112"
+                  ]
+                }
+              }
+            },
+            "terminal": {
+              "queries": 80,
+              "mrr25": 0.7739404345654346,
+              "delta_mrr25": 0.010714285714285714,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.02767857142857143
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 52,
+                  "gained": [
+                    "4375c2ba1dd2505b84b4"
+                  ],
+                  "lost": []
+                },
+                "5": {
+                  "count": 72,
+                  "gained": [
+                    "80562d568e6b8cb276c8"
+                  ],
+                  "lost": []
+                },
+                "25": {
+                  "count": 77,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rank2_only": {
+              "queries": 80,
+              "mrr25": 0.7676904345654345,
+              "delta_mrr25": 0.004464285714285714,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.013392857142857142
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 51,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 72,
+                  "gained": [
+                    "80562d568e6b8cb276c8"
+                  ],
+                  "lost": []
+                },
+                "25": {
+                  "count": 77,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            }
+          },
+          "eligible": {
+            "stock": {
+              "queries": 40,
+              "mrr25": 0.7502435064935065,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 24,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 36,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 39,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ft_only": {
+              "queries": 40,
+              "mrr25": 0.225,
+              "delta_mrr25": -0.5252435064935065,
+              "paired_scaffold_ci95": [
+                -0.6797077922077921,
+                -0.36566152597402596
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 9,
+                  "gained": [
+                    "4375c2ba1dd2505b84b4",
+                    "743134ed2486fb2354a2",
+                    "80562d568e6b8cb276c8"
+                  ],
+                  "lost": [
+                    "008869e6ae80e5c1cf58",
+                    "03da1c5a62884f78411e",
+                    "0694c17d2c8d9a73e9fc",
+                    "14dfe6baf19046d39685",
+                    "490a600cba6cabddfce8",
+                    "4b7474b665e9599efa2d",
+                    "50a43f0efe7edff09a33",
+                    "58a7e4098da108a3c71e",
+                    "a543e051c177d62cd012",
+                    "be3c9501a7b205fc45b6",
+                    "c2cabc70aeaa7d02102a",
+                    "cc4df25d1379c23cf8ac",
+                    "d2705e2bb11606195dde",
+                    "e678080ae6f9ee3710ee",
+                    "ef2de280253e50cf79de",
+                    "ef3c9bcea71b02c6b4ee",
+                    "f724d502de45c6d6aa19",
+                    "f852df62b162f9120112"
+                  ]
+                },
+                "5": {
+                  "count": 9,
+                  "gained": [
+                    "80562d568e6b8cb276c8"
+                  ],
+                  "lost": [
+                    "008869e6ae80e5c1cf58",
+                    "03da1c5a62884f78411e",
+                    "040dcdd56f0a130de278",
+                    "061ca5a108b964acda6c",
+                    "0694c17d2c8d9a73e9fc",
+                    "14dfe6baf19046d39685",
+                    "2e922045d26f1c9ea94c",
+                    "42fe86a5e9e4cc60f937",
+                    "478d82b6e4d425b9816a",
+                    "490a600cba6cabddfce8",
+                    "4b7474b665e9599efa2d",
+                    "50a43f0efe7edff09a33",
+                    "58a7e4098da108a3c71e",
+                    "6e4d01e41a4e790c19d4",
+                    "7dd0da5401e3ca748044",
+                    "9acc28aa017e60b7cd53",
+                    "a2fe389750c3fc02fe99",
+                    "a543e051c177d62cd012",
+                    "ac7339595e5f89877593",
+                    "be3c9501a7b205fc45b6",
+                    "c2cabc70aeaa7d02102a",
+                    "cc4df25d1379c23cf8ac",
+                    "d2705e2bb11606195dde",
+                    "e678080ae6f9ee3710ee",
+                    "ef2de280253e50cf79de",
+                    "ef3c9bcea71b02c6b4ee",
+                    "f724d502de45c6d6aa19",
+                    "f852df62b162f9120112"
+                  ]
+                },
+                "25": {
+                  "count": 9,
+                  "gained": [],
+                  "lost": [
+                    "008869e6ae80e5c1cf58",
+                    "03da1c5a62884f78411e",
+                    "040dcdd56f0a130de278",
+                    "061ca5a108b964acda6c",
+                    "0694c17d2c8d9a73e9fc",
+                    "11882970e1f73df9822a",
+                    "14dfe6baf19046d39685",
+                    "2e922045d26f1c9ea94c",
+                    "42fe86a5e9e4cc60f937",
+                    "478d82b6e4d425b9816a",
+                    "490a600cba6cabddfce8",
+                    "4b7474b665e9599efa2d",
+                    "50a43f0efe7edff09a33",
+                    "58a7e4098da108a3c71e",
+                    "66bd1d919a38a9ee2db3",
+                    "6e4d01e41a4e790c19d4",
+                    "7dd0da5401e3ca748044",
+                    "9acc28aa017e60b7cd53",
+                    "a2fe389750c3fc02fe99",
+                    "a543e051c177d62cd012",
+                    "ac7339595e5f89877593",
+                    "be3c9501a7b205fc45b6",
+                    "c2cabc70aeaa7d02102a",
+                    "cc4df25d1379c23cf8ac",
+                    "d2705e2bb11606195dde",
+                    "e678080ae6f9ee3710ee",
+                    "ef2de280253e50cf79de",
+                    "ef3c9bcea71b02c6b4ee",
+                    "f724d502de45c6d6aa19",
+                    "f852df62b162f9120112"
+                  ]
+                }
+              }
+            },
+            "terminal": {
+              "queries": 40,
+              "mrr25": 0.7716720779220779,
+              "delta_mrr25": 0.02142857142857143,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.05535714285714286
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 25,
+                  "gained": [
+                    "4375c2ba1dd2505b84b4"
+                  ],
+                  "lost": []
+                },
+                "5": {
+                  "count": 37,
+                  "gained": [
+                    "80562d568e6b8cb276c8"
+                  ],
+                  "lost": []
+                },
+                "25": {
+                  "count": 39,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rank2_only": {
+              "queries": 40,
+              "mrr25": 0.7591720779220779,
+              "delta_mrr25": 0.008928571428571428,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.026785714285714284
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 24,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 37,
+                  "gained": [
+                    "80562d568e6b8cb276c8"
+                  ],
+                  "lost": []
+                },
+                "25": {
+                  "count": 39,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            }
+          },
+          "protected": {
+            "stock": {
+              "queries": 40,
+              "mrr25": 0.7762087912087912,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 27,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 35,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 38,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ft_only": {
+              "queries": 40,
+              "mrr25": 0.4625,
+              "delta_mrr25": -0.3137087912087912,
+              "paired_scaffold_ci95": [
+                -0.5163461538461538,
+                -0.1005833333333332
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 18,
+                  "gained": [
+                    "0f193ccafba3229b214e",
+                    "1f50da8a7538455824d7",
+                    "31964ebe1f6c121e90ff",
+                    "920823a6d5bfc5aaf961",
+                    "dbe4c6e8b8f433fd6c9d",
+                    "f38df459b62323f02fa5",
+                    "fac905f9ad75802d1379"
+                  ],
+                  "lost": [
+                    "0df4766a214a77b49dd7",
+                    "2d9b1446ddb008122cfa",
+                    "319bd23ee03c2c96ee50",
+                    "3c0e98eaeed3ac7a37bf",
+                    "64dac769df370fd18c82",
+                    "685e1a34ac86c1a7ca56",
+                    "72153db2d6b71f8db166",
+                    "76542725f1cc1470b3c1",
+                    "765abd34ec50f87c4610",
+                    "bf3d742be5f3e0bd0a21",
+                    "c7fd75f9e8aa903ced6f",
+                    "da43ed99a14fae96749e",
+                    "e561c115bdd2c8b9af68",
+                    "e56d3c488951b2d91c07",
+                    "ee9ba73b8911e42d4403",
+                    "f3705b5a54ae488d792d"
+                  ]
+                },
+                "5": {
+                  "count": 19,
+                  "gained": [
+                    "0f193ccafba3229b214e",
+                    "1f50da8a7538455824d7",
+                    "920823a6d5bfc5aaf961",
+                    "fac905f9ad75802d1379"
+                  ],
+                  "lost": [
+                    "0df4766a214a77b49dd7",
+                    "1fd84bbe3856b8b9a141",
+                    "2d9b1446ddb008122cfa",
+                    "319bd23ee03c2c96ee50",
+                    "3c0e98eaeed3ac7a37bf",
+                    "64dac769df370fd18c82",
+                    "6552855917bb4e9516f5",
+                    "685e1a34ac86c1a7ca56",
+                    "72153db2d6b71f8db166",
+                    "76542725f1cc1470b3c1",
+                    "765abd34ec50f87c4610",
+                    "b6648c2f82122a905f6d",
+                    "bf3d742be5f3e0bd0a21",
+                    "c4331f22969b6c74d593",
+                    "c7fd75f9e8aa903ced6f",
+                    "da43ed99a14fae96749e",
+                    "e561c115bdd2c8b9af68",
+                    "e56d3c488951b2d91c07",
+                    "ee9ba73b8911e42d4403",
+                    "f3705b5a54ae488d792d"
+                  ]
+                },
+                "25": {
+                  "count": 19,
+                  "gained": [
+                    "1f50da8a7538455824d7",
+                    "fac905f9ad75802d1379"
+                  ],
+                  "lost": [
+                    "0df4766a214a77b49dd7",
+                    "1fd84bbe3856b8b9a141",
+                    "2d9b1446ddb008122cfa",
+                    "319bd23ee03c2c96ee50",
+                    "3c0e98eaeed3ac7a37bf",
+                    "64dac769df370fd18c82",
+                    "6552855917bb4e9516f5",
+                    "685e1a34ac86c1a7ca56",
+                    "72153db2d6b71f8db166",
+                    "76542725f1cc1470b3c1",
+                    "765abd34ec50f87c4610",
+                    "b6648c2f82122a905f6d",
+                    "bb577b276fb32bf5cd7f",
+                    "bf3d742be5f3e0bd0a21",
+                    "c4331f22969b6c74d593",
+                    "c7fd75f9e8aa903ced6f",
+                    "da43ed99a14fae96749e",
+                    "e561c115bdd2c8b9af68",
+                    "e56d3c488951b2d91c07",
+                    "ee9ba73b8911e42d4403",
+                    "f3705b5a54ae488d792d"
+                  ]
+                }
+              }
+            },
+            "terminal": {
+              "queries": 40,
+              "mrr25": 0.7762087912087912,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 27,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 35,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 38,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rank2_only": {
+              "queries": 40,
+              "mrr25": 0.7762087912087912,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 27,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 35,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 38,
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            }
+          }
+        },
+        "competition_submission": false,
+        "new_model_requests": 0
+      },
+      "rows": "075-riken-v80-ft-terminal-transfer-2026-11-30.csv"
+    }
+  },
+  "original_v80": {
+    "ref": "koushikrudra/lb-0-511-casmi-v80/1",
+    "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+    "inner_library": {
+      "cell": 36,
+      "code": "casmi.build.build_spec_cache(os.path.join(COMP, \"train.parquet\"), \"work\")",
+      "input": "Official train.parquet. The five FT study source families are already in this input. The original RIKEN80 archive removes RIKEN/NIST origins and globally detected copies. Per-scan original rank contribution remains unobserved."
+    },
+    "apex": {
+      "cell": 15,
+      "gnps": "taeyangg4/casmi26-extlib-gnps-full/1",
+      "massbank": "samartalwar/casmi-2026-spectral-library-massbankharmonized/1",
+      "inner_library_lock": 0.9,
+      "terminal_protection": 0.825,
+      "lookup": "Recorded or neutral-mass-derived precursor, same polarity, no instrument gate.",
+      "apex_observed": 56,
+      "apex_promoted": 1
+    }
+  },
+  "scope": "Source-held known-identity RIKEN80/212 measured replay of same adduct FT and original source masks. The original 1335-library study used an intentionally non-FT counterfactual and its gain measures a different route.",
+  "transfer_evidence": "075-library-learned-peak-pairs-ft-recall-2026-11-30.json",
+  "archive_acl": {
+    "exact_seals_read_by": [
+      "qingyu1232",
+      "zhuating"
+    ],
+    "archive": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+    "bridge": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+    "identity_audit": "83fd357706a8554a53ef79d22f07ae66e6eef641bc2eff387d6e92934ce0eefa",
+    "riken619": "48d5dff717a7cfd6695849d2667cda7f9277e92a46c3377f17254ad67d1ea2ec",
+    "replication": "042f3ba717a2172a2376a9948c46b654c859ad85450ac2672e716e3871a82a31",
+    "stock_grade": "0de729c03395fd905bec571154e0d93db9a1787e6b1e0338ab2fccd2226e4690"
+  }
+}

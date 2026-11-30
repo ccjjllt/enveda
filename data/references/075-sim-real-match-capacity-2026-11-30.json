@@ -1,0 +1,107 @@
+{
+  "ref": "jiyujia/enveda-075-sim-real-match-capacity/2",
+  "phase": "capacity",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-29T20:32:34+00:00",
+  "package": {
+    "ref": "jiyujia/enveda-075-sim-real-match-capacity/2",
+    "pins": {
+      "measured_sha256": "89f0c4fd19040422ab38d3ab39bbc06660df7d0e77224317f1632e4aa4869cc1",
+      "inventory_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+      "catalog_sha256": "b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8",
+      "catalog_size": 32768,
+      "catalog_name": "frigid_synthetic_catalog.parquet"
+    },
+    "outputs": [
+      "sim_real_match_capacity.json"
+    ],
+    "mounts": [
+      "jiyujia/enveda-075-sim-real-measured-roles/1",
+      "jiyujia/enveda-075-frigid-synthetic-inventory/1"
+    ],
+    "runtime_sha256": "39797a8517166e9e758ecb4ace4bf8224c0ce5d1a9b2effed762b9d8337e6321",
+    "metadata_sha256": "f551ef9b10f4803a82aa8e8e9c091bbb430846ccfbc6acb13dddf0243d2c2ad8"
+  },
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "device": "CPU",
+  "observer": "enveda.sim-real-match-capacity-repair-1130u",
+  "stages": {
+    "capacity": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T20:32:34+00:00",
+      "ref": "jiyujia/enveda-075-sim-real-match-capacity/2",
+      "kaggle_status": "COMPLETE",
+      "log_sha256": "fbcc8fc86cb16fe086e0caa9ec24792f85594d0accdfb0d3234a6215892ab153",
+      "stderr_tail": "    return Scanner.from_dataset(\n\n  File \"pyarrow/_dataset.pyx\", line 3704, in pyarrow._dataset.Scanner.from_dataset\n\n    options = Scanner._make_scan_options(\n\n  File \"pyarrow/_dataset.pyx\", line 3617, in pyarrow._dataset.Scanner._make_scan_options\n\n    _populate_builder(\n\n  File \"pyarrow/_dataset.pyx\", line 3569, in pyarrow._dataset._populate_builder\n\n    raise ValueError(\n\nValueError: Expected a list or a dict for 'columns', got <class 'tuple'> instead.\n\n/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n\n  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n\n/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n\n  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n\n[NbConvertApp] Converting notebook __script__.ipynb to html\n\n[NbConvertApp] Writing 360396 bytes to __results__.html\n",
+      "result_sha256": "3a26d5370b3466123332c0f1ac955b28bd07a9aead2322ff4675d633db63af42",
+      "result": {
+        "status": "audited",
+        "competition_submission": false,
+        "simulated_spectra_required": false,
+        "scope": "No model forward. Counts test catalog and actual measured chemistry overlap. Synthetic peak validity and simulator eligibility remain to be established.",
+        "pins": {
+          "measured_sha256": "89f0c4fd19040422ab38d3ab39bbc06660df7d0e77224317f1632e4aa4869cc1",
+          "inventory_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+          "catalog_sha256": "b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8",
+          "catalog_size": 32768,
+          "catalog_name": "frigid_synthetic_catalog.parquet"
+        },
+        "measured_roles": {
+          "warmup_real": {
+            "declared_rows": 71785,
+            "declared_identities": 24576,
+            "usable_identities": 24576,
+            "usable_rows": 71785,
+            "rejected": {}
+          },
+          "adapt_real": {
+            "declared_rows": 23851,
+            "declared_identities": 8192,
+            "usable_identities": 8192,
+            "usable_rows": 23851,
+            "rejected": {}
+          }
+        },
+        "prefix_capacity": {
+          "8192": {
+            "catalog_rows": 24576,
+            "within_atom_limit": 8150,
+            "after_adaptation": 7233,
+            "adaptation_exclusions": {
+              "raw_or_tautomer_generic_scaffold": 917
+            },
+            "declared_acquisition_exact_common_support": 3937,
+            "declared_acquisition_drop_allowed_upper": 3958,
+            "generated_three_acquisitions_exact_upper": 3937
+          },
+          "32768": {
+            "catalog_rows": 98304,
+            "within_atom_limit": 32580,
+            "after_adaptation": 28794,
+            "adaptation_exclusions": {
+              "raw_or_tautomer_generic_scaffold": 3783,
+              "raw_or_metric_identity": 3
+            },
+            "declared_acquisition_exact_common_support": 12040,
+            "declared_acquisition_drop_allowed_upper": 12417,
+            "generated_three_acquisitions_exact_upper": 12040
+          }
+        },
+        "matching_axes": {
+          "mass_width": 50.0,
+          "heavy_width": 4,
+          "minimum_pairs": 4096
+        },
+        "seconds": 1316.425549494
+      }
+    }
+  },
+  "predecessor": {
+    "ref": "jiyujia/enveda-075-sim-real-match-capacity/1",
+    "status": "ERROR",
+    "log_sha256": "fbcc8fc86cb16fe086e0caa9ec24792f85594d0accdfb0d3234a6215892ab153",
+    "correction": "Pass PyArrow column projections as lists."
+  }
+}

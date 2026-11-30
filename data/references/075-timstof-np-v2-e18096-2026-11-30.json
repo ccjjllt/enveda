@@ -1,0 +1,536 @@
+{
+  "status": "VERIFIED",
+  "qualification_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+  "qualification_runtime_sha256": "4ab899eef41edf779180054e1bf9170094178118837f603e40fe1e313cfee07e",
+  "archived_panel": "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+  "archived_c41": "jiyujia/enveda-075b-e180-d3-fresh-c41/1",
+  "e180121_score_only_identity_reference": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+  "historical_candidates": {
+    "cases": 96,
+    "scans": 241,
+    "c41_mrr25": 0.46920354864433805,
+    "c41_top1": 38,
+    "c41_recall25": 59
+  },
+  "planned_frozen_arm": "Step B v2 SWA cosine, measured scan mean, original rank 1 and ranks 6–25 unchanged, sort rank 2–5 positions sharing original C34 first neutral formula, C41 order for ties",
+  "eligibility": "Exact recorded protonated timsTOF single eV scans; exclude official normalized identity and raw connectivity overlap with full train or E180121, report both scaffold-disjoint cohorts and matched wrong spectra",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "qualification_kernel_status": "COMPLETE",
+  "checked_utc": "2026-11-29T18:37:24+00:00",
+  "qualification_seal": {
+    "status": "sealed",
+    "stage": "qualification",
+    "policy": "Reuse exact archives of independent E18096, their literal C34 first neutral formula and C41 candidate order. Require identity and raw connectivity disjointness from E180121 and the full official train. Keep original rank 1 and ranks 6–25 fixed. Sort slots 2–5 sharing the first C34 formula by mean measured scan-to-candidate cosine using exact Step B v2 SWA. Ties use original order. Wrong controls transplant peak lists from matched measured acquisitions only. No tuning, candidate expansion, full-slate sorting or competition submission.",
+    "pins": {
+      "panel": "364c51b405e4340df304b2fca7c2529e7079151b67454d0ca732416ff39da66b",
+      "c41": "99aeced4e939c2fa2d0dd505bac79723491b3c22ecdb28bffbd0cf0611d9885b",
+      "prior": "5bc8d3f093d28f8dd2bb24e0a545c83b081f3ab5301417d00177c2d28e17c16e",
+      "folds": "7c16c4968a15956e94eba58e3ff94d4a6c2f6899b10a2f2824047601a46bd6c8",
+      "train": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "compact": "2d55c117a5a8caf90e2cb660881a9dd361ba6ee378c3fae50e43ed339277c50a"
+    },
+    "cases": 96,
+    "scans": 241,
+    "audit": {
+      "excluded": {},
+      "scan_eV": {
+        "20.0": 55,
+        "40.0": 96,
+        "60.0": 90
+      },
+      "original_c41": {
+        "mrr25": 0.46920354864433816,
+        "top1": 38,
+        "recall25": 59
+      },
+      "source_hashes": {
+        "e180_fresh_d3_panel.parquet": "0bfb5787b17b4123161daf9ec1b5784c6975e0384a9c37a8330f7b7aa8518b7a",
+        "e180_scan_pipeline_queries_ce.parquet": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "e180_fresh_d3_c41_locked.jsonl": "bb9309b4a4fd45a721422539c20b33a1e54c4f6c9ca3be32937037cb65d16fc8"
+      },
+      "prior_scaffold_disjoint": 74,
+      "both_scaffold_disjoint": 7
+    },
+    "no_labels": true,
+    "competition_submission": false,
+    "output_sha256": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4"
+  },
+  "qualification_seal_sha256": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+  "blind_owner": "jiyujia",
+  "predict_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-predict/1",
+  "predict_package": {
+    "ref": "jiyujia/enveda-075-timstof-np-v2-e18096-predict",
+    "phase": "predict",
+    "mounts": [
+      "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+      "hukumjailer/casmi26-step-b-v2-multifp-timstof-dual-encoder/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "runtime_sha256": "eaf12417064d17ea4407f022740ff7b8ce2cbd81292c6a70403228106870cba7"
+  },
+  "predict_kernel_status": "COMPLETE",
+  "prediction_seal_sha256": "84c58e711f5a6392498f9bea8d7e792024d59526b0001fd8f42ff0cb66696304",
+  "prediction_seal": {
+    "status": "sealed",
+    "stage": "prediction",
+    "policy": "Reuse exact archives of independent E18096, their literal C34 first neutral formula and C41 candidate order. Require identity and raw connectivity disjointness from E180121 and the full official train. Keep original rank 1 and ranks 6–25 fixed. Sort slots 2–5 sharing the first C34 formula by mean measured scan-to-candidate cosine using exact Step B v2 SWA. Ties use original order. Wrong controls transplant peak lists from matched measured acquisitions only. No tuning, candidate expansion, full-slate sorting or competition submission.",
+    "assets": {
+      "final_model.pt": "28fe9c1d2da5c61502ccdfe50a8474fc3e2b76b6cf293b78a582fb62a46b9b10",
+      "config_used.json": "73b06d5f80b3687bc99228538876ec53f1db6023b40c5df9d3375fbbcea37a83",
+      "model.py": "b570f46e8054fe55be035b96f6968245f0dc0eaae4e0c68430b52a69ae22e23f",
+      "features.py": "33bcae019fc44f84d9c3057d144735a95c688ecad70951b50b977a0264aa8710",
+      "training_result.json": "f2dd8e3720a4bd23f56916b7da13a278e2f0db92c439d90c8240ef1b809d309f"
+    },
+    "cases": 96,
+    "scans": 241,
+    "paired": 85,
+    "prediction_sha256": "8c16f1ad778d480b98122f20aa143ddb020eb9674e947ff7f33c6ff81b31421f",
+    "qualification_pin": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+    "qualification_sha256": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4",
+    "no_labels": true,
+    "competition_submission": false
+  },
+  "score_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-score/1",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-timstof-np-v2-e18096-score",
+    "phase": "score",
+    "mounts": [
+      "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+      "jiyujia/enveda-075b-e180-d3-fresh-c41/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-timstof-np-v2-e18096-predict/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark/10",
+      "aryanawasthiteykik/casmi26-e180-not-in-train/2"
+    ],
+    "runtime_sha256": "900e5226382af85ffd6f69a69521bce7de58abab59cfa7be124be162e83749ff"
+  },
+  "score_kernel_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "blind_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-predict/1",
+    "blind_seal_sha256": "84c58e711f5a6392498f9bea8d7e792024d59526b0001fd8f42ff0cb66696304",
+    "rows_sha256": "0af17d90565112502a272574d6e18fc31888674184a2cc19afe175b7f06427f3",
+    "policy": "Reuse exact archives of independent E18096, their literal C34 first neutral formula and C41 candidate order. Require identity and raw connectivity disjointness from E180121 and the full official train. Keep original rank 1 and ranks 6–25 fixed. Sort slots 2–5 sharing the first C34 formula by mean measured scan-to-candidate cosine using exact Step B v2 SWA. Ties use original order. Wrong controls transplant peak lists from matched measured acquisitions only. No tuning, candidate expansion, full-slate sorting or competition submission.",
+    "eligibility": {
+      "excluded": {},
+      "scan_eV": {
+        "20.0": 55,
+        "40.0": 96,
+        "60.0": 90
+      },
+      "original_c41": {
+        "mrr25": 0.46920354864433816,
+        "top1": 38,
+        "recall25": 59
+      },
+      "source_hashes": {
+        "e180_fresh_d3_panel.parquet": "0bfb5787b17b4123161daf9ec1b5784c6975e0384a9c37a8330f7b7aa8518b7a",
+        "e180_scan_pipeline_queries_ce.parquet": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "e180_fresh_d3_c41_locked.jsonl": "bb9309b4a4fd45a721422539c20b33a1e54c4f6c9ca3be32937037cb65d16fc8"
+      },
+      "prior_scaffold_disjoint": 74,
+      "both_scaffold_disjoint": 7
+    },
+    "reports": {
+      "all_eligible": {
+        "cases": 96,
+        "comparisons": {
+          "measured_vs_stock": {
+            "queries": 96,
+            "mrr25": 0.4731966041998937,
+            "delta_mrr25": 0.003993055555555556,
+            "paired_scaffold_ci95": [
+              -0.0059649122807017545,
+              0.014130434782608699
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 56,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "stock_vs_stock": {
+            "queries": 96,
+            "mrr25": 0.46920354864433816,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 56,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "e180121_scaffold_disjoint": {
+        "cases": 74,
+        "comparisons": {
+          "measured_vs_stock": {
+            "queries": 74,
+            "mrr25": 0.44721000905211433,
+            "delta_mrr25": 0.00518018018018018,
+            "paired_scaffold_ci95": [
+              -0.007882882882882882,
+              0.018000000000000002
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 42,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 44,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "stock_vs_stock": {
+            "queries": 74,
+            "mrr25": 0.44202982887193415,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 27,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 42,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 44,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "train_and_e180121_scaffold_disjoint": {
+        "cases": 7,
+        "comparisons": {
+          "measured_vs_stock": {
+            "queries": 7,
+            "mrr25": 0.32894736842105265,
+            "delta_mrr25": -0.03571428571428571,
+            "paired_scaffold_ci95": [
+              -0.10714285714285714,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 4,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "stock_vs_stock": {
+            "queries": 7,
+            "mrr25": 0.36466165413533835,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 3,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 4,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "paired_distinct_scaffold": {
+        "cases": 85,
+        "comparisons": {
+          "measured_vs_stock": {
+            "queries": 85,
+            "mrr25": 0.4807843137254902,
+            "delta_mrr25": 0.0045098039215686276,
+            "paired_scaffold_ci95": [
+              -0.006828195133475077,
+              0.01627918114586118
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "stock_vs_stock": {
+            "queries": 85,
+            "mrr25": 0.47627450980392155,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_vs_wrong": {
+            "queries": 85,
+            "mrr25": 0.4807843137254902,
+            "delta_mrr25": 0.012941176470588237,
+            "paired_scaffold_ci95": [
+              0.0018726591760299621,
+              0.02683010521281684
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "wrong_vs_stock": {
+            "queries": 85,
+            "mrr25": 0.46784313725490195,
+            "delta_mrr25": -0.008431372549019607,
+            "paired_scaffold_ci95": [
+              -0.023871803350970017,
+              0.0056195735444331
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "paired_distinct_scaffold_at_10ppm": {
+        "cases": 10,
+        "comparisons": {
+          "measured_vs_stock": {
+            "queries": 10,
+            "mrr25": 0.30833333333333335,
+            "delta_mrr25": 0.021666666666666667,
+            "paired_scaffold_ci95": [
+              -0.03333333333333334,
+              0.07666666666666666
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "stock_vs_stock": {
+            "queries": 10,
+            "mrr25": 0.2866666666666667,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "measured_vs_wrong": {
+            "queries": 10,
+            "mrr25": 0.30833333333333335,
+            "delta_mrr25": 0.01333333333333333,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.033333333333333326
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "wrong_vs_stock": {
+            "queries": 10,
+            "mrr25": 0.29500000000000004,
+            "delta_mrr25": 0.008333333333333337,
+            "paired_scaffold_ci95": [
+              -0.06666666666666665,
+              0.06666666666666668
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 6,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "competition_submission": false
+  },
+  "result_sha256": "f4519ed55f37c6d37c973f766f919706f9927f074714db72e429d97d16a5a17d"
+}

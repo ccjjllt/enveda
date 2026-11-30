@@ -1,0 +1,62 @@
+{
+  "ref": "ccjjllt/enveda-075-v80-v84-stage-agreement/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T02:47:05.118421+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 900,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "51ff254470abe808ab7e64b962a43364d85568564cc7a8469a84abab44105f3b",
+  "metadata_sha256": "b8eab516be1f3f090d9dd9d8da88c95206112ab599d9094b821e4af5a33d6671",
+  "observer_output": "v84_stage_agreement_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/ccjjllt/enveda-075-v80-v84-stage-agreement",
+  "aggregate_sha256": "56e986240186aadc3dca0ce052662a8125fce04ab9b51dd59fd028eabe10727d",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "cases": 110,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "no_labels": true,
+    "panels": {
+      "mb110": {
+        "archive": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+        "archive_sha256": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+        "author_global_gate": true,
+        "cases": 110,
+        "changed_lists": {
+          "joint": 79,
+          "pre_vt_rank_only": 9,
+          "rollback": 7,
+          "vote": 79
+        },
+        "pre_vt_head_dropped_past_four": 0,
+        "repeated_stage_map": 50,
+        "source_sha256": {
+          "koushik_stock.csv": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3",
+          "submission_before_rr8.csv": "97ddf125e9914d216a5bcf11b9db541e8f927c256a23e816a64a34a825b8a155",
+          "submission_before_vt.csv": "ff5decdafd83a23441b2be68633283c684cb75b3b6276bf01dfa7e49a3e40e1b",
+          "submission_pre_apex_extlib.csv": "36ce6770fd6c6711d2848c1c0dcc15a1251b5a12ea67ebc26f8e7dc52b8fda1e",
+          "variants/submission_CUSTOM.csv": "c025bbc50d8d5abaa1e7af44880d61f06e4433ced613e572e8efb6a447633b6a",
+          "vt_lists.json": "71425a348682b1334dc27b13baef36d9c3a815ffdc85cb5f1ab5568314305945"
+        },
+        "usable": 110,
+        "vt_rows": 110
+      }
+    },
+    "plan_sha256": "e65c0060f445321420d72ddf97802a0368509b4ba6f66fd24e79e490927a8ae3",
+    "policy": "Replay the published V84 tail rule on the existing exact v80 stocks as a transfer. Read literal SMILES positions from the author-named CUSTOM, pre-RR8, pre-APEX, pre-VT and virtual lists. Require at least four stock candidates and two available channels per row and at least 20 eligible rows per panel. The vote adds 0.5 to -1.5 log rank for at least two top-three positions. Rollback restores at most three supported candidates from pre-VT ranks up to 12 after a drop of more than three positions. Compare vote alone, vote-gated rollback alone, rollback with the same thresholds and no vote, and the author joint rule. Clamp a return to the old first place to rank two because the source implementation can otherwise overwrite its claimed first-place protection. Every arm preserves the first position and stock multiset. No model requests.",
+    "public_source": "yunlong/casmi26-v84-t509-agree-public/2",
+    "status": "sealed"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "ref": "jiyujia/enveda-075-annsolo-mol2vec-public-assets/1",
+  "status": "VERIFIED_ASSETS",
+  "checked_utc": "2026-11-30T03:38:31.838713+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": true,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [],
+  "dataset_sources": [],
+  "competition_sources": [],
+  "runtime_sha256": "c5bceb0b5dfff4d108dcbc405473d2a127af35b8c06ad0973b0121f9587a937b",
+  "metadata_sha256": "9cc2e26b813974ae80017cccfa23d9df926df4b9705bdf75f04e7b64e3cd3cfa",
+  "observer_output": "annsolo_mol2vec_public_assets_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-annsolo-mol2vec-public-assets",
+  "aggregate_sha256": "1e1083eda9249a421ad7a89839890646bb51dc120423f8cd3f858af52acc03e1",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "public_assets_only": true,
+    "research_inputs": false,
+    "competition_submission": false,
+    "inference": false,
+    "record": "https://zenodo.org/records/19560607",
+    "paper": "https://doi.org/10.1021/jasms.5c00428",
+    "benchmark_source_commit": "16685e89732e2afd8321c3eb5f38eb6abd32cbd7",
+    "asset_license": "CC-BY-4.0",
+    "annsolo_upstream_license": "Apache-2.0",
+    "spectrum_training_source": "MassSpecGym original train fold, CASMI2022 InChIKey-14 omitted",
+    "feature_lineage": "Fixed ANN-SoLo hashing, no calibrated NIST binning or frequencies",
+    "feature_interface": "The published Dockerfile installs the PyPI package, not the bundled development tree.",
+    "feature_config": {
+      "min_mz": 30,
+      "max_mz": 2000,
+      "bin_size": 0.01,
+      "round_decimals": 1,
+      "rank_scaling": true,
+      "min_relative_intensity": 0.0001,
+      "max_peaks": 1000,
+      "remove_precursor": false
+    },
+    "archives": {
+      "ANN-SoLo.zip": {
+        "bytes": 8406727,
+        "publisher_md5": "8b737646619240a8553da571fb2c4130",
+        "sha256": "1d525a29208f477fe3f3bcd8d62bfcacb60a67b2cd4e6f8424645b3a3e0ef29d"
+      },
+      "Mol2Vec_model.zip": {
+        "bytes": 56751042,
+        "publisher_md5": "f5827de24964e29bfef8438bd281b357",
+        "sha256": "71527e03a778c9136150153284e44bc0dd0c30516067ed06a3aa588b9224360b"
+      }
+    },
+    "checkpoint": {
+      "member": "TrainedModels/MassSpecGymOriginalFolds/ANN-SoLo_1000",
+      "bytes": 17825540,
+      "compressed_bytes": 16578816,
+      "header_offset": 1072918026,
+      "member_crc32": "53c87e29",
+      "sha256": "c2ca17df68e3c03323409b7920db40a2adbd7e67ee12e75266d4058a3b947427",
+      "full_zip_downloaded": false,
+      "publisher_full_zip_md5": "bfe631e7e457613e57c06c0ce55c770b"
+    },
+    "checkpoint_validation": {
+      "tensors": {
+        "fc1.weight": [
+          2048,
+          1000
+        ],
+        "fc1.bias": [
+          2048
+        ],
+        "fc2.weight": [
+          1024,
+          2048
+        ],
+        "fc2.bias": [
+          1024
+        ],
+        "fc3.weight": [
+          300,
+          1024
+        ],
+        "fc3.bias": [
+          300
+        ]
+      },
+      "input_dimensions": 1000,
+      "output_dimensions": 300,
+      "parameters": 4455724,
+      "weights_only": true,
+      "torch": "2.10.0+cu128"
+    },
+    "mol2vec": {
+      "member": "Mol2Vec_model/model_300dim.pkl",
+      "bytes": 76786055,
+      "member_crc32": "ba7b7e69",
+      "sha256": "62934b4ec245716c1e97ca95483434e0b66bfe2efc499f5123e17e6eb0c2331f",
+      "pickle_protocol": 2,
+      "pickle_opcodes": 378498,
+      "pickle_globals": [
+        "__builtin__ hash",
+        "__builtin__ long",
+        "_codecs encode",
+        "collections defaultdict",
+        "gensim.models.keyedvectors KeyedVectors",
+        "gensim.models.keyedvectors Vocab",
+        "gensim.models.word2vec Word2Vec",
+        "gensim.utils call_on_class_only",
+        "numpy dtype",
+        "numpy ndarray",
+        "numpy.core.multiarray _reconstruct",
+        "numpy.random __RandomState_ctor"
+      ],
+      "pickle_deserialized": false,
+      "training_source": "Author-declared original Mol2vec, unsupervised ZINC15 and ChEMBL23 structures"
+    },
+    "author_source": {
+      "process_file.py": {
+        "bytes": 1966,
+        "sha256": "fba323a1db7bdedf46570b7bec5b033864b3bf00a3450b57e2f2a1d2bbec6375"
+      },
+      "config.ini": {
+        "bytes": 698,
+        "sha256": "93cbbc5271ffef6b9d5d7f999c325dc0f4b0c38bf4504ceadcf48ec3fa2d1234"
+      },
+      "dockerfile": {
+        "bytes": 589,
+        "sha256": "3ca390a33bffecb7fdcee2ae9cbe1c58249f6858a876889c954dfdf62b5c3ebe"
+      },
+      "LICENSE.txt": {
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "upstream": {
+      "version": "0.3.3",
+      "source_url": "https://files.pythonhosted.org/packages/ea/28/2d67fe7623146fc875a08b8758369eff65ef9a58cd0d6851bd7abaf5aac5/ann_solo-0.3.3.tar.gz",
+      "source_bytes": 397462,
+      "source_sha256": "a446c7e4b4cbb8d451bd86eb934bc1d898aaf3a909e11734fb00777ee1d98c36",
+      "spectrum_sha256": "d6395f4744951129490f7f725b75fa60fb1327235f3ff2522490cbb4cfc6e98b",
+      "feature_input_dimensions": 1000,
+      "neutral_loss_projection": false
+    }
+  }
+}

@@ -1,0 +1,1224 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-nh4-teacher-shortlist-score/1",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-30T04:07:40.459836+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+    "jiyujia/enveda-075-pubchem-e18057-nh4-full/1",
+    "jiyujia/enveda-075-e18057-nh4-teacher-shortlist/1",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "1a27663a010fa794ab4df3e0b7a87b11bb5813855fbeb4725e07b9bfbc014cda",
+  "metadata_sha256": "a0cbbf73d025f0daabf15478cc400b3061b11d07fab0fa648faf02f2b2356e79",
+  "observer_output": "e18057_ammonium_teacher_external_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-nh4-teacher-shortlist-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "94fd5a9c0187aa4335f43c3d4fbaad58eb14573cbfdd4c9ee835737fe6a24aa1",
+  "result": {
+    "status": "scored",
+    "no_individual_rows": true,
+    "competition_submission": false,
+    "scope": "shortlist",
+    "policy": "Use the 15 historically frozen dominant ammonium queries, the original four blind formula routes, the original mean-spectrum C34 logits and the original ±10 ppm neutral mass windows. Compare the correctly paired and reciprocal teacher mappings on exactly the same single-eV native inputs. Their frozen, half-strength logit residuals are averaged over all original query scans. Non-ammonium and unsupported scans contribute zero residual. Evaluate both the fixed archived C34 top100 membership and, in full scope, every fingerprintable literal routed to the 15 queries. For the input-peak control, swap only peaks from another identity with the same instrument, ammonium and measured eV within 10 Da. Apply both mappings to matched real and wrong inputs, retain the recipient precursor and the same C34 base, and report independently checked different-scaffold coverage and the 0.1 Da subset. Hold out labels until detached ranking and report top25/100/500 and original top20-protected retrieval.",
+    "cases": 15,
+    "original_rank_parity": 57,
+    "input_scans": 201,
+    "original_c34_top100_parity": 60,
+    "stock_mrr25": 0.0043859649122807015,
+    "ammonium_stock_hits": 0,
+    "blind_seal_sha256": "1f0cd63d59ccb7852c105cd0e2efdb94be4e98d132605811908211c3d1ac4150",
+    "fit_sha256": "a65b5dcbed24658562c16547197d386a29a54d9733be33cfc1a5f63069a7aad2",
+    "groups": {
+      "fixed": {
+        "catalog_top5": {
+          "teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0022566752799310936,
+            "delta_mrr100": 0.0004903784316670324,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0013693421699521582
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "reciprocal_teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.002641056422569027,
+            "delta_mrr100": 0.000874759574304966,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0026174072874720344
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "teacher_vs_reciprocal_teacher": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0022566752799310936,
+            "delta_mrr100": -0.0003843811426379336,
+            "paired_scaffold_ci95_mrr100": [
+              -0.0014379084967320258,
+              0.0002847650688182251
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "independent_matched": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.002603856092228185,
+              "delta_mrr100": -0.00044351670304376955,
+              "paired_scaffold_ci95_mrr100": [
+                -0.001659125188536953,
+                0.00032857507940564434
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.003365384615384615,
+              "delta_mrr100": -0.00027632251469460764,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0007326007326007322,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.002603856092228185,
+              "delta_mrr100": -0.00076152852315643,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0025641025641025637,
+                0.0002795169946332738
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0030473727952719546,
+              "delta_mrr100": -0.0005943343348072681,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0016734779779532562,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "teacher_pairing_by_real_peak_interaction": {
+              "cases": 13,
+              "limit": 100,
+              "mean_rr_delta": -0.0001671941883491619,
+              "paired_ci95": [
+                -0.0011096746390864038,
+                0.0006080920740389182
+              ]
+            }
+          },
+          "independent_matched_0p1Da": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 0
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 0
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 0
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 0
+            }
+          }
+        },
+        "fiddle_top5": {
+          "teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0022566752799310936,
+            "delta_mrr100": 0.0004903784316670324,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0013693421699521582
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "reciprocal_teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.002641056422569027,
+            "delta_mrr100": 0.000874759574304966,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0026174072874720344
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "teacher_vs_reciprocal_teacher": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0022566752799310936,
+            "delta_mrr100": -0.0003843811426379336,
+            "paired_scaffold_ci95_mrr100": [
+              -0.0014379084967320258,
+              0.0002847650688182251
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "independent_matched": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.002603856092228185,
+              "delta_mrr100": -0.00044351670304376955,
+              "paired_scaffold_ci95_mrr100": [
+                -0.001659125188536953,
+                0.00032857507940564434
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.003365384615384615,
+              "delta_mrr100": -0.00027632251469460764,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0007326007326007322,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.002603856092228185,
+              "delta_mrr100": -0.00076152852315643,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0025641025641025637,
+                0.0002795169946332738
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0030473727952719546,
+              "delta_mrr100": -0.0005943343348072681,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0016734779779532562,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "teacher_pairing_by_real_peak_interaction": {
+              "cases": 13,
+              "limit": 100,
+              "mean_rr_delta": -0.0001671941883491619,
+              "paired_ci95": [
+                -0.0011096746390864038,
+                0.0006080920740389182
+              ]
+            }
+          },
+          "independent_matched_0p1Da": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 0
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 0
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 0
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 0
+            }
+          }
+        },
+        "shifted_fiddle_top5": {
+          "teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0022566752799310936,
+            "delta_mrr100": 0.0004903784316670324,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0013693421699521582
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "reciprocal_teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.002641056422569027,
+            "delta_mrr100": 0.000874759574304966,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0026174072874720344
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "teacher_vs_reciprocal_teacher": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 2,
+              "baseline_hits": 2,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0022566752799310936,
+            "delta_mrr100": -0.0003843811426379336,
+            "paired_scaffold_ci95_mrr100": [
+              -0.0014379084967320258,
+              0.0002847650688182251
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "independent_matched": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.002603856092228185,
+              "delta_mrr100": -0.00044351670304376955,
+              "paired_scaffold_ci95_mrr100": [
+                -0.001659125188536953,
+                0.00032857507940564434
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.003365384615384615,
+              "delta_mrr100": -0.00027632251469460764,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0007326007326007322,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.002603856092228185,
+              "delta_mrr100": -0.00076152852315643,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0025641025641025637,
+                0.0002795169946332738
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 2,
+                "baseline_hits": 2,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0030473727952719546,
+              "delta_mrr100": -0.0005943343348072681,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0016734779779532562,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "teacher_pairing_by_real_peak_interaction": {
+              "cases": 13,
+              "limit": 100,
+              "mean_rr_delta": -0.0001671941883491619,
+              "paired_ci95": [
+                -0.0011096746390864038,
+                0.0006080920740389182
+              ]
+            }
+          },
+          "independent_matched_0p1Da": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 0
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 0
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 0
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 0
+            }
+          }
+        },
+        "c34_mass_top5": {
+          "teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 1,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0007751937984496124,
+            "delta_mrr100": 0.00010179312504893893,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0003053793751468168
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "reciprocal_teacher_vs_c34": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 1,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0006802721088435374,
+            "delta_mrr100": 6.871435442863903e-06,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              2.0614306328591707e-05
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "teacher_vs_reciprocal_teacher": {
+            "cases": 15,
+            "top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr25": 0.0,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ],
+            "top100": {
+              "hits": 1,
+              "baseline_hits": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "mrr100": 0.0007751937984496124,
+            "delta_mrr100": 9.492168960607504e-05,
+            "paired_scaffold_ci95_mrr100": [
+              0.0,
+              0.0002847650688182251
+            ],
+            "protected_top25": {
+              "hits": 0,
+              "baseline_hits": 0,
+              "gained": 0,
+              "lost": 0
+            },
+            "protected_delta_mrr25": 0.0,
+            "protected_paired_scaffold_ci95_mrr25": [
+              0.0,
+              0.0
+            ]
+          },
+          "independent_matched": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 1,
+                "baseline_hits": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0008944543828264759,
+              "delta_mrr100": 0.00010952502646854812,
+              "paired_scaffold_ci95_mrr100": [
+                0.0,
+                0.00032857507940564434
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 1,
+                "baseline_hits": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0008012820512820513,
+              "delta_mrr100": -9.31723315444246e-05,
+              "paired_scaffold_ci95_mrr100": [
+                -0.0002795169946332738,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 1,
+                "baseline_hits": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0008944543828264759,
+              "delta_mrr100": 9.31723315444246e-05,
+              "paired_scaffold_ci95_mrr100": [
+                0.0,
+                0.0002795169946332738
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 13,
+              "top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr25": 0.0,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ],
+              "top100": {
+                "hits": 1,
+                "baseline_hits": 1,
+                "gained": 0,
+                "lost": 0
+              },
+              "mrr100": 0.0007849293563579277,
+              "delta_mrr100": -0.00010952502646854812,
+              "paired_scaffold_ci95_mrr100": [
+                -0.00032857507940564434,
+                0.0
+              ],
+              "protected_top25": {
+                "hits": 0,
+                "baseline_hits": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "protected_delta_mrr25": 0.0,
+              "protected_paired_scaffold_ci95_mrr25": [
+                0.0,
+                0.0
+              ]
+            },
+            "teacher_pairing_by_real_peak_interaction": {
+              "cases": 13,
+              "limit": 100,
+              "mean_rr_delta": 0.0002026973580129727,
+              "paired_ci95": [
+                0.0,
+                0.0006080920740389182
+              ]
+            }
+          },
+          "independent_matched_0p1Da": {
+            "matched_teacher_vs_matched_reciprocal": {
+              "cases": 0
+            },
+            "wrong_input_teacher_vs_wrong_input_reciprocal": {
+              "cases": 0
+            },
+            "matched_teacher_vs_wrong_input_teacher": {
+              "cases": 0
+            },
+            "matched_reciprocal_vs_wrong_input_reciprocal": {
+              "cases": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

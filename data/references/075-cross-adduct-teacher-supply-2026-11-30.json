@@ -1,0 +1,384 @@
+{
+  "ref": "jiyujia/enveda-075-cross-adduct-teacher-supply/1",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-30T03:49:39.167437+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e180-nonprotonated-select/2",
+    "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "58d2213dbcb68bca44bb5f5e4d3f179bfb5394940c1acfc56353969b7b00c81f",
+  "metadata_sha256": "1387a0eee33a305976ea1fa3532c8267cbef33ba27495a9cfae1973add409b81",
+  "observer_output": "cross_adduct_teacher_supply_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-cross-adduct-teacher-supply",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "00915ec1ce41ebfb49259ebc418a8674c3269dc08217181fd565551923f68b88",
+  "result": {
+    "status": "sealed",
+    "competition_submission": false,
+    "model_requests": 0,
+    "metadata_only": true,
+    "independent_labels_exported": false,
+    "official_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "train_rows": 2539608,
+    "rdkit": "2026.03.3",
+    "isolation_profiles": {
+      "e18057": [
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "labels.parquet",
+        "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+        57
+      ],
+      "e180121": [
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "e180121_score_only_labels.json",
+        "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+        121
+      ]
+    },
+    "channels": [
+      [
+        "enveda-180",
+        "timsTOF"
+      ],
+      [
+        "riken",
+        "Orbitrap"
+      ]
+    ],
+    "policy": "Use the pinned original competition training file only. Match the same original connectivity and literal within its own library and instrument label. Require recorded single eV and independent neutral mass agreement within 10 precursor ppm. Count exact eV pairs separately from pairs within 5 eV and metadata pairs without usable eV. Allocate roles by connected components of normalized identity, raw/canonical connectivity and all nonempty generic scaffold forms. Quarantine the components that intersect E18057 or E180121. Retain only global zero-based train offsets and hashes for capped exact-eV pairs. Try reciprocal teacher swaps in the same source, instrument, native adduct, role and eV, across components and within 10 Da neutral mass. No spectra or model scores are exported.",
+    "raw_metadata_counts": {
+      "enveda-180/timsTOF": {
+        "[M+H]+/potential_rows_with_explicit_ev": 160871,
+        "[M+H]+/rows": 588507,
+        "[M+K]+/potential_rows_with_explicit_ev": 664,
+        "[M+K]+/rows": 1084,
+        "[M+NH4]+/potential_rows_with_explicit_ev": 3281,
+        "[M+NH4]+/rows": 4702,
+        "[M+Na]+/potential_rows_with_explicit_ev": 11834,
+        "[M+Na]+/rows": 15957,
+        "[M-H]-/potential_rows_with_explicit_ev": 142773,
+        "[M-H]-/rows": 184747
+      },
+      "riken/Orbitrap": {
+        "[M+H]+/invalid_metadata": 12115,
+        "[M+H]+/potential_rows_with_explicit_ev": 0,
+        "[M+H]+/rows": 47944,
+        "[M+K]+/invalid_metadata": 50,
+        "[M+K]+/potential_rows_with_explicit_ev": 0,
+        "[M+K]+/rows": 122,
+        "[M+NH4]+/invalid_metadata": 4,
+        "[M+NH4]+/potential_rows_with_explicit_ev": 0,
+        "[M+NH4]+/rows": 53,
+        "[M+Na]+/invalid_metadata": 13407,
+        "[M+Na]+/potential_rows_with_explicit_ev": 0,
+        "[M+Na]+/rows": 49091,
+        "[M-2H2O+H]+/invalid_metadata": 2,
+        "[M-2H2O+H]+/potential_rows_with_explicit_ev": 0,
+        "[M-2H2O+H]+/rows": 43,
+        "[M-H2O+H]+/potential_rows_with_explicit_ev": 0,
+        "[M-H2O+H]+/rows": 102,
+        "[M-H2O-H]-/potential_rows_with_explicit_ev": 0,
+        "[M-H2O-H]-/rows": 2,
+        "[M-H]-/invalid_metadata": 2,
+        "[M-H]-/potential_rows_with_explicit_ev": 0,
+        "[M-H]-/rows": 98
+      }
+    },
+    "pairing_counts": {
+      "same_literal_native_and_protonated": 63759,
+      "invalid_or_out_of_scope_structure": 40
+    },
+    "excluded": {
+      "components": 87,
+      "identities": 19887
+    },
+    "coverage": {
+      "enveda-180/timsTOF/[M+K]+/test": {
+        "same_literal_mass_checked": 86,
+        "known_ev_on_both": 65,
+        "within_5ev": 62,
+        "exact_ev_identities": 62,
+        "exact_ev_conditions": 95,
+        "exact_ev_at_least_two": 26,
+        "exported": 62,
+        "reciprocal_controls": 50,
+        "same_formula_controls": 0
+      },
+      "enveda-180/timsTOF/[M+K]+/train": {
+        "same_literal_mass_checked": 202,
+        "known_ev_on_both": 146,
+        "within_5ev": 137,
+        "exact_ev_identities": 137,
+        "exact_ev_conditions": 216,
+        "exact_ev_at_least_two": 68,
+        "exported": 137,
+        "reciprocal_controls": 130,
+        "same_formula_controls": 2
+      },
+      "enveda-180/timsTOF/[M+K]+/validation": {
+        "same_literal_mass_checked": 57,
+        "known_ev_on_both": 43,
+        "within_5ev": 41,
+        "exact_ev_identities": 41,
+        "exact_ev_conditions": 71,
+        "exact_ev_at_least_two": 24,
+        "exported": 41,
+        "reciprocal_controls": 32,
+        "same_formula_controls": 0
+      },
+      "enveda-180/timsTOF/[M+NH4]+/test": {
+        "same_literal_mass_checked": 141,
+        "known_ev_on_both": 125,
+        "within_5ev": 120,
+        "exact_ev_identities": 120,
+        "exact_ev_conditions": 238,
+        "exact_ev_at_least_two": 88,
+        "exported": 120,
+        "reciprocal_controls": 106,
+        "same_formula_controls": 4
+      },
+      "enveda-180/timsTOF/[M+NH4]+/train": {
+        "same_literal_mass_checked": 290,
+        "known_ev_on_both": 246,
+        "within_5ev": 238,
+        "exact_ev_identities": 238,
+        "exact_ev_conditions": 462,
+        "exact_ev_at_least_two": 172,
+        "exported": 238,
+        "reciprocal_controls": 226,
+        "same_formula_controls": 10
+      },
+      "enveda-180/timsTOF/[M+NH4]+/validation": {
+        "same_literal_mass_checked": 79,
+        "known_ev_on_both": 70,
+        "within_5ev": 67,
+        "exact_ev_identities": 67,
+        "exact_ev_conditions": 137,
+        "exact_ev_at_least_two": 52,
+        "exported": 67,
+        "reciprocal_controls": 60,
+        "same_formula_controls": 4
+      },
+      "enveda-180/timsTOF/[M+Na]+/test": {
+        "same_literal_mass_checked": 1451,
+        "known_ev_on_both": 1266,
+        "within_5ev": 1251,
+        "exact_ev_identities": 1251,
+        "exact_ev_conditions": 1813,
+        "exact_ev_at_least_two": 503,
+        "exported": 256,
+        "reciprocal_controls": 248,
+        "same_formula_controls": 4
+      },
+      "enveda-180/timsTOF/[M+Na]+/train": {
+        "same_literal_mass_checked": 2822,
+        "known_ev_on_both": 2524,
+        "within_5ev": 2463,
+        "exact_ev_identities": 2463,
+        "exact_ev_conditions": 3543,
+        "exact_ev_at_least_two": 973,
+        "exported": 1024,
+        "reciprocal_controls": 1018,
+        "same_formula_controls": 122
+      },
+      "enveda-180/timsTOF/[M+Na]+/validation": {
+        "same_literal_mass_checked": 896,
+        "known_ev_on_both": 810,
+        "within_5ev": 784,
+        "exact_ev_identities": 784,
+        "exact_ev_conditions": 1128,
+        "exact_ev_at_least_two": 308,
+        "exported": 256,
+        "reciprocal_controls": 248,
+        "same_formula_controls": 16
+      },
+      "enveda-180/timsTOF/[M-H]-/test": {
+        "same_literal_mass_checked": 10574,
+        "known_ev_on_both": 10323,
+        "within_5ev": 10158,
+        "exact_ev_identities": 10158,
+        "exact_ev_conditions": 21288,
+        "exact_ev_at_least_two": 8601,
+        "exported": 256,
+        "reciprocal_controls": 250,
+        "same_formula_controls": 12
+      },
+      "enveda-180/timsTOF/[M-H]-/train": {
+        "same_literal_mass_checked": 20939,
+        "known_ev_on_both": 20450,
+        "within_5ev": 20148,
+        "exact_ev_identities": 20148,
+        "exact_ev_conditions": 41044,
+        "exact_ev_at_least_two": 16896,
+        "exported": 1024,
+        "reciprocal_controls": 1014,
+        "same_formula_controls": 124
+      },
+      "enveda-180/timsTOF/[M-H]-/validation": {
+        "same_literal_mass_checked": 6400,
+        "known_ev_on_both": 6256,
+        "within_5ev": 6159,
+        "exact_ev_identities": 6159,
+        "exact_ev_conditions": 12444,
+        "exact_ev_at_least_two": 5155,
+        "exported": 256,
+        "reciprocal_controls": 244,
+        "same_formula_controls": 12
+      },
+      "riken/Orbitrap/[M+K]+/train": {
+        "same_literal_mass_checked": 4,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+K]+/validation": {
+        "same_literal_mass_checked": 4,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+NH4]+/test": {
+        "same_literal_mass_checked": 4,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+NH4]+/train": {
+        "same_literal_mass_checked": 9,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+NH4]+/validation": {
+        "same_literal_mass_checked": 2,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+Na]+/test": {
+        "same_literal_mass_checked": 229,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+Na]+/train": {
+        "same_literal_mass_checked": 652,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M+Na]+/validation": {
+        "same_literal_mass_checked": 215,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-2H2O+H]+/test": {
+        "same_literal_mass_checked": 2,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-2H2O+H]+/train": {
+        "same_literal_mass_checked": 11,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-2H2O+H]+/validation": {
+        "same_literal_mass_checked": 3,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-H2O+H]+/test": {
+        "same_literal_mass_checked": 3,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-H2O+H]+/train": {
+        "same_literal_mass_checked": 15,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-H2O+H]+/validation": {
+        "same_literal_mass_checked": 7,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-H]-/test": {
+        "same_literal_mass_checked": 2,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-H]-/train": {
+        "same_literal_mass_checked": 5,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      },
+      "riken/Orbitrap/[M-H]-/validation": {
+        "same_literal_mass_checked": 1,
+        "known_ev_on_both": 0,
+        "within_5ev": 0,
+        "exact_ev_identities": 0,
+        "exact_ev_conditions": 0,
+        "exact_ev_at_least_two": 0
+      }
+    },
+    "pairs": 3737,
+    "manifest_file": "cross_adduct_teacher_pairs.jsonl",
+    "manifest_sha256": "55e8d50c892045a628035a4687571b99ac797b2b5439133b82c0fa62e3423c7a",
+    "elapsed_s": 895.927
+  }
+}

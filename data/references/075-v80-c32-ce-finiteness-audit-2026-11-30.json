@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_AND_RELEASED_METADATA_VERIFIED",
+  "author_source": {
+    "ref": "koushikrudra/lb-0-511-casmi-v80/1",
+    "notebook_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+    "inner_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+    "c32_casmi_engine_sha256": "e461349b37f5097fa2c2e52cedc0716e6fa26567513bab0bb3841cc37e1d5b4f",
+    "c32_pv_fp_sha256": "86a760b10a75f3b527a75fca8533e030783c3fd542daaca4711e051734914bcd"
+  },
+  "source_findings": {
+    "c32": "真空 CE 经 Arrow/Pandas 传入 Python None。parse_ce 的 float64 均值是 NaN，原异常回退 25 未触发。混合有限值与 null 或 NaN 的数组会返回 NaN，正负无穷经 abs 后会返回正无穷。空数组返回 25，有限数组取 abs 后的算术均值。",
+    "propagation": "有可用峰的非有限 CE 扫描将该值送入 FPNet 全局 token。逐扫描与跨模型的普通均值继续传播非有限值。pv.rank_features 对全 NaN 指纹候选分数仍用 argsort 产生序号，并产生基于序号的候选交叉特征。C32 的无 FP ranker 不走此输入。",
+    "c34_and_c39": "两条路径从 collision_energy_ev 生成 CE 均值与数组长度，不转发 instrument_type。C34 显式把 NaN 转为 ce=0 和 ce_known=0，在有其他有限扫描时亦可单独供 merged 支路使用。C34 的已知判断使用 isnan，对无限值没有单独过滤。",
+    "units_and_aliases": "C32、C34、C39 的 FP 输入均从 collision_energy_ev 读取，不将 collision_energy_orig 或 NCE 百分值另作 eV。C32 的 FPNet 对 timsTOF 识别为 timsTOF，对 tims TOF 或 tims-TOF 会落入通用 TOF，Q Exactive 识别为 Orbitrap。正式已校验的可见字段均为 canonical timsTOF，未观测到该别名分支造成差异。",
+    "merged": "C32 单谱分支读取逐扫描 CE 与 instrument，早期合谱模型分支固定 CE=25 且取首扫描仪器。作者 C41 对原始 [M+H]+ GL 路径保留 mean CE；其显式逐 CE、排除 NCE 的分支只用于符合条件的代理。该行为有训练和来源契约，不能和非有限输入故障合并归因。"
+  },
+  "released_metadata": {
+    "custody_ref": "075-v80-official-input-custody-2026-11-28.json",
+    "training": {
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "scans": 2539608,
+      "null_ce_list": 337443,
+      "empty_ce_list": 0,
+      "mixed_finite_nonfinite_ce_list": 0,
+      "nonempty_ce_list_all_nonfinite": 0,
+      "enveda_180": {"scans": 1153785, "finite_ce": 1153785, "multiple_ce": 306722, "original_units": "eV", "instrument": "timsTOF"},
+      "enveda_np_examples": {"scans": 1184, "finite_ce": 1184, "multiple_ce": 411, "original_units": "eV", "instrument": "timsTOF"}
+    },
+    "visible_placeholder": {
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+      "scans": 1213,
+      "molecules": 400,
+      "null_ce_list": 0,
+      "empty_ce_list": 0,
+      "mixed_finite_nonfinite_ce_list": 0,
+      "nonempty_ce_list_all_nonfinite": 0,
+      "original_units": "eV",
+      "instrument": "timsTOF",
+      "interpretation": "可见训练副本的输入契约检查。正式隐藏集非有限 CE 发生率和排行榜影响未知。"
+    }
+  },
+  "casmi2022_scope": {
+    "blind_scans": 177,
+    "scored_cases": 42,
+    "missing_arm_true_null_lists": 177,
+    "measured_arm_finite_singleton_ev_lists": 172,
+    "measured_arm_unchanged_null_lists": 5,
+    "both_fields_v4_delta_mrr25": 0.042101020672449245,
+    "interpretation": "原配对同时恢复了 172 条谱的真实 eV 和仪器。差异覆盖各 FP 分支的历史缺值处理及物理模拟器，尚不能单独归因给 C32 非有限均值。守卫成对实验仅对比原 C32 与非有限回退 25，在原密封 177 上要求 stock top40 逐位匹配、独立评分原来的 42；该支路的回放不产生端到端 v4 或正式榜指标。"
+  },
+  "patch_and_replay": "rounds/075-frontier/source_rank_fusion/casmi2022_v80_ce_guard.py",
+  "data_specification": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data"
+}

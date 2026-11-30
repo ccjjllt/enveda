@@ -1,0 +1,721 @@
+{
+  "ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+  "status": "VERIFIED",
+  "phase": "equal_pairing",
+  "checked_utc": "2026-11-29T21:28:39+00:00",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "device": "Tesla T4",
+  "package": {
+    "ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+    "plan": {
+      "ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+      "inventory_ref": "jiyujia/enveda-075-frigid-synthetic-inventory/1",
+      "inventory_report_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+      "inventory_catalog_sha256": "b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8",
+      "measured_ref": "jiyujia/enveda-075-sim-real-measured-roles/1",
+      "measured_seal_sha256": "89f0c4fd19040422ab38d3ab39bbc06660df7d0e77224317f1632e4aa4869cc1",
+      "training_roster_ref": "jiyujia/enveda-075-frigid-matched-catalog/1",
+      "training_roster_seal_sha256": "d5ec9e99f5ff14f17eb195b520d694a3a86b8b5daf23bcdbfe557ac6338ec0d7",
+      "training_roster_rows_sha256": "9c641407b24bde005616c1f0ffcd04dcaeb1b8fc4feeca4320dd07ee4781c81c",
+      "training_roster_declared_spectra": 24419,
+      "requested_molecules": 8192,
+      "min_pairs": 4096,
+      "declared_three_scan_matches_lower_bound": 8035,
+      "throughput_ref": "zhuating/enveda-075-glacier-training-throughput/2",
+      "throughput_report_sha256": "15ecffdccef93d35017bc081af9e0a3e732c6a6fd96ea831f5ef656c8a3fe38a",
+      "worst_calibrated_band_minutes": 11.573740078715606,
+      "minutes": 30,
+      "model_pins": {
+        "gl_runner.py": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+        "ckpt/glacier.pt": "9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+      }
+    },
+    "outputs": [
+      "glacier_isolated_peaks_seal.json",
+      "glacier_isolated_peaks.parquet"
+    ],
+    "metadata_sha256": "cf9a07ac6dd71a9083be742a8f28f52f799a468fb2ec72204056654eabfcda91",
+    "runtime_sha256": "b32e118e12c8631ab80768b9da83ace239d7f1325fefed026ff0b444d1a69968"
+  },
+  "mounts": {
+    "datasets": [
+      "ahmedberatozer/casmi26-glacier/1",
+      "ahmedberatozer/casmi26-iceberg/1"
+    ],
+    "kernels": [
+      "jiyujia/enveda-075-frigid-matched-catalog/1"
+    ],
+    "competitions": []
+  },
+  "static_validation": {
+    "generated_python_compiles": true,
+    "self_contained_symbol_audit": true
+  },
+  "access_observation": {
+    "checked_utc": "2026-11-29T21:05:02+00:00",
+    "method": "Owner-scoped Kaggle session status, exact version output filenames, and owner list search",
+    "jiyujia": {
+      "future_slug_listed": false,
+      "inputs": {
+        "jiyujia/enveda-075-frigid-matched-catalog/1": {
+          "state": "COMPLETE",
+          "files": [
+            "frigid_matched_catalog.parquet",
+            "frigid_matched_catalog_seal.json"
+          ]
+        },
+        "jiyujia/enveda-075-frigid-synthetic-inventory/1": {
+          "state": "COMPLETE",
+          "files": [
+            "frigid_synthetic_catalog.parquet",
+            "frigid_synthetic_inventory.json"
+          ]
+        },
+        "jiyujia/enveda-075-sim-real-measured-roles/1": {
+          "state": "COMPLETE",
+          "files": [
+            "adapt_real.parquet",
+            "sim_real_measured_seal.json",
+            "warmup_real.parquet"
+          ]
+        }
+      }
+    },
+    "zhuating": {
+      "future_slug_listed": false,
+      "inputs": {
+        "jiyujia/enveda-075-frigid-matched-catalog/1": {
+          "status_http": 403
+        },
+        "jiyujia/enveda-075-frigid-synthetic-inventory/1": {
+          "status_http": 403
+        },
+        "jiyujia/enveda-075-sim-real-measured-roles/1": {
+          "state": "COMPLETE",
+          "files": [
+            "adapt_real.parquet",
+            "sim_real_measured_seal.json",
+            "warmup_real.parquet"
+          ]
+        }
+      }
+    },
+    "private_asset_transfer_performed": false
+  },
+  "proof": {
+    "initial_8192_fixed_three_upper": 3937,
+    "initial_8192_even_with_29_replacements_upper": 3966,
+    "new_matched_roster_structures": 8192,
+    "new_matched_roster_declared_spectra": 24419,
+    "new_matched_roster_matched_support": 8192,
+    "new_matched_roster_three_scan_lower": 8035,
+    "explanation": "All roster structures already occupy an eligible measured matching slot. Capping counts at three implies that at most 157 structures have fewer than three scans.",
+    "scope": "The 8,035 bound precedes GLACIER compatibility and actual peak validity. Only complete triples enter the final pack."
+  },
+  "paths": {
+    "builder": "/Users/zhaohuaxiang/ccjjllt/enveda/rounds/075-frontier/source_rank_fusion/sim_to_real_glacier_matched.py",
+    "temporary_package": "/private/tmp/enveda-glacier-training-matched-1130za-j",
+    "temporary_manifest": "/private/tmp/enveda-glacier-training-matched-1130za-j-manifest.json",
+    "command_arguments": [
+      "--owner",
+      "jiyujia",
+      "--minutes",
+      "30",
+      "--out",
+      "/private/tmp/enveda-glacier-training-matched-1130za-j"
+    ]
+  },
+  "admission": {
+    "ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+    "available_gpu_seconds": 9789.13058,
+    "session_limit_seconds": 2100,
+    "cli_version": 1,
+    "cli_message": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-glacier-training-matched-8192"
+  },
+  "generation": {
+    "checked_utc": "2026-11-29T21:21:20+00:00",
+    "ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+    "status": "VERIFIED",
+    "kaggle_status": "COMPLETE",
+    "result_sha256": "f94a7ca6dbb4baf5750dbb4e47c3d24defa51527ae423a2132e93e6fb8ce0925",
+    "result": {
+      "ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+      "inventory_ref": "jiyujia/enveda-075-frigid-synthetic-inventory/1",
+      "inventory_report_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+      "inventory_catalog_sha256": "b6b2b52ba101cd0836c0ba5fa7c5029eb34d1c6ba3a9371b3868fa80268116f8",
+      "measured_ref": "jiyujia/enveda-075-sim-real-measured-roles/1",
+      "measured_seal_sha256": "89f0c4fd19040422ab38d3ab39bbc06660df7d0e77224317f1632e4aa4869cc1",
+      "training_roster_ref": "jiyujia/enveda-075-frigid-matched-catalog/1",
+      "training_roster_seal_sha256": "d5ec9e99f5ff14f17eb195b520d694a3a86b8b5daf23bcdbfe557ac6338ec0d7",
+      "training_roster_rows_sha256": "9c641407b24bde005616c1f0ffcd04dcaeb1b8fc4feeca4320dd07ee4781c81c",
+      "training_roster_declared_spectra": 24419,
+      "requested_molecules": 8192,
+      "min_pairs": 4096,
+      "declared_three_scan_matches_lower_bound": 8035,
+      "throughput_ref": "zhuating/enveda-075-glacier-training-throughput/2",
+      "throughput_report_sha256": "15ecffdccef93d35017bc081af9e0a3e732c6a6fd96ea831f5ef656c8a3fe38a",
+      "worst_calibrated_band_minutes": 11.573740078715606,
+      "minutes": 30,
+      "model_pins": {
+        "gl_runner.py": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+        "ckpt/glacier.pt": "9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+      },
+      "actual_device": "Tesla T4",
+      "rdkit": "2025.03.6",
+      "source_three_scan_identities": 8077,
+      "eligible_attempted": 8192,
+      "attempted_matches": 8077,
+      "matched_three_scan_identities": 8077,
+      "attempted_by_band": {
+        "2": 2170,
+        "1": 5952,
+        "0": 70
+      },
+      "setup_seconds": 57.491886128999994,
+      "batch_seconds": 240.93137221400025,
+      "end_to_end_seconds": 301.60494839399996,
+      "competition_submission": false,
+      "status": "sealed",
+      "conditions": {
+        "instrument": "QTOF",
+        "adduct": "[M+H]+",
+        "declared_energies_ev": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      },
+      "valid_structures": 8192,
+      "valid_spectra": 24576,
+      "full_condition_structures": 8192,
+      "dropped": {
+        "incomplete_three_energies": 0
+      },
+      "spectra_sha256": "6b3332c8858d98621b1cfeccc1b5490b0c55ca5292003f4ce3436aae0fbf9497"
+    }
+  },
+  "observer": "enveda.glacier-training-matched-1130zb",
+  "equal_pairing": {
+    "ref": "jiyujia/enveda-075-sim-real-equal-match-glacier-matched/1",
+    "status": "VERIFIED",
+    "checked_utc": "2026-11-29T21:28:39+00:00",
+    "package": {
+      "ref": "jiyujia/enveda-075-sim-real-equal-match-glacier-matched/1",
+      "runtime_sha256": "60cb0006a8249f32b7bc402502a04eb3201891c1fbb17e3d9415261c289037a1",
+      "metadata_sha256": "b5458b8dd8969fd6b1595bc94a1706e9f58f5eefdbc7e6f214ecafaba7f83887",
+      "outputs": [
+        "sim_real_equal_match_seal.json",
+        "warmup_real.parquet",
+        "warmup_synthetic.parquet",
+        "adapt_real.parquet"
+      ],
+      "inputs": [
+        "jiyujia/enveda-075-sim-real-measured-roles/1",
+        "jiyujia/enveda-075-glacier-training-matched-8192/1",
+        "jiyujia/enveda-075-frigid-synthetic-inventory/1"
+      ]
+    },
+    "builder_sha256": "3284a959956297ef37d63e1953ddb5e7cf0f354a8c82169d1f2901b3df057622",
+    "generator_seal_sha256": "f94a7ca6dbb4baf5750dbb4e47c3d24defa51527ae423a2132e93e6fb8ce0925",
+    "cli_reply": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-sim-real-equal-match-glacier-matched",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "sealed",
+      "training": false,
+      "competition_submission": false,
+      "rdkit": "2026.03.3",
+      "measured_ref": "jiyujia/enveda-075-sim-real-measured-roles/1",
+      "measured_seal_sha256": "89f0c4fd19040422ab38d3ab39bbc06660df7d0e77224317f1632e4aa4869cc1",
+      "synthetic_source": "glacier_matched",
+      "synthetic_ref": "jiyujia/enveda-075-glacier-training-matched-8192/1",
+      "synthetic_seal_sha256": "f94a7ca6dbb4baf5750dbb4e47c3d24defa51527ae423a2132e93e6fb8ce0925",
+      "inventory_ref": "jiyujia/enveda-075-frigid-synthetic-inventory/1",
+      "inventory_seal_sha256": "d0a91da336c19d8744bb4b41d7e5220f46f1e9b6f1563ac723c1db6913a438f0",
+      "heldout_provenance": {
+        "casmi2022": {
+          "cases": 177,
+          "labels_sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+          "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+        },
+        "mb110": {
+          "cases": 110,
+          "labels_sha256": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+          "ref": "jiyujia/enveda-075b-external-massbank-202611/1"
+        },
+        "native_head": {
+          "cases": 256,
+          "labels_sha256": "25432ee8aa1c19baa7da38af8b061c063ab79ec5979c67beb6d984f1f7a58f16",
+          "ref": "jiyujia/enveda-075-native-head-labels-validation/1"
+        }
+      },
+      "output_schema": [
+        "spectrum_id",
+        "identity",
+        "smiles",
+        "scaffold",
+        "mz",
+        "intensity"
+      ],
+      "no_evaluation_mounts": true,
+      "warmup_match": {
+        "target": 8192,
+        "minimum": 4096,
+        "common_support": 8161,
+        "selected": 8161,
+        "mass_axis": "RDKit neutral exact mass in Da; no fabricated acquisition precursor",
+        "mass_bin_width": 50.0,
+        "heavy_atom_bin_width": 4,
+        "acquisition_count_matched": true,
+        "bins": [
+          {
+            "mass_index": 4,
+            "heavy_atoms_index": 4,
+            "acquisitions": 1,
+            "real": 1,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 4,
+            "heavy_atoms_index": 4,
+            "acquisitions": 2,
+            "real": 24,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 4,
+            "heavy_atoms_index": 4,
+            "acquisitions": 3,
+            "real": 193,
+            "synthetic": 66,
+            "possible": 66,
+            "selected": 66
+          },
+          {
+            "mass_index": 5,
+            "heavy_atoms_index": 4,
+            "acquisitions": 1,
+            "real": 13,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 5,
+            "heavy_atoms_index": 4,
+            "acquisitions": 2,
+            "real": 230,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 5,
+            "heavy_atoms_index": 4,
+            "acquisitions": 3,
+            "real": 2555,
+            "synthetic": 317,
+            "possible": 317,
+            "selected": 317
+          },
+          {
+            "mass_index": 5,
+            "heavy_atoms_index": 5,
+            "acquisitions": 1,
+            "real": 12,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 5,
+            "heavy_atoms_index": 5,
+            "acquisitions": 2,
+            "real": 113,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 5,
+            "heavy_atoms_index": 5,
+            "acquisitions": 3,
+            "real": 1450,
+            "synthetic": 202,
+            "possible": 202,
+            "selected": 202
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 4,
+            "acquisitions": 1,
+            "real": 3,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 4,
+            "acquisitions": 2,
+            "real": 39,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 4,
+            "acquisitions": 3,
+            "real": 547,
+            "synthetic": 58,
+            "possible": 58,
+            "selected": 58
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 5,
+            "acquisitions": 1,
+            "real": 80,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 5,
+            "acquisitions": 2,
+            "real": 615,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 5,
+            "acquisitions": 3,
+            "real": 9514,
+            "synthetic": 1743,
+            "possible": 1743,
+            "selected": 1743
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 6,
+            "acquisitions": 1,
+            "real": 33,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 6,
+            "acquisitions": 2,
+            "real": 141,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 6,
+            "heavy_atoms_index": 6,
+            "acquisitions": 3,
+            "real": 2678,
+            "synthetic": 947,
+            "possible": 947,
+            "selected": 947
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 4,
+            "acquisitions": 3,
+            "real": 11,
+            "synthetic": 6,
+            "possible": 6,
+            "selected": 6
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 5,
+            "acquisitions": 1,
+            "real": 6,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 5,
+            "acquisitions": 2,
+            "real": 34,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 5,
+            "acquisitions": 3,
+            "real": 608,
+            "synthetic": 159,
+            "possible": 159,
+            "selected": 159
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 6,
+            "acquisitions": 1,
+            "real": 55,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 6,
+            "acquisitions": 2,
+            "real": 255,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 6,
+            "acquisitions": 3,
+            "real": 4253,
+            "synthetic": 3629,
+            "possible": 3629,
+            "selected": 3629
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 7,
+            "acquisitions": 1,
+            "real": 12,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 7,
+            "acquisitions": 2,
+            "real": 21,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 7,
+            "heavy_atoms_index": 7,
+            "acquisitions": 3,
+            "real": 356,
+            "synthetic": 373,
+            "possible": 356,
+            "selected": 356
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 5,
+            "acquisitions": 3,
+            "real": 5,
+            "synthetic": 3,
+            "possible": 3,
+            "selected": 3
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 6,
+            "acquisitions": 1,
+            "real": 3,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 6,
+            "acquisitions": 2,
+            "real": 10,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 6,
+            "acquisitions": 3,
+            "real": 212,
+            "synthetic": 202,
+            "possible": 202,
+            "selected": 202
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 7,
+            "acquisitions": 1,
+            "real": 3,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 7,
+            "acquisitions": 2,
+            "real": 16,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 7,
+            "acquisitions": 3,
+            "real": 444,
+            "synthetic": 457,
+            "possible": 444,
+            "selected": 444
+          },
+          {
+            "mass_index": 8,
+            "heavy_atoms_index": 8,
+            "acquisitions": 3,
+            "real": 3,
+            "synthetic": 3,
+            "possible": 3,
+            "selected": 3
+          },
+          {
+            "mass_index": 9,
+            "heavy_atoms_index": 6,
+            "acquisitions": 3,
+            "real": 9,
+            "synthetic": 9,
+            "possible": 9,
+            "selected": 9
+          },
+          {
+            "mass_index": 9,
+            "heavy_atoms_index": 7,
+            "acquisitions": 2,
+            "real": 1,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 9,
+            "heavy_atoms_index": 7,
+            "acquisitions": 3,
+            "real": 12,
+            "synthetic": 12,
+            "possible": 12,
+            "selected": 12
+          },
+          {
+            "mass_index": 9,
+            "heavy_atoms_index": 8,
+            "acquisitions": 1,
+            "real": 1,
+            "synthetic": 0,
+            "possible": 0,
+            "selected": 0
+          },
+          {
+            "mass_index": 9,
+            "heavy_atoms_index": 8,
+            "acquisitions": 3,
+            "real": 4,
+            "synthetic": 5,
+            "possible": 4,
+            "selected": 4
+          },
+          {
+            "mass_index": 9,
+            "heavy_atoms_index": 9,
+            "acquisitions": 3,
+            "real": 1,
+            "synthetic": 1,
+            "possible": 1,
+            "selected": 1
+          }
+        ]
+      },
+      "source_roles": {
+        "warmup_real": {
+          "declared_rows": 71785,
+          "declared_identities": 24576,
+          "usable_identities": 24576,
+          "usable_rows": 71785,
+          "rejected": {}
+        },
+        "adapt_real": {
+          "declared_rows": 23851,
+          "declared_identities": 8192,
+          "usable_identities": 8192,
+          "usable_rows": 23851,
+          "rejected": {}
+        },
+        "warmup_synthetic": {
+          "declared_rows": 24576,
+          "declared_identities": 8192,
+          "usable_identities": 8192,
+          "usable_rows": 24576,
+          "rejected": {}
+        }
+      },
+      "adaptation": {
+        "minimum": 64,
+        "selected": 8192
+      },
+      "synthetic_exclusions_from_adaptation": {},
+      "outputs": {
+        "warmup_real.parquet": {
+          "sha256": "473818de2cf1736a6eac1e303538730f9ce1a18b67a2c64771b061ee7c44949a",
+          "bytes": 13283316,
+          "rows": 24483,
+          "identities": 8161,
+          "acquisition_histogram": {
+            "3": 8161
+          }
+        },
+        "warmup_synthetic.parquet": {
+          "sha256": "69a9a15acd6e9a22c4d4c77ebef21ceda8873dcb166201f6d90540f8043aacdb",
+          "bytes": 16668921,
+          "rows": 24483,
+          "identities": 8161,
+          "acquisition_histogram": {
+            "3": 8161
+          }
+        },
+        "adapt_real.parquet": {
+          "sha256": "13d69f7c26c5627c8fef31ea0a21b5cc2c70ed8e8b20c1c7c88314ded1e78da1",
+          "bytes": 12822596,
+          "rows": 23851,
+          "identities": 8192,
+          "acquisition_histogram": {
+            "1": 77,
+            "2": 571,
+            "3": 7544
+          }
+        }
+      },
+      "warmup_cross_arm_overlap": {
+        "raw_or_metric_keys": 5,
+        "generic_scaffold_keys": 1504
+      },
+      "adaptation_raw_or_metric_overlap": 0,
+      "adaptation_generic_scaffold_overlap": 0,
+      "wall_seconds": 351.5743094410001
+    },
+    "result_sha256": "b50508196cb7b5c90432f16f91e449311cb831333088e8ce6c974a687a3eceb8"
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "ref": "zhuating/enveda-075-e180121-c34-split-fpnet-score/1",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-30T03:36:48.119263+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "zhuating/enveda-075-e180121-v80-source-held/1",
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+    "zhuating/enveda-075-e180121-c34-split-fpnet-blind/1",
+    "zhuating/enveda-075-e180121-v80-c41-public-grade/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "aryanawasthiteykik/casmi26-e180-not-in-train/2"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "0a7d4265d63a79cce0ff6a1274ab2cb623f3c985cc3fa748e97380b5ad82d07a",
+  "metadata_sha256": "ede6b8b7ca4f2bdfe3450bd64bde33c78cabdef216cf5e8eeee0833452fb7596",
+  "observer_output": "e180121_c34_split_fpnet_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-e180121-c34-split-fpnet-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "40dd095ac6863cbc6a5fe604c06dbef82758f65d35ef8d681192a6096e132d70",
+  "result": {
+    "status": "scored",
+    "competition_submission": false,
+    "cases": 121,
+    "scans": 299,
+    "original_rank_parity": 121,
+    "stock_misses": 15,
+    "stock_mrr25": 0.6984893813041602,
+    "blind_seal_sha256": "46236bd20d8eb5287beb6f5b2fac3aacc4d2958c3b598f5aab4c1eb11a5c2f48",
+    "roster_truth_sha256": "cf0d59f2ea11ea0202eb7d811b8bfd58b2f9723b3ceb5268318cf8659a98a886",
+    "policy": "Run the native v80 C34 10 ppm and 5000+200 fingerprint selection once. Require exact archive C34 head and neutral target parity. Freeze one same-formula supply in the original scored pool after excluding the original C34 top 100, archived C41 and terminal identities. Compare the original aggregate calibrated score with worst rank across complete acquisition groups at the lowest and highest measured eV. Both views use the original within-group per-scan and merged FPNet interface. Swapped-energy, fixed +0.375 Da fragment shift and 10 ppm paired wrong-peak controls use the same candidate pool and tie order. Break split-rank ties by summed component rank and then original aggregate order. Keep all 121 rows, report exactly 25 or a smaller available matched budget, and measure held-out stock-miss proposal coverage before considering physical inference or a terminal insertion.",
+    "proposal_coverage_only": true,
+    "individual_rows_exported": false,
+    "groups": {
+      "all": {
+        "cases": 121,
+        "exact_same_formula_pool_truth": 1,
+        "arms": {
+          "aggregate": {
+            "cases": 121,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 2805
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 10993
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "measured": {
+            "cases": 121,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 2805
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 10993
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "swapped_energy": {
+            "cases": 121,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 2805
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 10993
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "shifted_peaks": {
+            "cases": 121,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 2805
+            },
+            "top100": {
+              "covered": 0,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 1,
+              "budget": 10993
+            },
+            "both_energy_groups_top100_in_top25": 0
+          }
+        },
+        "measured_vs_shift": {
+          "cases": 121,
+          "top25": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 2805
+          },
+          "top100": {
+            "covered": 1,
+            "baseline": 0,
+            "gained": 1,
+            "lost": 0,
+            "budget": 10993
+          },
+          "both_energy_groups_top100_in_top25": 0
+        },
+        "measured_vs_wrong": {
+          "cases": 14,
+          "top25": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 350
+          },
+          "top100": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 1400
+          },
+          "both_energy_groups_top100_in_top25": 0
+        }
+      },
+      "stock_misses": {
+        "cases": 15,
+        "exact_same_formula_pool_truth": 1,
+        "arms": {
+          "aggregate": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "measured": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "swapped_energy": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "shifted_peaks": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 0,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 1,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          }
+        },
+        "measured_vs_shift": {
+          "cases": 15,
+          "top25": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 225
+          },
+          "top100": {
+            "covered": 1,
+            "baseline": 0,
+            "gained": 1,
+            "lost": 0,
+            "budget": 900
+          },
+          "both_energy_groups_top100_in_top25": 0
+        },
+        "measured_vs_wrong": {
+          "cases": 0,
+          "top25": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 0
+          },
+          "top100": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 0
+          },
+          "both_energy_groups_top100_in_top25": 0
+        }
+      },
+      "guarded_stock_misses": {
+        "cases": 15,
+        "exact_same_formula_pool_truth": 1,
+        "arms": {
+          "aggregate": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "measured": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "swapped_energy": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 1,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 0,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          },
+          "shifted_peaks": {
+            "cases": 15,
+            "top25": {
+              "covered": 0,
+              "baseline": 0,
+              "gained": 0,
+              "lost": 0,
+              "budget": 225
+            },
+            "top100": {
+              "covered": 0,
+              "baseline": 1,
+              "gained": 0,
+              "lost": 1,
+              "budget": 900
+            },
+            "both_energy_groups_top100_in_top25": 0
+          }
+        },
+        "measured_vs_shift": {
+          "cases": 15,
+          "top25": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 225
+          },
+          "top100": {
+            "covered": 1,
+            "baseline": 0,
+            "gained": 1,
+            "lost": 0,
+            "budget": 900
+          },
+          "both_energy_groups_top100_in_top25": 0
+        },
+        "measured_vs_wrong": {
+          "cases": 0,
+          "top25": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 0
+          },
+          "top100": {
+            "covered": 0,
+            "baseline": 0,
+            "gained": 0,
+            "lost": 0,
+            "budget": 0
+          },
+          "both_energy_groups_top100_in_top25": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "status": "VERIFIED",
+  "phase": "grade",
+  "ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross/1",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "model_forwards": 0,
+  "source": {
+    "path": "rounds/075-frontier/source_rank_fusion/casmi2022_c41_acquisition_cross.py",
+    "sha256": "fde0c8dfeaef7b89a02f32babab8d74fb8f28d9106e71dac6ad401dc0da5e968"
+  },
+  "prediction_package": {
+    "ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross/1",
+    "outputs": [
+      "casmi2022_c41_acq_cross_seal.json",
+      "casmi2022_c41_acq_cross.json"
+    ],
+    "mounts": [
+      "jiyujia/enveda-075-casmi2022-v4-acq-stages/1",
+      "jiyujia/enveda-075-casmi2022-v4-missing-ce/1",
+      "jiyujia/enveda-075-casmi2022-v4-native-ce/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9"
+    ],
+    "metadata_sha256": "23b8a180317e25914fc5ab6096a103a5469167f873596c394ee3b3fc56858237",
+    "runtime_sha256": "c7b40c17b8e6785c59b91e2bb12d23a498886fa65f2ca9c8703682e65b5a003d",
+    "path": "/private/tmp/enveda-casmi2022-c41-acq-cross-1130d"
+  },
+  "study": "Reproduce exact C41 PubChem order for both archived native C34 starts. Cross only on the same real [M+H]+ scan, ignoring only acquisition metadata on the request, with finite scores from both models in both runs for every candidate in a repeated-formula slot of the fixed start. Each start can abstain separately. No new model requests or changes to candidate sets, C32, any fusion, or the submitted order.",
+  "blind_archive_inputs": {
+    "trace": "jiyujia/enveda-075-casmi2022-v4-acq-stages/1",
+    "trace_seal_sha256": "580654abcfbcfbd84a69110e0579929efc5ce2b7d11b8c734ac0528a14f64170",
+    "original_prediction_seals": {
+      "measured": "fc7ae47b5c736cdad36d343659ebcb773a60928ab8f31776816fb836fd1355d0",
+      "missing": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb"
+    }
+  },
+  "independent_grade": {
+    "cases": 42,
+    "blind_cases": 177,
+    "stage_score_ref": "jiyujia/enveda-075-casmi2022-v4-acq-stages-score/1",
+    "stage_score_sha256": "3a00a257a1cdae1e3883fd36ab26babcd7471aa2f9e541cdae416718f88e8040",
+    "label_ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+    "exposure_ref": "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+    "eligible_sha256": "e4e1eced0999ad7b884a7e40ec89773ce4d8824fc65f2c1e0ae4a4b2b2b1544a",
+    "preflight_mounts": [
+      "jiyujia/enveda-075-casmi2022-c41-acq-cross/1",
+      "jiyujia/enveda-075-casmi2022-v4-acq-stages-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ]
+  },
+  "attribution_scope": "All native C34/C41 ranks compared on the fixed 42. Physical effect is conditional on a fixed C34 candidate list, all repeated-formula scores available in both archival lanes, and exact same peak and precursor fields. The full factorial is conditional on support in both starts. The C32 guard, final fusion, and leaderboard are outside this contrast.",
+  "active_ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross-score/1",
+  "grade_ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross-score/1",
+  "watcher_label": "enveda.casmi2022-c41-acq-cross-watch-1130d",
+  "checked_utc": "2026-11-29T17:33:59+00:00",
+  "kernel_status": "COMPLETE",
+  "prediction_ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross/1",
+  "prediction_seal_sha256": "90a972c9f4cfe248e5e341194a6916161d090aad97935f4a4b5fd7f7faaff456",
+  "prediction": {
+    "cases": 177,
+    "competition_submission": false,
+    "native_exact_replay": {
+      "measured": 177,
+      "missing": 177
+    },
+    "new_model_requests": 0,
+    "no_labels": true,
+    "prediction_sha256": "df2b43d4f6dd6b7efd772ef92edb69ec48b76f0970f50e6a6d929af0827311c5",
+    "roster_sha256": "d3fcdcfc12dd831fd1d56cbe5f01d4f41bfde8c7e5c6e91cc8201f3875d8f31b",
+    "source_seals": {
+      "measured": "fc7ae47b5c736cdad36d343659ebcb773a60928ab8f31776816fb836fd1355d0",
+      "missing": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb"
+    },
+    "stage_trace_sha256": "580654abcfbcfbd84a69110e0579929efc5ce2b7d11b8c734ac0528a14f64170",
+    "status": "sealed",
+    "study": "Reproduce exact C41 PubChem order for both archived native C34 starts. Cross only on the same real [M+H]+ scan, ignoring only acquisition metadata on the request, with finite scores from both models in both runs for every candidate in a repeated-formula slot of the fixed start. Each start can abstain separately. No new model requests or changes to candidate sets, C32, any fusion, or the submitted order.",
+    "support": {
+      "measured": {
+        "matched_support": 20,
+        "no_mutable_formula_slot": 24,
+        "score_support_incomplete": 133
+      },
+      "missing": {
+        "matched_support": 18,
+        "no_mutable_formula_slot": 24,
+        "score_support_incomplete": 135
+      }
+    }
+  },
+  "grade_package": {
+    "ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross-score/1",
+    "outputs": [
+      "casmi2022_c41_acq_cross_score.json",
+      "casmi2022_c41_acq_cross_ranks.csv"
+    ],
+    "mounts": [
+      "jiyujia/enveda-075-casmi2022-c41-acq-cross/1",
+      "jiyujia/enveda-075-casmi2022-v4-acq-stages-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "metadata_sha256": "0905b46fe04b14c2e42eefcb8e45047a06e49ea423afaf12ed9f536c45925115",
+    "runtime_sha256": "e07b2fdd6b0fbfc40dd340e677da66f1a2e066b232512e7ae0d6fb39de5b6929"
+  },
+  "result": {
+    "blind_ref": "jiyujia/enveda-075-casmi2022-c41-acq-cross/1",
+    "blind_sha256": "90a972c9f4cfe248e5e341194a6916161d090aad97935f4a4b5fd7f7faaff456",
+    "cases": 42,
+    "competition_submission": false,
+    "complete_factorial": 4,
+    "effects": {
+      "native_all_42": {
+        "after_mrr25": 0.2037981859410431,
+        "before_mrr25": 0.16815803244374672,
+        "cases": 42,
+        "delta_mrr25": 0.03564015349729636,
+        "improved": 3,
+        "regressed": 5,
+        "top1_gained": 3,
+        "top1_lost": 0
+      },
+      "native_on_complete": {
+        "after_mrr25": 0.0,
+        "before_mrr25": 0.0,
+        "cases": 4,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "physical_at_measured_start": {
+        "after_mrr25": 0.0,
+        "before_mrr25": 0.0,
+        "cases": 4,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "physical_at_missing_start": {
+        "after_mrr25": 0.0,
+        "before_mrr25": 0.0,
+        "cases": 4,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "physical_on_measured": {
+        "after_mrr25": 0.0,
+        "before_mrr25": 0.0,
+        "cases": 6,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "physical_on_missing": {
+        "after_mrr25": 0.2,
+        "before_mrr25": 0.2,
+        "cases": 5,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "start_at_measured_physical": {
+        "after_mrr25": 0.0,
+        "before_mrr25": 0.0,
+        "cases": 4,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "start_at_missing_physical": {
+        "after_mrr25": 0.0,
+        "before_mrr25": 0.0,
+        "cases": 4,
+        "delta_mrr25": 0.0,
+        "improved": 0,
+        "regressed": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      }
+    },
+    "eligible_ids_sha256": "e4e1eced0999ad7b884a7e40ec89773ce4d8824fc65f2c1e0ae4a4b2b2b1544a",
+    "interaction_mrr25": 0.0,
+    "native_rank_parity": {
+      "measured": 42,
+      "missing": 42
+    },
+    "new_model_requests": 0,
+    "rows_sha256": "9bfd65843859ec76d133023592306571364ba9f76e5d72dc4eb2c313be52b5ac",
+    "status": "scored",
+    "study": "Reproduce exact C41 PubChem order for both archived native C34 starts. Cross only on the same real [M+H]+ scan, ignoring only acquisition metadata on the request, with finite scores from both models in both runs for every candidate in a repeated-formula slot of the fixed start. Each start can abstain separately. No new model requests or changes to candidate sets, C32, any fusion, or the submitted order.",
+    "support": {
+      "measured": {
+        "matched_support": 6,
+        "score_support_incomplete": 36
+      },
+      "missing": {
+        "matched_support": 5,
+        "score_support_incomplete": 37
+      }
+    }
+  },
+  "result_sha256": "703426f46b7dbe6e2ab83393d4946eae72c733b44b8ce409714318801ed2391c",
+  "rows": "075-casmi2022-c41-acquisition-cross-2026-11-30.csv"
+}

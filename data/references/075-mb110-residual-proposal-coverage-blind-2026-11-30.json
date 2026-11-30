@@ -1,0 +1,98 @@
+{
+  "ref": "qingyu1232/enveda-075-mb110-residual-proposal-coverage/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-29T23:51:30.355680+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "qingyu1232/enveda-075-mb110-c34-spectral-residual/1",
+    "qingyu1232/enveda-075-mb110-c34-normalized-reservoir/1",
+    "qingyu1232/enveda-075-mb110-maxsim-deep-measured/1",
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "714bcb159aa301ac6656ae9beac5d74c843223d5aa56ff305e449d03acb08b2c",
+  "metadata_sha256": "35f0290430a9c33a75cdee00d3c3b6bf0764bf3a5ff1d7cc1fc1fe5662765357",
+  "observer_output": "mb110_residual_proposal_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-mb110-residual-proposal-coverage",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "73e1044f34ab5010571095f6d1f312e90b48bd3397a6ca26ddb72e68e103ac7c",
+  "result": {
+    "status": "sealed",
+    "no_labels": true,
+    "competition_submission": false,
+    "scans": 170,
+    "cap": 24,
+    "source_top_cutoff": 100,
+    "inputs": {
+      "residual_seal": "70cfe99054bb073e5db5c5674728a69918ea393ace19269d45464e34c5aaf019",
+      "upstream": {
+        "reservoir": "qingyu1232/enveda-075-mb110-c34-normalized-reservoir/1",
+        "reservoir_seal": "cb33c23fa7101d73235f56df53680772df86ff4b21ead06aaaa1ffbb200c7de7",
+        "spectra": "qingyu1232/enveda-075-mb110-maxsim-deep-measured/1",
+        "spectra_seal": "aadf51ecb29631271530d961043d0ae3497df536e0e7c9679d761af66a12148b",
+        "spectra_sha256": "529a46094eb10851d4dce96383579db0cc25077eb546b4ece6f3000376f68ed2",
+        "case_sha256": "df1bba9dacc2e453eac83e3e352f98a20edd67651708f10f615df909a12ec8c5",
+        "candidates": 355534,
+        "public_notebook_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "author_helper_sha256": "e3d6474361cb1082f64dcc0d64de90cddd7a23ba9458b118e0edd0c6f540e8b6"
+      },
+      "archive_seal": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+      "query": "626d355e2c682172f9e49d5e0d6bc1153f56a10a3fef593c8de7919a20dfb7b0",
+      "files": {
+        "final_top5_c41_provenance.json": "9c688b6f3e10297cf17687f92d7f0fb5a2f542b8e8f7e6d591450946804fee05",
+        "apex_extlib_audit.json": "9187c2f0550c0a70d9b3997e6371f59c1869764e1ca1864202e9b732d88f7949",
+        "frozen_candidate_evidence.parquet": "2dd841a5e6372c47e209d286f9f117cd41ffe16e5d0096a2b60ffa69aee68933"
+      }
+    },
+    "policy": "Freeze the existing MassBank author reservoir and consider original C34 ranks strictly past 100. For author order use the full normalized reservoir. For real-minus-shift and symmetric shifted use only their frozen top 100 plus the one sealed first eligible deep offer if outside that prefix. Exclude all original terminal members and require a same-formula original terminal top-five anchor. Keep only the minimum common available budget across the three arms, at most 24 per query. Require a finite original library strength below 0.825, source-masked APEX and no GLACIER proxy. Report proposal membership before new physics, with no slate insertion or ranking claim.",
+    "plan_sha256": "ea6433e90202756f9033ea341dce602f7821eb4b69a75a970e93a0840c153635",
+    "support": {
+      "cases": 110,
+      "eligible_all": 79,
+      "budget_per_arm": 1246,
+      "reasons": {
+        "matched": 79,
+        "no_common_anchored_offers": 22,
+        "reservoir_abstention": 9
+      },
+      "capped_arm_support": {
+        "c34": {
+          "cases": 101,
+          "offers": 2407
+        },
+        "residual": {
+          "cases": 84,
+          "offers": 1582
+        },
+        "shifted": {
+          "cases": 94,
+          "offers": 1623
+        }
+      },
+      "pairwise": {
+        "c34_and_residual": {
+          "both_supported_before_common_cut": 84,
+          "common_selected_positions": 186
+        },
+        "c34_and_shifted": {
+          "both_supported_before_common_cut": 94,
+          "common_selected_positions": 57
+        },
+        "residual_and_shifted": {
+          "both_supported_before_common_cut": 79,
+          "common_selected_positions": 2
+        }
+      }
+    }
+  }
+}

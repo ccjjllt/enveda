@@ -1,0 +1,100 @@
+{
+  "status": "PARENT_PREREQUISITE_UNAVAILABLE",
+  "phase": "dependencies",
+  "private": true,
+  "competition_submission": false,
+  "stages": {
+    "candidate_inventory": {
+      "ref": "jiyujia/enveda-075-sim-pair-candidate-inventory/1",
+      "kernel_status": "COMPLETE",
+      "status": "OUTPUT_VERIFIED",
+      "checked_utc": "2026-11-29T18:42:30+00:00",
+      "artifact": "sim_pair_candidate_inventory_seal.json",
+      "result_sha256": "78b250d3c77f60917c0d55913acca957f255becb2e081c5407373c6af55d5220",
+      "result": {
+        "status": "sealed",
+        "scope": "Use only the two verified scaffold-separated measured model-fit pools. Enumerate confirmed neutral same-formula distinct official identities for each adaptation identity, separating the shared adaptation pool from optional additional warmup negatives. Within each pool, preserve deterministic ECFP4 Tanimoto order for up to 16 competitors per positive. No spectra, model prediction, held identity or test label are exported. This inventories candidate-aware fine-tuning support.",
+        "held_truth_exported": false,
+        "competition_submission": false,
+        "source": {
+          "ref": "jiyujia/enveda-075-sim-real-measured-roles/1",
+          "seal_sha256": "89f0c4fd19040422ab38d3ab39bbc06660df7d0e77224317f1632e4aa4869cc1",
+          "outputs": {
+            "adapt_real.parquet": {
+              "identities": 8192,
+              "sha256": "530fdb63b42db178f1706946a5c9c3db32f67a9f83a1506f100eb94a59f9a50d",
+              "spectra": 23851
+            },
+            "warmup_real.parquet": {
+              "identities": 24576,
+              "sha256": "0e4b3011d4a37de23fc5735c62f69b909b068faf27cfb704f615347eafe22fe6",
+              "spectra": 71785
+            }
+          }
+        },
+        "adaptation_identities": 8192,
+        "scoreable_adaptation_identities": 8192,
+        "scoreable_warmup_identities": 24576,
+        "adaptation_formulas": 4130,
+        "formulas_with_exact_competitors": 2895,
+        "support": {
+          "adapt_real": {
+            "1": 5621,
+            "2": 4217,
+            "4": 2448,
+            "8": 997,
+            "16": 159
+          },
+          "warmup_real": {
+            "1": 6471,
+            "2": 5541,
+            "4": 4305,
+            "8": 2915,
+            "16": 1496
+          },
+          "union": {
+            "1": 6957,
+            "2": 6106,
+            "4": 4949,
+            "8": 3503,
+            "16": 2103
+          }
+        },
+        "neighbor_cap_per_pool": 16,
+        "output": {
+          "file": "sim_pair_candidate_inventory.parquet",
+          "sha256": "33fcc439e9e1e0ab84b9be857acc1893dd5754dd1fa43a057dc1993f8b4d728c",
+          "bytes": 557702,
+          "rows": 75114
+        },
+        "elapsed_seconds": 13.338487022000038
+      }
+    },
+    "dependencies": {
+      "ref": "jiyujia/enveda-075-sim-pair-late-fit/1",
+      "kernel_status": null,
+      "parent_phase": "equal_match",
+      "parent_status": "CORPUS_LIMITED",
+      "status": "PARENT_PREREQUISITE_UNAVAILABLE",
+      "checked_utc": "2026-11-29T22:26:48+00:00"
+    }
+  },
+  "parent_receipt": "075-sim-pair-pilot-2026-11-30.json",
+  "candidate_inventory_receipt": "075-sim-pair-candidate-inventory-2026-11-30.json",
+  "candidate_inventory_sha256": "78b250d3c77f60917c0d55913acca957f255becb2e081c5407373c6af55d5220",
+  "design": {
+    "same_formula_negatives_per_query": 2,
+    "positive_spectra_per_step": 32,
+    "updates_per_arm": 256,
+    "controls": [
+      "permuted negatives with identical per-step identity counts",
+      "original sim-to-real checkpoint",
+      "matched wrong measured spectra"
+    ],
+    "frozen_panels": [
+      "MassBank 110",
+      "CASMI 42"
+    ]
+  },
+  "checked_utc": "2026-11-29T22:26:48+00:00"
+}

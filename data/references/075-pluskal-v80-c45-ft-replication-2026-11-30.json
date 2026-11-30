@@ -1,0 +1,370 @@
+{
+  "stages": {
+    "archive": {
+      "ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+      "kernel_status": "COMPLETE",
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T22:03:17+00:00",
+      "seal_sha256": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f"
+    },
+    "predict": {
+      "ref": "qingyu1232/enveda-075-pluskal-v80-c45-ft/1",
+      "package": {
+        "status": "PACKAGED",
+        "ref": "qingyu1232/enveda-075-pluskal-v80-c45-ft/1",
+        "runtime_sha256": "f24494d851e86c1e5f0a23e13ffc8406e4d0e4a1d5c3f1f4534ff8524ad5a866",
+        "metadata_sha256": "55b6dc15fad5b36e1a79d9284049c1d34e689984e6f5b0b725653e4003ce7a44",
+        "private": true,
+        "internet": false,
+        "competition_submission": false,
+        "mounts": [
+          "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+          "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1"
+        ],
+        "outputs": [
+          "pluskal_v80_c45_ft_seal.json",
+          "pluskal_v80_c45_ft_decisions.json"
+        ],
+        "device": "CPU",
+        "labels_mounted": false,
+        "input_pins": {
+          "archive_pin": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+          "gpu_pin": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+          "roster_pin": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+          "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "query_pin": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7"
+        }
+      },
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T22:07:09+00:00",
+      "kernel_status": "COMPLETE",
+      "seal": {
+        "status": "sealed",
+        "inputs": {
+          "archive_pin": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+          "gpu_pin": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+          "roster_pin": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+          "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "query_pin": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+          "archive_ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+          "bridge_ref": "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1"
+        },
+        "policy": "Apply the independently evaluated RIKEN C45 early-only and FT terminal rules to the exact native Pluskal64 v80 archive. FT holds out Pluskal, uses the same five-source bank, and applies the same mass windows, copy rejection, score and protection thresholds. C45 precedes FT in the two combined arms. The primary comparison is C45 then FT at rank 2 versus C45 alone.",
+        "stock_sha256": "5785e4ec41b2fc16cad12c6e600e5e3babf33d5295484339d9088e3f1f48d04a",
+        "decisions_sha256": "0f2b24b9284609dde61ea7d58919a6de3aa308560802ae4cc7a0074164b4d16c",
+        "cases": 64,
+        "scans": 128,
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "bank_sources": [
+          "gnps",
+          "massbank",
+          "mona",
+          "msdial",
+          "spectraverse"
+        ],
+        "counters": {
+          "matched_source_rows": 548,
+          "indexed_metric_identities": 193,
+          "native_mask_removed": 0,
+          "below_four_matches": 95,
+          "unusable_reference": 11
+        },
+        "competition_submission": false,
+        "no_labels": true,
+        "normalized_identities_are_hashes": true,
+        "new_model_requests": 0
+      },
+      "seal_sha256": "0d0a6c1166e42820c1b49e8f07ab808226906d911f4a4e12f1d4f9a68a739fde"
+    },
+    "grade": {
+      "ref": "jiyujia/enveda-075-pluskal-v80-c45-ft-score/1",
+      "package": {
+        "status": "PACKAGED",
+        "ref": "jiyujia/enveda-075-pluskal-v80-c45-ft-score/1",
+        "runtime_sha256": "8ca4fa99b775694f9ac499197783ca1951cfc192b11fc7394f4b78cf004a96c3",
+        "metadata_sha256": "e862ed025d282cff1fab3a2c00a95590cca52a85dd5d2fe99c60080868bcc81e",
+        "private": true,
+        "internet": false,
+        "competition_submission": false,
+        "mounts": [
+          "qingyu1232/enveda-075-pluskal-v80-c45-ft/1",
+          "jiyujia/enveda-075-native-head-labels-validation/1"
+        ],
+        "outputs": [
+          "pluskal_v80_c45_ft_result.json",
+          "pluskal_v80_c45_ft_rows.csv"
+        ],
+        "device": "CPU",
+        "labels_mounted": true,
+        "input_pins": {
+          "archive_pin": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+          "gpu_pin": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+          "roster_pin": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+          "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "query_pin": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7"
+        }
+      },
+      "transported_only_candidate_hashes": false,
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T22:08:14+00:00",
+      "kernel_status": "COMPLETE",
+      "result": {
+        "status": "scored",
+        "cases": 64,
+        "scans": 128,
+        "policy": "Apply the independently evaluated RIKEN C45 early-only and FT terminal rules to the exact native Pluskal64 v80 archive. FT holds out Pluskal, uses the same five-source bank, and applies the same mass windows, copy rejection, score and protection thresholds. C45 precedes FT in the two combined arms. The primary comparison is C45 then FT at rank 2 versus C45 alone.",
+        "input_pins": {
+          "archive_pin": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+          "gpu_pin": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+          "roster_pin": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+          "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "query_pin": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7"
+        },
+        "prediction_ref": "qingyu1232/enveda-075-pluskal-v80-c45-ft/1",
+        "prediction_seal_sha256": "0d0a6c1166e42820c1b49e8f07ab808226906d911f4a4e12f1d4f9a68a739fde",
+        "labels_seal_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7",
+        "rows_sha256": "311af477da12a7d8bf4daedac838bd3c3de66c0710b775807cb3186b3749e5f1",
+        "actions": {
+          "c45_changed": 0,
+          "ft_changed": 1,
+          "ft_rank2_changed": 1,
+          "combined_ft_changed": 1,
+          "combined_rank2_changed": 1,
+          "combined_ft_changed_c45_head": 0,
+          "c45_and_ft": 0,
+          "c45_and_ft_rank2": 0
+        },
+        "competition_submission": false,
+        "new_model_requests": 0,
+        "metrics": {
+          "stock": {
+            "queries": 64,
+            "mrr25": 0.8227251405750047,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "c45": {
+            "queries": 64,
+            "mrr25": 0.8227251405750047,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "ft_terminal": {
+            "queries": 64,
+            "mrr25": 0.820120973908338,
+            "delta_mrr25": -0.002604166666666667,
+            "paired_scaffold_ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "ft_rank2": {
+            "queries": 64,
+            "mrr25": 0.820120973908338,
+            "delta_mrr25": -0.002604166666666667,
+            "paired_scaffold_ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "c45_then_ft_terminal": {
+            "queries": 64,
+            "mrr25": 0.820120973908338,
+            "delta_mrr25": -0.002604166666666667,
+            "paired_scaffold_ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "c45_then_ft_rank2": {
+            "queries": 64,
+            "mrr25": 0.820120973908338,
+            "delta_mrr25": -0.002604166666666667,
+            "paired_scaffold_ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "against_c45": {
+          "c45_then_ft_terminal": {
+            "queries": 64,
+            "mrr25": 0.820120973908338,
+            "delta_mrr25": -0.002604166666666667,
+            "paired_scaffold_ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "c45_then_ft_rank2": {
+            "queries": 64,
+            "mrr25": 0.820120973908338,
+            "delta_mrr25": -0.002604166666666667,
+            "paired_scaffold_ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 54,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 59,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "ft_true_outside_stock": 0,
+        "ft_true_outside_pre_apex": 0
+      },
+      "result_sha256": "fa9dc093e1d7e34504e4751b141ae528ef3383ea7e23d9950f8983ffe9f2ba99",
+      "rows": "075-pluskal-v80-c45-ft-replication-2026-11-30.csv",
+      "rows_sha256": "311af477da12a7d8bf4daedac838bd3c3de66c0710b775807cb3186b3749e5f1"
+    }
+  },
+  "phase": "grade",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-29T22:08:14+00:00",
+  "archive_ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+  "archive_pin": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+  "gpu_archive_sha256": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+  "bridge_ref": "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "builder_sha256": "f0edbc7bbc51d33e32f49e85bd17e61c9ff46f6e937c2433b922bfd1d823b859"
+}

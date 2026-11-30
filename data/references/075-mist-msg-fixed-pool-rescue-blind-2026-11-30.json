@@ -1,0 +1,94 @@
+{
+  "ref": "jiyujia/enveda-075-mist-msg-fixed-pool-rescue-blind/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-29T22:59:04+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-mist-msg-fixed-pool/1",
+    "jiyujia/enveda-075-sim-pair-real-blind/1",
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "jiyujia/enveda-075b-massbank-pubchem-depth/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "84b13d774ab7302e9abc455c9b0103a56f277a248bc3c81d8bc514d9ca729e0c",
+  "metadata_sha256": "17e692f06cc6679f14cdea4ab0e1e9827fd8ecdceaa6676105396a848a9d7aaa",
+  "observer_output": "mist_msg_fixed_pool_rescue_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mist-msg-fixed-pool-rescue-blind",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "63fe5405343388453fca786b8afdab41f749c45729024b1f6b14cdac2431a607",
+  "result": {
+    "status": "sealed",
+    "cases": 110,
+    "competition_submission": false,
+    "labels_mounted": false,
+    "model_requests": 0,
+    "rule": {
+      "version": "sealed-c34-augmentation-rescue-v1",
+      "c34_same_formula_stock_limits": [
+        4,
+        20
+      ],
+      "augmented_rank_limit": 3,
+      "minimum_gain_over_c34": 3,
+      "minimum_lead_over_other_view": 4,
+      "peak_mz_shift_da": 0.035,
+      "minimum_paired_scans": 1,
+      "terminal_budget": 25,
+      "insertion_ranks": [
+        6,
+        25
+      ],
+      "exclude_protected": true,
+      "require_terminal_head_formula": true,
+      "trigger": "either directional evidence nominates a new candidate; use C34 stock for a missing direction",
+      "stock_control": "first eligible same-formula candidate in the original C34 order",
+      "tie_break": "sealed order; original C34 position for model ties"
+    },
+    "inputs": {
+      "prediction": {
+        "ref": "jiyujia/enveda-075-mist-msg-fixed-pool/1",
+        "manifest_sha256": "d5f516c625dbf3a263b1799346fce7f3248b0e6fae801ad88cdcef3d36717768",
+        "predictions_sha256": "3f03ea8bfd563b51fc560b415c0307069d4073e1ce48e7dc48f606ec7f48d0fc"
+      },
+      "frozen_spectra": {
+        "ref": "jiyujia/enveda-075-sim-pair-real-blind/1",
+        "manifest_sha256": "566d7e2eb4a4769d4366e2bda517bac0ee72c6fe2614374ed3d2b4b1c75835cb",
+        "sha256": "8211eeb8f5dc1bb77bf46d46c2f6b3a30382fa402c75d2fc6d0c748181d5cc86"
+      },
+      "v80_terminal": {
+        "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+        "seal_sha256": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+        "file": "koushik_stock.csv",
+        "sha256": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3"
+      },
+      "c34": {
+        "ref": "jiyujia/enveda-075b-massbank-pubchem-depth/2",
+        "sha256": "ca1042629166b8935e1f08f726586246c763ee31f64de02865c41a19d5363f24"
+      }
+    },
+    "action_status": {
+      "different_head_formula": 53,
+      "matched_budget": 35,
+      "no_directional_evidence": 22
+    },
+    "directional": {
+      "aug_real": 23,
+      "aug_shift": 23
+    },
+    "differs_from_c34_control": {
+      "aug_real": 22,
+      "aug_shift": 20
+    },
+    "plan_sha256": "0d28b47d7ff0545d44c48dd03f55abc076a315a8596205ba7c370581482c763f"
+  }
+}

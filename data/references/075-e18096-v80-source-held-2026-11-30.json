@@ -1,0 +1,268 @@
+{
+  "phase": "archive",
+  "status": "VERIFIED",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "checked_utc": "2026-11-29T21:55:03+00:00",
+  "cases": 96,
+  "scans": 241,
+  "bridge_package": {
+    "ref": "jiyujia/enveda-075-e18096-v80-acquisition-bridge/1",
+    "metadata_sha256": "0eb049746401316bae61f04474c8b6341f7a187df4ba3613ddab51ab2c747e53",
+    "runtime_sha256": "54602a14d88293fdead0a0f0c4ccce37897d77a838fcf56913e7d07cb229de44",
+    "mounts": [
+      "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+      "jiyujia/enveda-075b-e180-d3-fresh-panel/1"
+    ],
+    "labels_exported": false
+  },
+  "observer": "enveda.e18096-v80-acquisition-bridge-1130s",
+  "stages": {
+    "bridge": {
+      "status": "VERIFIED",
+      "checked_utc": "2026-11-29T19:49:56+00:00",
+      "ref": "jiyujia/enveda-075-e18096-v80-acquisition-bridge/1",
+      "kaggle_status": "COMPLETE",
+      "seal_sha256": "23ad6f0cbb98df04a9af86316903082a2d837f0d93e3131485228710a6ab4fb3",
+      "seal": {
+        "status": "BRIDGED",
+        "policy": "Replay all 96 qualified independent identities on the original v80 path with their reported timsTOF eV. Exclude Enveda-180 reference spectra and near copies, keeping the original official structure pool. Archive the native C34, C41, physical model evidence and original terminal lists. No labels in the GPU replay and no competition submission.",
+        "cases": 96,
+        "scans": 241,
+        "identity_audit": "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+        "identity_audit_sha256": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+        "audited_queries_sha256": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4",
+        "source_query_sha256": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "source_holdout": [
+          "enveda180"
+        ],
+        "scan_eV": {
+          "20.0": 55,
+          "40.0": 96,
+          "60.0": 90
+        },
+        "input_fields": [
+          "molecule_id",
+          "spectrum_id",
+          "adduct",
+          "base_peak_intensity",
+          "collision_energy_ev",
+          "collision_energy_orig",
+          "collision_energy_orig_units",
+          "instrument_type",
+          "ionization_mode",
+          "ms2_mzs",
+          "ms2_normalized_intensities",
+          "precursor_mz"
+        ],
+        "labels_exported": false,
+        "competition_submission": false,
+        "output_sha256": {
+          "test.parquet": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+          "sample_submission.csv": "4e86448a2f8000c30f5fea4ffbca8695625e558fd1eeb4bf5c8f8cabff3a48e6"
+        }
+      }
+    },
+    "archive": {
+      "ref": "ccjjllt/enveda-075-e18096-v80-source-held/1",
+      "owner": "ccjjllt",
+      "status": "VERIFIED",
+      "kaggle_status": "COMPLETE",
+      "package": {
+        "status": "PACKAGED",
+        "ref": "ccjjllt/enveda-075-e18096-v80-source-held/1",
+        "runtime_sha256": "46ad5956273509295d337431300f69e262dcc1aae9b477b9f7cd2db69106ca21",
+        "metadata_sha256": "0909f2c072861296f8feb2ddca8148ca03eb089364cab60cbd2f161f74e4de0a",
+        "private": true,
+        "internet": false,
+        "competition_submission": false,
+        "mounts": [
+          "popwenman/casmi26-scorer-train-v80"
+        ],
+        "device": "NvidiaTeslaT4",
+        "labels_mounted": false,
+        "bridge_sha256": "23ad6f0cbb98df04a9af86316903082a2d837f0d93e3131485228710a6ab4fb3",
+        "bridge_ref": "ccjjllt/enveda-075-e18096-v80-acquisition-bridge/1",
+        "bridge_kind": "dataset",
+        "query_sha256": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+        "qualification_pins": {
+          "qualification_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+          "qualification_seal": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+          "qualification_rows": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4",
+          "original_scan_ref": "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+          "original_scans": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+          "train": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+        },
+        "cases": 96,
+        "scans": 241,
+        "policy": "Replay all 96 qualified independent identities on the original v80 path with their reported timsTOF eV. Exclude Enveda-180 reference spectra and near copies, keeping the original official structure pool. Archive the native C34, C41, physical model evidence and original terminal lists. No labels in the GPU replay and no competition submission.",
+        "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "source_metadata_sha256": "0d33c0ed54645788e26b8b2a939a8631b29737151220b68791966f3a89894c6d",
+        "outputs": [
+          "pc_guard_blind_seal.json",
+          "pc_guard_gpu_archive.json",
+          "koushik_stock.csv",
+          "e004_candidate_inputs.json",
+          "pc_lists.json",
+          "four_source_lists.json",
+          "baseline_submission.csv",
+          "candidate_audit.json",
+          "ice_work/ice_in.json",
+          "ice_work/ice_out.json",
+          "ice_work/ice_out.json.meta.json",
+          "gl_work/gl_in.json",
+          "gl_work/gl_out.json",
+          "gl_work/gl_out.json.meta.json"
+        ]
+      },
+      "directory": "/private/tmp/enveda-e18096-v80-source-held-gpu-ccjjllt-1130t",
+      "checked_utc": "2026-11-29T21:55:03+00:00",
+      "anonymous_bridge_mirror": "ccjjllt/enveda-075-e18096-v80-acquisition-bridge/1",
+      "seal": {
+        "status": "sealed",
+        "cases": 96,
+        "scans": 241,
+        "query_sha256": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+        "identity_audit_sha256": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+        "audited_queries_sha256": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4",
+        "bridge_sha256": "23ad6f0cbb98df04a9af86316903082a2d837f0d93e3131485228710a6ab4fb3",
+        "gpu_archive_sha256": "40308c6ac72130d298906c498012ac5ce128868c8255c75e20e5fe79e836a46a",
+        "predictions_sha256": "c5475289964b524e588ac00d4ba5278c708faa2fdb62b543db977e7061b293d7",
+        "new_model_requests": 0,
+        "stock_last": true
+      },
+      "seal_sha256": "ca5613837ad85553d6a7591c63fbc7d13ef954dd17e31879ef6acc4b8eefeaab",
+      "gpu_archive": {
+        "status": "sealed",
+        "cases": 96,
+        "scans": 241,
+        "query_sha256": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+        "device": "Tesla T4\nTesla T4",
+        "original_vt_rule": {
+          "mode": "score",
+          "c": 1.0,
+          "c1": 1.5,
+          "pmin": 1,
+          "kmax": 1,
+          "strat": "notrestpos",
+          "fill": [
+            3,
+            8
+          ],
+          "cmp1": true
+        },
+        "used_author_pre_uniq": false,
+        "stage_status": {
+          "npx": "gate failed: original bytes kept",
+          "e180x": "applied",
+          "uniq": "applied"
+        },
+        "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "identity_audit_sha256": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+        "hashes": {
+          "acquisition_bridge_seal.json": "23ad6f0cbb98df04a9af86316903082a2d837f0d93e3131485228710a6ab4fb3",
+          "pc_lists.json": "cc2dce74887728974d0bf2d3267788df6c76897a05a4a7605b922e5ea4572156",
+          "four_source_lists.json": "5151c730bd7215f52a538c70e1819a49c292cf70fbfbfc93e2ee4c54edb7826d",
+          "baseline_submission.csv": "fd85211193bbfe17a6de530453a013dfab6995d7c471aed496459f34c1759622",
+          "candidate_audit.json": "c9e2f38a2552f886376001f2a033f1b425c8ed8fc2739ffece6d84ed9566a5b5",
+          "ice_work/ice_in.json": "324354c91b27d872f1c72dd7b99943c6f774e672ae85ce3c0f1f92c89a8c06a3",
+          "ice_work/ice_out.json": "c50f2c55d23501f67c75d4a1c23c885cf671aecfd68f9ee94511b5836d05a996",
+          "ice_work/ice_out.json.meta.json": "3e665bdeb47a3409bfa0c222180d4c45406ae7ded4518b6f5b8c7f6f811e30e3",
+          "gl_work/gl_in.json": "324354c91b27d872f1c72dd7b99943c6f774e672ae85ce3c0f1f92c89a8c06a3",
+          "gl_work/gl_out.json": "382d81017ff4b5cfa1cc83b52c9f4f2b350e961af144fd45d3a55500dfbb93cb",
+          "gl_work/gl_out.json.meta.json": "645049cf8196fdd24323565c9b37f1c4bcc28b83a5b5b2dbd6751412e385a1f1",
+          "submission_pre_apex_extlib.csv": "accf0281c67df6ee2e04907c2a58fbe3dd7e8d68ecdab4732424f52d7cc316dd",
+          "pc_guard_post_apex.csv": "accf0281c67df6ee2e04907c2a58fbe3dd7e8d68ecdab4732424f52d7cc316dd",
+          "pc_guard_pre_uniq.csv": "5b50f4306a2601e050a1fa3c0ed1f9129ff4e85d788f3f202fa2dc6d77ef8314",
+          "pc_guard_pre_npx.csv": "5b50f4306a2601e050a1fa3c0ed1f9129ff4e85d788f3f202fa2dc6d77ef8314",
+          "pc_guard_pre_e180x.csv": "5b50f4306a2601e050a1fa3c0ed1f9129ff4e85d788f3f202fa2dc6d77ef8314",
+          "submission_before_vt.csv": "9cb312c70e4adbb7f72a2baa7967bbf20ab014ada1a551fd63da2f14df7eca65",
+          "koushik_stock.csv": "2ddee81855e085d9bd46c24866e42b58752d07da184b713b355ec6efaeb9747f",
+          "vt_lists.json": "f9200f7c2cc35139062839651d7edf2590e25d8b42210fd871c776cab8f17b32",
+          "pc_guard_vt_route.json": "b53ed9b1a327109c2a7574634262d4fc23b105cf3a7210ab4932e05e3433adbb",
+          "frozen_candidate_evidence.parquet": "eafd38a084ae7d7bb68a1df04306eaeb5bf8e293c0e0ea0dbf23ba2b19d7c28a",
+          "e004_candidate_inputs.json": "f0b0482698b727d0365481dc5dfaa06fd294f8493a23b900e4cc36f73cd2cae0",
+          "four_reference_audit.json": "1e4ea1bde6790236475aa068814d5f8e4161ce77e0ec041f70ee6bf2e2b10531",
+          "four_inner_reference.json": "0d6c06d1a13b67c3fa21504141023a50045c9e5a7619d68397b9c097521327ed",
+          "v43_execution_receipt.json": "48132aa3edfcea2994436fe89a6b815eb40098226a2084ae248b67e8b53d0407",
+          "e004_verification.json": "9cf8fa58112ec77748d143fcfb2e509ca2af3fd6f379d810347509d97a9b8e8e",
+          "execution_receipt.json": "f24e1262f17447ca40b6f4d91ccf3c8deeff32ec56de7bab0c544bbefe5d8bcd",
+          "pc_guard_apex_provenance.json": "1193ade931531ce7d53eebd7fc3a039b5f506495a9fef3a0bc447dc04242af5f",
+          "pc_guard_blind_predictions.json": "c5475289964b524e588ac00d4ba5278c708faa2fdb62b543db977e7061b293d7",
+          "pc_guard_blind_actions.json": "45740f87c6b01c839cca83824294ad1f1b489a2451a661bd814c9f7704170cde",
+          "apex_extlib_audit.json": "99e022fc34f1d464dd467b909a0f26911727d45a4277783cff94c9a91b93ab14",
+          "npx_audit.json": "800a6db93b6c2c48a65f12d99e50c8392a8f9bd0bd0da6f2dd5406d916c79854",
+          "e180x_audit.json": "ec612a44a7f6b6845420ff6c1c409f671a94c242aad8861550d71b252b064ee0",
+          "submission_pre_e180x.csv": "5b50f4306a2601e050a1fa3c0ed1f9129ff4e85d788f3f202fa2dc6d77ef8314",
+          "uniq_audit.json": "ebced9ca0a75defa25adff4a8f599199bbfe242cdf0bc6c1a475042fa5b30a18"
+        }
+      },
+      "gpu_archive_sha256": "40308c6ac72130d298906c498012ac5ce128868c8255c75e20e5fe79e836a46a"
+    }
+  },
+  "alternate_bridge_access": {
+    "jiyujia": "verified",
+    "qingyu1232": 403,
+    "zhuating": 403,
+    "ccjjllt": 403
+  },
+  "archive_observer": "enveda.e18096-v80-native-archive-ccjjllt-1130t",
+  "archive_predecessor": {
+    "status": "WAITING_FOR_GPU_CAPACITY",
+    "checked_utc": "2026-11-29T19:58:10+00:00",
+    "package": {
+      "status": "PACKAGED",
+      "ref": "jiyujia/enveda-075-e18096-v80-source-held/1",
+      "runtime_sha256": "46ad5956273509295d337431300f69e262dcc1aae9b477b9f7cd2db69106ca21",
+      "metadata_sha256": "c5c1dc993ddbec0f9a79e7e83e3a69aca5e2d8d7719e8c184176b91bc3ebbc08",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "popwenman/casmi26-scorer-train-v80",
+        "jiyujia/enveda-075-e18096-v80-acquisition-bridge/1"
+      ],
+      "device": "NvidiaTeslaT4",
+      "labels_mounted": false,
+      "bridge_sha256": "23ad6f0cbb98df04a9af86316903082a2d837f0d93e3131485228710a6ab4fb3",
+      "query_sha256": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+      "qualification_pins": {
+        "qualification_ref": "jiyujia/enveda-075-timstof-np-v2-e18096-qualify/1",
+        "qualification_seal": "7e241ce869a38e0701d4f1296f0ccf4b766d7f03f0920cce39b8e9505bdf744a",
+        "qualification_rows": "ea4374c37e5cb8d996bfca1cad682aadec2647e3420329a7d50416fe9cf507e4",
+        "original_scan_ref": "jiyujia/enveda-075b-e180-d3-fresh-panel/1",
+        "original_scans": "3d28df13d3560dfa0ac4adec577c22ba1dd05a54f77f26a108a97153de2c2af0",
+        "train": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+      },
+      "cases": 96,
+      "scans": 241,
+      "policy": "Replay all 96 qualified independent identities on the original v80 path with their reported timsTOF eV. Exclude Enveda-180 reference spectra and near copies, keeping the original official structure pool. Archive the native C34, C41, physical model evidence and original terminal lists. No labels in the GPU replay and no competition submission.",
+      "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+      "source_metadata_sha256": "0d33c0ed54645788e26b8b2a939a8631b29737151220b68791966f3a89894c6d",
+      "outputs": [
+        "pc_guard_blind_seal.json",
+        "pc_guard_gpu_archive.json",
+        "koushik_stock.csv",
+        "e004_candidate_inputs.json",
+        "pc_lists.json",
+        "four_source_lists.json",
+        "baseline_submission.csv",
+        "candidate_audit.json",
+        "ice_work/ice_in.json",
+        "ice_work/ice_out.json",
+        "ice_work/ice_out.json.meta.json",
+        "gl_work/gl_in.json",
+        "gl_work/gl_out.json",
+        "gl_work/gl_out.json.meta.json"
+      ]
+    },
+    "ref": "jiyujia/enveda-075-e18096-v80-source-held/1",
+    "directory": "/private/tmp/enveda-e18096-v80-source-held-gpu-jiyujia-1130s",
+    "owner": "jiyujia",
+    "response": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "observer_removed": true,
+    "exact_version_unadmitted": true
+  }
+}

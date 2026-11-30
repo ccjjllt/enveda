@@ -1,0 +1,60 @@
+{
+  "ref": "qingyu1232/enveda-075-harmonized-msg-sodium-prep/1",
+  "status": "VERIFIED_PROJECTION",
+  "started_utc": "2026-11-29T21:55:47+00:00",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-harmonized-msg-sodium-prep",
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "runtime_sha256": "14e736257284a947361ac426bab6d66473e175039352313ffa93b7edfc147f93",
+  "metadata_sha256": "382641a83dceb62a6164bae10d784597a0dc1e9ab0d8cc6de28f80bfceadf946",
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "peak_asset_ref": "qingyu1232/enveda-075-harmonized-msg-peaks-assets/1",
+  "scope": "same-adduct library support only; identity overlap with protonated panels is possible",
+  "observer_output": "msg_sodium_projection_seal.json",
+  "checked_utc": "2026-11-29T22:02:22+00:00",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "e6e095d4460467f0152fd3d1cb85791e44c8e87854b9001c1a1c3a76645e2fa4",
+  "result": {
+    "banks": {
+      "old_non_ft": {
+        "candidate_reference_rows": 2722,
+        "query_candidate_identities": 617
+      },
+      "old_strict_ft": {
+        "candidate_reference_rows": 881,
+        "query_candidate_identities": 445
+      }
+    },
+    "cohorts": {
+      "pluskal_ms2": {
+        "ft_sodium_scans": 4055,
+        "grouped_identities": 458,
+        "paired": 75,
+        "queries": 401,
+        "usable_identities": 401
+      },
+      "riken": {
+        "ft_sodium_scans": 35686,
+        "grouped_identities": 648,
+        "paired": 66,
+        "queries": 480,
+        "usable_identities": 573
+      }
+    },
+    "competition_submission": false,
+    "label_fields_exported": false,
+    "projection_sha256": "0946d5182a46314fadb8638698ed8ab25c7e2988901b0395303855c6c7ab2abf",
+    "scope": "Sodium-adduct FT queries held out by source from GNPS, MoNA, MassBank, MSDIAL and Spectraverse. Deterministic identity-deduplicated source cohorts assigned to the existing generic scaffold holdout bucket. Old non-FT plus strict FT and MSG expansion share eight references per identity and 25 candidate identities. The primary real arm is independent of donor selection. The paired real and wrong views use the same reference pool after near-copy removal from both views. The old non-FT bank uses its original copy guard. The FT and MSG banks use the stricter core guard. A donor is a different identity and scaffold from the same source and instrument within 10 ppm. Chemical identities for grading are recovered only in the official-source CPU scorer.",
+    "status": "ready",
+    "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  }
+}
