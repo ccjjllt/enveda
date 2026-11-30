@@ -1,0 +1,61 @@
+def replay_direct_leads(root,mids,measured,expected):
+    """Recompute only the original C39 entropy library channel if an older seal lacks direct leaders."""
+    import shutil,sys,tempfile
+    import numpy as np
+    import pandas as pd
+    from pathlib import Path
+    from hashlib import sha256
+    from tempfile import TemporaryDirectory
+    refs=json.loads((root/'four_inner_reference.json').read_bytes())
+    cache=root/(Path(refs['path']).name if refs['path'] else 'work')
+    if not (cache/'spec_meta.parquet').is_file():raise FileNotFoundError('Native C39 reference cache was not archived')
+    assets='casmi26-attributed-v4g-reproduction-assets'
+    inp=Path('/kaggle/input')
+    # Use the exact source that defines engine SearchCfg and its native spectral kernels.
+    engines=[p for p in inp.rglob('engine.py') if assets in p.parts and p.parent.name=='casmi'
+             and sha256(p.read_bytes()).hexdigest()=='d914bf9d5eb56cfff434b5d53a4d55881b97697aa834a627d9932a4f8c650d27']
+    if not engines:raise FileNotFoundError('Pinned C39 spectra code is unavailable')
+    with TemporaryDirectory(prefix='stock-direct-spectra-') as tmp:
+        shutil.copytree(engines[0].parent,Path(tmp)/'casmi');sys.path.insert(0,tmp)
+        from casmi import chem,spectra
+        from casmi.library import Library,SearchCfg
+        cfg=SearchCfg()
+        def asset(name,h):
+            return next(p for p in inp.rglob(name) if assets in p.parts and sha256(p.read_bytes()).hexdigest()==h)
+        structs=pd.read_parquet(asset('train_structs.parquet','f20aa1cac23af42e430a6633707fda34e48dea97114bdc3e443897f692df3656'),
+                                columns=['sid','mass'])
+        pool=pd.read_parquet(asset('pool_meta.parquet','82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0'),
+                             columns=['train_sid','mass','smiles'])
+        assert np.array_equal(structs.sid,np.arange(len(structs))) and pool.mass.is_monotonic_increasing
+        meta=pd.read_parquet(cache/'spec_meta.parquet',columns=['sid','mode'])
+        lib=Library.__new__(Library)
+        lib.sid=meta.sid.to_numpy(dtype=np.int64)
+        lib.mode=meta['mode'].to_numpy(dtype=np.int8)
+        smass=structs.mass.to_numpy(dtype=np.float64)[lib.sid]
+        lib.order=np.argsort(smass,kind='mergesort')
+        lib.smass_sorted=smass[lib.order]
+        lib.off,lib.mz,lib.it=(np.load(cache/f'spec_{s}.npy',mmap_mode='r') for s in ('off','mz','it'))
+        recovered={}
+        for mid in mids:
+            q=measured[measured.molecule_id==mid]
+            masses=chem.neutral_mass(q.precursor_mz.to_numpy(dtype=float),q.adduct.to_numpy())
+            target=float(np.median(masses[np.isfinite(masses)]))
+            cand=pool[abs(pool.mass-target)<=target*1e-5]
+            if cand.empty:cand=pool[abs(pool.mass-target)<=target*3e-5]
+            sid2s={int(r.train_sid):r.smiles for r in cand.itertuples() if r.train_sid>=0}
+            per={}
+            for row in q.head(16).itertuples():
+                qm,qp=lib.prep(row.ms2_mzs,row.ms2_normalized_intensities,cfg)
+                mode=1 if row.ionization_mode=='positive' else -1
+                window=lib.window(target,cfg.ppm_win,None,mode)
+                if not len(qm) or not len(window):continue
+                sc=spectra.search(qm,qp,window,lib.off,lib.mz,lib.it,cfg.tol,cfg.ppm_tol,cfg.floor,cfg.topk,cfg.power,cfg.ent_weight,0)
+                for i,value in zip(window,sc):
+                    sid=int(lib.sid[i])
+                    if sid in sid2s:
+                        key=sid2s[sid];per[key]=max(per.get(key,0.),float(value))
+            peak=max(per.values(),default=0.)
+            if abs(peak-expected[mid])>1.e-6:
+                raise ValueError('Replayed library maximum differs from the original native C39 value')
+            recovered[mid]=dict(max=peak,leaders=[s for s,v in per.items() if np.float32(v)==np.float32(peak)])
+        return recovered

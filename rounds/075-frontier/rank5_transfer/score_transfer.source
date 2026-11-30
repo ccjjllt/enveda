@@ -1,0 +1,82 @@
+import csv,hashlib,json
+from collections import Counter
+from functools import lru_cache
+from io import BytesIO
+from pathlib import Path
+import pyarrow.parquet as pq
+from rdkit import Chem,rdBase
+from rdkit.Chem.MolStandardize import rdMolStandardize
+taut=rdMolStandardize.TautomerEnumerator()
+@lru_cache(maxsize=20000)
+def key(sm):
+    m=Chem.MolFromSmiles(sm)
+    if m is None:return None
+    Chem.RemoveStereochemistry(m)
+    atom=Counter(a.GetSymbol() for a in m.GetAtoms() if a.GetAtomicNum()>1)
+    return Chem.MolToInchiKey(taut.Canonicalize(m))[:14]+'|'+','.join(f'{a}{n}' for a,n in sorted(atom.items()))
+
+def score():
+    assert rdBase.rdkitVersion=='2026.03.3'
+    inputs=Path('/kaggle/input')
+    seal,=[p for p in inputs.rglob('fresh_fr_run.json') if RUNNER in p.parts]
+    plan,=[p for p in inputs.rglob('fresh_fr_plan.json') if PLANNER in p.parts]
+    a=json.loads(plan.read_bytes());b=json.loads(seal.read_bytes())
+    assert a['status']==b['status']=='sealed' and b['plan_sha256']==hashlib.sha256(plan.read_bytes()).hexdigest()
+    def read(root,file,h):
+        raw=(root/file).read_bytes();assert hashlib.sha256(raw).hexdigest()==h
+        return json.loads(raw)
+    final=read(seal.parent,'new_fr_final.json',b['files']['new_fr_final.json'])
+    stock=read(plan.parent,'new_fr_stock.json',a['files']['new_fr_stock.json'])
+    requests=read(plan.parent,'new_fr_requests.json',a['files']['new_fr_requests.json'])
+    reserve={r['mid']:r['cands'][1:] for r in requests}
+    audit=read(plan.parent,'rank5_transfer_audit.json',a['files']['rank5_transfer_audit.json'])
+    labels=pq.read_table(BytesIO(LABELS),columns=['molecule_id','truth_key','truth_smiles','source','scaffold']).to_pylist()
+    assert set(stock)==set(final)=={r['molecule_id'] for r in labels}
+    per=[]
+    for row in labels:
+        mid=row['molecule_id'];truth=key(row['truth_smiles']);assert truth.split('|')[0]==row['truth_key']
+        def rank(lst):return next((i for i,s in enumerate(lst,1) if key(s)==truth),0)
+        assert len(stock[mid])==len(final[mid]) and final[mid][:4]==stock[mid][:4] and final[mid][5:]==stock[mid][5:]
+        prior=audit['cases'][mid]
+        was_seen=truth in prior['source_identities']
+        hist=prior.get('historical',{})
+        old={}
+        for arm in ('c34','fr','two_two'):
+            rows=hist.get(arm,[])
+            old[arm]=[i for i,r in enumerate(rows,1) if key(r['s'])==truth]
+        cached=prior.get('cached_c34_agreement',{})
+        cached_list=list(stock[mid])
+        if cached.get('fired'):cached_list[4]=cached['winner']
+        per.append(dict(c34_cache_qualified=bool(cached.get('cache_qualified')),c34_cache_fired=bool(cached.get('fired')),
+                        c34_cache_rank=rank(cached_list) if cached else None,mid=mid,source=row['source'],scaffold=row['scaffold'],stock=rank(stock[mid]),
+                        fresh=rank(final[mid]),original_union=was_seen,nomination=rank(reserve.get(mid,[])),
+                        rank5_changed=stock[mid]!=final[mid],reason=prior['reason'],old_truth_nomination=old))
+    rr=lambda r:1/r if r else 0.
+    summary=dict(n=len(per),dose=a['candidate_spectra_per_model'],eligible=audit['counts'],
+        stock_mrr=sum(rr(t['stock']) for t in per)/len(per),fr_mrr=sum(rr(t['fresh']) for t in per)/len(per),
+        delta_mrr=sum(rr(t['fresh'])-rr(t['stock']) for t in per)/len(per),
+        original_union_misses=sum(not t['original_union'] for t in per),nominated_misses=[t['mid'] for t in per if t['nomination'] and not t['original_union']],
+        new_top5=[t['mid'] for t in per if 0<t['fresh']<=5 and not 0<t['stock']<=5],
+        lost_top5=[t['mid'] for t in per if 0<t['stock']<=5 and not 0<t['fresh']<=5])
+    for arm in ('stock','fresh'):
+        ranks=[t[arm] for t in per]
+        summary[arm+'_hits']={f'top{k}':sum(0<rank<=k for rank in ranks) for k in (1,5,25)}
+    if COHORT=='mb110':
+        assert abs(summary['stock_mrr']-0.3063341204250295)<1e-12
+        assert summary['stock_hits']==dict(top1=29,top5=41,top25=53)
+    hist=[r['historical'] for r in audit['cases'].values() if r.get('historical')]
+    transfer={k:sum(r[k] for r in hist) for k in ('same_incumbent','same_formula','same_native_spectra','exact_incumbent_score_in_cpu_cache')}
+    for arm in ('fr','c34','two_two'):
+        nominees=[v for r in hist for v in r[arm]]
+        transfer[arm]={k:sum(bool(t[k]) for t in nominees) for k in ('still_novel','same_fifth_formula','cpu_score_reusable')}
+    cached=[r for r in per if r['c34_cache_rank'] is not None]
+    cache_arm=dict(scope='Secondary replay of archived C34 nominees only; pre-frozen worst-model percentile, no new C34 prediction',
+                   roster=len(cached),cache_qualified=sum(r['c34_cache_qualified'] for r in cached),fired=sum(r['c34_cache_fired'] for r in cached),
+                   delta_mrr=sum(rr(r['c34_cache_rank'])-rr(r['stock']) for r in cached)/len(cached) if cached else None,
+                   new_top5=[r['mid'] for r in cached if 0<r['c34_cache_rank']<=5 and not 0<r['stock']<=5],
+                   lost_top5=[r['mid'] for r in cached if not 0<r['c34_cache_rank']<=5 and 0<r['stock']<=5])
+    report=dict(cached_c34_secondary=cache_arm,status='scored',panel=COHORT,scope='Real Koushik base, frozen external development cohort; no leaderboard inference.',
+                summary=summary,transfer=transfer,native_run=b,per_query=per)
+    Path('/kaggle/working/fresh_fr_metrics.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(summary,flush=True)
+score()

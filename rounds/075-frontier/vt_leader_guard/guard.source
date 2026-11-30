@@ -1,0 +1,51 @@
+def guard_vt_leader(directory,pre,post):
+    from collections import Counter
+    vt=json.loads((directory/'vt_lists.json').read_bytes())
+    provenance=json.loads((directory/'final_top5_c41_provenance.json').read_bytes())['library']
+    if set(pre)!=set(post) or not set(pre)<=set(provenance):
+        raise ValueError('VT cases and library evidence do not match')
+    captures=directory/'c39_direct_library_leads.json'
+    direct=json.loads(captures.read_bytes()) if captures.exists() else {}
+    after={k:list(v) for k,v in post.items()};ledger={};counts=Counter()
+    for mid,original in pre.items():
+        counts['questions']+=1
+        output=post[mid]
+        strength=provenance[mid]
+        if strength<.9:continue
+        counts['strong']+=1
+        new=metric_identity(output[0]);old=metric_identity(original[0])
+        if new is None or old is None or new==old or any(metric_identity(s)==new for s in original):continue
+        if not any(metric_identity(s)==new for s in vt.get(mid,{}).get('smiles',[])):continue
+        remaining=[i for i,s in enumerate(output[1:],1) if metric_identity(s)==old]
+        if len(remaining)!=1:continue
+        counts['new_vt_first_and_incumbent_retained']+=1
+        d=direct.get(mid)
+        if d is None:
+            ledger[mid]={'status':'direct winner requires cache replay','previous':original[0],'new':output[0],
+                         'library_max':strength};continue
+        if abs(float(d['max'])-strength)>1e-6:raise ValueError('Native maximum and final confidence differ')
+        leaders={metric_identity(s) for s in d['leaders']}
+        if leaders!={old}:continue
+        i=remaining[0]
+        after[mid][0],after[mid][i]=after[mid][i],after[mid][0]
+        counts['applied']+=1
+        ledger[mid]=dict(status='swapped',previous=original[0],new=output[0],old_rank=i+1,library_max=strength)
+    unresolved={k:r for k,r in ledger.items() if r['status']!='swapped'}
+    if unresolved:
+        import pandas as pd
+        scans=pd.read_parquet(directory/'effective_query_spectra.parquet')
+        try:
+            winners=replay_direct_leads(directory,list(unresolved),scans,provenance)
+        except (FileNotFoundError,ValueError,StopIteration,ImportError) as error:
+            return after,dict(counts=dict(counts),cases=ledger,complete=False,direct_replay_error=str(error))
+        for mid,r in unresolved.items():
+            old=metric_identity(r['previous'])
+            leads={metric_identity(sm) for sm in winners[mid]['leaders']}
+            if leads!={old}:
+                ledger[mid]['status']='independent C39 library maximum belongs elsewhere'
+                continue
+            i=next(j for j,s in enumerate(post[mid]) if metric_identity(s)==old)
+            after[mid][0],after[mid][i]=after[mid][i],after[mid][0]
+            counts['applied']+=1
+            ledger[mid].update(status='swapped',old_rank=i+1,provenance='exact native cache replay')
+    return after,dict(counts=dict(counts),cases=ledger,complete=True)

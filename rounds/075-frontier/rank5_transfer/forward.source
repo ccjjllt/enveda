@@ -1,0 +1,33 @@
+def fresh_forward(plan,preseed,predict,replace_at_rank,formula):
+    from math import isfinite
+    from types import SimpleNamespace
+    root=plan.parent
+    seal=json.loads(plan.read_bytes())
+    assert seal['status']=='sealed'
+    def read(name):
+        raw=(root/name).read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==seal['files'][name]
+        return json.loads(raw)
+    requests=read('new_fr_requests.json');stock=read('new_fr_stock.json')
+    out=Path('/kaggle/working')
+    scores={m:{} for m in ('ice','gl')};detail={}
+    if requests:
+        packages={}
+        for m,slug,runner in [('ice','iceberg','ice_runner.py'),('gl','glacier','gl_runner.py')]:
+            p,=[p for p in inputs.rglob(runner) if f'casmi26-{slug}' in p.parts];packages[m]=p.parent
+        with TemporaryDirectory(prefix='fresh-phys-') as tmp:
+            site=Path(tmp)/'site'
+            preseed(str(packages['ice']),str(site))
+            for m in ('ice','gl'):scores[m],detail[m]=predict(m,packages[m],packages['ice'],requests,out,site)
+    final=dict(stock);actions={}
+    for row in requests:
+        mid=row['mid'];ice,gl=[scores[m].get(mid,{}) for m in ('ice','gl')]
+        joint={s:(a,gl[s]) for s,a in ice.items() if a is not None and gl.get(s) is not None and isfinite(a) and isfinite(gl[s])}
+        reserve=[SimpleNamespace(smiles=s,rank=i) for i,s in enumerate(row['cands'][1:],1)]
+        final[mid],action,reason=replace_at_rank(stock[mid],reserve,joint,5,formula)
+        actions[mid]=dict(action=action,reason=reason)
+    data=json.dumps(final,separators=(',',':')).encode()
+    (out/'new_fr_final.json').write_bytes(data)
+    (out/'fresh_fr_run.json').write_text(json.dumps(dict(status='sealed',plan_sha256=hashlib.sha256(plan.read_bytes()).hexdigest(),
+        files={'new_fr_final.json':hashlib.sha256(data).hexdigest()},predictions=detail,actions=actions,
+        dose=seal['candidate_spectra_per_model']),indent=2)+'\n')
