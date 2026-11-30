@@ -1,7 +1,7 @@
 {
   "ref": "jiyujia/enveda-075-e18057-c34-full-family/1",
-  "status": "WAITING_ON_KAGGLE",
-  "checked_utc": "2026-11-30T04:54:28.805875+00:00",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T07:18:13.719538+00:00",
   "device": "CPU",
   "private": true,
   "internet": false,
@@ -25,5 +25,36 @@
   "metadata_sha256": "fc06f2f2cdda2f0fcb148e01646e8ac86c9aec81eed7b3f27f069578929ca76c",
   "observer_output": "e18057_c34_full_family_seal.json",
   "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-c34-full-family",
-  "kaggle_status": "RUNNING"
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "6ee23799819f9127ca26006f290f9d7d6fba2262744c7655a6356ca6ea4cdcf0",
+  "result": {
+    "status": "sealed",
+    "cases": 57,
+    "no_labels": true,
+    "competition_submission": false,
+    "inputs": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26"
+    },
+    "policy": "Use the full strict PubChem source, the four unchanged blind formula routes and the original 10 ppm gate. Use the original FPNet dot product and CID tie order. After the exact mass gate, deduplicate official identities per formula and group generic Murcko scaffolds, using full generic connectivity for acyclic molecules. Rank families by log-mean-exp of native candidate scores with one within-formula standard deviation as the temperature. Within each family keep original order. In the candidate comparison take each family's first candidate, then second and so on, preserving the original sequence of formula slots. Eight fixed controls permute family assignments within each 64-row native rank band. Report family and individual ranks separately. A best-member oracle uses the true family rank in the first C34 formula, with the stock rank retained if already better. This oracle is label-side only.",
+    "source_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "stock_sha256": "cded7ef840fdff13e824f33c4978049a1d6ff5c3772fbacaa767cf50f409f293",
+    "cache_array_sha256": "01f5f3427eaf894bdf35bf1d54097dc702e0debe2a25568c59563e3a532b960d",
+    "rankings_sha256": "bf3b4dc29ed1e8eecc84a631f1aa49b9c6ff327fa13498de5908a01d9541fd05",
+    "pool_sha256": "e059fe3719f0d4d9bb61805a98fed54c71876ce2f9d491d6e163f6712237e76e",
+    "pool_rows": 639222,
+    "counts": {
+      "source_literals": 856463,
+      "mass_gated_literals": 743889,
+      "invalid_identity": 0,
+      "dot_products": 816244
+    },
+    "seconds": 8668.376525959
+  },
+  "follow_error": "CalledProcessError Command '['/Users/zhaohuaxiang/.local/share/uv/tools/kaggle/bin/python', '-B', '/private/tmp/enveda-submit-exact-research-1130zi.py', '--ref', 'jiyujia/enveda-075-e18057-c34-full-family-score/1', '--package', '/private/t"
 }

@@ -1,7 +1,7 @@
 {
   "ref": "zhuating/enveda-075-riken64-cross-adduct-ref-score/1",
-  "status": "WAITING_ON_KAGGLE",
-  "checked_utc": "2026-11-30T06:46:10.557714+00:00",
+  "status": "VERIFIED_COVERAGE",
+  "checked_utc": "2026-11-30T07:01:15.647690+00:00",
   "device": "CPU",
   "private": true,
   "internet": false,
@@ -26,5 +26,388 @@
   "metadata_sha256": "0d89f6da70fd8bd30383444d47ca60abae9840b8916e37b110835693b8e8e594",
   "observer_output": "riken64_cross_adduct_ref_coverage.json",
   "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-riken64-cross-adduct-ref-score",
-  "kaggle_status": "RUNNING"
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "805e758d3babc992819d5382424800541f63e88834ad91c34618f0a49b94cdb4",
+  "result": {
+    "status": "audited",
+    "policy": "Measure count-only H-to-Na reference opportunity on exact prospective RIKEN64. Require pinned files, explicit H or Na where known, measured neutral masses within 10 ppm of a query scan, and exact normalized metric identity in the detached grade. RIKEN and NIST official acquisition sources are masked. Keep same-adduct reference metadata as conservative blockers even when peak or provenance evidence is incomplete. Each pinned APEX table is checked separately. APEX rows lacking ion metadata inside the protonated precursor window are possible blockers. Rule out alternate-adduct copies using both product peaks and precursor-relative peaks with no peak output. Official named alternate sources, published MassSpecGym alternate rows lacking a per-record study proof, and APEX alternate metadata are separate counts. Strong-library and APEX-guarded opportunity is shown separately. No retrieval score or submission is produced.",
+    "cases": 64,
+    "scans": 183,
+    "stock_mrr25": 0.6854317434210526,
+    "original_cutoffs": {
+      "1": 38,
+      "5": 52,
+      "25": 56
+    },
+    "blind_seal_sha256": "4ba7dd7ded22be2c2c81f12872cc0a8887a49aa23a436e0aaa2f1c3250228251",
+    "detached_roster_truth_sha256": "55ae6b64c47021d106ddfc062c26ac0deac5255f848764f5aade01d83429c2da",
+    "readable_apex": {
+      "apex_a": {
+        "ref": "taeyangg4/casmi26-extlib-gnps-full/1",
+        "rows": 198581,
+        "adduct_field": "adduct",
+        "peak_coverage_checked": false,
+        "sha256": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6"
+      },
+      "apex_b": {
+        "ref": "samartalwar/casmi-2026-spectral-library-massbankharmonized/1",
+        "rows": 139744,
+        "adduct_field": "adduct",
+        "peak_coverage_checked": false,
+        "sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477"
+      }
+    },
+    "all": {
+      "cases": 64,
+      "denominator_for_ceiling": 64,
+      "groups": {
+        "official_h": {
+          "cases": 53,
+          "original_miss": 2,
+          "original_first": 36,
+          "original_2_to_25": 15,
+          "ideal_delta_mrr25_at_1": 0.185703125,
+          "ideal_delta_mrr25_at_2": 0.052890625000000004
+        },
+        "official_h_unknown_source": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_h_unknown_adduct": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "msg_h": {
+          "cases": 29,
+          "original_miss": 3,
+          "original_first": 19,
+          "original_2_to_25": 7,
+          "ideal_delta_mrr25_at_1": 0.11506304824561403,
+          "ideal_delta_mrr25_at_2": 0.03693804824561404
+        },
+        "apex_a_h": {
+          "cases": 1,
+          "original_miss": 0,
+          "original_first": 1,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "apex_a_possible_h": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "apex_b_h": {
+          "cases": 21,
+          "original_miss": 0,
+          "original_first": 17,
+          "original_2_to_25": 4,
+          "ideal_delta_mrr25_at_1": 0.037109375,
+          "ideal_delta_mrr25_at_2": 0.005859375
+        },
+        "apex_b_possible_h": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_na": {
+          "cases": 40,
+          "original_miss": 2,
+          "original_first": 26,
+          "original_2_to_25": 12,
+          "ideal_delta_mrr25_at_1": 0.15966145833333334,
+          "ideal_delta_mrr25_at_2": 0.05028645833333333
+        },
+        "msg_na": {
+          "cases": 9,
+          "original_miss": 0,
+          "original_first": 5,
+          "original_2_to_25": 4,
+          "ideal_delta_mrr25_at_1": 0.04084429824561404,
+          "ideal_delta_mrr25_at_2": 0.009594298245614035
+        },
+        "apex_a_na_metadata": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "apex_b_na_metadata": {
+          "cases": 1,
+          "original_miss": 0,
+          "original_first": 1,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_na_copy_or_unusable": {
+          "cases": 12,
+          "original_miss": 0,
+          "original_first": 8,
+          "original_2_to_25": 4,
+          "ideal_delta_mrr25_at_1": 0.050807291666666664,
+          "ideal_delta_mrr25_at_2": 0.019557291666666667
+        },
+        "msg_na_copy_or_unusable": {
+          "cases": 2,
+          "original_miss": 0,
+          "original_first": 1,
+          "original_2_to_25": 1,
+          "ideal_delta_mrr25_at_1": 0.014322916666666666,
+          "ideal_delta_mrr25_at_2": 0.006510416666666667
+        },
+        "official_na_unknown_source": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "same_any": {
+          "cases": 58,
+          "original_miss": 5,
+          "original_first": 36,
+          "original_2_to_25": 17,
+          "ideal_delta_mrr25_at_1": 0.25519325657894737,
+          "ideal_delta_mrr25_at_2": 0.08331825657894737
+        },
+        "official_na_without_same": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "msg_na_without_same": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_or_msg_na_without_same": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "na_without_confirmed_h_but_possible_apex": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "na_without_confirmed_h_but_possible_official": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        }
+      }
+    },
+    "weak_library_plus_no_apex": {
+      "cases": 30,
+      "denominator_for_ceiling": 64,
+      "groups": {
+        "official_h": {
+          "cases": 19,
+          "original_miss": 2,
+          "original_first": 8,
+          "original_2_to_25": 9,
+          "ideal_delta_mrr25_at_1": 0.12971354166666665,
+          "ideal_delta_mrr25_at_2": 0.04377604166666667
+        },
+        "official_h_unknown_source": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_h_unknown_adduct": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "msg_h": {
+          "cases": 8,
+          "original_miss": 3,
+          "original_first": 2,
+          "original_2_to_25": 3,
+          "ideal_delta_mrr25_at_1": 0.07730263157894737,
+          "ideal_delta_mrr25_at_2": 0.03042763157894737
+        },
+        "apex_a_h": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "apex_a_possible_h": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "apex_b_h": {
+          "cases": 3,
+          "original_miss": 0,
+          "original_first": 1,
+          "original_2_to_25": 2,
+          "ideal_delta_mrr25_at_1": 0.021484375,
+          "ideal_delta_mrr25_at_2": 0.005859375
+        },
+        "apex_b_possible_h": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_na": {
+          "cases": 15,
+          "original_miss": 2,
+          "original_first": 6,
+          "original_2_to_25": 7,
+          "ideal_delta_mrr25_at_1": 0.111484375,
+          "ideal_delta_mrr25_at_2": 0.041171875
+        },
+        "msg_na": {
+          "cases": 3,
+          "original_miss": 0,
+          "original_first": 1,
+          "original_2_to_25": 2,
+          "ideal_delta_mrr25_at_1": 0.02261513157894737,
+          "ideal_delta_mrr25_at_2": 0.0069901315789473685
+        },
+        "apex_a_na_metadata": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "apex_b_na_metadata": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_na_copy_or_unusable": {
+          "cases": 3,
+          "original_miss": 0,
+          "original_first": 1,
+          "original_2_to_25": 2,
+          "ideal_delta_mrr25_at_1": 0.028671875,
+          "ideal_delta_mrr25_at_2": 0.013046875
+        },
+        "msg_na_copy_or_unusable": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_na_unknown_source": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "same_any": {
+          "cases": 24,
+          "original_miss": 5,
+          "original_first": 8,
+          "original_2_to_25": 11,
+          "ideal_delta_mrr25_at_1": 0.19920367324561403,
+          "ideal_delta_mrr25_at_2": 0.07420367324561404
+        },
+        "official_na_without_same": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "msg_na_without_same": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "official_or_msg_na_without_same": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "na_without_confirmed_h_but_possible_apex": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        },
+        "na_without_confirmed_h_but_possible_official": {
+          "cases": 0,
+          "original_miss": 0,
+          "original_first": 0,
+          "original_2_to_25": 0,
+          "ideal_delta_mrr25_at_1": 0.0,
+          "ideal_delta_mrr25_at_2": 0.0
+        }
+      }
+    },
+    "individual_rows_exported": false,
+    "peak_arrays_exported": false,
+    "competition_submission": false,
+    "new_model_requests": 0
+  }
 }
