@@ -1,0 +1,301 @@
+{
+  "phase": "grade",
+  "predict_ref": "jiyujia/enveda-075-riken-all-top-five/1",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "predict_runtime_sha256": "937fea88f3b6fb299ef8096bc95e8e0b255c9575855ece7f04e97f8b7992e4a4",
+  "predict_mounts": [
+    "jiyujia/enveda-075-riken-pc-dual-margin/1",
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+    "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2"
+  ],
+  "checked_utc": "2026-11-29T04:30:04+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 80,
+    "scans": 212,
+    "policy": "Preserve the archived v4 protections. Compare positions 2–5 against the incumbent using finite literal scores from both model requests on the exact ordered measured spectra. Require a common pool of five or more literals and positive p90–p10 spans. Require both normalized gaps to reach 0.05. Choose the largest lower gap, breaking ties by earlier original rank. Compare challengers matching the incumbent formula and all challengers. Exchange the winning position with first place. No new model requests or fitting.",
+    "scope": "RIKEN FT acquisition and 80 generic scaffolds held out from the policy development cohorts. The official competition training table contains these spectra; weight-training exposure is unresolved. Reference-source masking does not establish a model-training or temporal holdout.",
+    "inputs": {
+      "previous": [
+        "jiyujia/enveda-075-riken-pc-dual-margin/1",
+        "fdde69e5ea7e5141f64520d42020275648978fe645658df570502cf6710e1a86",
+        "riken_pc_dual_margin_seal.json",
+        "riken_pc_dual_margin_predictions.json"
+      ],
+      "bridge": [
+        "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+        "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+        "acquisition_bridge_seal.json"
+      ],
+      "archive": [
+        "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+        "pc_guard_blind_seal.json"
+      ]
+    },
+    "no_labels": true,
+    "new_model_requests": 0,
+    "counts": {
+      "scored": 37,
+      "matching_scan_queries": 79,
+      "paired_any_queries": 37,
+      "same_formula_queries": 39,
+      "paired_same_formula_queries": 37,
+      "paired_candidates": 130,
+      "paired_same_formula_candidates": 127,
+      "all_same_formula": 10,
+      "all_formulas": 10,
+      "protected": 40,
+      "scan_or_incumbent_missing": 3
+    },
+    "predictions_sha256": "1cd02925c808a1f7d5e4bed26c8e0c816a27b268fd4d8b48ee4c39a3c236e191"
+  },
+  "prediction_seal_sha256": "0543f88c3622c7fad956d001181ad88ed8a74f5eabc7fc74de8316b682017651",
+  "grade_ref": "jiyujia/enveda-075-riken-all-top-five-score/1",
+  "grade_runtime_sha256": "e581ccc9b4ecc01dbb0c15d7df42c3d214f85891725c4498fc6ffb3833578f1e",
+  "grade_mounts": [
+    "jiyujia/enveda-075-riken-all-top-five/1",
+    "jiyujia/enveda-075-riken-pc-dual-margin-score/1"
+  ],
+  "result": {
+    "status": "scored",
+    "cases": 80,
+    "metrics": {
+      "old_nominee": {
+        "queries": 80,
+        "mrr25": 0.7632261488511489,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 51,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "all_same_formula": {
+        "queries": 80,
+        "mrr25": 0.7219761488511488,
+        "delta_mrr25": -0.041249999999999995,
+        "paired_scaffold_ci95": [
+          -0.084375,
+          -0.0037500000000000007
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 46,
+            "gained": [
+              "4375c2ba1dd2505b84b4"
+            ],
+            "lost": [
+              "008869e6ae80e5c1cf58",
+              "03da1c5a62884f78411e",
+              "4b7474b665e9599efa2d",
+              "50a43f0efe7edff09a33",
+              "889340e262b618750a09",
+              "f724d502de45c6d6aa19"
+            ]
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "all_formulas": {
+        "queries": 80,
+        "mrr25": 0.7219761488511488,
+        "delta_mrr25": -0.041249999999999995,
+        "paired_scaffold_ci95": [
+          -0.084375,
+          -0.0037500000000000007
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 46,
+            "gained": [
+              "4375c2ba1dd2505b84b4"
+            ],
+            "lost": [
+              "008869e6ae80e5c1cf58",
+              "03da1c5a62884f78411e",
+              "4b7474b665e9599efa2d",
+              "50a43f0efe7edff09a33",
+              "889340e262b618750a09",
+              "f724d502de45c6d6aa19"
+            ]
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "same_formula_oracle": {
+        "queries": 80,
+        "mrr25": 0.8413511488511489,
+        "delta_mrr25": 0.078125,
+        "paired_scaffold_ci95": [
+          0.0375,
+          0.121875
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 63,
+            "gained": [
+              "040dcdd56f0a130de278",
+              "061ca5a108b964acda6c",
+              "2e922045d26f1c9ea94c",
+              "42fe86a5e9e4cc60f937",
+              "4375c2ba1dd2505b84b4",
+              "478d82b6e4d425b9816a",
+              "6e4d01e41a4e790c19d4",
+              "743134ed2486fb2354a2",
+              "7dd0da5401e3ca748044",
+              "9acc28aa017e60b7cd53",
+              "a2fe389750c3fc02fe99",
+              "ac7339595e5f89877593"
+            ],
+            "lost": []
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "paired_same_formula_oracle": {
+        "queries": 80,
+        "mrr25": 0.8288511488511489,
+        "delta_mrr25": 0.065625,
+        "paired_scaffold_ci95": [
+          0.03125,
+          0.10625
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 61,
+            "gained": [
+              "040dcdd56f0a130de278",
+              "061ca5a108b964acda6c",
+              "2e922045d26f1c9ea94c",
+              "4375c2ba1dd2505b84b4",
+              "478d82b6e4d425b9816a",
+              "6e4d01e41a4e790c19d4",
+              "743134ed2486fb2354a2",
+              "7dd0da5401e3ca748044",
+              "9acc28aa017e60b7cd53",
+              "ac7339595e5f89877593"
+            ],
+            "lost": []
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "paired_any_formula_oracle": {
+        "queries": 80,
+        "mrr25": 0.8288511488511489,
+        "delta_mrr25": 0.065625,
+        "paired_scaffold_ci95": [
+          0.03125,
+          0.10625
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 61,
+            "gained": [
+              "040dcdd56f0a130de278",
+              "061ca5a108b964acda6c",
+              "2e922045d26f1c9ea94c",
+              "4375c2ba1dd2505b84b4",
+              "478d82b6e4d425b9816a",
+              "6e4d01e41a4e790c19d4",
+              "743134ed2486fb2354a2",
+              "7dd0da5401e3ca748044",
+              "9acc28aa017e60b7cd53",
+              "ac7339595e5f89877593"
+            ],
+            "lost": []
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "actions": {
+      "scored": 37,
+      "matching_scan_queries": 79,
+      "paired_any_queries": 37,
+      "same_formula_queries": 39,
+      "paired_same_formula_queries": 37,
+      "paired_candidates": 130,
+      "paired_same_formula_candidates": 127,
+      "all_same_formula": 10,
+      "all_formulas": 10,
+      "protected": 40,
+      "scan_or_incumbent_missing": 3
+    },
+    "prediction_seal_sha256": "0543f88c3622c7fad956d001181ad88ed8a74f5eabc7fc74de8316b682017651",
+    "original_grade_sha256": "0c3b2d94127cd45bc4a5d76522df49b5f9be1f50e536bd68daa2ac6190a9ab89",
+    "rows_sha256": "b05f7d0567ec469416703c7837e0abf7a8651a3ed45fa1daa7b084273fabe2aa",
+    "scope": "RIKEN FT acquisition and 80 generic scaffolds held out from the policy development cohorts. The official competition training table contains these spectra; weight-training exposure is unresolved. Reference-source masking does not establish a model-training or temporal holdout.",
+    "policy": "Preserve the archived v4 protections. Compare positions 2–5 against the incumbent using finite literal scores from both model requests on the exact ordered measured spectra. Require a common pool of five or more literals and positive p90–p10 spans. Require both normalized gaps to reach 0.05. Choose the largest lower gap, breaking ties by earlier original rank. Compare challengers matching the incumbent formula and all challengers. Exchange the winning position with first place. No new model requests or fitting."
+  },
+  "result_sha256": "81f60e9090458079790781f881f7c3bb815a7a3aabe9a01126ec3be4e6ed70ac",
+  "rows": "075-riken-all-top-five-2026-11-29.csv"
+}

@@ -1,0 +1,135 @@
+{
+  "phase": "complete",
+  "account": "jiyujia",
+  "ref": "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "runtime_sha256": "25b581159c4c72f3d3fada1f53c5cae500669810254b14119c5d6606f9514716",
+  "mounts": [
+    "jiyujia/enveda-075-casmi2022-holdout-blind/1",
+    "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+    "jiyujia/enveda-075-riken-pc-guard-identity-audit/2"
+  ],
+  "asset_seals": {
+    "blind": "f2e7fb9ff25d717234e589dcf783aa2d1a68fc3affc8fb1af223986086cda4b7",
+    "labels": "bd40a4b6b1dd2b2eb10f52d376eedf541df855f4b4dc2c0def88475efb5bdf6d"
+  },
+  "blind_roster_sha256": "d3fcdcfc12dd831fd1d56cbe5f01d4f41bfde8c7e5c6e91cc8201f3875d8f31b",
+  "checked_utc": "2026-11-29T04:23:54+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "previous": {
+    "ref": "jiyujia/enveda-075-casmi2022-holdout-exposure/1",
+    "status": "ERROR",
+    "reason": "Bundled module resolved repo-relative path during import"
+  },
+  "failed_versions": [
+    {
+      "ref": "jiyujia/enveda-075-casmi2022-holdout-exposure/1",
+      "status": "ERROR",
+      "reason": "Bundled module resolved repo-relative path during import"
+    },
+    {
+      "ref": "jiyujia/enveda-075-casmi2022-holdout-exposure/2",
+      "status": "ERROR",
+      "reason": "Counter.fromkeys not implemented"
+    }
+  ],
+  "result": {
+    "status": "AUDITED",
+    "rdkit": "2026.03.3",
+    "runtime_sha256": "25b581159c4c72f3d3fada1f53c5cae500669810254b14119c5d6606f9514716",
+    "assets": {
+      "blind": {
+        "ref": "jiyujia/enveda-075-casmi2022-holdout-blind/1",
+        "manifest_sha256": "f2e7fb9ff25d717234e589dcf783aa2d1a68fc3affc8fb1af223986086cda4b7"
+      },
+      "labels": {
+        "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+        "manifest_sha256": "bd40a4b6b1dd2b2eb10f52d376eedf541df855f4b4dc2c0def88475efb5bdf6d"
+      }
+    },
+    "source_archive": {
+      "bytes": 23855837,
+      "md5": "a49055f71d4a6983c20f665c41c59eb6",
+      "sha256": "febe375faf786ab65950c50ec8f0c4ee8ea9c8ce6ff10b4cd68f25fcd5ce1e31"
+    },
+    "blind_roster_sha256": "d3fcdcfc12dd831fd1d56cbe5f01d4f41bfde8c7e5c6e91cc8201f3875d8f31b",
+    "official_train": {
+      "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "bytes": 3033286496,
+      "spectrum_rows": 2539608,
+      "distinct_nonempty_smiles": 277566,
+      "missing_normalized_smiles_rows": 0,
+      "unparseable_nonempty_smiles": 0,
+      "same_composition_smiles": 11659,
+      "unresolved_same_composition_smiles": 0,
+      "matching_smiles": 58,
+      "matching_spectrum_rows": 2966
+    },
+    "development_scaffolds": {
+      "075-v80-pc-near-factorial-2026-11-28.csv": {
+        "sha256": "817db5ab7e863721c4efe31babde7ac7469fbb19a4704d1b43c32ffaf4ac49e0",
+        "panel_counts": {
+          "np60": 60,
+          "mb110": 110,
+          "e18057": 57
+        }
+      },
+      "075-class1-real-stage-replay-2026-11-28.csv": {
+        "sha256": "49233baf40001c79b31df447b0c4634f51a378f9f0a3139dec974cdb2ad99ba6",
+        "panel_counts": {
+          "class1": 48
+        }
+      },
+      "075-e180121-pubchem-rerank-2026-11-28.csv": {
+        "sha256": "42e8358d954bf66c42c8db40574331b5a324db49a39f566c1b54ec65c41d8950",
+        "panel_counts": {
+          "e180121": 121
+        }
+      }
+    },
+    "riken_scaffolds": {
+      "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "filename": "riken_pc_guard_roster.json",
+      "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+      "cases": 80
+    },
+    "identity_method": "Stereo-free canonical tautomer InChIKey connectivity and heavy-atom composition",
+    "scaffold_method": "Generic Murcko with and without terminal branches, before and after tautomer normalization, against recorded development scaffolds and hashed RIKEN scaffolds",
+    "cases": 177,
+    "valid_truth_cases": 177,
+    "distinct_truth_identities": 176,
+    "official_train_matching_identities": 53,
+    "development_scaffold_case_overlaps": {
+      "np60": 64,
+      "mb110": 53,
+      "e18057": 0,
+      "class1": 73,
+      "e180121": 39,
+      "riken80": 17
+    },
+    "case_counts_by_first_exclusion": {
+      "invalid_truth": 0,
+      "train_identity_present": 54,
+      "train_identity_unresolved": 0,
+      "acyclic": 13,
+      "development_scaffold_present": 68,
+      "duplicate_identity": 0,
+      "eligible": 42
+    },
+    "eligible_ids": {
+      "file": "casmi2022_holdout_eligible_ids.json",
+      "sha256": "e4e1eced0999ad7b884a7e40ec89773ce4d8824fc65f2c1e0ae4a4b2b2b1544a"
+    },
+    "eligibility": "Require resolvable truth absent from official training identities and a nonempty scaffold absent from the fixed development panels. Keep the first opaque ID per official identity.",
+    "scope": "Exposure to external reference libraries, model pretraining corpora and official train scaffolds was outside this audit. The roster is for blind evaluation with sealed ranking.",
+    "new_model_requests": 0,
+    "competition_submission": false
+  },
+  "result_sha256": "04949b3b7e2aaf36e890c3c3c2edff11f5091f17a62072dd2a82102bba27ed68",
+  "eligible_ids_sha256": "e4e1eced0999ad7b884a7e40ec89773ce4d8824fc65f2c1e0ae4a4b2b2b1544a"
+}

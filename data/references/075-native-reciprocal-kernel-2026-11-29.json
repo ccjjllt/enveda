@@ -1,0 +1,255 @@
+{
+  "ref": "jiyujia/enveda-075-native-reciprocal-kernel-fit/1",
+  "phase": "score",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "competition_submission": false,
+  "source_sha256": "b78ecef37404759a20798d4cffb18e7ecad0e71b2971fb75251a7a1a6a041cbc",
+  "package": {
+    "path": "/private/tmp/enveda-native-reciprocal-kernel-cpu-fit-1129f",
+    "report": "075-native-reciprocal-kernel-2026-11-29.json",
+    "runtime_sha256": "8f835d5fbbd9ea541e9363cd6f19b3ef13d00b98085836bc958c875e35438cca",
+    "metadata_sha256": "0b359bd9eb5ebc7fdd190b14c3c2f62652a124cd8f8b13c1acb6b3579e8ac8b9",
+    "data": {
+      "train": {
+        "ref": "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+        "sha256": "3e45e7635582e968b0a0de4bdf093cd1649d4984b057dbc05ddb7264f8f01ce3"
+      },
+      "validation": {
+        "ref": "jiyujia/enveda-075-native-reciprocal-pairs-validation/1",
+        "sha256": "02e12df7cc133dcbd4c9c7a1004e9097f0684cd6054b51e06c701d42926f26ec"
+      }
+    }
+  },
+  "checked_utc": "2026-11-29T09:40:57+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "fit": {
+    "status": "sealed",
+    "scope": "fit_only",
+    "policy": "Use the same two held spectra, candidate fingerprints and shared precursor as the neural control. Fit the interaction of a fragment/loss spectrum kernel and a structure kernel. Compare individual spectrum-to-structure margins with the symmetric assignment margin, using identical kernels and ridge strength. A fixed shuffled assignment is a fit null. Report fixed measured, swapped and empty spectra.",
+    "train": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+      "sha256": "3e45e7635582e968b0a0de4bdf093cd1649d4984b057dbc05ddb7264f8f01ce3"
+    },
+    "train_pairs": 665,
+    "formula_count": 513,
+    "polarity_balance": 311,
+    "ridge": 0.1,
+    "endpoint_scale": 1.2857477801570334,
+    "reciprocal_scale": 0.49090147946132207,
+    "loss": "weighted kernel ridge",
+    "pair_selection_sha256": {
+      "validation": "e79177a64e9bcd6d535a2e92cafe75052d1f3aefd389acc5bbad675c57a977d8",
+      "train": "c3793d0b4fade3ca34a867081283869d196e875468f6df258fb25c72a45aa0d5"
+    },
+    "held_formula_sha256": "847b2449c144abd2d567e24f8afb3ed4551976c4da5c127d7b467cdd344c22b3",
+    "weights": {
+      "bytes": 1626325,
+      "sha256": "0cf96671c8590b08642b55e6a69f4a28e69beb3080d164c4c8a71e852946e028"
+    },
+    "competition_submission": false,
+    "seconds": 5.941
+  },
+  "fit_sha256": "de162e22b8ad8860c64795e982df9becca717127536dc6d48dcdb1e4a6ac0b60",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-native-reciprocal-kernel-score/1",
+    "mounts": [
+      "jiyujia/enveda-075-native-reciprocal-kernel-fit/1",
+      "jiyujia/enveda-075-native-reciprocal-pairs-validation/1"
+    ],
+    "outputs": [
+      "native_reciprocal_kernel_result.json",
+      "native_reciprocal_kernel_rows.json"
+    ],
+    "runtime_sha256": "e5abf93857b0aaa47ad72ef90f4318ddf4e48dc7adc93da6b4ce7d08d473ddd7",
+    "metadata_sha256": "0354a99dbe82c62c9d0f3281823751a6ba6dbaa5ad18317f8dcf6b5f4f0230fc"
+  },
+  "result": {
+    "status": "scored",
+    "policy": "Use the same two held spectra, candidate fingerprints and shared precursor as the neural control. Fit the interaction of a fragment/loss spectrum kernel and a structure kernel. Compare individual spectrum-to-structure margins with the symmetric assignment margin, using identical kernels and ridge strength. A fixed shuffled assignment is a fit null. Report fixed measured, swapped and empty spectra.",
+    "held_pairs": 59,
+    "fit": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-kernel-fit/1",
+      "sha256": "de162e22b8ad8860c64795e982df9becca717127536dc6d48dcdb1e4a6ac0b60"
+    },
+    "held": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-pairs-validation/1",
+      "sha256": "02e12df7cc133dcbd4c9c7a1004e9097f0684cd6054b51e06c701d42926f26ec"
+    },
+    "metrics": {
+      "endpoint": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.8596491228070176,
+            "mrr2": 0.8793859649122807,
+            "both_correct": 0.5701754385964912,
+            "average_margin": 0.09081080869945499
+          },
+          "assignment_interval95": [
+            0.7719298245614035,
+            0.9385964912280702
+          ]
+        },
+        "swap": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.14035087719298245,
+            "mrr2": 0.6206140350877193,
+            "both_correct": 0.05263157894736842,
+            "average_margin": -0.09081080869945499
+          },
+          "assignment_interval95": [
+            0.06140350877192982,
+            0.22807017543859648
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 0.0
+          },
+          "assignment_interval95": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "reciprocal": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.8245614035087719,
+            "mrr2": 0.8706140350877193,
+            "both_correct": 0.5350877192982456,
+            "average_margin": 0.1151868288142071
+          },
+          "assignment_interval95": [
+            0.7192982456140351,
+            0.9122807017543859
+          ]
+        },
+        "swap": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.17543859649122806,
+            "mrr2": 0.6293859649122807,
+            "both_correct": 0.05263157894736842,
+            "average_margin": -0.1151868288142071
+          },
+          "assignment_interval95": [
+            0.08771929824561403,
+            0.2807017543859649
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 0.0
+          },
+          "assignment_interval95": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "shuffled_alignment": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.42105263157894735,
+            "mrr2": 0.7192982456140351,
+            "both_correct": 0.09649122807017543,
+            "average_margin": -0.01102093619577873
+          },
+          "assignment_interval95": [
+            0.2982456140350877,
+            0.543859649122807
+          ]
+        },
+        "swap": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5789473684210527,
+            "mrr2": 0.7807017543859649,
+            "both_correct": 0.21929824561403508,
+            "average_margin": 0.01102093619577873
+          },
+          "assignment_interval95": [
+            0.45614035087719296,
+            0.7017543859649122
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 0.0
+          },
+          "assignment_interval95": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "reciprocal_vs_endpoint": {
+        "pairs": 59,
+        "formula_count": 57,
+        "metrics": {
+          "assignment": -0.03508771929824561,
+          "mrr2": -0.008771929824561403,
+          "both_correct": -0.03508771929824561,
+          "average_margin": 0.024376020114752105
+        },
+        "assignment_interval95": [
+          -0.08771929824561403,
+          0.0
+        ]
+      },
+      "reciprocal_vs_shuffled_alignment": {
+        "pairs": 59,
+        "formula_count": 57,
+        "metrics": {
+          "assignment": 0.40350877192982454,
+          "mrr2": 0.1513157894736842,
+          "both_correct": 0.43859649122807015,
+          "average_margin": 0.12620776500998582
+        },
+        "assignment_interval95": [
+          0.24561403508771928,
+          0.5614035087719298
+        ]
+      }
+    },
+    "rows": {
+      "bytes": 37886,
+      "sha256": "9f315df9e2557fe28b03e6c393c0619489fc76ef8119df48b5f0a30b9985d9d0"
+    },
+    "competition_submission": false,
+    "seconds": 3.963,
+    "scope": "Assignment conditional on two known isomers."
+  },
+  "result_sha256": "deee0668e166e23212bae676ec07ba8975ce95d8c06a1371f68e84028a204890",
+  "rows": "075-native-reciprocal-kernel-2026-11-29-rows.json"
+}

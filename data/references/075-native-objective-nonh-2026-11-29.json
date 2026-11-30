@@ -1,0 +1,2481 @@
+{
+  "phase": "score",
+  "account": "jiyujia",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "sources": {
+    "native_candidate_objective_nonh_pairs": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_nonh_pairs.py",
+      "sha256": "877c401210e46efebf8a65e2ee5faa66e8dc1ef4520ed2f0666ccc43d53594a1"
+    },
+    "native_objective_nonh_fit": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_objective_nonh_fit.py",
+      "sha256": "258e38067021fe3b7355654d9f2ef59a461cbdb4fd445f5090a697f1d5d73dff"
+    },
+    "native_candidate_objective_fit": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_fit.py",
+      "sha256": "efc5ec5eeebf7b395d25940cfa3202737cf99e13144ca401111c6756327a574c"
+    }
+  },
+  "roles": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+      "path": "/private/tmp/enveda-nonh-objective-pairs-train-1129s",
+      "mounts": [
+        "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "jiyujia/enveda-075-native-candidate-objective-validation/2",
+        "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+        "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+      ],
+      "runtime_sha256": "c7268994746b392cb8e26bb735b4351875ba63ba5d7bde4f0d005ee3198ddcd9",
+      "metadata_sha256": "1bcf54e5ad4d1f17e38dba4e78619ff157f501464693dd2c2c8bc6ead7fb2d98"
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+      "path": "/private/tmp/enveda-nonh-objective-pairs-validation-1129s",
+      "mounts": [
+        "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "jiyujia/enveda-075-native-candidate-objective-validation/2",
+        "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+        "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+      ],
+      "runtime_sha256": "402eaa91956e4ce10d80d1807ed5a0acd222d7c0636aaa9275e51baf2a54edfd",
+      "metadata_sha256": "50a12cab3bb7ab51816e54660a978ee052e5154e73904be8c697b0699170e690"
+    }
+  },
+  "parent": {
+    "ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+    "sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+    "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+  },
+  "checked_utc": "2026-11-29T07:12:40+00:00",
+  "status": "VERIFIED",
+  "admission_detail": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+  "train_ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+  "validation_ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+  "data": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+      "sha256": "49485748920dfbd4f120258870fffca415cd355473f91e9d662451b9f996e960",
+      "seal": {
+        "status": "sealed",
+        "role": "train",
+        "ppm": 10,
+        "competition_submission": false,
+        "models_trained": 0,
+        "instrument": "timsTOF",
+        "measured_instruments": [
+          "timsTOF",
+          "Orbitrap"
+        ],
+        "supported_adducts": {
+          "[M-H]-": -1.007276466621,
+          "[M+Na]+": 22.989218,
+          "[M+NH4]+": 18.033823,
+          "[M-H2O+H]+": -17.003288217378998,
+          "[M+K]+": 38.963158,
+          "[M-H2O-H]-": -19.017841150621,
+          "[M+CH2O2-H]-": 44.998202837379,
+          "[M+Cl]-": 34.969401262,
+          "[M-2H2O+H]+": -35.013852901378996
+        },
+        "official_inventory_ref": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "official_inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "rdkit": "2026.03.3",
+        "parent_h_inputs": {
+          "train": {
+            "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+            "seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+          },
+          "validation": {
+            "ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+            "seal_sha256": "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253"
+          }
+        },
+        "july_native_input": {
+          "ref": "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+          "seal_sha256": "834eda2f8c124d82aa9df51847f1ae0f27ef3b0050c3ef5cd84c29312df46ee8"
+        },
+        "protected_head": {
+          "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+          "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+        },
+        "external_exclusion": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation": {
+          "source_structures": 25940,
+          "joint_components": 6739,
+          "removal_counts": {
+            "evaluation_quarantine_components": 696,
+            "cross_role_component_quarantine": 315
+          },
+          "parent_h_overlap": {
+            "train": {
+              "other_parent_h_role": "validation",
+              "parent_keys": 535,
+              "parent_scaffolds": 881,
+              "shared_keys": 0,
+              "shared_scaffolds": 0,
+              "external_keys": 0,
+              "external_scaffolds": 0
+            },
+            "validation": {
+              "other_parent_h_role": "train",
+              "parent_keys": 3364,
+              "parent_scaffolds": 4505,
+              "shared_keys": 0,
+              "shared_scaffolds": 0,
+              "external_keys": 0,
+              "external_scaffolds": 0
+            }
+          }
+        },
+        "source_rows": {
+          "official": 3020,
+          "july": 835
+        },
+        "structures": 7114,
+        "rows": 3855,
+        "coverage": {
+          "[M+CH2O2-H]-": {
+            "selected_rows": 376,
+            "retained_rows": 376,
+            "no_compatible_negatives": 81,
+            "same_formula_rows": 193,
+            "mass_only_rows": 181,
+            "same_formula_negatives": 664,
+            "mass_only_negatives": 429,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 216,
+            "identities_with_decoys": 170
+          },
+          "[M+Cl]-": {
+            "selected_rows": 34,
+            "retained_rows": 34,
+            "no_compatible_negatives": 3,
+            "same_formula_rows": 23,
+            "mass_only_rows": 16,
+            "same_formula_negatives": 60,
+            "mass_only_negatives": 40,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 20,
+            "identities_with_decoys": 18
+          },
+          "[M+K]+": {
+            "selected_rows": 11,
+            "retained_rows": 11,
+            "no_compatible_negatives": 0,
+            "same_formula_rows": 8,
+            "mass_only_rows": 9,
+            "same_formula_negatives": 15,
+            "mass_only_negatives": 24,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 7,
+            "identities_with_decoys": 7
+          },
+          "[M+NH4]+": {
+            "selected_rows": 185,
+            "retained_rows": 185,
+            "no_compatible_negatives": 17,
+            "same_formula_rows": 156,
+            "mass_only_rows": 74,
+            "same_formula_negatives": 861,
+            "mass_only_negatives": 138,
+            "rows_ge_16_negatives": 5,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 83,
+            "identities_with_decoys": 75
+          },
+          "[M+Na]+": {
+            "selected_rows": 294,
+            "retained_rows": 294,
+            "no_compatible_negatives": 54,
+            "same_formula_rows": 198,
+            "mass_only_rows": 132,
+            "same_formula_negatives": 873,
+            "mass_only_negatives": 306,
+            "rows_ge_16_negatives": 8,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 184,
+            "identities_with_decoys": 152
+          },
+          "[M-2H2O+H]+": {
+            "selected_rows": 161,
+            "retained_rows": 161,
+            "no_compatible_negatives": 37,
+            "same_formula_rows": 103,
+            "mass_only_rows": 53,
+            "same_formula_negatives": 453,
+            "mass_only_negatives": 132,
+            "rows_ge_16_negatives": 2,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 72,
+            "identities_with_decoys": 52
+          },
+          "[M-H2O+H]+": {
+            "selected_rows": 536,
+            "unusable_native_peaks": 1,
+            "retained_rows": 535,
+            "no_compatible_negatives": 116,
+            "same_formula_rows": 359,
+            "mass_only_rows": 192,
+            "same_formula_negatives": 1730,
+            "mass_only_negatives": 384,
+            "rows_ge_16_negatives": 12,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 240,
+            "identities_with_decoys": 182
+          },
+          "[M-H2O-H]-": {
+            "selected_rows": 93,
+            "unusable_native_peaks": 1,
+            "retained_rows": 92,
+            "no_compatible_negatives": 9,
+            "same_formula_rows": 65,
+            "mass_only_rows": 50,
+            "same_formula_negatives": 346,
+            "mass_only_negatives": 75,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 46,
+            "identities_with_decoys": 42
+          },
+          "[M-H]-": {
+            "selected_rows": 2167,
+            "retained_rows": 2167,
+            "no_compatible_negatives": 488,
+            "same_formula_rows": 1173,
+            "mass_only_rows": 1058,
+            "same_formula_negatives": 4101,
+            "mass_only_negatives": 2165,
+            "rows_ge_16_negatives": 14,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 1141,
+            "identities_with_decoys": 884
+          }
+        },
+        "coverage_by_channel": {
+          "enveda-180/july/timsTOF/[M+K]+": {
+            "selected_rows": 2,
+            "retained_rows": 2,
+            "no_compatible_negatives": 0,
+            "same_formula_rows": 2,
+            "mass_only_rows": 2,
+            "same_formula_negatives": 6,
+            "mass_only_negatives": 2,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 1,
+            "identities_with_decoys": 1
+          },
+          "enveda-180/july/timsTOF/[M+NH4]+": {
+            "selected_rows": 134,
+            "retained_rows": 134,
+            "no_compatible_negatives": 12,
+            "same_formula_rows": 122,
+            "mass_only_rows": 46,
+            "same_formula_negatives": 681,
+            "mass_only_negatives": 61,
+            "rows_ge_16_negatives": 3,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 56,
+            "identities_with_decoys": 51
+          },
+          "enveda-180/july/timsTOF/[M+Na]+": {
+            "selected_rows": 15,
+            "retained_rows": 15,
+            "no_compatible_negatives": 4,
+            "same_formula_rows": 11,
+            "mass_only_rows": 3,
+            "same_formula_negatives": 47,
+            "mass_only_negatives": 3,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 6,
+            "identities_with_decoys": 4
+          },
+          "enveda-180/july/timsTOF/[M-2H2O+H]+": {
+            "selected_rows": 136,
+            "retained_rows": 136,
+            "no_compatible_negatives": 22,
+            "same_formula_rows": 95,
+            "mass_only_rows": 46,
+            "same_formula_negatives": 445,
+            "mass_only_negatives": 101,
+            "rows_ge_16_negatives": 2,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 57,
+            "identities_with_decoys": 46
+          },
+          "enveda-180/july/timsTOF/[M-H2O+H]+": {
+            "selected_rows": 428,
+            "unusable_native_peaks": 1,
+            "retained_rows": 427,
+            "no_compatible_negatives": 49,
+            "same_formula_rows": 328,
+            "mass_only_rows": 170,
+            "same_formula_negatives": 1678,
+            "mass_only_negatives": 300,
+            "rows_ge_16_negatives": 12,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 180,
+            "identities_with_decoys": 160
+          },
+          "enveda-180/july/timsTOF/[M-H2O-H]-": {
+            "selected_rows": 93,
+            "unusable_native_peaks": 1,
+            "retained_rows": 92,
+            "no_compatible_negatives": 9,
+            "same_formula_rows": 65,
+            "mass_only_rows": 50,
+            "same_formula_negatives": 346,
+            "mass_only_negatives": 75,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 46,
+            "identities_with_decoys": 42
+          },
+          "enveda-180/july/timsTOF/[M-H]-": {
+            "selected_rows": 29,
+            "retained_rows": 29,
+            "no_compatible_negatives": 4,
+            "same_formula_rows": 16,
+            "mass_only_rows": 21,
+            "same_formula_negatives": 28,
+            "mass_only_negatives": 45,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 13,
+            "identities_with_decoys": 11
+          },
+          "enveda-180/official/timsTOF/[M+CH2O2-H]-": {
+            "selected_rows": 376,
+            "retained_rows": 376,
+            "no_compatible_negatives": 81,
+            "same_formula_rows": 193,
+            "mass_only_rows": 181,
+            "same_formula_negatives": 664,
+            "mass_only_negatives": 429,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 216,
+            "identities_with_decoys": 170
+          },
+          "enveda-180/official/timsTOF/[M+Cl]-": {
+            "selected_rows": 34,
+            "retained_rows": 34,
+            "no_compatible_negatives": 3,
+            "same_formula_rows": 23,
+            "mass_only_rows": 16,
+            "same_formula_negatives": 60,
+            "mass_only_negatives": 40,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 20,
+            "identities_with_decoys": 18
+          },
+          "enveda-180/official/timsTOF/[M+K]+": {
+            "selected_rows": 9,
+            "retained_rows": 9,
+            "no_compatible_negatives": 0,
+            "same_formula_rows": 6,
+            "mass_only_rows": 7,
+            "same_formula_negatives": 9,
+            "mass_only_negatives": 22,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 6,
+            "identities_with_decoys": 6
+          },
+          "enveda-180/official/timsTOF/[M+NH4]+": {
+            "selected_rows": 51,
+            "retained_rows": 51,
+            "no_compatible_negatives": 5,
+            "same_formula_rows": 34,
+            "mass_only_rows": 28,
+            "same_formula_negatives": 180,
+            "mass_only_negatives": 77,
+            "rows_ge_16_negatives": 2,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 27,
+            "identities_with_decoys": 24
+          },
+          "enveda-180/official/timsTOF/[M+Na]+": {
+            "selected_rows": 279,
+            "retained_rows": 279,
+            "no_compatible_negatives": 50,
+            "same_formula_rows": 187,
+            "mass_only_rows": 129,
+            "same_formula_negatives": 826,
+            "mass_only_negatives": 303,
+            "rows_ge_16_negatives": 8,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 178,
+            "identities_with_decoys": 148
+          },
+          "enveda-180/official/timsTOF/[M-H]-": {
+            "selected_rows": 2138,
+            "retained_rows": 2138,
+            "no_compatible_negatives": 484,
+            "same_formula_rows": 1157,
+            "mass_only_rows": 1037,
+            "same_formula_negatives": 4073,
+            "mass_only_negatives": 2120,
+            "rows_ge_16_negatives": 14,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 1128,
+            "identities_with_decoys": 873
+          },
+          "gnps/official/Orbitrap/[M-2H2O+H]+": {
+            "selected_rows": 13,
+            "retained_rows": 13,
+            "no_compatible_negatives": 9,
+            "same_formula_rows": 4,
+            "mass_only_rows": 1,
+            "same_formula_negatives": 4,
+            "mass_only_negatives": 1,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 11,
+            "identities_with_decoys": 4
+          },
+          "gnps/official/Orbitrap/[M-H2O+H]+": {
+            "selected_rows": 52,
+            "retained_rows": 52,
+            "no_compatible_negatives": 31,
+            "same_formula_rows": 15,
+            "mass_only_rows": 8,
+            "same_formula_negatives": 18,
+            "mass_only_negatives": 36,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 39,
+            "identities_with_decoys": 16
+          },
+          "pluskal_ms2/official/Orbitrap/[M-2H2O+H]+": {
+            "selected_rows": 12,
+            "retained_rows": 12,
+            "no_compatible_negatives": 6,
+            "same_formula_rows": 4,
+            "mass_only_rows": 6,
+            "same_formula_negatives": 4,
+            "mass_only_negatives": 30,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 6,
+            "identities_with_decoys": 3
+          },
+          "pluskal_ms2/official/Orbitrap/[M-H2O+H]+": {
+            "selected_rows": 56,
+            "retained_rows": 56,
+            "no_compatible_negatives": 36,
+            "same_formula_rows": 16,
+            "mass_only_rows": 14,
+            "same_formula_negatives": 34,
+            "mass_only_negatives": 48,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 28,
+            "identities_with_decoys": 10
+          }
+        },
+        "outputs": {
+          "native_objective_nonh_structures.parquet": {
+            "sha256": "c641699b694046d97771077de459dc9e216a97e1bb6ca55a390aa76e864c9da5",
+            "bytes": 774401
+          },
+          "native_objective_nonh_queries.parquet": {
+            "sha256": "39023d18daeb8984a3592b6a22b03f5721d0fb8a661e35df5cd308af597c3a25",
+            "bytes": 5877672
+          }
+        },
+        "query_row_namespace": "Official Parquet offset; July row offset plus official total row count.",
+        "candidate_scope": "Every distinct in-role CR1 or measured July identity inside the native neutral mass window; known positives are present and null decks retained. No public broad index negatives in this role.",
+        "wrong_spectrum_scope": "Different identity and scaffold component; same origin, source, native adduct and instrument with matching recorded CE tuple; measured precursor +/-10 ppm and distinct peak bytes.",
+        "seconds": 165.983
+      }
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+      "sha256": "0e31b78ca44e6fe8414952339342b8d64c98ef9883c108ce7fc6caadfc7fdb43",
+      "seal": {
+        "status": "sealed",
+        "role": "validation",
+        "ppm": 10,
+        "competition_submission": false,
+        "models_trained": 0,
+        "instrument": "timsTOF",
+        "measured_instruments": [
+          "timsTOF",
+          "Orbitrap"
+        ],
+        "supported_adducts": {
+          "[M-H]-": -1.007276466621,
+          "[M+Na]+": 22.989218,
+          "[M+NH4]+": 18.033823,
+          "[M-H2O+H]+": -17.003288217378998,
+          "[M+K]+": 38.963158,
+          "[M-H2O-H]-": -19.017841150621,
+          "[M+CH2O2-H]-": 44.998202837379,
+          "[M+Cl]-": 34.969401262,
+          "[M-2H2O+H]+": -35.013852901378996
+        },
+        "official_inventory_ref": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "official_inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "rdkit": "2026.03.3",
+        "parent_h_inputs": {
+          "train": {
+            "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+            "seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+          },
+          "validation": {
+            "ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+            "seal_sha256": "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253"
+          }
+        },
+        "july_native_input": {
+          "ref": "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+          "seal_sha256": "834eda2f8c124d82aa9df51847f1ae0f27ef3b0050c3ef5cd84c29312df46ee8"
+        },
+        "protected_head": {
+          "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+          "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+        },
+        "external_exclusion": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation": {
+          "source_structures": 25940,
+          "joint_components": 6739,
+          "removal_counts": {
+            "evaluation_quarantine_components": 696,
+            "cross_role_component_quarantine": 315
+          },
+          "parent_h_overlap": {
+            "train": {
+              "other_parent_h_role": "validation",
+              "parent_keys": 535,
+              "parent_scaffolds": 881,
+              "shared_keys": 0,
+              "shared_scaffolds": 0,
+              "external_keys": 0,
+              "external_scaffolds": 0
+            },
+            "validation": {
+              "other_parent_h_role": "train",
+              "parent_keys": 3364,
+              "parent_scaffolds": 4505,
+              "shared_keys": 0,
+              "shared_scaffolds": 0,
+              "external_keys": 0,
+              "external_scaffolds": 0
+            }
+          }
+        },
+        "source_rows": {
+          "official": 436,
+          "july": 139
+        },
+        "structures": 1155,
+        "rows": 575,
+        "coverage": {
+          "[M+CH2O2-H]-": {
+            "selected_rows": 75,
+            "retained_rows": 75,
+            "no_compatible_negatives": 49,
+            "same_formula_rows": 20,
+            "mass_only_rows": 12,
+            "same_formula_negatives": 26,
+            "mass_only_negatives": 18,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 2,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 41,
+            "identities_with_decoys": 14
+          },
+          "[M+Cl]-": {
+            "selected_rows": 3,
+            "retained_rows": 3,
+            "no_compatible_negatives": 2,
+            "same_formula_rows": 0,
+            "mass_only_rows": 1,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 1,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 2,
+            "identities_with_decoys": 1
+          },
+          "[M+K]+": {
+            "selected_rows": 2,
+            "retained_rows": 2,
+            "no_compatible_negatives": 2,
+            "same_formula_rows": 0,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 1,
+            "identities_with_decoys": 0
+          },
+          "[M+NH4]+": {
+            "selected_rows": 33,
+            "retained_rows": 33,
+            "no_compatible_negatives": 13,
+            "same_formula_rows": 17,
+            "mass_only_rows": 3,
+            "same_formula_negatives": 17,
+            "mass_only_negatives": 3,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 13,
+            "identities_with_decoys": 7
+          },
+          "[M+Na]+": {
+            "selected_rows": 41,
+            "retained_rows": 41,
+            "no_compatible_negatives": 22,
+            "same_formula_rows": 12,
+            "mass_only_rows": 9,
+            "same_formula_negatives": 16,
+            "mass_only_negatives": 11,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 28,
+            "identities_with_decoys": 12
+          },
+          "[M-2H2O+H]+": {
+            "selected_rows": 23,
+            "retained_rows": 23,
+            "no_compatible_negatives": 11,
+            "same_formula_rows": 8,
+            "mass_only_rows": 4,
+            "same_formula_negatives": 14,
+            "mass_only_negatives": 8,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 11,
+            "identities_with_decoys": 6
+          },
+          "[M-H2O+H]+": {
+            "selected_rows": 95,
+            "retained_rows": 95,
+            "no_compatible_negatives": 49,
+            "same_formula_rows": 45,
+            "mass_only_rows": 1,
+            "same_formula_negatives": 91,
+            "mass_only_negatives": 1,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 29,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 38,
+            "identities_with_decoys": 17
+          },
+          "[M-H2O-H]-": {
+            "selected_rows": 16,
+            "retained_rows": 16,
+            "no_compatible_negatives": 10,
+            "same_formula_rows": 6,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 10,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 9,
+            "identities_with_decoys": 4
+          },
+          "[M-H]-": {
+            "selected_rows": 287,
+            "retained_rows": 287,
+            "no_compatible_negatives": 194,
+            "same_formula_rows": 58,
+            "mass_only_rows": 37,
+            "same_formula_negatives": 81,
+            "mass_only_negatives": 44,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 14,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 154,
+            "identities_with_decoys": 51
+          }
+        },
+        "coverage_by_channel": {
+          "enveda-180/july/timsTOF/[M+NH4]+": {
+            "selected_rows": 27,
+            "retained_rows": 27,
+            "no_compatible_negatives": 9,
+            "same_formula_rows": 15,
+            "mass_only_rows": 3,
+            "same_formula_negatives": 15,
+            "mass_only_negatives": 3,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 10,
+            "identities_with_decoys": 6
+          },
+          "enveda-180/july/timsTOF/[M-2H2O+H]+": {
+            "selected_rows": 22,
+            "retained_rows": 22,
+            "no_compatible_negatives": 10,
+            "same_formula_rows": 8,
+            "mass_only_rows": 4,
+            "same_formula_negatives": 14,
+            "mass_only_negatives": 8,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 10,
+            "identities_with_decoys": 6
+          },
+          "enveda-180/july/timsTOF/[M-H2O+H]+": {
+            "selected_rows": 70,
+            "retained_rows": 70,
+            "no_compatible_negatives": 24,
+            "same_formula_rows": 45,
+            "mass_only_rows": 1,
+            "same_formula_negatives": 91,
+            "mass_only_negatives": 1,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 29,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 26,
+            "identities_with_decoys": 17
+          },
+          "enveda-180/july/timsTOF/[M-H2O-H]-": {
+            "selected_rows": 16,
+            "retained_rows": 16,
+            "no_compatible_negatives": 10,
+            "same_formula_rows": 6,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 10,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 9,
+            "identities_with_decoys": 4
+          },
+          "enveda-180/july/timsTOF/[M-H]-": {
+            "selected_rows": 4,
+            "retained_rows": 4,
+            "no_compatible_negatives": 2,
+            "same_formula_rows": 2,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 4,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 2,
+            "identities_with_decoys": 1
+          },
+          "enveda-180/official/timsTOF/[M+CH2O2-H]-": {
+            "selected_rows": 75,
+            "retained_rows": 75,
+            "no_compatible_negatives": 49,
+            "same_formula_rows": 20,
+            "mass_only_rows": 12,
+            "same_formula_negatives": 26,
+            "mass_only_negatives": 18,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 2,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 41,
+            "identities_with_decoys": 14
+          },
+          "enveda-180/official/timsTOF/[M+Cl]-": {
+            "selected_rows": 3,
+            "retained_rows": 3,
+            "no_compatible_negatives": 2,
+            "same_formula_rows": 0,
+            "mass_only_rows": 1,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 1,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 2,
+            "identities_with_decoys": 1
+          },
+          "enveda-180/official/timsTOF/[M+K]+": {
+            "selected_rows": 2,
+            "retained_rows": 2,
+            "no_compatible_negatives": 2,
+            "same_formula_rows": 0,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 1,
+            "identities_with_decoys": 0
+          },
+          "enveda-180/official/timsTOF/[M+NH4]+": {
+            "selected_rows": 6,
+            "retained_rows": 6,
+            "no_compatible_negatives": 4,
+            "same_formula_rows": 2,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 2,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 3,
+            "identities_with_decoys": 1
+          },
+          "enveda-180/official/timsTOF/[M+Na]+": {
+            "selected_rows": 41,
+            "retained_rows": 41,
+            "no_compatible_negatives": 22,
+            "same_formula_rows": 12,
+            "mass_only_rows": 9,
+            "same_formula_negatives": 16,
+            "mass_only_negatives": 11,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 28,
+            "identities_with_decoys": 12
+          },
+          "enveda-180/official/timsTOF/[M-H]-": {
+            "selected_rows": 283,
+            "retained_rows": 283,
+            "no_compatible_negatives": 192,
+            "same_formula_rows": 56,
+            "mass_only_rows": 37,
+            "same_formula_negatives": 77,
+            "mass_only_negatives": 44,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 14,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 152,
+            "identities_with_decoys": 50
+          },
+          "gnps/official/Orbitrap/[M-2H2O+H]+": {
+            "selected_rows": 1,
+            "retained_rows": 1,
+            "no_compatible_negatives": 1,
+            "same_formula_rows": 0,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 1,
+            "identities_with_decoys": 0
+          },
+          "gnps/official/Orbitrap/[M-H2O+H]+": {
+            "selected_rows": 5,
+            "retained_rows": 5,
+            "no_compatible_negatives": 5,
+            "same_formula_rows": 0,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 3,
+            "identities_with_decoys": 0
+          },
+          "pluskal_ms2/official/Orbitrap/[M-H2O+H]+": {
+            "selected_rows": 20,
+            "retained_rows": 20,
+            "no_compatible_negatives": 20,
+            "same_formula_rows": 0,
+            "mass_only_rows": 0,
+            "same_formula_negatives": 0,
+            "mass_only_negatives": 0,
+            "rows_ge_16_negatives": 0,
+            "rows_ge_64_negatives": 0,
+            "wrong_spectrum_rows": 0,
+            "identical_positive_fp_negatives": 0,
+            "retained_identities": 10,
+            "identities_with_decoys": 0
+          }
+        },
+        "outputs": {
+          "native_objective_nonh_structures.parquet": {
+            "sha256": "ba6c90b1196a73d2fba5f8a7c482ba06f268d9958b9f6427c6729e5bc5517e7f",
+            "bytes": 132411
+          },
+          "native_objective_nonh_queries.parquet": {
+            "sha256": "55c6a5fdab85dc612c8f69f8ab41ec3ae6c9f91630997b783f2461979ec62cc6",
+            "bytes": 931787
+          }
+        },
+        "query_row_namespace": "Official Parquet offset; July row offset plus official total row count.",
+        "candidate_scope": "Every distinct in-role CR1 or measured July identity inside the native neutral mass window; known positives are present and null decks retained. No public broad index negatives in this role.",
+        "wrong_spectrum_scope": "Different identity and scaffold component; same origin, source, native adduct and instrument with matching recorded CE tuple; measured precursor +/-10 ppm and distinct peak bytes.",
+        "seconds": 172.227
+      }
+    }
+  },
+  "kernel_status": "COMPLETE",
+  "fit_package": {
+    "ref": "jiyujia/enveda-075-native-objective-nonh-fit/1",
+    "runtime_sha256": "862e64cdf6746ea31128920b3e01be7a9b05849cd6e2977a09b8acb595e252fe",
+    "metadata_sha256": "1fee86ec11a1978ba6478774a7fab8fd18ad9fc69c9b94ae2d4d06ece0f7fd01",
+    "kernel_sources": [
+      "jiyujia/enveda-075-native-objective-nonh-train/1"
+    ],
+    "dataset_sources": [
+      "jiyujia/enveda-075-native-contrast-colab-weights/1"
+    ]
+  },
+  "fit": {
+    "ref": "jiyujia/enveda-075-native-objective-nonh-fit/1",
+    "sha256": "c6c5e6c9045f9d95e36b7056056b5e33c14aac35e75c4fd911cf868ae928f282",
+    "seal": {
+      "status": "sealed",
+      "scope": "fit_only",
+      "data_ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+      "data_sha256": "49485748920dfbd4f120258870fffca415cd355473f91e9d662451b9f996e960",
+      "parent_ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+      "parent_sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+      "parent_train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+      "ion_map": {
+        "[M+CH2O2-H]-": 1,
+        "[M+Cl]-": 2,
+        "[M+K]+": 3,
+        "[M+NH4]+": 4,
+        "[M+Na]+": 5,
+        "[M-2H2O+H]+": 6,
+        "[M-H2O+H]+": 7,
+        "[M-H2O-H]-": 8,
+        "[M-H]-": 9
+      },
+      "arms": [
+        "protonated",
+        "adapt_head",
+        "adapt_all",
+        "nonh_from_scratch"
+      ],
+      "epochs": 10,
+      "train_scans": 3050,
+      "train_identities": 1423,
+      "total_fit_role_scans": 3855,
+      "train_ion_counts": {
+        "[M-H]-": 1679,
+        "[M+Na]+": 240,
+        "[M+CH2O2-H]-": 295,
+        "[M+NH4]+": 168,
+        "[M+Cl]-": 31,
+        "[M+K]+": 11,
+        "[M-H2O+H]+": 419,
+        "[M-2H2O+H]+": 124,
+        "[M-H2O-H]-": 83
+      },
+      "train_channel_counts": {
+        "official/enveda-180/timsTOF/[M-H]-": 1654,
+        "official/enveda-180/timsTOF/[M+Na]+": 229,
+        "official/enveda-180/timsTOF/[M+CH2O2-H]-": 295,
+        "official/enveda-180/timsTOF/[M+NH4]+": 46,
+        "official/enveda-180/timsTOF/[M+Cl]-": 31,
+        "official/enveda-180/timsTOF/[M+K]+": 9,
+        "official/gnps/Orbitrap/[M-H2O+H]+": 21,
+        "official/gnps/Orbitrap/[M-2H2O+H]+": 4,
+        "official/pluskal_ms2/Orbitrap/[M-2H2O+H]+": 6,
+        "official/pluskal_ms2/Orbitrap/[M-H2O+H]+": 20,
+        "july/enveda-180/timsTOF/[M-H2O+H]+": 378,
+        "july/enveda-180/timsTOF/[M-2H2O+H]+": 114,
+        "july/enveda-180/timsTOF/[M-H2O-H]-": 83,
+        "july/enveda-180/timsTOF/[M-H]-": 25,
+        "july/enveda-180/timsTOF/[M+NH4]+": 122,
+        "july/enveda-180/timsTOF/[M+K]+": 2,
+        "july/enveda-180/timsTOF/[M+Na]+": 11
+      },
+      "scans_in_sampling_pool_gt63": 0,
+      "fit_loss": {
+        "adapt_head": [
+          1.3260785382311695,
+          1.2373370869596996,
+          1.1778408594727936,
+          1.1337068655586378,
+          1.0919860108000916,
+          1.0579977296894902,
+          1.0180272419353815,
+          0.9843674711333307,
+          0.9498264221598879,
+          0.9166066805745042
+        ],
+        "adapt_all": [
+          1.3258337743334256,
+          1.2359704508885312,
+          1.1754914094089874,
+          1.1304191956617258,
+          1.0877274173460456,
+          1.0527504004815558,
+          1.01179032449729,
+          0.9771963254884357,
+          0.9416674548944619,
+          0.9075791579438864
+        ],
+        "nonh_from_scratch": [
+          1.4289224735884622,
+          1.3657214458945428,
+          1.2729035576547607,
+          1.155149276207973,
+          1.015737053716342,
+          0.8461139636063191,
+          0.6802797779933047,
+          0.5204133746159889,
+          0.403182088030281,
+          0.3248803453050025
+        ]
+      },
+      "outputs": {
+        "protonated.pt": {
+          "bytes": 34131447,
+          "sha256": "7ea1dd441bb0f48487381f936f7556cf0c38243573543eb818f6c91d5d7e0bdf"
+        },
+        "adapt_head.pt": {
+          "bytes": 34131447,
+          "sha256": "d0662125aacd3fc7b1dfa9b4da134872f7b2fa5e592b15a5c8ad90a6177018aa"
+        },
+        "adapt_all.pt": {
+          "bytes": 34131433,
+          "sha256": "d5f0897746757919f370402888280294b0499cf9404254bf7d8b1b3e40a662cc"
+        },
+        "nonh_from_scratch.pt": {
+          "bytes": 34131545,
+          "sha256": "b6ef880ab3e4ad577697c3251a3f95130834e5cab1ce4cae1415bf70a7b2deb0"
+        }
+      },
+      "gpu": "Tesla T4",
+      "elapsed_s": 19.65742159199999,
+      "competition_submission": false
+    }
+  },
+  "score_package": {
+    "ref": "jiyujia/enveda-075-native-objective-nonh-score/1",
+    "runtime_sha256": "a2ce6ea44a481396845bac0fdc549dd58aa1c22b617ac086e4b55821433af93a",
+    "metadata_sha256": "72173a00e18d2af4b1d4117042cefa3fa2f0dd7039d150b04a8ce561f403519b",
+    "kernel_sources": [
+      "jiyujia/enveda-075-native-objective-nonh-validation/1",
+      "jiyujia/enveda-075-native-objective-nonh-fit/1"
+    ],
+    "dataset_sources": []
+  },
+  "result": {
+    "status": "scored",
+    "scope": "Held real native non-H spectra, supplied positives and measured mass-window negatives.",
+    "data_ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+    "data_sha256": "0e31b78ca44e6fe8414952339342b8d64c98ef9883c108ce7fc6caadfc7fdb43",
+    "fit_ref": "jiyujia/enveda-075-native-objective-nonh-fit/1",
+    "fit_sha256": "c6c5e6c9045f9d95e36b7056056b5e33c14aac35e75c4fd911cf868ae928f282",
+    "arms": [
+      "protonated",
+      "adapt_head",
+      "adapt_all",
+      "nonh_from_scratch"
+    ],
+    "scans": 223,
+    "all_role_scans": 575,
+    "matched_wrong_scans": 45,
+    "pooled": {
+      "protonated_real": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7488236961451247,
+        "top1_scans": 117
+      },
+      "protonated_zero": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7295918367346939,
+        "top1_scans": 105
+      },
+      "protonated_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5304232804232805,
+        "top1_scans": 9
+      },
+      "adapt_head_real": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7745323129251701,
+        "top1_scans": 124
+      },
+      "adapt_head_zero": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7576530612244898,
+        "top1_scans": 119
+      },
+      "adapt_head_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5859788359788359,
+        "top1_scans": 11
+      },
+      "adapt_all_real": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7753826530612244,
+        "top1_scans": 124
+      },
+      "adapt_all_zero": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7576530612244898,
+        "top1_scans": 119
+      },
+      "adapt_all_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5859788359788359,
+        "top1_scans": 11
+      },
+      "nonh_from_scratch_real": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.795436507936508,
+        "top1_scans": 128
+      },
+      "nonh_from_scratch_zero": {
+        "identities": 98,
+        "scans": 223,
+        "mrr25": 0.7852040816326531,
+        "top1_scans": 130
+      },
+      "nonh_from_scratch_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5912698412698413,
+        "top1_scans": 13
+      }
+    },
+    "paired": {
+      "protonated_real": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.701058201058201,
+        "top1_scans": 20
+      },
+      "protonated_zero": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.6547619047619048,
+        "top1_scans": 16
+      },
+      "protonated_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5304232804232805,
+        "top1_scans": 9
+      },
+      "adapt_head_real": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.7063492063492063,
+        "top1_scans": 21
+      },
+      "adapt_head_zero": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.6468253968253969,
+        "top1_scans": 17
+      },
+      "adapt_head_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5859788359788359,
+        "top1_scans": 11
+      },
+      "adapt_all_real": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.7063492063492063,
+        "top1_scans": 21
+      },
+      "adapt_all_zero": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.6468253968253969,
+        "top1_scans": 17
+      },
+      "adapt_all_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5859788359788359,
+        "top1_scans": 11
+      },
+      "nonh_from_scratch_real": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.7843915343915343,
+        "top1_scans": 26
+      },
+      "nonh_from_scratch_zero": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.6785714285714286,
+        "top1_scans": 18
+      },
+      "nonh_from_scratch_wrong": {
+        "identities": 21,
+        "scans": 45,
+        "mrr25": 0.5912698412698413,
+        "top1_scans": 13
+      }
+    },
+    "by_adduct": {
+      "[M+CH2O2-H]-": {
+        "protonated_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.5952380952380952,
+          "top1_scans": 9
+        },
+        "protonated_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.5238095238095238,
+          "top1_scans": 4
+        },
+        "protonated_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 0.75,
+          "top1_scans": 1
+        },
+        "adapt_head_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.5952380952380952,
+          "top1_scans": 8
+        },
+        "adapt_head_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6547619047619048,
+          "top1_scans": 9
+        },
+        "adapt_head_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_all_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6011904761904762,
+          "top1_scans": 8
+        },
+        "adapt_all_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6547619047619048,
+          "top1_scans": 9
+        },
+        "adapt_all_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6696428571428571,
+          "top1_scans": 11
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6785714285714286,
+          "top1_scans": 11
+        },
+        "nonh_from_scratch_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 0.75,
+          "top1_scans": 1
+        }
+      },
+      "[M+Cl]-": {
+        "protonated_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "protonated_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        },
+        "adapt_head_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "adapt_head_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        },
+        "adapt_all_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "adapt_all_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        },
+        "nonh_from_scratch_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        }
+      },
+      "[M+NH4]+": {
+        "protonated_real": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.7976190476190476,
+          "top1_scans": 12
+        },
+        "protonated_zero": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.9285714285714286,
+          "top1_scans": 17
+        },
+        "adapt_head_real": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.7380952380952381,
+          "top1_scans": 9
+        },
+        "adapt_head_zero": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.9285714285714286,
+          "top1_scans": 17
+        },
+        "adapt_all_real": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.7380952380952381,
+          "top1_scans": 9
+        },
+        "adapt_all_zero": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.9285714285714286,
+          "top1_scans": 17
+        },
+        "nonh_from_scratch_real": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.7380952380952381,
+          "top1_scans": 9
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 7,
+          "scans": 20,
+          "mrr25": 0.9285714285714286,
+          "top1_scans": 17
+        }
+      },
+      "[M+Na]+": {
+        "protonated_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7638888888888888,
+          "top1_scans": 10
+        },
+        "protonated_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.6805555555555555,
+          "top1_scans": 8
+        },
+        "adapt_head_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.8125,
+          "top1_scans": 12
+        },
+        "adapt_head_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 11
+        },
+        "adapt_all_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.8125,
+          "top1_scans": 12
+        },
+        "adapt_all_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 11
+        },
+        "nonh_from_scratch_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.8055555555555555,
+          "top1_scans": 12
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 11
+        }
+      },
+      "[M-2H2O+H]+": {
+        "protonated_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 6
+        },
+        "protonated_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 1.0,
+          "top1_scans": 12
+        },
+        "adapt_head_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.7361111111111112,
+          "top1_scans": 4
+        },
+        "adapt_head_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.8888888888888888,
+          "top1_scans": 9
+        },
+        "adapt_all_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.7361111111111112,
+          "top1_scans": 4
+        },
+        "adapt_all_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.8888888888888888,
+          "top1_scans": 9
+        },
+        "nonh_from_scratch_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.8888888888888888,
+          "top1_scans": 8
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 1.0,
+          "top1_scans": 12
+        }
+      },
+      "[M-H2O+H]+": {
+        "protonated_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6715686274509803,
+          "top1_scans": 18
+        },
+        "protonated_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6617647058823529,
+          "top1_scans": 19
+        },
+        "protonated_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.4823232323232323,
+          "top1_scans": 5
+        },
+        "adapt_head_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6519607843137254,
+          "top1_scans": 17
+        },
+        "adapt_head_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6176470588235294,
+          "top1_scans": 16
+        },
+        "adapt_head_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.5277777777777778,
+          "top1_scans": 7
+        },
+        "adapt_all_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6519607843137254,
+          "top1_scans": 17
+        },
+        "adapt_all_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6176470588235294,
+          "top1_scans": 16
+        },
+        "adapt_all_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.5277777777777778,
+          "top1_scans": 7
+        },
+        "nonh_from_scratch_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.7009803921568627,
+          "top1_scans": 20
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6617647058823529,
+          "top1_scans": 19
+        },
+        "nonh_from_scratch_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.5757575757575757,
+          "top1_scans": 9
+        }
+      },
+      "[M-H2O-H]-": {
+        "protonated_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        },
+        "protonated_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6458333333333334,
+          "top1_scans": 3
+        },
+        "adapt_head_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 5
+        },
+        "adapt_head_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        },
+        "adapt_all_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 5
+        },
+        "adapt_all_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        },
+        "nonh_from_scratch_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.8125,
+          "top1_scans": 4
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        }
+      },
+      "[M-H]-": {
+        "protonated_real": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.7931372549019609,
+          "top1_scans": 58
+        },
+        "protonated_zero": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.7107843137254902,
+          "top1_scans": 42
+        },
+        "protonated_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5416666666666666,
+          "top1_scans": 3
+        },
+        "adapt_head_real": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.8578431372549019,
+          "top1_scans": 68
+        },
+        "adapt_head_zero": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.7696078431372549,
+          "top1_scans": 54
+        },
+        "adapt_head_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5625,
+          "top1_scans": 2
+        },
+        "adapt_all_real": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.8578431372549019,
+          "top1_scans": 68
+        },
+        "adapt_all_zero": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.7696078431372549,
+          "top1_scans": 54
+        },
+        "adapt_all_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5625,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_real": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.8290849673202614,
+          "top1_scans": 63
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 51,
+          "scans": 93,
+          "mrr25": 0.7849673202614379,
+          "top1_scans": 57
+        },
+        "nonh_from_scratch_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5729166666666666,
+          "top1_scans": 3
+        }
+      }
+    },
+    "by_acquisition": {
+      "official/enveda-180/timsTOF/[M-H]-": {
+        "protonated_real": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.789,
+          "top1_scans": 56
+        },
+        "protonated_zero": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.705,
+          "top1_scans": 40
+        },
+        "protonated_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5416666666666666,
+          "top1_scans": 3
+        },
+        "adapt_head_real": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.855,
+          "top1_scans": 66
+        },
+        "adapt_head_zero": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.765,
+          "top1_scans": 52
+        },
+        "adapt_head_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5625,
+          "top1_scans": 2
+        },
+        "adapt_all_real": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.855,
+          "top1_scans": 66
+        },
+        "adapt_all_zero": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.765,
+          "top1_scans": 52
+        },
+        "adapt_all_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5625,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_real": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.8256666666666667,
+          "top1_scans": 61
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 50,
+          "scans": 91,
+          "mrr25": 0.7806666666666666,
+          "top1_scans": 55
+        },
+        "nonh_from_scratch_wrong": {
+          "identities": 8,
+          "scans": 14,
+          "mrr25": 0.5729166666666666,
+          "top1_scans": 3
+        }
+      },
+      "official/enveda-180/timsTOF/[M+Na]+": {
+        "protonated_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7638888888888888,
+          "top1_scans": 10
+        },
+        "protonated_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.6805555555555555,
+          "top1_scans": 8
+        },
+        "adapt_head_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.8125,
+          "top1_scans": 12
+        },
+        "adapt_head_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 11
+        },
+        "adapt_all_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.8125,
+          "top1_scans": 12
+        },
+        "adapt_all_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 11
+        },
+        "nonh_from_scratch_real": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.8055555555555555,
+          "top1_scans": 12
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 12,
+          "scans": 19,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 11
+        }
+      },
+      "official/enveda-180/timsTOF/[M+CH2O2-H]-": {
+        "protonated_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.5952380952380952,
+          "top1_scans": 9
+        },
+        "protonated_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.5238095238095238,
+          "top1_scans": 4
+        },
+        "protonated_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 0.75,
+          "top1_scans": 1
+        },
+        "adapt_head_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.5952380952380952,
+          "top1_scans": 8
+        },
+        "adapt_head_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6547619047619048,
+          "top1_scans": 9
+        },
+        "adapt_head_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_all_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6011904761904762,
+          "top1_scans": 8
+        },
+        "adapt_all_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6547619047619048,
+          "top1_scans": 9
+        },
+        "adapt_all_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_real": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6696428571428571,
+          "top1_scans": 11
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 14,
+          "scans": 26,
+          "mrr25": 0.6785714285714286,
+          "top1_scans": 11
+        },
+        "nonh_from_scratch_wrong": {
+          "identities": 2,
+          "scans": 2,
+          "mrr25": 0.75,
+          "top1_scans": 1
+        }
+      },
+      "official/enveda-180/timsTOF/[M+Cl]-": {
+        "protonated_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "protonated_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        },
+        "adapt_head_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "adapt_head_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        },
+        "adapt_all_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "adapt_all_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        },
+        "nonh_from_scratch_real": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 1.0,
+          "top1_scans": 1
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 1,
+          "scans": 1,
+          "mrr25": 0.5,
+          "top1_scans": 0
+        }
+      },
+      "official/enveda-180/timsTOF/[M+NH4]+": {
+        "protonated_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 0.75,
+          "top1_scans": 1
+        },
+        "protonated_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_head_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_head_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_all_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_all_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        }
+      },
+      "july/enveda-180/timsTOF/[M-2H2O+H]+": {
+        "protonated_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.7777777777777778,
+          "top1_scans": 6
+        },
+        "protonated_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 1.0,
+          "top1_scans": 12
+        },
+        "adapt_head_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.7361111111111112,
+          "top1_scans": 4
+        },
+        "adapt_head_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.8888888888888888,
+          "top1_scans": 9
+        },
+        "adapt_all_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.7361111111111112,
+          "top1_scans": 4
+        },
+        "adapt_all_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.8888888888888888,
+          "top1_scans": 9
+        },
+        "nonh_from_scratch_real": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 0.8888888888888888,
+          "top1_scans": 8
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 6,
+          "scans": 12,
+          "mrr25": 1.0,
+          "top1_scans": 12
+        }
+      },
+      "july/enveda-180/timsTOF/[M-H2O+H]+": {
+        "protonated_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6715686274509803,
+          "top1_scans": 18
+        },
+        "protonated_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6617647058823529,
+          "top1_scans": 19
+        },
+        "protonated_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.4823232323232323,
+          "top1_scans": 5
+        },
+        "adapt_head_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6519607843137254,
+          "top1_scans": 17
+        },
+        "adapt_head_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6176470588235294,
+          "top1_scans": 16
+        },
+        "adapt_head_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.5277777777777778,
+          "top1_scans": 7
+        },
+        "adapt_all_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6519607843137254,
+          "top1_scans": 17
+        },
+        "adapt_all_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6176470588235294,
+          "top1_scans": 16
+        },
+        "adapt_all_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.5277777777777778,
+          "top1_scans": 7
+        },
+        "nonh_from_scratch_real": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.7009803921568627,
+          "top1_scans": 20
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 17,
+          "scans": 46,
+          "mrr25": 0.6617647058823529,
+          "top1_scans": 19
+        },
+        "nonh_from_scratch_wrong": {
+          "identities": 11,
+          "scans": 29,
+          "mrr25": 0.5757575757575757,
+          "top1_scans": 9
+        }
+      },
+      "july/enveda-180/timsTOF/[M+NH4]+": {
+        "protonated_real": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.8055555555555555,
+          "top1_scans": 11
+        },
+        "protonated_zero": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 15
+        },
+        "adapt_head_real": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.6944444444444445,
+          "top1_scans": 7
+        },
+        "adapt_head_zero": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 15
+        },
+        "adapt_all_real": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.6944444444444445,
+          "top1_scans": 7
+        },
+        "adapt_all_zero": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 15
+        },
+        "nonh_from_scratch_real": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.6944444444444445,
+          "top1_scans": 7
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 6,
+          "scans": 18,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 15
+        }
+      },
+      "july/enveda-180/timsTOF/[M-H2O-H]-": {
+        "protonated_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        },
+        "protonated_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6458333333333334,
+          "top1_scans": 3
+        },
+        "adapt_head_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 5
+        },
+        "adapt_head_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        },
+        "adapt_all_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.9166666666666666,
+          "top1_scans": 5
+        },
+        "adapt_all_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        },
+        "nonh_from_scratch_real": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.8125,
+          "top1_scans": 4
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 4,
+          "scans": 6,
+          "mrr25": 0.6875,
+          "top1_scans": 3
+        }
+      },
+      "july/enveda-180/timsTOF/[M-H]-": {
+        "protonated_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "protonated_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_head_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_head_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_all_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "adapt_all_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_real": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        },
+        "nonh_from_scratch_zero": {
+          "identities": 1,
+          "scans": 2,
+          "mrr25": 1.0,
+          "top1_scans": 2
+        }
+      }
+    },
+    "rows": {
+      "bytes": 85678,
+      "sha256": "49f68fb6941d18854a76f90159fc19c32addba8c63e4e2c587e5932e95490389"
+    },
+    "competition_submission": false
+  },
+  "result_sha256": "0b591b491bf8f2625e4720f984731de321d506125d5ebcad2e55c2a6afd6a016",
+  "score_ref": "jiyujia/enveda-075-native-objective-nonh-score/1",
+  "rows": "075-native-objective-nonh-2026-11-29-rows.json"
+}

@@ -1,0 +1,338 @@
+{
+  "ref": "jiyujia/enveda-075-riken-rank2-concordance/2",
+  "phase": "score",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "competition_submission": false,
+  "source_sha256": "7b090fa9f2361d85d36f5c28d917732f039e6069b3391537fd2950b01f31a89e",
+  "package": {
+    "path": "/private/tmp/enveda-riken-rank2-concordance-v2-1129f",
+    "report": "075-riken-rank2-concordance-2026-11-29.json",
+    "runtime_sha256": "ae57910f8c67512789a8310244a671500f590ce99b150f2accdd31b35ff2f915",
+    "metadata_sha256": "3decde9b7047c6f61c2e20c97b643310523aa3e25791413e5ca12ffb06d4717b"
+  },
+  "checked_utc": "2026-11-29T10:01:58+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "prior_error": {
+    "ref": "jiyujia/enveda-075-riken-rank2-concordance/1",
+    "reason": "Archived per-panel source payload is a rows/decisions sequence"
+  },
+  "prediction": {
+    "status": "sealed",
+    "cases": 80,
+    "scans": 212,
+    "pins": {
+      "development": [
+        "jiyujia/enveda-075-v4-pc-dual-margin/2",
+        "3c5554c3ecdaca20cd2e4a8102bb19f1ff71bdb8c58ff4b0997b705e7dc0fdcb"
+      ],
+      "riken_dual": [
+        "jiyujia/enveda-075-riken-pc-dual-margin/1",
+        "fdde69e5ea7e5141f64520d42020275648978fe645658df570502cf6710e1a86"
+      ],
+      "riken_top_five": [
+        "jiyujia/enveda-075-riken-all-top-five/1",
+        "0543f88c3622c7fad956d001181ad88ed8a74f5eabc7fc74de8316b682017651"
+      ],
+      "development_source_sha256": "d4a63e40a5f1b46deb6ed3de0d78de48ff49ff64836c2dd14a0fe2591ed4d0f5",
+      "bridge": [
+        "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+        "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+        "acquisition_bridge_seal.json"
+      ],
+      "archive": [
+        "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+        "pc_guard_blind_seal.json"
+      ]
+    },
+    "calibration": {
+      "cases": 170,
+      "counts": {
+        "np60": {
+          "scored": 32,
+          "fixed_05": 5,
+          "concordance_available": 32,
+          "missing_common_pair": 16,
+          "different_formula": 11,
+          "short_order": 1
+        },
+        "mb110": {
+          "scored": 57,
+          "fixed_05": 4,
+          "concordance_available": 57,
+          "missing_common_pair": 8,
+          "different_formula": 45
+        }
+      },
+      "by_source": {
+        "BAFG": {
+          "pairs": 2,
+          "median": 0.5673178225063102,
+          "usable": false
+        },
+        "Eawag": {
+          "pairs": 36,
+          "median": 0.5334977432343811,
+          "usable": true
+        },
+        "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+          "pairs": 3,
+          "median": 0.4901960784313726,
+          "usable": true
+        },
+        "MSSJ": {
+          "pairs": 1,
+          "median": 0.4479315126609617,
+          "usable": false
+        },
+        "MUI": {
+          "pairs": 18,
+          "median": 0.678979948081798,
+          "usable": true
+        },
+        "MycoMSBase": {
+          "pairs": 29,
+          "median": 0.4795008912655972,
+          "usable": true
+        }
+      },
+      "threshold": 0.5118469108328769
+    },
+    "new_model_requests": 0,
+    "no_target_labels": true,
+    "competition_submission": false,
+    "policy": "Keep the exact v4 guard, candidate members and all positions except rank 1 versus rank 2. Require the same neutral formula, identical ordered measured model inputs, and a dual p90–p10 margin >= 0.05. Compute Kendall tau-b on at least five paired finite identities excluding aliases of both contenders. Gate the fixed 5% swap with the median of usable development-source medians, using no development outcome. Match action counts by permuting available concordance among margin-qualified RIKEN rows within source and archived C41 nomination branch. Independent RIKEN answer ranks mount only for scoring.",
+    "scope": "RIKEN FT acquisition and 80 generic scaffolds held out from the policy development cohorts. The official competition training table contains these spectra; weight-training exposure is unresolved. Reference-source masking does not establish a model-training or temporal holdout.",
+    "counts": {
+      "scored": 31,
+      "fixed_05": 5,
+      "concordance_gate": 2,
+      "eligible_permutation": 5,
+      "protected": 40,
+      "different_formula": 2,
+      "missing_common_pair": 7,
+      "matched_permutation": 2
+    },
+    "predictions_sha256": "44ef0278cf3ce53dde37ef8912da79c164928ee8ef888d42f62d4ef6c2f23f6c"
+  },
+  "prediction_seal_sha256": "3f2c384ed647878c9307d90de3525d07a5934b474d9a33d995c70602c91c2e3d",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-riken-rank2-concordance-score/1",
+    "runtime_sha256": "348ff657b87afef6b552b5dc287fff8d290595ffd82ea9c6b321f5bfb23c3c03",
+    "metadata_sha256": "30f2515d3515fd1a98b9ac54e9523f6ad4f41e7cbb6f54c26a6b614ee479eebe",
+    "mounts": [
+      "jiyujia/enveda-075-riken-rank2-concordance/2",
+      "jiyujia/enveda-075-riken-pc-dual-margin-score/1"
+    ]
+  },
+  "result": {
+    "status": "scored",
+    "cases": 80,
+    "prediction_ref": "jiyujia/enveda-075-riken-rank2-concordance/2",
+    "prediction_seal_sha256": "3f2c384ed647878c9307d90de3525d07a5934b474d9a33d995c70602c91c2e3d",
+    "rows_sha256": "b4121dcbf39d308be1e9e1eda6a524f81d529b5bb82ddf4e3a038d4a9bc77276",
+    "calibration": {
+      "cases": 170,
+      "counts": {
+        "np60": {
+          "scored": 32,
+          "fixed_05": 5,
+          "concordance_available": 32,
+          "missing_common_pair": 16,
+          "different_formula": 11,
+          "short_order": 1
+        },
+        "mb110": {
+          "scored": 57,
+          "fixed_05": 4,
+          "concordance_available": 57,
+          "missing_common_pair": 8,
+          "different_formula": 45
+        }
+      },
+      "by_source": {
+        "BAFG": {
+          "pairs": 2,
+          "median": 0.5673178225063102,
+          "usable": false
+        },
+        "Eawag": {
+          "pairs": 36,
+          "median": 0.5334977432343811,
+          "usable": true
+        },
+        "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+          "pairs": 3,
+          "median": 0.4901960784313726,
+          "usable": true
+        },
+        "MSSJ": {
+          "pairs": 1,
+          "median": 0.4479315126609617,
+          "usable": false
+        },
+        "MUI": {
+          "pairs": 18,
+          "median": 0.678979948081798,
+          "usable": true
+        },
+        "MycoMSBase": {
+          "pairs": 29,
+          "median": 0.4795008912655972,
+          "usable": true
+        }
+      },
+      "threshold": 0.5118469108328769
+    },
+    "actions": {
+      "scored": 31,
+      "fixed_05": 5,
+      "concordance_gate": 2,
+      "eligible_permutation": 5,
+      "protected": 40,
+      "different_formula": 2,
+      "missing_common_pair": 7,
+      "matched_permutation": 2
+    },
+    "scope": "RIKEN FT acquisition and 80 generic scaffolds held out from the policy development cohorts. The official competition training table contains these spectra; weight-training exposure is unresolved. Reference-source masking does not establish a model-training or temporal holdout.",
+    "policy": "Keep the exact v4 guard, candidate members and all positions except rank 1 versus rank 2. Require the same neutral formula, identical ordered measured model inputs, and a dual p90–p10 margin >= 0.05. Compute Kendall tau-b on at least five paired finite identities excluding aliases of both contenders. Gate the fixed 5% swap with the median of usable development-source medians, using no development outcome. Match action counts by permuting available concordance among margin-qualified RIKEN rows within source and archived C41 nomination branch. Independent RIKEN answer ranks mount only for scoring.",
+    "metrics": {
+      "joint": {
+        "queries": 80,
+        "mrr25": 0.7632261488511489,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 51,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "fixed_05": {
+        "queries": 80,
+        "mrr25": 0.7569761488511488,
+        "delta_mrr25": -0.00625,
+        "paired_scaffold_ci95": [
+          -0.0375,
+          0.01875
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 50,
+            "gained": [
+              "4375c2ba1dd2505b84b4",
+              "7dd0da5401e3ca748044"
+            ],
+            "lost": [
+              "008869e6ae80e5c1cf58",
+              "4b7474b665e9599efa2d",
+              "f724d502de45c6d6aa19"
+            ]
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "concordance_gate": {
+        "queries": 80,
+        "mrr25": 0.7757261488511489,
+        "delta_mrr25": 0.0125,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.03125
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 53,
+            "gained": [
+              "4375c2ba1dd2505b84b4",
+              "7dd0da5401e3ca748044"
+            ],
+            "lost": []
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "matched_permutation": {
+        "queries": 80,
+        "mrr25": 0.7632261488511489,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          -0.01875,
+          0.01875
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 51,
+            "gained": [
+              "7dd0da5401e3ca748044"
+            ],
+            "lost": [
+              "008869e6ae80e5c1cf58"
+            ]
+          },
+          "5": {
+            "count": 71,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 77,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "coverage_only": false,
+    "permutation": {
+      "blocks": {
+        "RIKEN FT/other": {
+          "eligible": 5,
+          "actions": 2,
+          "permutable": true
+        }
+      },
+      "expected_delta_mrr25": -0.0025
+    },
+    "new_model_requests": 0,
+    "competition_submission": false
+  },
+  "result_sha256": "700a7d5faf947a7e6dcb9043a95749fb0b2c9a8a07ebcc865f4c948f1c70f5c8",
+  "rows": "075-riken-rank2-concordance-2026-11-29.csv"
+}

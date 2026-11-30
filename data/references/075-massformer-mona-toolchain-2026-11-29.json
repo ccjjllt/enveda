@@ -1,0 +1,142 @@
+{
+  "ref": "jiyujia/enveda-075-massformer-mona-toolchain/4",
+  "phase": "assets",
+  "private": true,
+  "device": "CPU",
+  "internet": true,
+  "competition_submission": false,
+  "source_sha256": "6127fb8ea0a11abc5090d626fcd34aa5533e63effcf157ddb12c26d4de2d51e3",
+  "package": {
+    "owner": "jiyujia",
+    "path": "/private/tmp/enveda-massformer-mona-toolchain-v4-1129g",
+    "report": "075-massformer-mona-toolchain-2026-11-29.json",
+    "label": "local.enveda.massformer-toolchain-v4-watch-1129g",
+    "author": "8eeb29b6defbc445f0e00816d122291ba471444d",
+    "audit_sha256": "495f01a0504a6a1855601d71de5c835cc283b2dd1ed8fd5a9ed5dbcf482f8cba",
+    "runtime_sha256": "b2d5afb0fb5cb89c4331fc2e95372a97f0242b28fc04540825153e4caab99a81",
+    "metadata_sha256": "4250b9c42114846fea46173189dd7af710491e631ec7abbc22ce2ede56400473"
+  },
+  "checked_utc": "2026-11-29T10:06:13+00:00",
+  "status": "VERIFIED",
+  "admission_detail": null,
+  "error": null,
+  "detail": null,
+  "previous_v1_state": "CANCEL_ACKNOWLEDGED",
+  "kernel_status": "COMPLETE",
+  "result": {
+    "status": "verified",
+    "author": "8eeb29b6defbc445f0e00816d122291ba471444d",
+    "files": {
+      "python.tgz": {
+        "bytes": 26552112,
+        "sha256": "e81ea4dd16e6057c8121bdbcb7b64e2956068ca019f244c814bc3ad907cb2765",
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20240726/cpython-3.8.19%2B20240726-x86_64-unknown-linux-gnu-install_only.tar.gz",
+        "upstream_algorithm": "sha256",
+        "upstream_digest": "e81ea4dd16e6057c8121bdbcb7b64e2956068ca019f244c814bc3ad907cb2765"
+      },
+      "source.tgz": {
+        "bytes": 188853,
+        "sha256": "8671ca7e8d9674e964db6b92c84c075b461994a7c885ce7be4a80d3b1a8d6c87",
+        "url": "https://codeload.github.com/Roestlab/massformer/tar.gz/8eeb29b6defbc445f0e00816d122291ba471444d",
+        "upstream_algorithm": "sha256",
+        "upstream_digest": "8671ca7e8d9674e964db6b92c84c075b461994a7c885ce7be4a80d3b1a8d6c87"
+      }
+    },
+    "dependencies": [
+      "pip==23.0.1",
+      "setuptools==66.0.0",
+      "wheel==0.38.4",
+      "Cython==0.29.32",
+      "numpy==1.23.0"
+    ],
+    "compiler": "system_gcc",
+    "effective_override": {
+      "CC": "/usr/bin/gcc",
+      "CXX": "/usr/bin/g++",
+      "LDSHARED": "/usr/bin/gcc -shared",
+      "CPPFLAGS": "-I/kaggle/working/massformer-toolchain-48oqxvk3/python/include/python3.8"
+    },
+    "configuration": {
+      "CC": "clang -pthread",
+      "CXX": "clang++ -pthread",
+      "LDSHARED": "clang -pthread -shared  -Wl,--exclude-libs,ALL",
+      "CFLAGS": "-Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall  -fPIC  ",
+      "INCLUDEPY": "/install/include/python3.8"
+    },
+    "compiler_locations": {
+      "gcc": "/usr/bin/gcc",
+      "g++": "/usr/bin/g++",
+      "clang": null,
+      "clang++": null
+    },
+    "trials": [
+      {
+        "role": "author_default",
+        "returncode": 1,
+        "log": {
+          "bytes": 6448,
+          "sha256": "299300a5075c8476a13d40464b608e4fdaa1c685688cfdfbe05b49e047f5d8e4"
+        },
+        "wheel_names": []
+      },
+      {
+        "role": "system_gcc",
+        "returncode": 0,
+        "log": {
+          "bytes": 11193,
+          "sha256": "de3e3c8580dc4b7c69ea3c669da5e00a77e3b8df167aab1801d85739a6f6415f"
+        },
+        "wheel_names": [
+          "massformer-0.3.0-cp38-cp38-linux_x86_64.whl"
+        ],
+        "import_returncode": 0,
+        "import_stderr": "",
+        "matrices": [
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "built_wheel": {
+      "name": "massformer-0.3.0-cp38-cp38-linux_x86_64.whl",
+      "bytes": 519171,
+      "sha256": "1ef9ed5f5936992a9cc720d21b06615d020eae693821b46f7f9d8a4ae8d06bc8"
+    },
+    "held_inputs": 0,
+    "competition_submission": false
+  },
+  "result_sha256": "586a9bf2a2e26f5669af2040fec2734a2aba91b2df84848a05240d1ae4d331c4",
+  "previous_error": "System GCC used /install/include/python3.8 and could not open Python.h"
+}

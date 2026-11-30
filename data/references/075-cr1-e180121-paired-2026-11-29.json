@@ -1,0 +1,1380 @@
+{
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "source": "adityaraj0612/casmi26-exp346-sovereign-cr1-apex/1",
+  "weights": "prvsiyan/casmi26-cr1-contrastive-weights/1",
+  "code_sha256": "9e6d2935aac213da113bbd112e8b186b7149edfba62ff8c0a38a245224cca4a2",
+  "status": "SCORED",
+  "phase": "grade",
+  "prediction_runtime_sha256": "d4ba6272d2d5b6af739590ad615d0c5e60f4157bbc79be2437f1727952c56205",
+  "prediction_inputs": {
+    "kernels": [
+      "jiyujia/enveda-075-e180-full-blind-input/1",
+      "jiyujia/enveda-075-first-formula-baseline-e180/2"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1",
+      "prvsiyan/casmi26-cr1-contrastive-weights/1"
+    ]
+  },
+  "checked_utc": "2026-11-28T16:56:06+00:00",
+  "prediction": "jiyujia/enveda-075-cr1-e180121/1",
+  "prediction_status": "COMPLETE",
+  "prediction_seal_sha256": "59d1a76461d5a182d9184ad378f5c698fe4d597874b9d2c26de64bd4f0caaf2e",
+  "prediction_seal": {
+    "status": "sealed",
+    "source": "adityaraj0612/casmi26-exp346-sovereign-cr1-apex/1",
+    "original_cell_sha256": "cf402b0530c0a302ae15af590c68eb5f7690dd1dd9cc9a4ccb2bd841ab805262",
+    "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+    "c41_sha256": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7",
+    "c34_sha256": "f9404c9276c1208e82c4dda93329f3fffd8096c8cedf98338feb76776765422f",
+    "prediction_sha256": "34e4bf0327806e8cd57722cabdcce08c0122f81a20d43e066262bd21707d5ec1",
+    "cases": 121,
+    "scans": 299,
+    "candidate_budget": 25,
+    "paired": 112,
+    "arms": [
+      "stock",
+      "native",
+      "native_hold_head",
+      "same_formula_rrf",
+      "wrong_native",
+      "wrong_same_formula_rrf"
+    ],
+    "live_head_flips": 5,
+    "asset": "prvsiyan/casmi26-cr1-contrastive-weights/1",
+    "weights_sha256": "fb6fe74e36392da8dae0f8488674d971f45dd5d8be400932dc21f48513beed5a",
+    "inference_sha256": "1efc1bb2558ed5913afe0d6c17369cfcd78ca2614e02fedb4cfb5e2e06b3bc92",
+    "policy": "Author CR1 mean of normalized spectrum embeddings and published standardized-score reranker. Use all measured protonated timsTOF scans and the full 25 archived C41 PubChem members. Native first rank is challenged only by original ranks 2 or 3 at 1.85 standard deviations; remaining positions use reciprocal rank plus 0.30 times the standard score. Hold-head arm disables only the first-rank swap. Same-formula RRF uses offset ten and retains the exact C41 slots of the first archived C34 neutral formula. Wrong-spectra controls swap only MS2 peak lists from another identity with the same adduct and measured eV multiset, within 10 Da for every aligned scan, keeping the recipient precursor and polarity unchanged.",
+    "torch": "2.10.0+cu128",
+    "rdkit": "2026.03.3",
+    "seconds": 39.24479117699997
+  },
+  "grade_runtime_sha256": "533c90d0c7fc1f1afb8b1471ce256d6488498280da05a4e076ffa405af285a52",
+  "grade_inputs": {
+    "kernels": [
+      "jiyujia/enveda-075-e180-full-blind-input/1",
+      "jiyujia/enveda-075-first-formula-baseline-e180/2",
+      "jiyujia/enveda-075-cr1-e180121/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ]
+  },
+  "grade": "jiyujia/enveda-075-cr1-e180121-score/1",
+  "grade_status": "COMPLETE",
+  "result_sha256": "e0408c5538568d9b5be9de69aa34caee848ccf9021dd87dbb3c36773a0b424fe",
+  "result": {
+    "status": "scored",
+    "cases": 121,
+    "seal_sha256": "59d1a76461d5a182d9184ad378f5c698fe4d597874b9d2c26de64bd4f0caaf2e",
+    "label_sha256": "5bc8d3f093d28f8dd2bb24e0a545c83b081f3ab5301417d00177c2d28e17c16e",
+    "prediction_sha256": "34e4bf0327806e8cd57722cabdcce08c0122f81a20d43e066262bd21707d5ec1",
+    "rows_sha256": "c84e0954a95054c472de6c67b5984fd219c9b62775d0cfc0ffb7f1579a2dedec",
+    "native_head_flips": 5,
+    "panels": {
+      "all": {
+        "cases": 121,
+        "metrics": {
+          "stock": {
+            "queries": 121,
+            "mrr25": 0.7615172706081796,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 85,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 105,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 108,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native": {
+            "queries": 121,
+            "mrr25": 0.7462809917355372,
+            "delta_mrr25": -0.01523627887264251,
+            "paired_scaffold_ci95": [
+              -0.03344920365950079,
+              -0.0012627850285413307
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 84,
+                "gained": [],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef"
+                ]
+              },
+              "5": {
+                "count": 99,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 108,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native_hold_head": {
+            "queries": 121,
+            "mrr25": 0.7533648170011806,
+            "delta_mrr25": -0.008152453606999063,
+            "paired_scaffold_ci95": [
+              -0.018091056670602127,
+              0.0011634689835909367
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 85,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 100,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 108,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "same_formula_rrf": {
+            "queries": 121,
+            "mrr25": 0.6201364292273382,
+            "delta_mrr25": -0.1413808413808414,
+            "paired_scaffold_ci95": [
+              -0.19532658480386653,
+              -0.09238457078702841
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 59,
+                "gained": [
+                  "m_7c349419525e4a8c9f536a12086ab371"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_19675fb8add54bcf9c5c98c27605df4d",
+                  "m_225636a482e64e6eabfad72bf1ac7e72",
+                  "m_2da212b41d1542b785fb27bb62a7afcc",
+                  "m_41b1efe0a7d44de8880fb7cd9a97d63d",
+                  "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                  "m_546701ecf4734c00a13d03b48db2be91",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_610f499883d84da280c247249c272134",
+                  "m_69ab1fd7395a4f6b88f197aab5639826",
+                  "m_70465cdbac9f41539ae809696d20ba14",
+                  "m_718b05230cb643ccbd8a1539e0a06f10",
+                  "m_7e3939a2bfd5432aa183409cd13b8356",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_9dde83472bda4117a3bb43075605418b",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_b7fa066b7d864d8aacd670fe1097f059",
+                  "m_bbf1ee632ca6456c80b72f127c510481",
+                  "m_c547588af3e842efa76e4503609393e8",
+                  "m_c59e4c24820a4de1840318a2d44ed3e4",
+                  "m_ca77d47028894b4785145b6d82cbc3f3",
+                  "m_e091129a79fc42679da65165e6923550",
+                  "m_e0d4edf65f9d472986c89673a4c05b32",
+                  "m_e864a22ef50541ac84efe77afb2d7ef4",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_fa290324e39b45ec8cfed2e2978b344d"
+                ]
+              },
+              "5": {
+                "count": 102,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 108,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired": {}
+      },
+      "identity_and_scaffold_disjoint": {
+        "cases": 115,
+        "metrics": {
+          "stock": {
+            "queries": 115,
+            "mrr25": 0.762118171683389,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 81,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 100,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 103,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native": {
+            "queries": 115,
+            "mrr25": 0.7460869565217391,
+            "delta_mrr25": -0.016031215161649945,
+            "paired_scaffold_ci95": [
+              -0.03577359252880329,
+              -0.0008828700539226844
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 80,
+                "gained": [],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef"
+                ]
+              },
+              "5": {
+                "count": 94,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 103,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native_hold_head": {
+            "queries": 115,
+            "mrr25": 0.7535403726708074,
+            "delta_mrr25": -0.008577799012581622,
+            "paired_scaffold_ci95": [
+              -0.0191800310979385,
+              0.001615287479886431
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 81,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 95,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 103,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "same_formula_rrf": {
+            "queries": 115,
+            "mrr25": 0.6203174603174604,
+            "delta_mrr25": -0.14180071136592876,
+            "paired_scaffold_ci95": [
+              -0.19666940064766153,
+              -0.0896188665697775
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": [
+                  "m_7c349419525e4a8c9f536a12086ab371"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_19675fb8add54bcf9c5c98c27605df4d",
+                  "m_225636a482e64e6eabfad72bf1ac7e72",
+                  "m_2da212b41d1542b785fb27bb62a7afcc",
+                  "m_41b1efe0a7d44de8880fb7cd9a97d63d",
+                  "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_610f499883d84da280c247249c272134",
+                  "m_69ab1fd7395a4f6b88f197aab5639826",
+                  "m_70465cdbac9f41539ae809696d20ba14",
+                  "m_718b05230cb643ccbd8a1539e0a06f10",
+                  "m_7e3939a2bfd5432aa183409cd13b8356",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_9dde83472bda4117a3bb43075605418b",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_b7fa066b7d864d8aacd670fe1097f059",
+                  "m_bbf1ee632ca6456c80b72f127c510481",
+                  "m_c547588af3e842efa76e4503609393e8",
+                  "m_c59e4c24820a4de1840318a2d44ed3e4",
+                  "m_ca77d47028894b4785145b6d82cbc3f3",
+                  "m_e091129a79fc42679da65165e6923550",
+                  "m_e0d4edf65f9d472986c89673a4c05b32",
+                  "m_e864a22ef50541ac84efe77afb2d7ef4",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_fa290324e39b45ec8cfed2e2978b344d"
+                ]
+              },
+              "5": {
+                "count": 97,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 103,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired": {}
+      },
+      "paired": {
+        "cases": 112,
+        "metrics": {
+          "stock": {
+            "queries": 112,
+            "mrr25": 0.786996336996337,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 81,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 101,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native": {
+            "queries": 112,
+            "mrr25": 0.7705357142857142,
+            "delta_mrr25": -0.01646062271062271,
+            "paired_scaffold_ci95": [
+              -0.036322857033866215,
+              -0.0012182696214973394
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 80,
+                "gained": [],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef"
+                ]
+              },
+              "5": {
+                "count": 95,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native_hold_head": {
+            "queries": 112,
+            "mrr25": 0.778188775510204,
+            "delta_mrr25": -0.008807561486132915,
+            "paired_scaffold_ci95": [
+              -0.019816445302817485,
+              0.0012554261487747733
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 81,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 96,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "same_formula_rrf": {
+            "queries": 112,
+            "mrr25": 0.6402069160997732,
+            "delta_mrr25": -0.14678942089656374,
+            "paired_scaffold_ci95": [
+              -0.2017508444506699,
+              -0.09497171707348698
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": [
+                  "m_7c349419525e4a8c9f536a12086ab371"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_19675fb8add54bcf9c5c98c27605df4d",
+                  "m_225636a482e64e6eabfad72bf1ac7e72",
+                  "m_2da212b41d1542b785fb27bb62a7afcc",
+                  "m_41b1efe0a7d44de8880fb7cd9a97d63d",
+                  "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                  "m_546701ecf4734c00a13d03b48db2be91",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_610f499883d84da280c247249c272134",
+                  "m_69ab1fd7395a4f6b88f197aab5639826",
+                  "m_70465cdbac9f41539ae809696d20ba14",
+                  "m_718b05230cb643ccbd8a1539e0a06f10",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_9dde83472bda4117a3bb43075605418b",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_b7fa066b7d864d8aacd670fe1097f059",
+                  "m_bbf1ee632ca6456c80b72f127c510481",
+                  "m_c547588af3e842efa76e4503609393e8",
+                  "m_c59e4c24820a4de1840318a2d44ed3e4",
+                  "m_ca77d47028894b4785145b6d82cbc3f3",
+                  "m_e091129a79fc42679da65165e6923550",
+                  "m_e0d4edf65f9d472986c89673a4c05b32",
+                  "m_e864a22ef50541ac84efe77afb2d7ef4",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_fa290324e39b45ec8cfed2e2978b344d"
+                ]
+              },
+              "5": {
+                "count": 98,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "wrong_native": {
+            "queries": 112,
+            "mrr25": 0.661415896003537,
+            "delta_mrr25": -0.12558044099280002,
+            "paired_scaffold_ci95": [
+              -0.17864586142875616,
+              -0.07839291745202
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 69,
+                "gained": [],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ]
+              },
+              "5": {
+                "count": 78,
+                "gained": [],
+                "lost": [
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7c349419525e4a8c9f536a12086ab371",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_abdff2f814764ab58f0d1456f81b5c5f",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c1a3db8c5c1b4617b219cb1db55f340e",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_d04173cbb0c0408ab3b0c3bf45543694",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "wrong_same_formula_rrf": {
+            "queries": 112,
+            "mrr25": 0.49011625344117576,
+            "delta_mrr25": -0.2968800835551612,
+            "paired_scaffold_ci95": [
+              -0.3643329765041721,
+              -0.23151341601341602
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [
+                  "m_51cd4537da1d464692f4548bf8cb6363",
+                  "m_d658ac8e9d5845fbaa9839acf912fd2d",
+                  "m_df5f3e7f5d674f76b85cc8aa791e7b8d"
+                ],
+                "lost": [
+                  "m_0298581364cf4d96a22e7d454878ee31",
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_14c6499d8c09417cb316868a59c21a22",
+                  "m_225636a482e64e6eabfad72bf1ac7e72",
+                  "m_23564e385f0645ea8da2129629345942",
+                  "m_254ceb181907424db82225ebecf44ade",
+                  "m_2a6a8c8fb81845fb8b3b3a4f690b10ba",
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_3e00f77477da4a4fb44325c14f6c11d4",
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_42b66a481562447bb1aaf0214d3b0872",
+                  "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                  "m_546701ecf4734c00a13d03b48db2be91",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_5ff1b13ce06145bdba9ea7e8d0b18724",
+                  "m_63b8ecb615aa4234a086342eca56c23d",
+                  "m_66e319b57bfe4fa6b3cc298858587ade",
+                  "m_69ab1fd7395a4f6b88f197aab5639826",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_70465cdbac9f41539ae809696d20ba14",
+                  "m_709d5a05b2e9429490f0bc6048e5d6db",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_80a858e1e4de49c5b64d87b15fe6cc69",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_872011a34cd7468c8f8a4266bde26001",
+                  "m_87a34f2a05f7494f90a965ea2789e40c",
+                  "m_89299dda08344f2fb701b58937337b22",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_970608c962e44322ada0d0620ec93c40",
+                  "m_9ccca3fff74047f4b1f6aff53f06ae10",
+                  "m_a67717b5bb574a7d929f07b7465c9084",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b06fad2c25ad499284f1d4430528ab0d",
+                  "m_b34a9049363d450a96517556d9dc184b",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_b7fa066b7d864d8aacd670fe1097f059",
+                  "m_bb8b1ee3262d4ff283eb2b8898047883",
+                  "m_bf4d34c5f7ad4d3ba3278c26ac570856",
+                  "m_c547588af3e842efa76e4503609393e8",
+                  "m_ca77d47028894b4785145b6d82cbc3f3",
+                  "m_e0d4edf65f9d472986c89673a4c05b32",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_f0f5d34acd224ba79ab16a01b7cbe05b",
+                  "m_f745a2a6571f4df88e68450191630ed5",
+                  "m_f85b24ed1efa4113ad67b0b8cb8c9414",
+                  "m_fa290324e39b45ec8cfed2e2978b344d",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ]
+              },
+              "5": {
+                "count": 86,
+                "gained": [],
+                "lost": [
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_abdff2f814764ab58f0d1456f81b5c5f",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired": {
+          "native_vs_wrong_native": {
+            "queries": 112,
+            "mrr25": 0.7705357142857142,
+            "delta_mrr25": 0.1091198182821773,
+            "paired_scaffold_ci95": [
+              0.0627340156220591,
+              0.16068040366999697
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 80,
+                "gained": [
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 95,
+                "gained": [
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7c349419525e4a8c9f536a12086ab371",
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_abdff2f814764ab58f0d1456f81b5c5f",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c1a3db8c5c1b4617b219cb1db55f340e",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_d04173cbb0c0408ab3b0c3bf45543694",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_49259564dd9145f4b68e74befac788a5"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "same_formula_rrf_vs_wrong_same_formula_rrf": {
+            "queries": 112,
+            "mrr25": 0.6402069160997732,
+            "delta_mrr25": 0.15009066265859744,
+            "paired_scaffold_ci95": [
+              0.07186118622331439,
+              0.22700905849953565
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": [
+                  "m_0298581364cf4d96a22e7d454878ee31",
+                  "m_14c6499d8c09417cb316868a59c21a22",
+                  "m_23564e385f0645ea8da2129629345942",
+                  "m_254ceb181907424db82225ebecf44ade",
+                  "m_2a6a8c8fb81845fb8b3b3a4f690b10ba",
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_3e00f77477da4a4fb44325c14f6c11d4",
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_42b66a481562447bb1aaf0214d3b0872",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_5ff1b13ce06145bdba9ea7e8d0b18724",
+                  "m_63b8ecb615aa4234a086342eca56c23d",
+                  "m_66e319b57bfe4fa6b3cc298858587ade",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_709d5a05b2e9429490f0bc6048e5d6db",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_7c349419525e4a8c9f536a12086ab371",
+                  "m_80a858e1e4de49c5b64d87b15fe6cc69",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_872011a34cd7468c8f8a4266bde26001",
+                  "m_87a34f2a05f7494f90a965ea2789e40c",
+                  "m_89299dda08344f2fb701b58937337b22",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_970608c962e44322ada0d0620ec93c40",
+                  "m_9ccca3fff74047f4b1f6aff53f06ae10",
+                  "m_a67717b5bb574a7d929f07b7465c9084",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_b06fad2c25ad499284f1d4430528ab0d",
+                  "m_b34a9049363d450a96517556d9dc184b",
+                  "m_bb8b1ee3262d4ff283eb2b8898047883",
+                  "m_bf4d34c5f7ad4d3ba3278c26ac570856",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_f0f5d34acd224ba79ab16a01b7cbe05b",
+                  "m_f745a2a6571f4df88e68450191630ed5",
+                  "m_f85b24ed1efa4113ad67b0b8cb8c9414",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ],
+                "lost": [
+                  "m_19675fb8add54bcf9c5c98c27605df4d",
+                  "m_2da212b41d1542b785fb27bb62a7afcc",
+                  "m_41b1efe0a7d44de8880fb7cd9a97d63d",
+                  "m_51cd4537da1d464692f4548bf8cb6363",
+                  "m_610f499883d84da280c247249c272134",
+                  "m_718b05230cb643ccbd8a1539e0a06f10",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_9dde83472bda4117a3bb43075605418b",
+                  "m_bbf1ee632ca6456c80b72f127c510481",
+                  "m_c59e4c24820a4de1840318a2d44ed3e4",
+                  "m_d658ac8e9d5845fbaa9839acf912fd2d",
+                  "m_df5f3e7f5d674f76b85cc8aa791e7b8d",
+                  "m_e091129a79fc42679da65165e6923550",
+                  "m_e864a22ef50541ac84efe77afb2d7ef4",
+                  "m_eb444b5c9b624b00b97e780597101798"
+                ]
+              },
+              "5": {
+                "count": 98,
+                "gained": [
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_40e5eb27eb024d1c98d2cdcc4eae0907",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_abdff2f814764ab58f0d1456f81b5c5f",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ],
+                "lost": [
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 104,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "paired_distinct_scaffold": {
+        "cases": 106,
+        "metrics": {
+          "stock": {
+            "queries": 106,
+            "mrr25": 0.7890904692791485,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 77,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 96,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native": {
+            "queries": 106,
+            "mrr25": 0.7716981132075471,
+            "delta_mrr25": -0.017392356071601354,
+            "paired_scaffold_ci95": [
+              -0.038663823205096794,
+              -0.001114701239127844
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 76,
+                "gained": [],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef"
+                ]
+              },
+              "5": {
+                "count": 90,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "native_hold_head": {
+            "queries": 106,
+            "mrr25": 0.7797843665768194,
+            "delta_mrr25": -0.009306102702329119,
+            "paired_scaffold_ci95": [
+              -0.020589985574867374,
+              0.0016473186946317814
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 77,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 91,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_49259564dd9145f4b68e74befac788a5",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "same_formula_rrf": {
+            "queries": 106,
+            "mrr25": 0.641539383048817,
+            "delta_mrr25": -0.14755108623033153,
+            "paired_scaffold_ci95": [
+              -0.2033345917709126,
+              -0.09516974827358089
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 53,
+                "gained": [
+                  "m_7c349419525e4a8c9f536a12086ab371"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_19675fb8add54bcf9c5c98c27605df4d",
+                  "m_225636a482e64e6eabfad72bf1ac7e72",
+                  "m_2da212b41d1542b785fb27bb62a7afcc",
+                  "m_41b1efe0a7d44de8880fb7cd9a97d63d",
+                  "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_610f499883d84da280c247249c272134",
+                  "m_69ab1fd7395a4f6b88f197aab5639826",
+                  "m_70465cdbac9f41539ae809696d20ba14",
+                  "m_718b05230cb643ccbd8a1539e0a06f10",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_9dde83472bda4117a3bb43075605418b",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_b7fa066b7d864d8aacd670fe1097f059",
+                  "m_bbf1ee632ca6456c80b72f127c510481",
+                  "m_c547588af3e842efa76e4503609393e8",
+                  "m_c59e4c24820a4de1840318a2d44ed3e4",
+                  "m_ca77d47028894b4785145b6d82cbc3f3",
+                  "m_e091129a79fc42679da65165e6923550",
+                  "m_e0d4edf65f9d472986c89673a4c05b32",
+                  "m_e864a22ef50541ac84efe77afb2d7ef4",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_fa290324e39b45ec8cfed2e2978b344d"
+                ]
+              },
+              "5": {
+                "count": 93,
+                "gained": [
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf"
+                ],
+                "lost": [
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "wrong_native": {
+            "queries": 106,
+            "mrr25": 0.6689088483788087,
+            "delta_mrr25": -0.12018162090033986,
+            "paired_scaffold_ci95": [
+              -0.17631815039235116,
+              -0.0711522970780625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 66,
+                "gained": [],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ]
+              },
+              "5": {
+                "count": 75,
+                "gained": [],
+                "lost": [
+                  "m_216472f4928949e6a7726c62f9dfae76",
+                  "m_3f167308ee9f4b7e933c604a7b3091b0",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7c349419525e4a8c9f536a12086ab371",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c1a3db8c5c1b4617b219cb1db55f340e",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_d04173cbb0c0408ab3b0c3bf45543694",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "wrong_same_formula_rrf": {
+            "queries": 106,
+            "mrr25": 0.4960707224140366,
+            "delta_mrr25": -0.29301974686511195,
+            "paired_scaffold_ci95": [
+              -0.36538951174308026,
+              -0.22187480789237243
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 33,
+                "gained": [
+                  "m_51cd4537da1d464692f4548bf8cb6363",
+                  "m_d658ac8e9d5845fbaa9839acf912fd2d",
+                  "m_df5f3e7f5d674f76b85cc8aa791e7b8d"
+                ],
+                "lost": [
+                  "m_0298581364cf4d96a22e7d454878ee31",
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_14c6499d8c09417cb316868a59c21a22",
+                  "m_225636a482e64e6eabfad72bf1ac7e72",
+                  "m_23564e385f0645ea8da2129629345942",
+                  "m_254ceb181907424db82225ebecf44ade",
+                  "m_2a6a8c8fb81845fb8b3b3a4f690b10ba",
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_42b66a481562447bb1aaf0214d3b0872",
+                  "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_5ff1b13ce06145bdba9ea7e8d0b18724",
+                  "m_63b8ecb615aa4234a086342eca56c23d",
+                  "m_66e319b57bfe4fa6b3cc298858587ade",
+                  "m_69ab1fd7395a4f6b88f197aab5639826",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_70465cdbac9f41539ae809696d20ba14",
+                  "m_709d5a05b2e9429490f0bc6048e5d6db",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_80a858e1e4de49c5b64d87b15fe6cc69",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_872011a34cd7468c8f8a4266bde26001",
+                  "m_87a34f2a05f7494f90a965ea2789e40c",
+                  "m_89299dda08344f2fb701b58937337b22",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_970608c962e44322ada0d0620ec93c40",
+                  "m_9ccca3fff74047f4b1f6aff53f06ae10",
+                  "m_a67717b5bb574a7d929f07b7465c9084",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b06fad2c25ad499284f1d4430528ab0d",
+                  "m_b34a9049363d450a96517556d9dc184b",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_b7fa066b7d864d8aacd670fe1097f059",
+                  "m_bb8b1ee3262d4ff283eb2b8898047883",
+                  "m_bf4d34c5f7ad4d3ba3278c26ac570856",
+                  "m_c547588af3e842efa76e4503609393e8",
+                  "m_ca77d47028894b4785145b6d82cbc3f3",
+                  "m_e0d4edf65f9d472986c89673a4c05b32",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_f0f5d34acd224ba79ab16a01b7cbe05b",
+                  "m_f745a2a6571f4df88e68450191630ed5",
+                  "m_f85b24ed1efa4113ad67b0b8cb8c9414",
+                  "m_fa290324e39b45ec8cfed2e2978b344d",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ]
+              },
+              "5": {
+                "count": 83,
+                "gained": [],
+                "lost": [
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_6fbf7fc2d62d412f874239eac73239b6",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired": {
+          "native_vs_wrong_native": {
+            "queries": 106,
+            "mrr25": 0.7716981132075471,
+            "delta_mrr25": 0.10278926482873853,
+            "paired_scaffold_ci95": [
+              0.05608782287950291,
+              0.15723935360732888
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 76,
+                "gained": [
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_a9e0203a682b44f186654ab637b02521",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 90,
+                "gained": [
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7c349419525e4a8c9f536a12086ab371",
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_c1a3db8c5c1b4617b219cb1db55f340e",
+                  "m_c75908b6fc92483481df563a26a71e48",
+                  "m_d04173cbb0c0408ab3b0c3bf45543694",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ],
+                "lost": [
+                  "m_066dcb07d1964dec971731e0373385ef",
+                  "m_49259564dd9145f4b68e74befac788a5"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "same_formula_rrf_vs_wrong_same_formula_rrf": {
+            "queries": 106,
+            "mrr25": 0.641539383048817,
+            "delta_mrr25": 0.14546866063478042,
+            "paired_scaffold_ci95": [
+              0.061810176633723804,
+              0.22720700352677772
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 53,
+                "gained": [
+                  "m_0298581364cf4d96a22e7d454878ee31",
+                  "m_14c6499d8c09417cb316868a59c21a22",
+                  "m_23564e385f0645ea8da2129629345942",
+                  "m_254ceb181907424db82225ebecf44ade",
+                  "m_2a6a8c8fb81845fb8b3b3a4f690b10ba",
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_42b66a481562447bb1aaf0214d3b0872",
+                  "m_5a9b688737454d9d9f866145aa2ecc8b",
+                  "m_5ff1b13ce06145bdba9ea7e8d0b18724",
+                  "m_63b8ecb615aa4234a086342eca56c23d",
+                  "m_66e319b57bfe4fa6b3cc298858587ade",
+                  "m_6eb024295b83459792cd6723bdb3c0b0",
+                  "m_709d5a05b2e9429490f0bc6048e5d6db",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_7c349419525e4a8c9f536a12086ab371",
+                  "m_80a858e1e4de49c5b64d87b15fe6cc69",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_872011a34cd7468c8f8a4266bde26001",
+                  "m_87a34f2a05f7494f90a965ea2789e40c",
+                  "m_89299dda08344f2fb701b58937337b22",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_970608c962e44322ada0d0620ec93c40",
+                  "m_9ccca3fff74047f4b1f6aff53f06ae10",
+                  "m_a67717b5bb574a7d929f07b7465c9084",
+                  "m_a95cfc3b6af74b04b3035c05b7815869",
+                  "m_b06fad2c25ad499284f1d4430528ab0d",
+                  "m_b34a9049363d450a96517556d9dc184b",
+                  "m_bb8b1ee3262d4ff283eb2b8898047883",
+                  "m_bf4d34c5f7ad4d3ba3278c26ac570856",
+                  "m_e16e8e4cac1947af883f6025fdf3cdae",
+                  "m_f024c97af21642d1a365b1696cbdcc88",
+                  "m_f0f5d34acd224ba79ab16a01b7cbe05b",
+                  "m_f745a2a6571f4df88e68450191630ed5",
+                  "m_f85b24ed1efa4113ad67b0b8cb8c9414",
+                  "m_fe04e43d765442339f1f5eb6562a2a72"
+                ],
+                "lost": [
+                  "m_19675fb8add54bcf9c5c98c27605df4d",
+                  "m_2da212b41d1542b785fb27bb62a7afcc",
+                  "m_41b1efe0a7d44de8880fb7cd9a97d63d",
+                  "m_51cd4537da1d464692f4548bf8cb6363",
+                  "m_610f499883d84da280c247249c272134",
+                  "m_718b05230cb643ccbd8a1539e0a06f10",
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_9dde83472bda4117a3bb43075605418b",
+                  "m_bbf1ee632ca6456c80b72f127c510481",
+                  "m_c59e4c24820a4de1840318a2d44ed3e4",
+                  "m_d658ac8e9d5845fbaa9839acf912fd2d",
+                  "m_df5f3e7f5d674f76b85cc8aa791e7b8d",
+                  "m_e091129a79fc42679da65165e6923550",
+                  "m_e864a22ef50541ac84efe77afb2d7ef4",
+                  "m_eb444b5c9b624b00b97e780597101798"
+                ]
+              },
+              "5": {
+                "count": 93,
+                "gained": [
+                  "m_3ab492005b8c4150b33e78627484b806",
+                  "m_5517285f7d0c47e1981cbeb440a82061",
+                  "m_71834efab5c046f9832cabdf06ddbfba",
+                  "m_7b8b289b927646cbbfc25cffca4b1cb7",
+                  "m_7e7815fe3c6140f8b08a60d74c365cbf",
+                  "m_8169f544dc63404b80fb3f2a463db983",
+                  "m_8c4e9b30260a4af3899b237508e0cf6a",
+                  "m_99867979a7b24aa99a2adbf34aabbbdf",
+                  "m_a8a2bcd0f58d474aba04ccd75f752ac6",
+                  "m_b6278f5b8adb490782c21e70b75a8baa",
+                  "m_d4d63755c733476c821d23ded2c3e51b",
+                  "m_fe04e43d765442339f1f5eb6562a2a72",
+                  "m_fe183c7cf929485b9509dace7802b597"
+                ],
+                "lost": [
+                  "m_94f9af104f2d4645afd62d825dfeb8df",
+                  "m_eb444b5c9b624b00b97e780597101798",
+                  "m_ed0b1c9519d042f3842e69af49b1dfe8"
+                ]
+              },
+              "25": {
+                "count": 99,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "scope": "Archived E180121 C41 PubChem ranking only. Training asset card states competition train only, but exact CR1 training identities are unavailable. Not a leaderboard score."
+  }
+}

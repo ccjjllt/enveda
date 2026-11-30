@@ -1,0 +1,473 @@
+{
+  "phase": "score",
+  "ref": "jiyujia/enveda-075-casmi2022-v4-c41-reserve/1",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "competition_submission": false,
+  "package": {
+    "path": "/private/tmp/enveda-casmi-c41-reserve-predict-1129b",
+    "report": "075-casmi2022-v4-c41-reserve-2026-11-29.json",
+    "runtime_sha256": "b959d65f4fb1d325dddfa5ac6ad25861e70dfdf892db91f260fc12ece0d343e0",
+    "metadata_sha256": "98db4a9ba394d840b574efbe4de89d87c49d589ebfc0068ac19acb0bc396a09e",
+    "parent": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb",
+    "e004": "8409bfefd0f61d8b3664ba5df0c6b968491ca0f6269f653320fd6e02f1fc5cc9"
+  },
+  "source_sha256": "4135357112f773a6e15c1303e83122b26808eeca2c6e84d5034eafb8a09198c1",
+  "checked_utc": "2026-11-29T08:48:58+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 177,
+    "pins": {
+      "parent": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb",
+      "e004": "8409bfefd0f61d8b3664ba5df0c6b968491ca0f6269f653320fd6e02f1fc5cc9"
+    },
+    "primary": "c34_then_c41_at25",
+    "arms": [
+      "v4",
+      "c34_at25",
+      "c41_at25",
+      "c34_then_c41_at25"
+    ],
+    "predictions_sha256": "89f10efb026e696a602bcb70f4670f988148cf7fe1114c5c342726c217e1db0f",
+    "no_labels": true,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "candidate_budget": 25,
+    "protected_prefix": 24,
+    "counts": {
+      "eligible": 145,
+      "has_c34": 108,
+      "has_c41": 137,
+      "same_nominee": 0,
+      "both": 108
+    },
+    "policy": "For original weak-library and APEX-eligible full slates, nominate the first official identity in the sealed original C41 order absent from both C43 prefusion and final v4. Compare with the same-parent sealed C34 nominee and give C34 precedence in the fallback arm. Each arm preserves literal v4 ranks 1–24 and permits only one original rank-25 replacement. No fit, forward requests, source thresholds or access to held labels."
+  },
+  "prediction_seal_sha256": "39c8891d02efdde7b606b33dbeebc7e2f7cb43bce1d63bf077f7d493ceacf8f5",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-casmi2022-v4-c41-reserve-score/1",
+    "mounts": [
+      "jiyujia/enveda-075-casmi2022-v4-c41-reserve/1",
+      "jiyujia/enveda-075-casmi2022-v4-missing-ce/1",
+      "jiyujia/enveda-075-casmi2022-v4-missing-ce-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ],
+    "outputs": [
+      "casmi2022_c41_reserve_result.json",
+      "casmi2022_c41_reserve_ranks.csv"
+    ],
+    "pins": {
+      "parent": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb",
+      "e004": "8409bfefd0f61d8b3664ba5df0c6b968491ca0f6269f653320fd6e02f1fc5cc9"
+    },
+    "runtime_sha256": "e37f72ce2879ac3321151705340a8025bb087c4271b4b20f162b5d4ccc0351b0",
+    "metadata_sha256": "b70158cff0c8b4b0bfff8f64d6f0a999d761762914e1d1d7a8741334eb4e000a"
+  },
+  "result": {
+    "status": "scored",
+    "cases": 42,
+    "input_cases": 177,
+    "prediction_ref": "jiyujia/enveda-075-casmi2022-v4-c41-reserve/1",
+    "prediction_seal_sha256": "39c8891d02efdde7b606b33dbeebc7e2f7cb43bce1d63bf077f7d493ceacf8f5",
+    "primary": "c34_then_c41_at25",
+    "policy": "For original weak-library and APEX-eligible full slates, nominate the first official identity in the sealed original C41 order absent from both C43 prefusion and final v4. Compare with the same-parent sealed C34 nominee and give C34 precedence in the fallback arm. Each arm preserves literal v4 ranks 1–24 and permits only one original rank-25 replacement. No fit, forward requests, source thresholds or access to held labels.",
+    "prior_score_ref": "jiyujia/enveda-075-casmi2022-v4-missing-ce-score/1",
+    "exposure_sha256": "04949b3b7e2aaf36e890c3c3c2edff11f5091f17a62072dd2a82102bba27ed68",
+    "eligible_ids_sha256": "e4e1eced0999ad7b884a7e40ec89773ce4d8824fc65f2c1e0ae4a4b2b2b1544a",
+    "rows_sha256": "7f836a77bbf2d7a79562b95754da7c08bb9a2556817d45e5e55e64884c7f57d2",
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "cohorts": {
+      "all": {
+        "cases": 42,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.21921795136080852,
+            "top25": 23,
+            "top5": 14,
+            "top1": 5
+          },
+          "c34_at25": {
+            "mrr25": 0.22017033231318944,
+            "top25": 24,
+            "top5": 14,
+            "top1": 5
+          },
+          "c41_at25": {
+            "mrr25": 0.21921795136080852,
+            "top25": 23,
+            "top5": 14,
+            "top1": 5
+          },
+          "c34_then_c41_at25": {
+            "mrr25": 0.22017033231318944,
+            "top25": 24,
+            "top5": 14,
+            "top1": 5
+          }
+        },
+        "contrasts": {
+          "c34_at25_vs_v4": {
+            "delta_mrr25": 0.0009523809523809524,
+            "gained_top25": 1,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.003076923076923077
+              ]
+            }
+          },
+          "c41_at25_vs_v4": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_v4": {
+            "delta_mrr25": 0.0009523809523809524,
+            "gained_top25": 1,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.003076923076923077
+              ]
+            }
+          },
+          "c41_at25_vs_c34_at25": {
+            "delta_mrr25": -0.0009523809523809524,
+            "gained_top25": 0,
+            "lost_top25": 1,
+            "paired_scaffold": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.003076923076923077,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_c34_at25": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "eligible": {
+        "cases": 41,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.22456473066229166,
+            "top25": 23,
+            "top5": 14,
+            "top1": 5
+          },
+          "c34_at25": {
+            "mrr25": 0.2255403404183892,
+            "top25": 24,
+            "top5": 14,
+            "top1": 5
+          },
+          "c41_at25": {
+            "mrr25": 0.22456473066229166,
+            "top25": 23,
+            "top5": 14,
+            "top1": 5
+          },
+          "c34_then_c41_at25": {
+            "mrr25": 0.2255403404183892,
+            "top25": 24,
+            "top5": 14,
+            "top1": 5
+          }
+        },
+        "contrasts": {
+          "c34_at25_vs_v4": {
+            "delta_mrr25": 0.000975609756097561,
+            "gained_top25": 1,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 35,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.003157894736842105
+              ]
+            }
+          },
+          "c41_at25_vs_v4": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 35,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_v4": {
+            "delta_mrr25": 0.000975609756097561,
+            "gained_top25": 1,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 35,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.003157894736842105
+              ]
+            }
+          },
+          "c41_at25_vs_c34_at25": {
+            "delta_mrr25": -0.000975609756097561,
+            "gained_top25": 0,
+            "lost_top25": 1,
+            "paired_scaffold": {
+              "groups": 35,
+              "draws": 4000,
+              "percentile_95": [
+                -0.003157894736842105,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_c34_at25": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 35,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "both_distinct": {
+        "cases": 28,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.19531024531024532,
+            "top25": 13,
+            "top5": 9,
+            "top1": 3
+          },
+          "c34_at25": {
+            "mrr25": 0.19673881673881674,
+            "top25": 14,
+            "top5": 9,
+            "top1": 3
+          },
+          "c41_at25": {
+            "mrr25": 0.19531024531024532,
+            "top25": 13,
+            "top5": 9,
+            "top1": 3
+          },
+          "c34_then_c41_at25": {
+            "mrr25": 0.19673881673881674,
+            "top25": 14,
+            "top5": 9,
+            "top1": 3
+          }
+        },
+        "contrasts": {
+          "c34_at25_vs_v4": {
+            "delta_mrr25": 0.0014285714285714286,
+            "gained_top25": 1,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 23,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0048
+              ]
+            }
+          },
+          "c41_at25_vs_v4": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 23,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_v4": {
+            "delta_mrr25": 0.0014285714285714286,
+            "gained_top25": 1,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 23,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0048
+              ]
+            }
+          },
+          "c41_at25_vs_c34_at25": {
+            "delta_mrr25": -0.0014285714285714286,
+            "gained_top25": 0,
+            "lost_top25": 1,
+            "paired_scaffold": {
+              "groups": 23,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0048,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_c34_at25": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 23,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "c41_fallback": {
+        "cases": 13,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.28757439142054525,
+            "top25": 10,
+            "top5": 5,
+            "top1": 2
+          },
+          "c34_at25": {
+            "mrr25": 0.28757439142054525,
+            "top25": 10,
+            "top5": 5,
+            "top1": 2
+          },
+          "c41_at25": {
+            "mrr25": 0.28757439142054525,
+            "top25": 10,
+            "top5": 5,
+            "top1": 2
+          },
+          "c34_then_c41_at25": {
+            "mrr25": 0.28757439142054525,
+            "top25": 10,
+            "top5": 5,
+            "top1": 2
+          }
+        },
+        "contrasts": {
+          "c34_at25_vs_v4": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 12,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c41_at25_vs_v4": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 12,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_v4": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 12,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c41_at25_vs_c34_at25": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 12,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "c34_then_c41_at25_vs_c34_at25": {
+            "delta_mrr25": 0.0,
+            "gained_top25": 0,
+            "lost_top25": 0,
+            "paired_scaffold": {
+              "groups": 12,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "result_sha256": "11841d77130c80eb378edf53fb19c8b6475b8558b454ccd688d63a75a5a6acd7",
+  "rows": "075-casmi2022-v4-c41-reserve-2026-11-29.csv"
+}

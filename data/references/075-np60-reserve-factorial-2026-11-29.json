@@ -1,0 +1,695 @@
+{
+  "parent": "jiyujia/enveda-075-np60-c34-reserve-transfer/1",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "competition_submission": false,
+  "status": "SCORED",
+  "checked_utc": "2026-11-28T22:43:50+00:00",
+  "reserve_seal_sha256": "d68be1cc6db8b04406767c49aa823d2aa5fb0abffacc6032de1833d5264da861",
+  "nomination_count": 36,
+  "phase": "grade",
+  "predict_mounts": [
+    "jiyujia/enveda-075-np60-main-fullwindow-tail/1",
+    "jiyujia/enveda-075-np60-c34-reserve-transfer/1",
+    "jiyujia/enveda-075-npx-vt-c41-joint/1"
+  ],
+  "predict_runtime_sha256": "1bf20f931d7890fab4dc072bd149b4604bff751a324c2afaed85da106f5ee997",
+  "last_accepted": "jiyujia/enveda-075-np60-reserve-factorial-score/1",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 60,
+    "arms": [
+      "v4",
+      "fpnet_a_tail",
+      "pareto_at6",
+      "joint_at6",
+      "joint_at25"
+    ],
+    "primary": "joint_at6",
+    "label_free": true,
+    "candidate_budget": 25,
+    "protected_original_head": 20,
+    "upstream": {
+      "main": "jiyujia/enveda-075-np60-main-fullwindow-tail/1",
+      "main_seal": "5a31f09729e6ac1c2f2fda65b0f423413a1a1b16af4cd67d788afbf132b7bfe3",
+      "deep": "jiyujia/enveda-075-np60-c34-reserve-transfer/1",
+      "deep_seal": "d68be1cc6db8b04406767c49aa823d2aa5fb0abffacc6032de1833d5264da861",
+      "v4": "jiyujia/enveda-075-npx-vt-c41-joint/1",
+      "v4_seal": "2fca8b879bc2c06b2ffa238283f6e3abffbee28929323d1bd5865ff783815b23"
+    },
+    "predictions_sha256": "d80a806df71acb0737f982817cece330c38289a9738d6d2ad8c4077644f8dccb",
+    "new_model_requests": 0,
+    "policy": "Retain the exact v4 first 20 identities and their relative order. The sealed C34 nominee uses one slot; the remaining budget takes up to four frozen FPNet-A proposals in their original order, skipping the same official identity. Without a C34 nominee both joint orders equal FPNet-A tail. With a nominee, the joint arms use exactly the same structures and differ only in placement of the nominee."
+  },
+  "prediction_seal_sha256": "94afe73f9424e0bfaaeffa696897c76eb6c3daf1b9dbb5c6408ec7d3f214d118",
+  "grade_mounts": [
+    "jiyujia/enveda-075-np60-reserve-factorial/1",
+    "jiyujia/enveda-075-np60-main-fullwindow-tail/1",
+    "jiyujia/enveda-075-np60-c34-reserve-transfer/1",
+    "jiyujia/enveda-075-npx-vt-c41-joint/1"
+  ],
+  "grade_runtime_sha256": "fcd703cc6729dcaa9f9512381a6994477ec3610e36b86958824c1bf542750008",
+  "result": {
+    "status": "scored",
+    "cases": 60,
+    "primary": "joint_at6",
+    "prediction_seal_sha256": "94afe73f9424e0bfaaeffa696897c76eb6c3daf1b9dbb5c6408ec7d3f214d118",
+    "upstream": {
+      "main": "jiyujia/enveda-075-np60-main-fullwindow-tail/1",
+      "main_seal": "5a31f09729e6ac1c2f2fda65b0f423413a1a1b16af4cd67d788afbf132b7bfe3",
+      "deep": "jiyujia/enveda-075-np60-c34-reserve-transfer/1",
+      "deep_seal": "d68be1cc6db8b04406767c49aa823d2aa5fb0abffacc6032de1833d5264da861",
+      "v4": "jiyujia/enveda-075-npx-vt-c41-joint/1",
+      "v4_seal": "2fca8b879bc2c06b2ffa238283f6e3abffbee28929323d1bd5865ff783815b23"
+    },
+    "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+    "rows_sha256": "8e2197ea4c368714842bd1a6e5a115a42903a158fc624fec1db16ac90ec9da36",
+    "overall": {
+      "cases": 60,
+      "metrics": {
+        "v4": {
+          "mrr25": 0.43676774614274616,
+          "top1": 18,
+          "top5": 37,
+          "top25": 48
+        },
+        "fpnet_a_tail": {
+          "mrr25": 0.43897459726264076,
+          "top1": 18,
+          "top5": 37,
+          "top25": 51
+        },
+        "pareto_at6": {
+          "mrr25": 0.43524524767171824,
+          "top1": 18,
+          "top5": 37,
+          "top25": 48
+        },
+        "joint_at6": {
+          "mrr25": 0.43738896747848155,
+          "top1": 18,
+          "top5": 37,
+          "top25": 51
+        },
+        "joint_at25": {
+          "mrr25": 0.43897459726264076,
+          "top1": 18,
+          "top5": 37,
+          "top25": 51
+        }
+      },
+      "comparisons": {
+        "fpnet_a_tail_vs_v4": {
+          "delta_mrr25": 0.0022068511198945983,
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.004867515737080954
+            ]
+          },
+          "gained": [
+            "m_b668271d2144",
+            "m_b68e840e9062",
+            "m_edad43d8a6c8"
+          ],
+          "lost": []
+        },
+        "pareto_at6_vs_v4": {
+          "delta_mrr25": -0.001522498471027883,
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              -0.0027529735222042912,
+              -0.0005493935465924266
+            ]
+          },
+          "gained": [],
+          "lost": []
+        },
+        "joint_at6_vs_v4": {
+          "delta_mrr25": 0.0006212213357354019,
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              -0.001765658583840402,
+              0.0036070696484441223
+            ]
+          },
+          "gained": [
+            "m_b668271d2144",
+            "m_b68e840e9062",
+            "m_edad43d8a6c8"
+          ],
+          "lost": []
+        },
+        "joint_at6_vs_fpnet_a_tail": {
+          "delta_mrr25": -0.0015856297841591964,
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              -0.0028084174279826455,
+              -0.0006095186067174868
+            ]
+          },
+          "gained": [],
+          "lost": []
+        },
+        "joint_at6_vs_pareto_at6": {
+          "delta_mrr25": 0.0021437198067632847,
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.004744651483781918
+            ]
+          },
+          "gained": [
+            "m_b668271d2144",
+            "m_b68e840e9062",
+            "m_edad43d8a6c8"
+          ],
+          "lost": []
+        },
+        "joint_at6_vs_joint_at25": {
+          "delta_mrr25": -0.0015856297841591964,
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              -0.0028084174279826455,
+              -0.0006095186067174868
+            ]
+          },
+          "gained": [],
+          "lost": []
+        }
+      }
+    },
+    "v4_misses": {
+      "cases": 12,
+      "metrics": {
+        "v4": {
+          "mrr25": 0.0,
+          "top1": 0,
+          "top5": 0,
+          "top25": 0
+        },
+        "fpnet_a_tail": {
+          "mrr25": 0.011034255599472992,
+          "top1": 0,
+          "top5": 0,
+          "top25": 3
+        },
+        "pareto_at6": {
+          "mrr25": 0.0,
+          "top1": 0,
+          "top5": 0,
+          "top25": 0
+        },
+        "joint_at6": {
+          "mrr25": 0.010718599033816424,
+          "top1": 0,
+          "top5": 0,
+          "top25": 3
+        },
+        "joint_at25": {
+          "mrr25": 0.011034255599472992,
+          "top1": 0,
+          "top5": 0,
+          "top25": 3
+        }
+      },
+      "comparisons": {
+        "fpnet_a_tail_vs_v4": {
+          "delta_mrr25": 0.011034255599472992,
+          "interval": {
+            "groups": 12,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.022233201581027668
+            ]
+          },
+          "gained": [
+            "m_b668271d2144",
+            "m_b68e840e9062",
+            "m_edad43d8a6c8"
+          ],
+          "lost": []
+        },
+        "pareto_at6_vs_v4": {
+          "delta_mrr25": 0.0,
+          "interval": {
+            "groups": 12,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "gained": [],
+          "lost": []
+        },
+        "joint_at6_vs_v4": {
+          "delta_mrr25": 0.010718599033816424,
+          "interval": {
+            "groups": 12,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.021588164251207728
+            ]
+          },
+          "gained": [
+            "m_b668271d2144",
+            "m_b68e840e9062",
+            "m_edad43d8a6c8"
+          ],
+          "lost": []
+        },
+        "joint_at6_vs_fpnet_a_tail": {
+          "delta_mrr25": -0.00031565656565656595,
+          "interval": {
+            "groups": 12,
+            "draws": 4000,
+            "percentile_95": [
+              -0.0007822793148880113,
+              0.0
+            ]
+          },
+          "gained": [],
+          "lost": []
+        },
+        "joint_at6_vs_pareto_at6": {
+          "delta_mrr25": 0.010718599033816424,
+          "interval": {
+            "groups": 12,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.021588164251207728
+            ]
+          },
+          "gained": [
+            "m_b668271d2144",
+            "m_b68e840e9062",
+            "m_edad43d8a6c8"
+          ],
+          "lost": []
+        },
+        "joint_at6_vs_joint_at25": {
+          "delta_mrr25": -0.00031565656565656595,
+          "interval": {
+            "groups": 12,
+            "draws": 4000,
+            "percentile_95": [
+              -0.0007822793148880113,
+              0.0
+            ]
+          },
+          "gained": [],
+          "lost": []
+        }
+      }
+    },
+    "attribution": {
+      "main_only": [
+        "m_b668271d2144",
+        "m_b68e840e9062",
+        "m_edad43d8a6c8"
+      ],
+      "deep_only": [],
+      "recovered_by_both": [],
+      "separate_gain_displaced": [],
+      "joint_gain_absent_from_both_separate": []
+    },
+    "by_source": {
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+        "cases": 4,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.6428571428571429,
+            "top1": 2,
+            "top5": 3,
+            "top25": 4
+          },
+          "fpnet_a_tail": {
+            "mrr25": 0.6428571428571429,
+            "top1": 2,
+            "top5": 3,
+            "top25": 4
+          },
+          "pareto_at6": {
+            "mrr25": 0.6416666666666667,
+            "top1": 2,
+            "top5": 3,
+            "top25": 4
+          },
+          "joint_at6": {
+            "mrr25": 0.6416666666666667,
+            "top1": 2,
+            "top5": 3,
+            "top25": 4
+          },
+          "joint_at25": {
+            "mrr25": 0.6428571428571429,
+            "top1": 2,
+            "top5": 3,
+            "top25": 4
+          }
+        },
+        "comparisons": {
+          "fpnet_a_tail_vs_v4": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "pareto_at6_vs_v4": {
+            "delta_mrr25": -0.0011904761904761897,
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                -0.004761904761904759,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_v4": {
+            "delta_mrr25": -0.0011904761904761897,
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                -0.004761904761904759,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_fpnet_a_tail": {
+            "delta_mrr25": -0.0011904761904761897,
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                -0.004761904761904759,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_pareto_at6": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_joint_at25": {
+            "delta_mrr25": -0.0011904761904761897,
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                -0.004761904761904759,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "MassBank_Eawag": {
+        "cases": 13,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.7289377289377289,
+            "top1": 8,
+            "top5": 11,
+            "top25": 12
+          },
+          "fpnet_a_tail": {
+            "mrr25": 0.7289377289377289,
+            "top1": 8,
+            "top5": 11,
+            "top25": 12
+          },
+          "pareto_at6": {
+            "mrr25": 0.7289377289377289,
+            "top1": 8,
+            "top5": 11,
+            "top25": 12
+          },
+          "joint_at6": {
+            "mrr25": 0.7289377289377289,
+            "top1": 8,
+            "top5": 11,
+            "top25": 12
+          },
+          "joint_at25": {
+            "mrr25": 0.7289377289377289,
+            "top1": 8,
+            "top5": 11,
+            "top25": 12
+          }
+        },
+        "comparisons": {
+          "fpnet_a_tail_vs_v4": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "pareto_at6_vs_v4": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_v4": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_fpnet_a_tail": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_pareto_at6": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_joint_at25": {
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "MycoMSBase": {
+        "cases": 43,
+        "metrics": {
+          "v4": {
+            "mrr25": 0.32926617955687726,
+            "top1": 8,
+            "top5": 23,
+            "top25": 32
+          },
+          "fpnet_a_tail": {
+            "mrr25": 0.3323455067009162,
+            "top1": 8,
+            "top5": 23,
+            "top25": 35
+          },
+          "pareto_at6": {
+            "mrr25": 0.32725250505688264,
+            "top1": 8,
+            "top5": 23,
+            "top25": 32
+          },
+          "joint_at6": {
+            "mrr25": 0.3302437419965523,
+            "top1": 8,
+            "top5": 23,
+            "top25": 35
+          },
+          "joint_at25": {
+            "mrr25": 0.3323455067009162,
+            "top1": 8,
+            "top5": 23,
+            "top25": 35
+          }
+        },
+        "comparisons": {
+          "fpnet_a_tail_vs_v4": {
+            "delta_mrr25": 0.0030793271440389745,
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0067193675889328066
+              ]
+            },
+            "gained": [
+              "m_b668271d2144",
+              "m_b68e840e9062",
+              "m_edad43d8a6c8"
+            ],
+            "lost": []
+          },
+          "pareto_at6_vs_v4": {
+            "delta_mrr25": -0.00201367449999461,
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0037291519849659387,
+                -0.0007249694749694753
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_v4": {
+            "delta_mrr25": 0.0009775624396750901,
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0025046382189239332,
+                0.005034992871736264
+              ]
+            },
+            "gained": [
+              "m_b668271d2144",
+              "m_b68e840e9062",
+              "m_edad43d8a6c8"
+            ],
+            "lost": []
+          },
+          "joint_at6_vs_fpnet_a_tail": {
+            "delta_mrr25": -0.002101764704363884,
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0037751911022662014,
+                -0.0008102369355566297
+              ]
+            },
+            "gained": [],
+            "lost": []
+          },
+          "joint_at6_vs_pareto_at6": {
+            "delta_mrr25": 0.0029912369396696997,
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.006521739130434782
+              ]
+            },
+            "gained": [
+              "m_b668271d2144",
+              "m_b68e840e9062",
+              "m_edad43d8a6c8"
+            ],
+            "lost": []
+          },
+          "joint_at6_vs_joint_at25": {
+            "delta_mrr25": -0.002101764704363884,
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0037751911022662014,
+                -0.0008102369355566297
+              ]
+            },
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    }
+  },
+  "score_sha256": "cd737d968ab10e7331743aafc65c0480914f12851f0924ebba17a441bf16790f"
+}

@@ -1,0 +1,468 @@
+{
+  "phase": "grade",
+  "predict_ref": "jiyujia/enveda-075-e180121-native-glycan-ce/1",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "predict_runtime_sha256": "e8c2513d127008e2aa1212fb95b6d65238c4db463bce688d76ddae5d891d29ca",
+  "predict_mounts": [
+    "jiyujia/enveda-075-e180-full-blind-input/1"
+  ],
+  "checked_utc": "2026-11-29T04:13:05+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 121,
+    "scans": 299,
+    "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+    "c41_archive": "jiyujia/enveda-075-first-formula-baseline-e180/2",
+    "c41_sha256": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7",
+    "candidate_payload_sha256": "1b3a4e0bc0c82b919f29424ff8e8f1a6957fc93e9299dec8aae0ee4e22b91102",
+    "predictions_sha256": "da81d1f174ccc6f7ae5cb2714382a607c0116ae7c5d29ad14ff286c04b064d26",
+    "no_labels": true,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "policy": "Freeze the exact C41 candidate list and first two literals. Use the archived positive timsTOF acquisitions with one explicit original eV value matching the converted single value. Deterministically select one 20 and one 40 eV spectrum per query by opaque scan ID, abstaining without both. Use the published generic cyclic oxygen motif and four glycan-loss masses, with per-scan intensity and weight fixed. Native uses the 20 eV spectrum, CE-off averages equal-weight evidence from both spectra, and swapped uses the 40 eV spectrum as if its gate passed. All arms read the same paired spectrum bytes and use one total vote. No fitting, replacement candidates, halogen features, dual-polarity features or scaffold prior.",
+    "support": {
+      "paired": 63,
+      "mixed_tail": 19,
+      "paired_mixed_different_scores": 1,
+      "changed": {
+        "native": 0,
+        "ce_off": 0,
+        "swapped": 0
+      },
+      "native_vs_swapped_changed": 0
+    }
+  },
+  "prediction_seal_sha256": "634505ef6c04aadfe1434912ca6b4ec48c652f49eab90335891ea467ebdd2af6",
+  "grade_ref": "jiyujia/enveda-075-e180121-native-glycan-ce-score/1",
+  "grade_runtime_sha256": "d76112bed4b2027ad70a2c47c9a249cb28d0ea635dc238c4d735012f46e2cc49",
+  "grade_mounts": [
+    "jiyujia/enveda-075-e180-full-blind-input/1",
+    "jiyujia/enveda-075-e180121-native-glycan-ce/1",
+    "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+  ],
+  "result": {
+    "status": "scored",
+    "cases": 121,
+    "prediction_seal_sha256": "634505ef6c04aadfe1434912ca6b4ec48c652f49eab90335891ea467ebdd2af6",
+    "prediction_ref": "jiyujia/enveda-075-e180121-native-glycan-ce/1",
+    "label_seal_sha256": "5bc8d3f093d28f8dd2bb24e0a545c83b081f3ab5301417d00177c2d28e17c16e",
+    "rows_sha256": "fcdb18ee5bb9a6243725e701c66352041bf77dac4a2c7cc598f7c8570a4fa823",
+    "support": {
+      "paired": 63,
+      "mixed_tail": 19,
+      "paired_mixed_different_scores": 1,
+      "changed": {
+        "native": 0,
+        "ce_off": 0,
+        "swapped": 0
+      },
+      "native_vs_swapped_changed": 0
+    },
+    "metrics": {
+      "all": {
+        "native_vs_original": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "ce_off_vs_original": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "swapped_vs_original": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "native_vs_ce_off": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "native_vs_swapped": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "paired": {
+        "native_vs_original": {
+          "queries": 63,
+          "mrr25": 0.8338624338624339,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 58,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 59,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "ce_off_vs_original": {
+          "queries": 63,
+          "mrr25": 0.8338624338624339,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 58,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 59,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "swapped_vs_original": {
+          "queries": 63,
+          "mrr25": 0.8338624338624339,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 58,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 59,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "native_vs_ce_off": {
+          "queries": 63,
+          "mrr25": 0.8338624338624339,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 58,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 59,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "native_vs_swapped": {
+          "queries": 63,
+          "mrr25": 0.8338624338624339,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 58,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 59,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "paired_mixed_tail": {
+        "native_vs_original": {
+          "queries": 19,
+          "mrr25": 0.7385964912280701,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "ce_off_vs_original": {
+          "queries": 19,
+          "mrr25": 0.7385964912280701,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "swapped_vs_original": {
+          "queries": 19,
+          "mrr25": 0.7385964912280701,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "native_vs_ce_off": {
+          "queries": 19,
+          "mrr25": 0.7385964912280701,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "native_vs_swapped": {
+          "queries": 19,
+          "mrr25": 0.7385964912280701,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 17,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "result_sha256": "8fdf0beed451c7587bb169f0f46f4d9dae4a38c84787fd1e924902fbf67ac1a7",
+  "rows": "075-e180121-native-glycan-ce-2026-11-29.csv"
+}

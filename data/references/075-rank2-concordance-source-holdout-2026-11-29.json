@@ -1,0 +1,1087 @@
+{
+  "ref": "jiyujia/enveda-075-rank2-concordance-source-holdout/2",
+  "phase": "score",
+  "private": true,
+  "device": "CPU",
+  "competition_submission": false,
+  "internet": false,
+  "package": {
+    "owner": "jiyujia",
+    "mode": "source",
+    "stem": "rank2_concordance_source_holdout",
+    "source": "rank2_concordance_source_holdout.py",
+    "slug": "enveda-075-rank2-concordance-source-holdout",
+    "score_slug": "enveda-075-rank2-concordance-source-score",
+    "path": "/private/tmp/enveda-rank2-source-holdout-predict-v2-1129g",
+    "report": "075-rank2-concordance-source-holdout-2026-11-29.json",
+    "label": "local.enveda.source-rank2-concordance-v2-watch-1129g",
+    "runtime_sha256": "e7dd82d4499ef9d64c733239761229887ba299062c9406613c5280357c3b7413",
+    "metadata_sha256": "9bdf9397ad4dd92f4945cc1cd861d38f6863cf0fb0bd1f105bdfd7cd98ee6401",
+    "mounts": [
+      "jiyujia/enveda-075-v4-pc-dual-margin/2",
+      "jiyujia/enveda-075-0511-np60-native-top5/1",
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1"
+    ],
+    "grade_mounts": [
+      "jiyujia/enveda-075-rank2-concordance-source-holdout/2",
+      "jiyujia/enveda-075-v4-pc-dual-margin-score/2"
+    ]
+  },
+  "source_sha256": "5f6aa869b8d0a70f704ad6d931adb9ce5e702c0aec5e55bb9af30bd13afaa9bf",
+  "checked_utc": "2026-11-29T10:22:28+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "previous_error": "Method used slots instead of sealed stock_near_slot",
+  "admission_detail": null,
+  "prediction": {
+    "status": "sealed",
+    "cases": 170,
+    "policy": "Freeze the archived v4 ranks 1 and 2, the weak-library protection and the original native model scores. Use the RIKEN 5% dual finite margin and peer Kendall rule. For each omitted acquisition source use the median of the other source medians with the exact RIKEN coverage requirements. Join Eawag across both panels. Permute concordance within the same source and nomination group to preserve the number of actions. Only the independent score stage sees original v4 outcome ranks.",
+    "pins": {
+      "development": [
+        "jiyujia/enveda-075-v4-pc-dual-margin/2",
+        "3c5554c3ecdaca20cd2e4a8102bb19f1ff71bdb8c58ff4b0997b705e7dc0fdcb"
+      ],
+      "source_rows_sha256": "d4a63e40a5f1b46deb6ed3de0d78de48ff49ff64836c2dd14a0fe2591ed4d0f5"
+    },
+    "no_labels": true,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "source_medians": {
+      "BAFG": {
+        "pairs": 2,
+        "median": 0.5673178225063102
+      },
+      "Eawag": {
+        "pairs": 36,
+        "median": 0.5334977432343811
+      },
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+        "pairs": 3,
+        "median": 0.4901960784313726
+      },
+      "MSSJ": {
+        "pairs": 1,
+        "median": 0.4479315126609617
+      },
+      "MUI": {
+        "pairs": 18,
+        "median": 0.678979948081798
+      },
+      "MycoMSBase": {
+        "pairs": 29,
+        "median": 0.4795008912655972
+      }
+    },
+    "thresholds": {
+      "BAFG": 0.5118469108328769,
+      "Eawag": 0.4901960784313726,
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 0.5334977432343811,
+      "MSSJ": 0.5118469108328769,
+      "MUI": 0.4901960784313726,
+      "MycoMSBase": 0.5334977432343811
+    },
+    "predictions_sha256": "136c0a7fb2a09742fedd44f7d45dc3e355fb7c76caec8d5890fb98de4c06d08c",
+    "actions": {
+      "fixed_05": 9,
+      "source_held": 4,
+      "matched_permutation": 4
+    }
+  },
+  "prediction_seal_sha256": "57e211ad1446bbc81bf8fa35ae3b0b76f7e1cd1d5cc3aa30961c0396c07a9888",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-rank2-concordance-source-score/1",
+    "mounts": [
+      "jiyujia/enveda-075-rank2-concordance-source-holdout/2",
+      "jiyujia/enveda-075-v4-pc-dual-margin-score/2"
+    ],
+    "runtime_sha256": "e0a96a1b1c0ab69a6f841a248a6f1e72069bacad4995b3cca6c29ed55796f535",
+    "metadata_sha256": "2dc1748ba9be7623f0dfc9e7dcdc067da2fe0d06de43c8ec307ead80ce7302b6"
+  },
+  "score_ref": "jiyujia/enveda-075-rank2-concordance-source-score/1",
+  "result": {
+    "status": "scored",
+    "cases": 170,
+    "prediction_ref": "jiyujia/enveda-075-rank2-concordance-source-holdout/2",
+    "prediction_seal_sha256": "57e211ad1446bbc81bf8fa35ae3b0b76f7e1cd1d5cc3aa30961c0396c07a9888",
+    "policy": "Freeze the archived v4 ranks 1 and 2, the weak-library protection and the original native model scores. Use the RIKEN 5% dual finite margin and peer Kendall rule. For each omitted acquisition source use the median of the other source medians with the exact RIKEN coverage requirements. Join Eawag across both panels. Permute concordance within the same source and nomination group to preserve the number of actions. Only the independent score stage sees original v4 outcome ranks.",
+    "thresholds": {
+      "BAFG": 0.5118469108328769,
+      "Eawag": 0.4901960784313726,
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 0.5334977432343811,
+      "MSSJ": 0.5118469108328769,
+      "MUI": 0.4901960784313726,
+      "MycoMSBase": 0.5334977432343811
+    },
+    "source_medians": {
+      "BAFG": {
+        "pairs": 2,
+        "median": 0.5673178225063102
+      },
+      "Eawag": {
+        "pairs": 36,
+        "median": 0.5334977432343811
+      },
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+        "pairs": 3,
+        "median": 0.4901960784313726
+      },
+      "MSSJ": {
+        "pairs": 1,
+        "median": 0.4479315126609617
+      },
+      "MUI": {
+        "pairs": 18,
+        "median": 0.678979948081798
+      },
+      "MycoMSBase": {
+        "pairs": 29,
+        "median": 0.4795008912655972
+      }
+    },
+    "actions": {
+      "fixed_05": 9,
+      "source_held": 4,
+      "matched_permutation": 4
+    },
+    "cohorts": {
+      "all": {
+        "joint": {
+          "queries": 170,
+          "mrr25": 0.3733427136108797,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 82,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 103,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 170,
+          "mrr25": 0.38461722341480126,
+          "delta_mrr25": 0.011274509803921568,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.025095821165566284
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 52,
+              "gained": [
+                "U014",
+                "U026",
+                "U032"
+              ],
+              "lost": []
+            },
+            "5": {
+              "count": 82,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 103,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 170,
+          "mrr25": 0.3733427136108797,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 82,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 103,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 170,
+          "mrr25": 0.3733427136108797,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 82,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 103,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 170,
+          "mrr25": 0.3733427136108797,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 49,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 82,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 103,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "BAFG": {
+        "joint": {
+          "queries": 2,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 2,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 2,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 2,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 2,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "Eawag": {
+        "joint": {
+          "queries": 100,
+          "mrr25": 0.29166958450046687,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 37,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 46,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 100,
+          "mrr25": 0.31083625116713354,
+          "delta_mrr25": 0.01916666666666667,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.04377212850150996
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 25,
+              "gained": [
+                "U014",
+                "U026",
+                "U032"
+              ],
+              "lost": []
+            },
+            "5": {
+              "count": 37,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 46,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 100,
+          "mrr25": 0.29166958450046687,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 37,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 46,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 100,
+          "mrr25": 0.29166958450046687,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 37,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 46,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 100,
+          "mrr25": 0.29166958450046687,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 37,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 46,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+        "joint": {
+          "queries": 4,
+          "mrr25": 0.6428571428571429,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 4,
+          "mrr25": 0.6428571428571429,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 4,
+          "mrr25": 0.6428571428571429,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 4,
+          "mrr25": 0.6428571428571429,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 4,
+          "mrr25": 0.6428571428571429,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "MSSJ": {
+        "joint": {
+          "queries": 1,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 1,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 1,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 1,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 1,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 1,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "MUI": {
+        "joint": {
+          "queries": 20,
+          "mrr25": 0.7285714285714285,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 18,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 20,
+          "mrr25": 0.7285714285714285,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 18,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 20,
+          "mrr25": 0.7285714285714285,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 18,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 20,
+          "mrr25": 0.7285714285714285,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 18,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 20,
+          "mrr25": 0.7285714285714285,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 18,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "MycoMSBase": {
+        "joint": {
+          "queries": 43,
+          "mrr25": 0.32926617955687726,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 8,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 23,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 32,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "original_B": {
+          "queries": 43,
+          "mrr25": 0.32926617955687726,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 8,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 23,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 32,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "fixed_05": {
+          "queries": 43,
+          "mrr25": 0.32926617955687726,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 8,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 23,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 32,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "source_held": {
+          "queries": 43,
+          "mrr25": 0.32926617955687726,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 8,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 23,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 32,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "matched_permutation": {
+          "queries": 43,
+          "mrr25": 0.32926617955687726,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 8,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 23,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 32,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      }
+    },
+    "rows_sha256": "395188f86a5bb918241d26602bddb923f5714aeb0003a15c3cb963ba0a351df5",
+    "competition_submission": false,
+    "new_model_requests": 0
+  },
+  "result_sha256": "82ee582659a280a46c6e4be5f4cb80132c3152d7a659bba54d419bf40e75b374",
+  "rows": "075-rank2-concordance-source-holdout-2026-11-29.csv"
+}

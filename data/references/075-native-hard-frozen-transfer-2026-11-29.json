@@ -1,0 +1,920 @@
+{
+  "phase": "evaluate",
+  "ref": "jiyujia/enveda-075-hard-frozen-model-transfer/1",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "package": {
+    "owner": "jiyujia",
+    "path": "/private/tmp/enveda-native-hard-frozen-transfer-1129g",
+    "mounts": [
+      "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+      "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "jiyujia/enveda-075-native-reciprocal-kernel-fit/1",
+      "jiyujia/enveda-075-native-fragment-likelihood-fit/1"
+    ],
+    "report": "075-native-hard-frozen-transfer-2026-11-29.json",
+    "label": "local.enveda.native-hard-frozen-transfer-watch-1129g",
+    "held_sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576",
+    "runtime_sha256": "f6b9f83651d5098d237461e799b5f6e9dd6e438c7322b07067b2cce12f9f9156",
+    "metadata_sha256": "1d2a3b0f78a523b26de85feef4c4d1fbc751830a1dfad11a163f66cab63688dd"
+  },
+  "checked_utc": "2026-11-29T10:19:46+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "scope": "Evaluate the original frozen fits on measured 40 eV protonated timsTOF pairs, at least .60 in both archived Morgan and model-fingerprint similarity. The measured held roles exclude prior fit identities, aliases and generic scaffold closures. The candidates are the two observed structures. No fitting or target tuning.",
+    "held": {
+      "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+      "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+    },
+    "models": {
+      "kernel": {
+        "ref": "jiyujia/enveda-075-native-reciprocal-kernel-fit/1",
+        "sha256": "de162e22b8ad8860c64795e982df9becca717127536dc6d48dcdb1e4a6ac0b60"
+      },
+      "fragment": {
+        "ref": "jiyujia/enveda-075-native-fragment-likelihood-fit/1",
+        "sha256": "5de141868ca11cfaa94aff4981722daa06cea734cf46f4d24fac8736c01ab853"
+      }
+    },
+    "held_pairs": 51,
+    "held_formulas": 50,
+    "same_scaffold_pairs": 45,
+    "fragment_supported_pairs": 51,
+    "prior_fit_formula_union_overlap": 22,
+    "cohorts": {
+      "all": {
+        "kernel_endpoint": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.49,
+              "mrr2": 0.765,
+              "both_correct": 0.1,
+              "average_margin": 0.002009014786650031
+            },
+            "assignment_interval95": [
+              0.36,
+              0.63
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.51,
+              "mrr2": 0.735,
+              "both_correct": 0.04,
+              "average_margin": -0.002009014786650031
+            },
+            "assignment_interval95": [
+              0.37,
+              0.64
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "kernel_reciprocal": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.55,
+              "mrr2": 0.765,
+              "both_correct": 0.1,
+              "average_margin": 0.0031819946757023505
+            },
+            "assignment_interval95": [
+              0.41,
+              0.68
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.45,
+              "mrr2": 0.735,
+              "both_correct": 0.04,
+              "average_margin": -0.0031819946757023505
+            },
+            "assignment_interval95": [
+              0.32,
+              0.59
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "kernel_shuffled_alignment": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.765,
+              "both_correct": 0.06,
+              "average_margin": -0.001475452689851204
+            },
+            "assignment_interval95": [
+              0.36,
+              0.64
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.735,
+              "both_correct": 0.0,
+              "average_margin": 0.001475452689851204
+            },
+            "assignment_interval95": [
+              0.36,
+              0.64
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_likelihood": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.545,
+              "mrr2": 0.7625,
+              "both_correct": 0.08,
+              "average_margin": 0.026538009736242315
+            },
+            "assignment_interval95": [
+              0.44,
+              0.65
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.455,
+              "mrr2": 0.7375,
+              "both_correct": 0.02,
+              "average_margin": -0.026538009736242315
+            },
+            "assignment_interval95": [
+              0.35,
+              0.56
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_bridge_likelihood": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.51,
+              "mrr2": 0.77,
+              "both_correct": 0.08,
+              "average_margin": 0.04952425355733099
+            },
+            "assignment_interval95": [
+              0.45,
+              0.57
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.49,
+              "mrr2": 0.73,
+              "both_correct": 0.0,
+              "average_margin": -0.04952425355733099
+            },
+            "assignment_interval95": [
+              0.43,
+              0.55
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_match_count": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.52,
+              "mrr2": 0.7575,
+              "both_correct": 0.04,
+              "average_margin": 0.11
+            },
+            "assignment_interval95": [
+              0.47,
+              0.58
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.48,
+              "mrr2": 0.7425,
+              "both_correct": 0.0,
+              "average_margin": -0.11
+            },
+            "assignment_interval95": [
+              0.42,
+              0.53
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "same_scaffold": {
+        "kernel_endpoint": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.48863636363636365,
+              "mrr2": 0.7670454545454546,
+              "both_correct": 0.11363636363636363,
+              "average_margin": 0.0021142402413360977
+            },
+            "assignment_interval95": [
+              0.3409090909090909,
+              0.6363636363636364
+            ]
+          },
+          "swap": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5113636363636364,
+              "mrr2": 0.7329545454545454,
+              "both_correct": 0.045454545454545456,
+              "average_margin": -0.0021142402413360977
+            },
+            "assignment_interval95": [
+              0.36363636363636365,
+              0.6590909090909091
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "kernel_reciprocal": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5340909090909091,
+              "mrr2": 0.7670454545454546,
+              "both_correct": 0.11363636363636363,
+              "average_margin": 0.003469401881677031
+            },
+            "assignment_interval95": [
+              0.3977272727272727,
+              0.6818181818181818
+            ]
+          },
+          "swap": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4659090909090909,
+              "mrr2": 0.7329545454545454,
+              "both_correct": 0.045454545454545456,
+              "average_margin": -0.003469401881677031
+            },
+            "assignment_interval95": [
+              0.3181818181818182,
+              0.6022727272727273
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "kernel_shuffled_alignment": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5454545454545454,
+              "mrr2": 0.7613636363636364,
+              "both_correct": 0.045454545454545456,
+              "average_margin": -0.0003341558914077149
+            },
+            "assignment_interval95": [
+              0.4090909090909091,
+              0.6818181818181818
+            ]
+          },
+          "swap": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.45454545454545453,
+              "mrr2": 0.7386363636363636,
+              "both_correct": 0.0,
+              "average_margin": 0.0003341558914077149
+            },
+            "assignment_interval95": [
+              0.3181818181818182,
+              0.5909090909090909
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_likelihood": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5170454545454546,
+              "mrr2": 0.7585227272727273,
+              "both_correct": 0.06818181818181818,
+              "average_margin": 0.012406258656509217
+            },
+            "assignment_interval95": [
+              0.4090909090909091,
+              0.6193181818181818
+            ]
+          },
+          "swap": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.48295454545454547,
+              "mrr2": 0.7414772727272727,
+              "both_correct": 0.022727272727272728,
+              "average_margin": -0.012406258656509217
+            },
+            "assignment_interval95": [
+              0.3806818181818182,
+              0.5909090909090909
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_bridge_likelihood": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5340909090909091,
+              "mrr2": 0.7670454545454546,
+              "both_correct": 0.06818181818181818,
+              "average_margin": 0.02428649633549873
+            },
+            "assignment_interval95": [
+              0.4772727272727273,
+              0.5909090909090909
+            ]
+          },
+          "swap": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.4659090909090909,
+              "mrr2": 0.7329545454545454,
+              "both_correct": 0.0,
+              "average_margin": -0.02428649633549873
+            },
+            "assignment_interval95": [
+              0.4090909090909091,
+              0.5227272727272727
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_match_count": {
+          "real": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5113636363636364,
+              "mrr2": 0.7556818181818182,
+              "both_correct": 0.045454545454545456,
+              "average_margin": 0.056818181818181816
+            },
+            "assignment_interval95": [
+              0.45454545454545453,
+              0.5681818181818182
+            ]
+          },
+          "swap": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.48863636363636365,
+              "mrr2": 0.7443181818181818,
+              "both_correct": 0.0,
+              "average_margin": -0.056818181818181816
+            },
+            "assignment_interval95": [
+              0.4318181818181818,
+              0.5454545454545454
+            ]
+          },
+          "zero": {
+            "pairs": 45,
+            "formula_count": 44,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "fragment_supported": {
+        "kernel_endpoint": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.49,
+              "mrr2": 0.765,
+              "both_correct": 0.1,
+              "average_margin": 0.002009014786650031
+            },
+            "assignment_interval95": [
+              0.36,
+              0.63
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.51,
+              "mrr2": 0.735,
+              "both_correct": 0.04,
+              "average_margin": -0.002009014786650031
+            },
+            "assignment_interval95": [
+              0.37,
+              0.64
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "kernel_reciprocal": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.55,
+              "mrr2": 0.765,
+              "both_correct": 0.1,
+              "average_margin": 0.0031819946757023505
+            },
+            "assignment_interval95": [
+              0.41,
+              0.68
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.45,
+              "mrr2": 0.735,
+              "both_correct": 0.04,
+              "average_margin": -0.0031819946757023505
+            },
+            "assignment_interval95": [
+              0.32,
+              0.59
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "kernel_shuffled_alignment": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.765,
+              "both_correct": 0.06,
+              "average_margin": -0.001475452689851204
+            },
+            "assignment_interval95": [
+              0.36,
+              0.64
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.735,
+              "both_correct": 0.0,
+              "average_margin": 0.001475452689851204
+            },
+            "assignment_interval95": [
+              0.36,
+              0.64
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_likelihood": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.545,
+              "mrr2": 0.7625,
+              "both_correct": 0.08,
+              "average_margin": 0.026538009736242315
+            },
+            "assignment_interval95": [
+              0.44,
+              0.65
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.455,
+              "mrr2": 0.7375,
+              "both_correct": 0.02,
+              "average_margin": -0.026538009736242315
+            },
+            "assignment_interval95": [
+              0.35,
+              0.56
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_bridge_likelihood": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.51,
+              "mrr2": 0.77,
+              "both_correct": 0.08,
+              "average_margin": 0.04952425355733099
+            },
+            "assignment_interval95": [
+              0.45,
+              0.57
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.49,
+              "mrr2": 0.73,
+              "both_correct": 0.0,
+              "average_margin": -0.04952425355733099
+            },
+            "assignment_interval95": [
+              0.43,
+              0.55
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "fragment_match_count": {
+          "real": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.52,
+              "mrr2": 0.7575,
+              "both_correct": 0.04,
+              "average_margin": 0.11
+            },
+            "assignment_interval95": [
+              0.47,
+              0.58
+            ]
+          },
+          "swap": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.48,
+              "mrr2": 0.7425,
+              "both_correct": 0.0,
+              "average_margin": -0.11
+            },
+            "assignment_interval95": [
+              0.42,
+              0.53
+            ]
+          },
+          "zero": {
+            "pairs": 51,
+            "formula_count": 50,
+            "metrics": {
+              "assignment": 0.5,
+              "mrr2": 0.75,
+              "both_correct": 0.0,
+              "average_margin": 0.0
+            },
+            "assignment_interval95": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "kernel_endpoint": {
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": -0.01,
+            "mrr2": 0.015,
+            "both_correct": 0.1,
+            "average_margin": 0.002009014786650031
+          },
+          "assignment_interval95": [
+            -0.14,
+            0.13
+          ]
+        },
+        "swap": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": -0.02,
+            "mrr2": 0.03,
+            "both_correct": 0.06,
+            "average_margin": 0.004018029573300062
+          },
+          "assignment_interval95": [
+            -0.28,
+            0.26
+          ]
+        }
+      },
+      "fragment_bridge_likelihood": {
+        "zero": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.01,
+            "mrr2": 0.02,
+            "both_correct": 0.08,
+            "average_margin": 0.04952425355733099
+          },
+          "assignment_interval95": [
+            -0.05,
+            0.07
+          ]
+        },
+        "swap": {
+          "pairs": 51,
+          "formula_count": 50,
+          "metrics": {
+            "assignment": 0.02,
+            "mrr2": 0.04,
+            "both_correct": 0.08,
+            "average_margin": 0.09904850711466198
+          },
+          "assignment_interval95": [
+            -0.1,
+            0.14
+          ]
+        }
+      }
+    },
+    "rows": {
+      "bytes": 58266,
+      "sha256": "0094409687c1e270eb307cb711df791c50ea6c45e8bc7fc26acef5d8153964cd"
+    },
+    "models_trained": 0,
+    "competition_submission": false,
+    "seconds": 4.721
+  },
+  "result_sha256": "9b74077d0fcd763df81d1eab44662c297af71654b38c9869e04878b6e88c7080",
+  "rows": "075-native-hard-frozen-transfer-2026-11-29-rows.json"
+}

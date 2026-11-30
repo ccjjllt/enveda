@@ -1,0 +1,418 @@
+{
+  "phase": "score",
+  "ref": "jiyujia/enveda-075-messar-casmi-top2/1",
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "asset_ref": "jiyujia/enveda-075-messar-rule-assets/2",
+  "audit_ref": "jiyujia/enveda-075-casmi2022-native-ce-audit/1",
+  "audit_pin": "495f01a0504a6a1855601d71de5c835cc283b2dd1ed8fd5a9ed5dbcf482f8cba",
+  "competition_submission": false,
+  "source_sha256": "98e8cb8de68a7e1dd990d5be97a81ba92b14e645e59ba4e0ca1bf66e1936be69",
+  "checked_utc": "2026-11-29T10:01:12+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "asset_sha256": "68907bdc1151b6192b616c08d88ffd5f3529c734262da62b47239da2a34dbbd4",
+  "prior_failure": {
+    "phase": "asset_dependency",
+    "status": "REMOTE_ERROR"
+  },
+  "predict_package": {
+    "ref": "jiyujia/enveda-075-messar-casmi-top2/1",
+    "runtime_sha256": "6ef00c18facfe9aa9e5830ae8f34912b11873bb87b9b1c4b0408f036b5f91999",
+    "metadata_sha256": "990b774197eadf09b08b2e1fbc9ff88851b8803460737871463bbc54ed5e072f",
+    "outputs": [
+      "messar_casmi_top2_predictions_seal.json",
+      "messar_casmi_top2_predictions.json"
+    ],
+    "mounts": [
+      "jiyujia/enveda-075-messar-rule-assets/2",
+      "jiyujia/enveda-075-casmi2022-holdout-blind/1",
+      "jiyujia/enveda-075-casmi2022-v4-missing-ce/1",
+      "jiyujia/enveda-075-casmi2022-native-ce-audit/1"
+    ]
+  },
+  "prediction": {
+    "status": "sealed",
+    "cases": 177,
+    "payload_sha256": "b944f00829f04f8d9f18829e1260cb25fdf40d8b38951e2f9b385617dd50ad43",
+    "no_labels": true,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "parent_pin": "f2457b0ffc8afba846bbd495d3deabc7c62aadeb7734de223a0ea9a17a8beefb",
+    "query_pin": "f4dd0615164b26c8b710e930bf06a50d27f623d2866727c265e178dbc73de804",
+    "asset_ref": "jiyujia/enveda-075-messar-rule-assets/2",
+    "asset_pin": "68907bdc1151b6192b616c08d88ffd5f3529c734262da62b47239da2a34dbbd4",
+    "audit_pin": "495f01a0504a6a1855601d71de5c835cc283b2dd1ed8fd5a9ed5dbcf482f8cba",
+    "policy": "Keep the original v4 slate and protection. Only the first two candidates of the same neutral formula and within 10 ppm of an authentic protonated query precursor can swap. Score matched published positive MESSAR rules with training precision >=0.7 exclusively satisfied by either candidate. Aggregate recall weighted by precision over nonoverlapping rule feature values and distinct substructures, and require at least two such rules on the winning side. The permissive diagnostic allows one rule. Run the same main rule against a 600 ppm mass-axis dilation around the measured precursor and an actual wrong query within 10 ppm, same activation with verified eV within 1. Independent grades report the exact strict 42 and additionally exclude canonical/alias identities in the publisher GNPS training supplement.",
+    "counts": {
+      "views": {
+        "protected": 29,
+        "scored": 124,
+        "unsupported_query": 15,
+        "not_same_formula_top2": 9
+      },
+      "available_paired": 10,
+      "rules_high_precision": 274,
+      "actions": {
+        "real": 32,
+        "wide": 42,
+        "shifted": 0,
+        "wrong": 6
+      }
+    }
+  },
+  "prediction_seal_sha256": "b0ab081d60d2ea679a810ec82a6f663a67d2ebd5d035ac8d3c14e54544523eb4",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-messar-casmi-top2-score/1",
+    "runtime_sha256": "34623bf78948050592a6160777f90f7216e3f679271b85476f7c30a6d94bbb66",
+    "metadata_sha256": "144ac445573aa9ec2d540b9389731c2b5b84937f910091aff09bd65587fd5583",
+    "outputs": [
+      "messar_casmi_top2_result.json",
+      "messar_casmi_top2_ranks.csv"
+    ],
+    "mounts": [
+      "jiyujia/enveda-075-messar-casmi-top2/1",
+      "jiyujia/enveda-075-messar-rule-assets/2",
+      "jiyujia/enveda-075-casmi2022-v4-missing-ce/1",
+      "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+      "jiyujia/enveda-075-casmi2022-v4-missing-ce-score/1"
+    ]
+  },
+  "result": {
+    "status": "scored",
+    "cases": 42,
+    "predictor_cases": 177,
+    "prediction_ref": "jiyujia/enveda-075-messar-casmi-top2/1",
+    "prediction_pin": "b0ab081d60d2ea679a810ec82a6f663a67d2ebd5d035ac8d3c14e54544523eb4",
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "omitted_training_identities": 0,
+    "counts": {
+      "views": {
+        "protected": 29,
+        "scored": 124,
+        "unsupported_query": 15,
+        "not_same_formula_top2": 9
+      },
+      "available_paired": 10,
+      "rules_high_precision": 274,
+      "actions": {
+        "real": 32,
+        "wide": 42,
+        "shifted": 0,
+        "wrong": 6
+      }
+    },
+    "cohorts": {
+      "all": {
+        "cases": 42,
+        "metrics": {
+          "stock": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "real": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 1,
+            "lost_top1": 1
+          },
+          "wide": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 1,
+            "lost_top1": 1
+          },
+          "shifted": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "wrong": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 0,
+            "lost_top1": 0
+          }
+        },
+        "paired_delta": {
+          "real": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              -0.03409090909090909,
+              0.036585365853658534
+            ]
+          },
+          "wide": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              -0.03409090909090909,
+              0.036585365853658534
+            ]
+          },
+          "shifted": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "unexposed": {
+        "cases": 42,
+        "metrics": {
+          "stock": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "real": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 1,
+            "lost_top1": 1
+          },
+          "wide": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 1,
+            "lost_top1": 1
+          },
+          "shifted": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "wrong": {
+            "mrr25": 0.21921795136080852,
+            "top1": 5,
+            "top25": 23,
+            "gained_top1": 0,
+            "lost_top1": 0
+          }
+        },
+        "paired_delta": {
+          "real": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              -0.03409090909090909,
+              0.036585365853658534
+            ]
+          },
+          "wide": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              -0.03409090909090909,
+              0.036585365853658534
+            ]
+          },
+          "shifted": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "scored_unexposed": {
+        "cases": 37,
+        "metrics": {
+          "stock": {
+            "mrr25": 0.22992307992307992,
+            "top1": 5,
+            "top25": 21,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "real": {
+            "mrr25": 0.22992307992307992,
+            "top1": 5,
+            "top25": 21,
+            "gained_top1": 1,
+            "lost_top1": 1
+          },
+          "wide": {
+            "mrr25": 0.22992307992307992,
+            "top1": 5,
+            "top25": 21,
+            "gained_top1": 1,
+            "lost_top1": 1
+          },
+          "shifted": {
+            "mrr25": 0.22992307992307992,
+            "top1": 5,
+            "top25": 21,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "wrong": {
+            "mrr25": 0.22992307992307992,
+            "top1": 5,
+            "top25": 21,
+            "gained_top1": 0,
+            "lost_top1": 0
+          }
+        },
+        "paired_delta": {
+          "real": {
+            "groups": 32,
+            "draws": 4000,
+            "percentile_95": [
+              -0.038461538461538464,
+              0.041666666666666664
+            ]
+          },
+          "wide": {
+            "groups": 32,
+            "draws": 4000,
+            "percentile_95": [
+              -0.038461538461538464,
+              0.041666666666666664
+            ]
+          },
+          "shifted": {
+            "groups": 32,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "groups": 32,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_unexposed": {
+        "cases": 5,
+        "metrics": {
+          "stock": {
+            "mrr25": 0.015384615384615385,
+            "top1": 0,
+            "top25": 1,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "real": {
+            "mrr25": 0.015384615384615385,
+            "top1": 0,
+            "top25": 1,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "wide": {
+            "mrr25": 0.015384615384615385,
+            "top1": 0,
+            "top25": 1,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "shifted": {
+            "mrr25": 0.015384615384615385,
+            "top1": 0,
+            "top25": 1,
+            "gained_top1": 0,
+            "lost_top1": 0
+          },
+          "wrong": {
+            "mrr25": 0.015384615384615385,
+            "top1": 0,
+            "top25": 1,
+            "gained_top1": 0,
+            "lost_top1": 0
+          }
+        },
+        "paired_delta": {
+          "real": {
+            "groups": 4,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wide": {
+            "groups": 4,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "shifted": {
+            "groups": 4,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "wrong": {
+            "groups": 4,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "real_vs_wrong": {
+            "groups": 4,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "rows_sha256": "aae8097fb8bdfe9c9deeb548f77b76888ccf797b4d544caddefb284471820cb5"
+  },
+  "result_sha256": "7b97dcf56b633d4cd1525e68e440109fa7b1f5470d36ec1f6e44ed5592b17fe0",
+  "rows": "075-messar-casmi-top2-2026-11-29.csv"
+}

@@ -1,0 +1,334 @@
+{
+  "phase": "width",
+  "ref": "jiyujia/enveda-075-native-dehydration-width-guard/1",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "competition_submission": false,
+  "package": {
+    "path": "/private/tmp/enveda-dehydration-width-guard-1129b",
+    "report": "075-native-dehydration-pubchem-width-2026-11-29.json",
+    "runtime_sha256": "75aba18b7eea23d38ab77b4fc1813f6a3c731e8ad12285a1d42b7cdf7d93cc09",
+    "metadata_sha256": "fb40cb0faa904cd5db8f07b827c6da24a71a8059df71a74c9412f718d63b4a84"
+  },
+  "source_sha256": "ef891c46eb0df5ccffee9dda6604bba7c2579598e7f7c47ba7c040d377c6349d",
+  "checked_utc": "2026-11-29T08:59:38+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "guard": {
+    "competition_submission": false,
+    "cores": 14753,
+    "exposure": {
+      "casmi2022": {
+        "cases": 177,
+        "file": "casmi2022_holdout_labels.csv",
+        "official_raw_and_core": true,
+        "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+        "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98"
+      },
+      "class1": {
+        "cases": 48,
+        "file": "class1 pinned label bundle",
+        "official_raw_and_core": true,
+        "ref": null,
+        "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083"
+      },
+      "e180121": {
+        "cases": 121,
+        "file": "e180121_score_only_labels.json",
+        "official_raw_and_core": true,
+        "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6"
+      },
+      "e18057": {
+        "cases": 57,
+        "file": "labels.parquet",
+        "official_raw_and_core": true,
+        "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552"
+      },
+      "mb110": {
+        "cases": 110,
+        "file": "mb110 pinned label bundle",
+        "official_raw_and_core": true,
+        "ref": null,
+        "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a"
+      },
+      "np60": {
+        "cases": 60,
+        "file": "np60 pinned label bundle",
+        "official_raw_and_core": true,
+        "ref": null,
+        "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa"
+      },
+      "riken80": {
+        "cases": 80,
+        "file": "riken_pc_guard_roster.json",
+        "official_raw_and_core": false,
+        "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf"
+      }
+    },
+    "head": {
+      "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+      "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+      "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe"
+    },
+    "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+    "inventory_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+    "keys": 26916,
+    "legacy": {
+      "ref": "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+      "seal_sha256": "834eda2f8c124d82aa9df51847f1ae0f27ef3b0050c3ef5cd84c29312df46ee8"
+    },
+    "output": {
+      "bytes": 2791844,
+      "name": "native_dehydration_guard_tags.json",
+      "sha256": "43774267e311eb4a92786604bf3a733e66f139c905c6c5dcbe5b6058637ebd62"
+    },
+    "scope": "hashed blocked identity/alias and scaffold tags only",
+    "status": "sealed"
+  },
+  "guard_sha256": "479ad1b7af496cce4123f1701b73d901c54815ddd91f1440b5eda6e4f8697e90",
+  "roles": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-dehydration-width-train/1",
+      "outputs": [
+        "native_dehydration_width_seal.json",
+        "native_dehydration_windows.json",
+        "native_dehydration_pubchem_negatives.parquet"
+      ],
+      "kernel_sources": [
+        "jiyujia/enveda-075-native-objective-nonh-train/1",
+        "jiyujia/enveda-075-native-dehydration-width-guard/1"
+      ],
+      "dataset_sources": [
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "metric/rdkit-2026-3-3-wheel/1"
+      ],
+      "runtime_sha256": "6897dcb95e8213b793bd15ffbacbef965398ba80bda9c18c14ca4ae9705fa1bf",
+      "metadata_sha256": "a53d6e314a339b03547cf1660136c3a260c32eb266df46e354bf9b5e08e4ea83"
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-dehydration-width-validation/1",
+      "outputs": [
+        "native_dehydration_width_seal.json",
+        "native_dehydration_windows.json",
+        "native_dehydration_pubchem_negatives.parquet"
+      ],
+      "kernel_sources": [
+        "jiyujia/enveda-075-native-objective-nonh-validation/1",
+        "jiyujia/enveda-075-native-dehydration-width-guard/1"
+      ],
+      "dataset_sources": [
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "metric/rdkit-2026-3-3-wheel/1"
+      ],
+      "runtime_sha256": "c8d0a9664a543921dd0af77a39a3b3f1516c669cb707869b4e102e99819c17ee",
+      "metadata_sha256": "b9965f03195f60429c3ef1053ff832a8a70b48ef28a65f3b0a9cdbf9d2c62ae8"
+    }
+  },
+  "admission_detail": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "results": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-dehydration-width-train/1",
+      "sha256": "4ae227c9de1c0ebe9813e4981b722c0624136560bdbcb496554c521bf0209d8e",
+      "result": {
+        "adduct": "[M-H2O+H]+",
+        "candidate_rows": 5110,
+        "catalogue": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "catalogue_arrays": {
+          "casmi26-pubchem-tier/pc_mass.npy": {
+            "bytes": 847004040,
+            "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+          },
+          "casmi26-pubchem-tier/pc_off.npy": {
+            "bytes": 847004048,
+            "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+          },
+          "casmi26-pubchem-tier/pc_smiles.npy": {
+            "bytes": 5520120190,
+            "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+          },
+          "delta_pc_mass.npy": {
+            "bytes": 290552,
+            "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011"
+          },
+          "delta_pc_off.npy": {
+            "bytes": 290560,
+            "sha256": "edb3c5565dab80f7c7cddb7d6070f8f79f8fbfb758f9becb0c98c27cea85f5fb"
+          },
+          "delta_pc_smiles.npy": {
+            "bytes": 2320603,
+            "sha256": "604c68274fb313bd032fd16315b3c928cd619f29137bd4cb67bfc6c38fae4d75"
+          },
+          "growth_pc_mass.npy": {
+            "bytes": 89544,
+            "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b"
+          },
+          "growth_pc_off.npy": {
+            "bytes": 89552,
+            "sha256": "07ba3dc94264691e8a74912aa85c9e64415a4511d41e58055de36fdda34cce5e"
+          },
+          "growth_pc_smiles.npy": {
+            "bytes": 559296,
+            "sha256": "578590187454a7b01d3af9f994ab7cd148041a8fcab913bffa44a99909167ab4"
+          }
+        },
+        "chosen_identities_with_wrong": 0,
+        "chosen_scans_with_wrong": 0,
+        "competition_submission": false,
+        "elapsed_s": 939.495,
+        "guard_ref": "jiyujia/enveda-075-native-dehydration-width-guard/1",
+        "guard_sha256": "479ad1b7af496cce4123f1701b73d901c54815ddd91f1440b5eda6e4f8697e90",
+        "instrument": "timsTOF",
+        "measured_identities": 180,
+        "measured_ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+        "measured_scans": 427,
+        "measured_sha256": "49485748920dfbd4f120258870fffca415cd355473f91e9d662451b9f996e960",
+        "model_requests": 0,
+        "outputs": {
+          "native_dehydration_pubchem_negatives.parquet": {
+            "bytes": 473667,
+            "name": "native_dehydration_pubchem_negatives.parquet",
+            "sha256": "34ed57843177b072f86904b8004721af75ec4e017137f110e365f0e49d63e220"
+          },
+          "native_dehydration_windows.json": {
+            "bytes": 29986,
+            "name": "native_dehydration_windows.json",
+            "sha256": "3e0af701ead6230ebd04b6619808fe37ea888620237c4e9649b9903729e91e21"
+          }
+        },
+        "ppm": 10,
+        "queries": 64,
+        "raw_draw_limit": 8192,
+        "role": "train",
+        "source": "enveda-180",
+        "status": "sealed",
+        "stops": {
+          "draw_cap": 17,
+          "enough_same_formula": 44,
+          "window_exhausted": 3
+        },
+        "width_including_known_positive": {
+          "16": {
+            "mass": 64,
+            "same_formula": 57,
+            "same_formula_with_wrong": 0
+          },
+          "32": {
+            "mass": 64,
+            "same_formula": 53,
+            "same_formula_with_wrong": 0
+          },
+          "64": {
+            "mass": 64,
+            "same_formula": 44,
+            "same_formula_with_wrong": 0
+          }
+        }
+      },
+      "window_file": "075-native-dehydration-pubchem-width-2026-11-29-train-windows.json"
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-dehydration-width-validation/1",
+      "sha256": "5ed29fb50eee41d3466e6567d7cada0994e89054d0b5a350c8cde063698c62e6",
+      "result": {
+        "adduct": "[M-H2O+H]+",
+        "candidate_rows": 2146,
+        "catalogue": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "catalogue_arrays": {
+          "casmi26-pubchem-tier/pc_mass.npy": {
+            "bytes": 847004040,
+            "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+          },
+          "casmi26-pubchem-tier/pc_off.npy": {
+            "bytes": 847004048,
+            "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+          },
+          "casmi26-pubchem-tier/pc_smiles.npy": {
+            "bytes": 5520120190,
+            "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+          },
+          "delta_pc_mass.npy": {
+            "bytes": 290552,
+            "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011"
+          },
+          "delta_pc_off.npy": {
+            "bytes": 290560,
+            "sha256": "edb3c5565dab80f7c7cddb7d6070f8f79f8fbfb758f9becb0c98c27cea85f5fb"
+          },
+          "delta_pc_smiles.npy": {
+            "bytes": 2320603,
+            "sha256": "604c68274fb313bd032fd16315b3c928cd619f29137bd4cb67bfc6c38fae4d75"
+          },
+          "growth_pc_mass.npy": {
+            "bytes": 89544,
+            "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b"
+          },
+          "growth_pc_off.npy": {
+            "bytes": 89552,
+            "sha256": "07ba3dc94264691e8a74912aa85c9e64415a4511d41e58055de36fdda34cce5e"
+          },
+          "growth_pc_smiles.npy": {
+            "bytes": 559296,
+            "sha256": "578590187454a7b01d3af9f994ab7cd148041a8fcab913bffa44a99909167ab4"
+          }
+        },
+        "chosen_identities_with_wrong": 11,
+        "chosen_scans_with_wrong": 9,
+        "competition_submission": false,
+        "elapsed_s": 356.02,
+        "guard_ref": "jiyujia/enveda-075-native-dehydration-width-guard/1",
+        "guard_sha256": "479ad1b7af496cce4123f1701b73d901c54815ddd91f1440b5eda6e4f8697e90",
+        "instrument": "timsTOF",
+        "measured_identities": 26,
+        "measured_ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+        "measured_scans": 70,
+        "measured_sha256": "0e31b78ca44e6fe8414952339342b8d64c98ef9883c108ce7fc6caadfc7fdb43",
+        "model_requests": 0,
+        "outputs": {
+          "native_dehydration_pubchem_negatives.parquet": {
+            "bytes": 195688,
+            "name": "native_dehydration_pubchem_negatives.parquet",
+            "sha256": "1dc538fdd078cdb55d626e77fd62525543829547b8807c9cf17753447cf1e3e3"
+          },
+          "native_dehydration_windows.json": {
+            "bytes": 12199,
+            "name": "native_dehydration_windows.json",
+            "sha256": "2431e1010a491f15b007a08a514e053194e59b67c4b3137c3bcb550e90acc309"
+          }
+        },
+        "ppm": 10,
+        "queries": 26,
+        "raw_draw_limit": 8192,
+        "role": "validation",
+        "source": "enveda-180",
+        "status": "sealed",
+        "stops": {
+          "draw_cap": 2,
+          "enough_same_formula": 23,
+          "window_exhausted": 1
+        },
+        "width_including_known_positive": {
+          "16": {
+            "mass": 26,
+            "same_formula": 26,
+            "same_formula_with_wrong": 11
+          },
+          "32": {
+            "mass": 26,
+            "same_formula": 24,
+            "same_formula_with_wrong": 11
+          },
+          "64": {
+            "mass": 26,
+            "same_formula": 23,
+            "same_formula_with_wrong": 11
+          }
+        }
+      },
+      "window_file": "075-native-dehydration-pubchem-width-2026-11-29-validation-windows.json"
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "phase": "grade",
+  "predict_ref": "jiyujia/enveda-075-e18057-pubchem-cid-order/1",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "predict_runtime_sha256": "b2373419eaa62fdf65bb4916a424f0d8b0e49406b48ff98685950d6882f27391",
+  "predict_mounts": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+    "jiyujia/enveda-075-e18057-complete-formula-head/1",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1"
+  ],
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-28T21:27:40+00:00",
+  "kernel_status": "COMPLETE",
+  "prediction_seal_sha256": "e0724ee13081b939730e45f3017b539527f4926f3de265c366ce39f017dadae1",
+  "prediction": {
+    "status": "sealed",
+    "cases": 57,
+    "inputs": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "archived_ref": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+      "archived_pin": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+      "head": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+      "head_pin": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+      "proposal_pin": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "documentation_ref": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13"
+    },
+    "policy": "Keep the full strict PubChem source, the existing four route proposals and the original 10 ppm neutral mass window. Compare the archived global C34 top-100 union with the lowest CID, the lowest CID within each formula interleaved in frozen formula-prior order, and the largest published ln(1+SID) + ln(1+PMID) at exact representative CID (ascending CID ties). Candidate CIDs missing from the public documentation arrays receive zero documentation score. Collapse official identities before retaining at most 100 per order. None of the new arms use fingerprint scores. The protected arm holds the first 20 stock identities and adds five only if absent from the stock.",
+    "predictions_sha256": "a18dfe9aa9dfdd2615544c7744221e9b3ead9cea8357cc1c80aebbf83805c6c1",
+    "source_rows": 856464,
+    "source_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "native_ppm": 10,
+    "documentation": {
+      "files": {
+        "pc_cid.npy": {
+          "bytes": 423502084,
+          "sha256": "f095482422726dfdc6779d1a07785a8b3dbfb837286af7472f8c054ca5aaaf52"
+        },
+        "pc_lsid.npy": {
+          "bytes": 211751106,
+          "sha256": "99f0de558e7a17e2a18a0f118228bcbfd50cdfefe31635488992585ff067de0c"
+        },
+        "pc_lpmid.npy": {
+          "bytes": 211751106,
+          "sha256": "ab8c8f7cb19cf23ebaa5ef8500c72ee8960987776db73d6d951489d394c7c4f2"
+        },
+        "delta_pc_cid.npy": {
+          "bytes": 145340,
+          "sha256": "6c60a856461bdb6ad2a28c66baf5b67c34b804146cf8ca8bed0eb55ffddeb398"
+        },
+        "delta_pc_lsid.npy": {
+          "bytes": 72734,
+          "sha256": "673a198394971fc1b78fecf77b6f9a89000719ac0b76c1aa7ffdeb81486f2a29"
+        },
+        "delta_pc_lpmid.npy": {
+          "bytes": 72734,
+          "sha256": "7089da71194227bd405004728db2462b26961be156e4838c580508cef2370c6b"
+        },
+        "growth_pc_cid.npy": {
+          "bytes": 44836,
+          "sha256": "dd182e3b29c435b4a8b6f8db9af271a26bd895d04dbe2f63c60e9c7a403eb4cf"
+        },
+        "growth_pc_lsid.npy": {
+          "bytes": 22482,
+          "sha256": "b61869798298ec8bc909263a58f5025830f599ec8488d16ef4f94b5625a40e6b"
+        },
+        "growth_pc_lpmid.npy": {
+          "bytes": 22482,
+          "sha256": "6087f448d23c830d71b507f0d37d2fa03e8a7edb439fc4f11cac2c6dc296272f"
+        }
+      },
+      "family_matches": {
+        "pc": 852169,
+        "delta_pc": 124,
+        "growth_pc": 65
+      },
+      "exact_cid_matches": 678946,
+      "distinct_source_cids": 856463,
+      "positive_documentation": 678946
+    },
+    "new_model_requests": 0,
+    "runtime_seconds": 210.29244073
+  },
+  "grade_ref": "jiyujia/enveda-075-e18057-pubchem-cid-order-score/1",
+  "grade_mounts": [
+    "jiyujia/enveda-075-e18057-pubchem-cid-order/1",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2"
+  ],
+  "grade_runtime_sha256": "717e58f251e40ee894cb580d1a6030f5e112e0ec45a90e9d398c399553a04304",
+  "result_sha256": "6db05ff464f493db5456061e1245028093533fa04733215f1426e915a6b2396d",
+  "rows": "075-e18057-pubchem-cid-order-2026-11-29.csv",
+  "result": {
+    "status": "scored",
+    "cases": 57,
+    "inputs": {
+      "predict_ref": "jiyujia/enveda-075-e18057-pubchem-cid-order/1",
+      "predict_pin": "e0724ee13081b939730e45f3017b539527f4926f3de265c366ce39f017dadae1",
+      "blind_inputs": {
+        "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+        "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+        "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+        "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+        "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+        "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+        "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+        "archived_ref": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+        "archived_pin": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+        "head": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+        "head_pin": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+        "proposal_pin": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+        "documentation_ref": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13"
+      },
+      "label_ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "labels": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552"
+    },
+    "prediction_seal_sha256": "e0724ee13081b939730e45f3017b539527f4926f3de265c366ce39f017dadae1",
+    "rows_sha256": "2279b9229e0a32af88154de6cc9d17370eddfbbcb55a0e7bf467a00383dfbec5",
+    "groups": {
+      "all": {
+        "cases": 57,
+        "original": {
+          "mrr25": 0.0043859649122807015,
+          "recall100": 1,
+          "top1": 0,
+          "top5": 1,
+          "top25": 1
+        },
+        "arms": {
+          "c34": {
+            "head": {
+              "mrr25": 0.008771929824561403,
+              "recall100": 2,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "top25": {
+              "mrr25": 0.008771929824561403,
+              "recall100": 1,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0043859649122807015,
+              "recall100": 1,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "cid": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": -0.008771929824561403,
+              "paired_ci95": [
+                -0.02631578947368421,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 1
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0043859649122807015,
+              "recall100": 1,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "formula_round_robin": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": -0.008771929824561403,
+              "paired_ci95": [
+                -0.02631578947368421,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 1
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0043859649122807015,
+              "recall100": 1,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "documentation": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": -0.008771929824561403,
+              "paired_ci95": [
+                -0.02631578947368421,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 1
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0043859649122807015,
+              "recall100": 1,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "stock_misses": {
+        "cases": 56,
+        "original": {
+          "mrr25": 0.0,
+          "recall100": 0,
+          "top1": 0,
+          "top5": 0,
+          "top25": 0
+        },
+        "arms": {
+          "c34": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 1,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "cid": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "formula_round_robin": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "documentation": {
+            "head": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "top25": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            },
+            "stock_head20_new5": {
+              "mrr25": 0.0,
+              "recall100": 0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0,
+              "delta_vs_c34": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3765 @@
+{
+  "phase": "score",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "main_ref": "jiyujia/enveda-075-native-head-main-c41/1",
+  "fit_ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+  "fit_pin": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+  "checked_utc": "2026-11-29T06:55:45+00:00",
+  "status": "VERIFIED",
+  "predict_package": {
+    "ref": "jiyujia/enveda-075-native-objective-main/1",
+    "runtime_sha256": "9cb461df345b24833d4fafc47f027a6636af77a009bf7aafbb35e71755a4be69",
+    "metadata_sha256": "39da33b26da4e0d09feb64a5f28d0d94f92c2136548bc344eb2d18f1f7bbae0b",
+    "mounts": [
+      "jiyujia/enveda-075-native-head-main-c41/1",
+      "jiyujia/enveda-075-native-head-training-roster-blind/1"
+    ],
+    "dataset_mounts": [
+      "metric/rdkit-2026-3-3-wheel/1",
+      "jiyujia/enveda-075-native-contrast-colab-weights/1"
+    ],
+    "outputs": [
+      "native_objective_main_seal.json",
+      "native_objective_main_predictions.json"
+    ],
+    "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+  },
+  "admission_detail": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 512,
+    "scans": 988,
+    "budget": 25,
+    "inputs": {
+      "main_ref": "jiyujia/enveda-075-native-head-main-c41/1",
+      "main_sha256": "21593fc771447d9b181daa54596da064edc0e5f3baf9aa6f4a18a641b66bd204",
+      "blind": {
+        "ref": "jiyujia/enveda-075-native-head-training-roster-blind/1",
+        "seal_sha256": "8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8",
+        "seal": {
+          "status": "sealed",
+          "mode": "blind",
+          "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+          "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+          "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+          "isolation": {
+            "np60": {
+              "ref": null,
+              "file": "np60 pinned label bundle",
+              "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+              "cases": 60,
+              "official_raw_and_core": true
+            },
+            "mb110": {
+              "ref": null,
+              "file": "mb110 pinned label bundle",
+              "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+              "cases": 110,
+              "official_raw_and_core": true
+            },
+            "class1": {
+              "ref": null,
+              "file": "class1 pinned label bundle",
+              "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+              "cases": 48,
+              "official_raw_and_core": true
+            },
+            "e18057": {
+              "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+              "file": "labels.parquet",
+              "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+              "cases": 57,
+              "official_raw_and_core": true
+            },
+            "e180121": {
+              "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+              "file": "e180121_score_only_labels.json",
+              "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+              "cases": 121,
+              "official_raw_and_core": true
+            },
+            "casmi2022": {
+              "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+              "file": "casmi2022_holdout_labels.csv",
+              "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+              "cases": 177,
+              "official_raw_and_core": true
+            },
+            "riken80": {
+              "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+              "file": "riken_pc_guard_roster.json",
+              "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+              "cases": 80,
+              "official_raw_and_core": false
+            }
+          },
+          "isolation_scope": "The RIKEN archive proves exact scaffold exclusion and RIKEN acquisitions are absent. Cross-source RIKEN identity beyond those cores and external model exposure are unresolved.",
+          "support_scope": "A measured protonated training-derived query roster. Exact v4 heads are not yet produced.",
+          "selection": "Fixed hash order within eligible source, native instrument and existing skeleton-disjoint inventory fold. One identity per inventory component and no Enveda-acquired identity in external controls.",
+          "excluded_inventory_components": 1180,
+          "quotas": {
+            "fit/enveda-180/timsTOF": {
+              "target": 256,
+              "preselected": 7012,
+              "kept": 256
+            },
+            "internal/enveda-180/timsTOF": {
+              "target": 128,
+              "preselected": 1615,
+              "kept": 128
+            },
+            "external/gnps/Orbitrap": {
+              "target": 64,
+              "preselected": 155,
+              "kept": 64
+            },
+            "external/pluskal_ms2/Orbitrap": {
+              "target": 64,
+              "preselected": 407,
+              "kept": 64
+            }
+          },
+          "cases": 512,
+          "scans": 988,
+          "original_energy_units": {
+            "eV": 763,
+            "NCE": 128,
+            "unknown": 97
+          },
+          "namespace_commitment": "880a9b26c1147bbd1554e7a668ab14db9521c5b62f69863f11a644ae8fa4294c",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+          "scans_sha256": "2a6c7fbf3c32cb3f0af1b59456a84830451b878053cd956440eac4bba0f6ac03",
+          "labels_exported": false,
+          "competition_submission": false,
+          "new_model_requests": 0,
+          "outputs": {
+            "test.parquet": {
+              "bytes": 4839317,
+              "sha256": "3faa51166ceb5e8c70d626b1901d08c11bf8b9774b0f6da155fcc642b2abc9a3"
+            },
+            "sample_submission.csv": {
+              "bytes": 15891,
+              "sha256": "1a3e815edbd0add0e698141b8b21e882e00171aaba53e8ff0fe45feeb3fddd26"
+            }
+          }
+        }
+      },
+      "fit_ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+      "fit_sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+      "train_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+      "fit_source_sha256": "efc5ec5eeebf7b395d25940cfa3202737cf99e13144ca401111c6756327a574c",
+      "protected_head": {
+        "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+        "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+      }
+    },
+    "main_rows_sha256": "abc072bde78709fb1f6086bacc78d59ef4c256e508d40fccc637146887bea613",
+    "prediction_sha256": "0582a73e81f6dd0e1dc325a838746dffed7804e7b01005eb3262fb0dd2309c5e",
+    "model_sha256": {
+      "fingerprint_bce": "e53c8ee052442e7b483b50ad647e6fbabcbdfa6ce020315743850bbd5241f754",
+      "candidate_cosine_ce": "c45dc0b3f0ef0659f09fef5c0757df49c8b3f24c7f39440cf61bb2ee1404db7a"
+    },
+    "objectives": [
+      "fingerprint_bce",
+      "candidate_cosine_ce"
+    ],
+    "policy": "Use the exact masked Main C41 candidate literals without truth injection. Mean cosine by measured scan after the exact v2 training bin transform and tautomer-canonical Morgan R2/1024. Primary reorders only scoreable positions 2–5 sharing the incumbent formula and preserves first. Raw independently reorders scoreable slots. The diagnostic consensus may swap rank 1 with the same candidate supported by both models by at least 0.01 cosine, only with finite library similarity below 0.825 and unique identities. Wrong donors match instrument, adduct, exact recorded collision-energy profile and scan count, and all precursors within 10 ppm. Select the closest by maximum delta, then mean delta, then opaque id. Identical paired peak arrays are excluded and donor peaks use recipient precursors. Zero has no peaks. Main export omits APEX, PubChem fusion and subsequent v4 stages.",
+    "no_labels": true,
+    "competition_submission": false,
+    "device": "cpu",
+    "torch": "2.11.0+cu130",
+    "paired_donors": 0,
+    "guard": 0,
+    "protected_eligible": 448
+  },
+  "prediction_seal_sha256": "3dbd7f5fb09cfad363dd368f8d2b2632e340a4d7be2171739fad9464d850c1b9",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-native-objective-main-score/1",
+    "runtime_sha256": "5009a6d3446b87d2bd93f97b10f4ab4a31b349216f01e4fb9355cdae3c1a9946",
+    "metadata_sha256": "2e9eba36deb825c83ffc2cf27856b8c4dcc1f1133fdf207f89b5c7059a85b7db",
+    "mounts": [
+      "jiyujia/enveda-075-native-objective-main/1",
+      "jiyujia/enveda-075-native-head-labels-validation/1"
+    ],
+    "dataset_mounts": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "outputs": [
+      "native_objective_main_result.json",
+      "native_objective_main_rows.csv"
+    ],
+    "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+  },
+  "score_ref": "jiyujia/enveda-075-native-objective-main-score/1",
+  "result": {
+    "status": "scored",
+    "cases": 256,
+    "prediction_ref": "jiyujia/enveda-075-native-objective-main/1",
+    "prediction_seal_sha256": "3dbd7f5fb09cfad363dd368f8d2b2632e340a4d7be2171739fad9464d850c1b9",
+    "label_ref": "jiyujia/enveda-075-native-head-labels-validation/1",
+    "label_seal_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7",
+    "inputs": {
+      "main_ref": "jiyujia/enveda-075-native-head-main-c41/1",
+      "main_sha256": "21593fc771447d9b181daa54596da064edc0e5f3baf9aa6f4a18a641b66bd204",
+      "blind": {
+        "ref": "jiyujia/enveda-075-native-head-training-roster-blind/1",
+        "seal_sha256": "8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8",
+        "seal": {
+          "status": "sealed",
+          "mode": "blind",
+          "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+          "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+          "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+          "isolation": {
+            "np60": {
+              "ref": null,
+              "file": "np60 pinned label bundle",
+              "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+              "cases": 60,
+              "official_raw_and_core": true
+            },
+            "mb110": {
+              "ref": null,
+              "file": "mb110 pinned label bundle",
+              "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+              "cases": 110,
+              "official_raw_and_core": true
+            },
+            "class1": {
+              "ref": null,
+              "file": "class1 pinned label bundle",
+              "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+              "cases": 48,
+              "official_raw_and_core": true
+            },
+            "e18057": {
+              "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+              "file": "labels.parquet",
+              "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+              "cases": 57,
+              "official_raw_and_core": true
+            },
+            "e180121": {
+              "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+              "file": "e180121_score_only_labels.json",
+              "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+              "cases": 121,
+              "official_raw_and_core": true
+            },
+            "casmi2022": {
+              "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+              "file": "casmi2022_holdout_labels.csv",
+              "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+              "cases": 177,
+              "official_raw_and_core": true
+            },
+            "riken80": {
+              "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+              "file": "riken_pc_guard_roster.json",
+              "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+              "cases": 80,
+              "official_raw_and_core": false
+            }
+          },
+          "isolation_scope": "The RIKEN archive proves exact scaffold exclusion and RIKEN acquisitions are absent. Cross-source RIKEN identity beyond those cores and external model exposure are unresolved.",
+          "support_scope": "A measured protonated training-derived query roster. Exact v4 heads are not yet produced.",
+          "selection": "Fixed hash order within eligible source, native instrument and existing skeleton-disjoint inventory fold. One identity per inventory component and no Enveda-acquired identity in external controls.",
+          "excluded_inventory_components": 1180,
+          "quotas": {
+            "fit/enveda-180/timsTOF": {
+              "target": 256,
+              "preselected": 7012,
+              "kept": 256
+            },
+            "internal/enveda-180/timsTOF": {
+              "target": 128,
+              "preselected": 1615,
+              "kept": 128
+            },
+            "external/gnps/Orbitrap": {
+              "target": 64,
+              "preselected": 155,
+              "kept": 64
+            },
+            "external/pluskal_ms2/Orbitrap": {
+              "target": 64,
+              "preselected": 407,
+              "kept": 64
+            }
+          },
+          "cases": 512,
+          "scans": 988,
+          "original_energy_units": {
+            "eV": 763,
+            "NCE": 128,
+            "unknown": 97
+          },
+          "namespace_commitment": "880a9b26c1147bbd1554e7a668ab14db9521c5b62f69863f11a644ae8fa4294c",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+          "scans_sha256": "2a6c7fbf3c32cb3f0af1b59456a84830451b878053cd956440eac4bba0f6ac03",
+          "labels_exported": false,
+          "competition_submission": false,
+          "new_model_requests": 0,
+          "outputs": {
+            "test.parquet": {
+              "bytes": 4839317,
+              "sha256": "3faa51166ceb5e8c70d626b1901d08c11bf8b9774b0f6da155fcc642b2abc9a3"
+            },
+            "sample_submission.csv": {
+              "bytes": 15891,
+              "sha256": "1a3e815edbd0add0e698141b8b21e882e00171aaba53e8ff0fe45feeb3fddd26"
+            }
+          }
+        }
+      },
+      "fit_ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+      "fit_sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+      "train_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+      "fit_source_sha256": "efc5ec5eeebf7b395d25940cfa3202737cf99e13144ca401111c6756327a574c",
+      "protected_head": {
+        "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+        "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+      }
+    },
+    "policy": "Use the exact masked Main C41 candidate literals without truth injection. Mean cosine by measured scan after the exact v2 training bin transform and tautomer-canonical Morgan R2/1024. Primary reorders only scoreable positions 2–5 sharing the incumbent formula and preserves first. Raw independently reorders scoreable slots. The diagnostic consensus may swap rank 1 with the same candidate supported by both models by at least 0.01 cosine, only with finite library similarity below 0.825 and unique identities. Wrong donors match instrument, adduct, exact recorded collision-energy profile and scan count, and all precursors within 10 ppm. Select the closest by maximum delta, then mean delta, then opaque id. Identical paired peak arrays are excluded and donor peaks use recipient precursors. Zero has no peaks. Main export omits APEX, PubChem fusion and subsequent v4 stages.",
+    "competition_submission": false,
+    "rows_sha256": "2b3b9026b45c7138c5519324a245c19ccaa1eac8591fac09428c3501287b67cb",
+    "groups": {
+      "external/gnps/Orbitrap": {
+        "cases": 64,
+        "paired": 0,
+        "stock": {
+          "queries": 64,
+          "mrr25": 0.8799913194444444,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 62,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 64,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "coverage": {
+          "eligible": 40,
+          "scoreable": 64,
+          "true_present": 64
+        },
+        "metrics": {
+          "fingerprint_bce_real_protected": {
+            "queries": 64,
+            "mrr25": 0.8648871527777777,
+            "delta_mrr25": -0.015104166666666667,
+            "paired_scaffold_ci95": [
+              -0.03229166666666666,
+              -0.002604166666666667
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_zero_protected": {
+            "queries": 64,
+            "mrr25": 0.8674913194444445,
+            "delta_mrr25": -0.0125,
+            "paired_scaffold_ci95": [
+              -0.025,
+              -0.002604166666666667
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_real_raw": {
+            "queries": 64,
+            "mrr25": 0.19256093753142375,
+            "delta_mrr25": -0.6874303819130207,
+            "paired_scaffold_ci95": [
+              -0.764283653575369,
+              -0.6000026086320914
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_577af287e11fad498d58835a",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_682e09700d11d79d05bee697",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_7af91519dbcb93b1e389344b",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b14e3be6350eb8aa291f19f6",
+                  "m_b56c7348174e060883a59d4d",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a"
+                ]
+              },
+              "5": {
+                "count": 22,
+                "gained": [
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_858d271db961242a18572bf3",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c1a316f4004537273624e3ea",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a",
+                  "m_ffa826dae131f8434a974341"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_zero_raw": {
+            "queries": 64,
+            "mrr25": 0.2080499746550338,
+            "delta_mrr25": -0.6719413447894107,
+            "paired_scaffold_ci95": [
+              -0.7655890218323034,
+              -0.5725434528226974
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 7,
+                "gained": [
+                  "m_b547981309bb6b5553446ddf",
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b14e3be6350eb8aa291f19f6",
+                  "m_b56c7348174e060883a59d4d",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a"
+                ]
+              },
+              "5": {
+                "count": 14,
+                "gained": [
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a52b34a6b3b1175a5b94c0b0",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c1a316f4004537273624e3ea",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a",
+                  "m_ffa826dae131f8434a974341"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_protected": {
+            "queries": 64,
+            "mrr25": 0.8760850694444444,
+            "delta_mrr25": -0.00390625,
+            "paired_scaffold_ci95": [
+              -0.01171875,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_zero_protected": {
+            "queries": 64,
+            "mrr25": 0.8708767361111112,
+            "delta_mrr25": -0.009114583333333334,
+            "paired_scaffold_ci95": [
+              -0.020833333333333336,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_raw": {
+            "queries": 64,
+            "mrr25": 0.34230138577455155,
+            "delta_mrr25": -0.5376899336698929,
+            "paired_scaffold_ci95": [
+              -0.6355866107963595,
+              -0.43026220990852443
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_a52b34a6b3b1175a5b94c0b0",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_577af287e11fad498d58835a",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_682e09700d11d79d05bee697",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_7af91519dbcb93b1e389344b",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b56c7348174e060883a59d4d",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a"
+                ]
+              },
+              "5": {
+                "count": 32,
+                "gained": [
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_682e09700d11d79d05bee697",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c1a316f4004537273624e3ea",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_zero_raw": {
+            "queries": 64,
+            "mrr25": 0.19383586049182866,
+            "delta_mrr25": -0.6861554589526158,
+            "paired_scaffold_ci95": [
+              -0.7776467418131712,
+              -0.5870026084429594
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 6,
+                "gained": [
+                  "m_b547981309bb6b5553446ddf",
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_7af91519dbcb93b1e389344b",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b14e3be6350eb8aa291f19f6",
+                  "m_b56c7348174e060883a59d4d",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a"
+                ]
+              },
+              "5": {
+                "count": 12,
+                "gained": [
+                  "m_f506e3f4c588d39298c6e337"
+                ],
+                "lost": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_03a7cdeea56df30b58b24e6a",
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_0f93ca24d8786392b0a96d5d",
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_29e8d842771bacd830ab8471",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_2fe1d6808bdb6f26f5171773",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_4039c6208be245ae294640ab",
+                  "m_486defe47197cfa5f69d84a2",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_599684cc0a956de638268689",
+                  "m_5a0489b7e080dce5f2669cf2",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_60ce3633af2af8dba852fbf9",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a52b34a6b3b1175a5b94c0b0",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_ab3f4510acdaf335e67da12a",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_bbbc5a1748379d3755895d1f",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_c1a316f4004537273624e3ea",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_f83ac3641e71fb9fc27fb576",
+                  "m_fe9e47d4dc47d09a9cf0348a",
+                  "m_ffa826dae131f8434a974341"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "consensus_real": {
+            "queries": 64,
+            "mrr25": 0.8055121527777778,
+            "delta_mrr25": -0.07447916666666667,
+            "paired_scaffold_ci95": [
+              -0.14088541666666665,
+              -0.0125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 45,
+                "gained": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_b547981309bb6b5553446ddf"
+                ],
+                "lost": [
+                  "m_13a2c0520fca3d080d1bc5af",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_4eefd8c6d297a708951f7330",
+                  "m_601a2eb73cfa175d09533ff1",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06",
+                  "m_bbbc5a1748379d3755895d1f"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "consensus_zero": {
+            "queries": 64,
+            "mrr25": 0.7383246527777778,
+            "delta_mrr25": -0.14166666666666666,
+            "paired_scaffold_ci95": [
+              -0.21328125,
+              -0.07421223958333331
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 38,
+                "gained": [],
+                "lost": [
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_0c7c0a33ff6d1a42c38c28da",
+                  "m_2634d93e75eb08d6306688d1",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_4039c6208be245ae294640ab",
+                  "m_4d5ef1258b1e73ba26f48592",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_b56c7348174e060883a59d4d",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_f83ac3641e71fb9fc27fb576"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired_metrics": {},
+        "contrasts": {
+          "fingerprint_bce_real_protected_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.8648871527777777,
+            "delta_mrr25": -0.002604166666666666,
+            "paired_scaffold_ci95": [
+              -0.008593749999999997,
+              0.0036458333333333325
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_real_raw_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.19256093753142375,
+            "delta_mrr25": -0.015489037123610041,
+            "paired_scaffold_ci95": [
+              -0.07201220769288386,
+              0.034150996920581544
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 2,
+                "gained": [],
+                "lost": [
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_577af287e11fad498d58835a",
+                  "m_682e09700d11d79d05bee697",
+                  "m_7af91519dbcb93b1e389344b",
+                  "m_b547981309bb6b5553446ddf"
+                ]
+              },
+              "5": {
+                "count": 22,
+                "gained": [
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_786a53da4afdd59d2da1a462",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a52b34a6b3b1175a5b94c0b0"
+                ],
+                "lost": [
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_protected_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.8760850694444444,
+            "delta_mrr25": 0.005208333333333334,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.013020833333333336
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_raw_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.34230138577455155,
+            "delta_mrr25": 0.1484655252827229,
+            "paired_scaffold_ci95": [
+              0.048162157139960554,
+              0.2548621603147174
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": [
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a52b34a6b3b1175a5b94c0b0",
+                  "m_b14e3be6350eb8aa291f19f6",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_577af287e11fad498d58835a",
+                  "m_682e09700d11d79d05bee697",
+                  "m_b547981309bb6b5553446ddf",
+                  "m_f506e3f4c588d39298c6e337"
+                ]
+              },
+              "5": {
+                "count": 32,
+                "gained": [
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_29406e90f71b183ee7f0e381",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_4039c6208be245ae294640ab",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_858d271db961242a18572bf3",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a52b34a6b3b1175a5b94c0b0",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_682e09700d11d79d05bee697",
+                  "m_813f0323a828dbf7da2d29be",
+                  "m_852186bec66a7d42414a0c06"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_vs_bce_protected": {
+            "queries": 64,
+            "mrr25": 0.8760850694444444,
+            "delta_mrr25": 0.011197916666666667,
+            "paired_scaffold_ci95": [
+              0.0007812500000000007,
+              0.025
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_vs_bce_raw": {
+            "queries": 64,
+            "mrr25": 0.34230138577455155,
+            "delta_mrr25": 0.14974044824312777,
+            "paired_scaffold_ci95": [
+              0.07360155847048942,
+              0.23256008138060832
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": [
+                  "m_1f45c4b6a5ebdf6a5ade4cff",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3e8744158bbf911350f4a314",
+                  "m_5bc2552e500cee500eb2df5e",
+                  "m_60f6be2e3cd7f383949decf1",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_a3ff6faa4cb22dd908fc03f5",
+                  "m_a52b34a6b3b1175a5b94c0b0",
+                  "m_b14e3be6350eb8aa291f19f6",
+                  "m_c0b95e4c2b89e85ebb9467be",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_f506e3f4c588d39298c6e337"
+                ]
+              },
+              "5": {
+                "count": 32,
+                "gained": [
+                  "m_2719e06c4efddc4f8326a37c",
+                  "m_2c1d33ddf6c54ed6b7552a9e",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4039c6208be245ae294640ab",
+                  "m_4aa8a01825f21839a7bd930d",
+                  "m_4de6ada86517d79866e67d85",
+                  "m_697f0570c5ec13b1564fd529",
+                  "m_858d271db961242a18572bf3",
+                  "m_9c300ede60ab245bd91cd619",
+                  "m_a80f80082851c70e725b0f80",
+                  "m_afc6592716a6094736fd9b44",
+                  "m_b0bd2e155640a88c153d5feb",
+                  "m_bb4d7b9fd4cc3d5f0150bbd2",
+                  "m_d243e17840652d96c7d6924f",
+                  "m_e88ac79c2454d85da9daabb0",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_0ae9330331da42f3ea1b9d23",
+                  "m_2cf43ce4fb4abdcb016c445d",
+                  "m_34fa99d29002df4fca715e30",
+                  "m_400bddfd36f390da6220a8a7",
+                  "m_682e09700d11d79d05bee697",
+                  "m_786a53da4afdd59d2da1a462"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "external/pluskal_ms2/Orbitrap": {
+        "cases": 64,
+        "paired": 0,
+        "stock": {
+          "queries": 64,
+          "mrr25": 0.984375,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 62,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 64,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 64,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "coverage": {
+          "eligible": 49,
+          "scoreable": 64,
+          "true_present": 64
+        },
+        "metrics": {
+          "fingerprint_bce_real_protected": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_zero_protected": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_real_raw": {
+            "queries": 64,
+            "mrr25": 0.23533155233328856,
+            "delta_mrr25": -0.7490434476667115,
+            "paired_scaffold_ci95": [
+              -0.8120135161454087,
+              -0.6791902191166929
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 5,
+                "gained": [],
+                "lost": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_0ddc6cd8d2d7dfc3eb4072e9",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_1584c97cf7bdc039068e461d",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_217ba8a504fffbb6345d6cd5",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_68c77e2cd87dbeb73012ae5e",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_962a784bc3b223b7f820c92f",
+                  "m_96f98a6c500d48263a625418",
+                  "m_98de4056ffa6b6877d77a0fa",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_b96926d7d179c9a17bdc0089",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_cdb560463307c12676f6e488",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fde5a3c475c64f7930c257e4",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "5": {
+                "count": 23,
+                "gained": [],
+                "lost": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_68c77e2cd87dbeb73012ae5e",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_702d00be66033e83af07dde8",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_96f98a6c500d48263a625418",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_b96926d7d179c9a17bdc0089",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cdb560463307c12676f6e488",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fde5a3c475c64f7930c257e4",
+                  "m_fdf6afc73bb919698b98724f"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_zero_raw": {
+            "queries": 64,
+            "mrr25": 0.19605306309591775,
+            "delta_mrr25": -0.7883219369040823,
+            "paired_scaffold_ci95": [
+              -0.849165769000317,
+              -0.7199359868503108
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 5,
+                "gained": [],
+                "lost": [
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_0ddc6cd8d2d7dfc3eb4072e9",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_1584c97cf7bdc039068e461d",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59b9a16d26f7432eff3f8198",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_68c77e2cd87dbeb73012ae5e",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_761fd3b44454e08c2b01f0f2",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_96f98a6c500d48263a625418",
+                  "m_98de4056ffa6b6877d77a0fa",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_b96926d7d179c9a17bdc0089",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_cdb560463307c12676f6e488",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fde5a3c475c64f7930c257e4",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "5": {
+                "count": 16,
+                "gained": [],
+                "lost": [
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_96f98a6c500d48263a625418",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_cdb560463307c12676f6e488",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_protected": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_zero_protected": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_raw": {
+            "queries": 64,
+            "mrr25": 0.2418752772452221,
+            "delta_mrr25": -0.7424997227547779,
+            "paired_scaffold_ci95": [
+              -0.8011451691116788,
+              -0.6780649840610777
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 4,
+                "gained": [],
+                "lost": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_0ddc6cd8d2d7dfc3eb4072e9",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_1584c97cf7bdc039068e461d",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_217ba8a504fffbb6345d6cd5",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_761fd3b44454e08c2b01f0f2",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_962a784bc3b223b7f820c92f",
+                  "m_96f98a6c500d48263a625418",
+                  "m_98de4056ffa6b6877d77a0fa",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_cdb560463307c12676f6e488",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fde5a3c475c64f7930c257e4",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "5": {
+                "count": 27,
+                "gained": [],
+                "lost": [
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_962a784bc3b223b7f820c92f",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cdb560463307c12676f6e488",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_fde5a3c475c64f7930c257e4",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_zero_raw": {
+            "queries": 64,
+            "mrr25": 0.18151522339058093,
+            "delta_mrr25": -0.8028597766094191,
+            "paired_scaffold_ci95": [
+              -0.8578061590048034,
+              -0.7395941259378156
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 4,
+                "gained": [],
+                "lost": [
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_0ddc6cd8d2d7dfc3eb4072e9",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_1584c97cf7bdc039068e461d",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_217ba8a504fffbb6345d6cd5",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59b9a16d26f7432eff3f8198",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_761fd3b44454e08c2b01f0f2",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_962a784bc3b223b7f820c92f",
+                  "m_96f98a6c500d48263a625418",
+                  "m_98de4056ffa6b6877d77a0fa",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_b96926d7d179c9a17bdc0089",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_cdb560463307c12676f6e488",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fde5a3c475c64f7930c257e4",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "5": {
+                "count": 15,
+                "gained": [],
+                "lost": [
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_10ccbd5053fafa2abce6af38",
+                  "m_16c5150c3d10518d5f2538ee",
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_20ce1858257d609751181b54",
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_33af39eb5e39bb36e31cad1c",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_5eb6106189cca596eeea16da",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_7868d747aa09cea9a70f7855",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_7a25ce0520d284764490fe71",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_8bf95277d2ff43ab356f731e",
+                  "m_96f98a6c500d48263a625418",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_98de4056ffa6b6877d77a0fa",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_c1293811885d6f9f8d4f0d28",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_f0a3d99df990e061f8041aa9",
+                  "m_fdf6afc73bb919698b98724f",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "consensus_real": {
+            "queries": 64,
+            "mrr25": 0.8807291666666667,
+            "delta_mrr25": -0.10364583333333334,
+            "paired_scaffold_ci95": [
+              -0.16223958333333335,
+              -0.04817708333333334
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 52,
+                "gained": [],
+                "lost": [
+                  "m_260773cddce16c1aba59c755",
+                  "m_28fdd6517f5a1703a41e26af",
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_71cd48b722c6105bfa03abb3",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_cdb560463307c12676f6e488",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "consensus_zero": {
+            "queries": 64,
+            "mrr25": 0.78046875,
+            "delta_mrr25": -0.20390625,
+            "paired_scaffold_ci95": [
+              -0.28542968750000003,
+              -0.125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 43,
+                "gained": [
+                  "m_ab9a16462de07c40dfed757e"
+                ],
+                "lost": [
+                  "m_260773cddce16c1aba59c755",
+                  "m_2de7a8acfec3393c1cfda77f",
+                  "m_38c1744c20c4300410ec4806",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_458709f24f6d4fc4560e4934",
+                  "m_4d03f46a9907fa4173964470",
+                  "m_4d8acaf163616d79b9202737",
+                  "m_59fb42953e2ea5481b95c709",
+                  "m_6aec9aa3473c3dc927c94eda",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_702d00be66033e83af07dde8",
+                  "m_727e901dd91dbb51e367712e",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7834af143f73af02824bceac",
+                  "m_83e9e8a80994610f6f53c0ca",
+                  "m_87df874e411149a32fae613f",
+                  "m_96f98a6c500d48263a625418",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_d3a2a82262d05e49e0c78263"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired_metrics": {},
+        "contrasts": {
+          "fingerprint_bce_real_protected_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_real_raw_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.23533155233328856,
+            "delta_mrr25": 0.03927848923737082,
+            "paired_scaffold_ci95": [
+              -0.031145700760846533,
+              0.10762462258219191
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 5,
+                "gained": [
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_59b9a16d26f7432eff3f8198",
+                  "m_761fd3b44454e08c2b01f0f2",
+                  "m_b1e3fde646509639f1db1d4a"
+                ],
+                "lost": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_217ba8a504fffbb6345d6cd5",
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_962a784bc3b223b7f820c92f"
+                ]
+              },
+              "5": {
+                "count": 23,
+                "gained": [
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ],
+                "lost": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_68c77e2cd87dbeb73012ae5e",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_b96926d7d179c9a17bdc0089",
+                  "m_fde5a3c475c64f7930c257e4"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_protected_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_raw_vs_zero": {
+            "queries": 64,
+            "mrr25": 0.2418752772452221,
+            "delta_mrr25": 0.06036005385464115,
+            "paired_scaffold_ci95": [
+              0.003481136142673172,
+              0.11790174121164133
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 4,
+                "gained": [
+                  "m_59b9a16d26f7432eff3f8198",
+                  "m_b96926d7d179c9a17bdc0089"
+                ],
+                "lost": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_3fa0ca305b3a5e99bd90c205"
+                ]
+              },
+              "5": {
+                "count": 27,
+                "gained": [
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_3aff100c06c3b144f035bb7f",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_7062d1269cfdc5637e23e308",
+                  "m_77310bcb730be00548ec3f37",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_8abd7edbae647a4002ceb482",
+                  "m_96f98a6c500d48263a625418",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_98de4056ffa6b6877d77a0fa",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_cd9773ea60d7eee17a8f2ce2",
+                  "m_f0a3d99df990e061f8041aa9"
+                ],
+                "lost": [
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_962a784bc3b223b7f820c92f",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_cdb560463307c12676f6e488",
+                  "m_fde5a3c475c64f7930c257e4"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_vs_bce_protected": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_vs_bce_raw": {
+            "queries": 64,
+            "mrr25": 0.2418752772452221,
+            "delta_mrr25": 0.006543724911933534,
+            "paired_scaffold_ci95": [
+              -0.055761983689893296,
+              0.07122391865629926
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 4,
+                "gained": [
+                  "m_68c77e2cd87dbeb73012ae5e",
+                  "m_b96926d7d179c9a17bdc0089"
+                ],
+                "lost": [
+                  "m_2072fe54f030d629e7f39d93",
+                  "m_761fd3b44454e08c2b01f0f2",
+                  "m_b1e3fde646509639f1db1d4a"
+                ]
+              },
+              "5": {
+                "count": 27,
+                "gained": [
+                  "m_013d021e0d90ad3b2a569cb0",
+                  "m_0b927871e7b8dafc68ab8c98",
+                  "m_428d47afa597ccd16cab166e",
+                  "m_45c8974372ca63fcd7385b84",
+                  "m_68c77e2cd87dbeb73012ae5e",
+                  "m_772870772b191b4c85c9b91d",
+                  "m_7c795161d18206c9d9a353d7",
+                  "m_96f98a6c500d48263a625418",
+                  "m_9c0ec9e4e104ff1c00767f86",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b8c4b166b19b1958c05908f9",
+                  "m_b96926d7d179c9a17bdc0089",
+                  "m_f0a3d99df990e061f8041aa9"
+                ],
+                "lost": [
+                  "m_38c1744c20c4300410ec4806",
+                  "m_3fa0ca305b3a5e99bd90c205",
+                  "m_6d7d2d33887decc35cbb70ed",
+                  "m_789b6681295bcc202b2e073d",
+                  "m_962a784bc3b223b7f820c92f",
+                  "m_b1e3fde646509639f1db1d4a",
+                  "m_b2009180130db80c3058c7ad",
+                  "m_d3a2a82262d05e49e0c78263",
+                  "m_fe41bf3254a7563d44b45fd1"
+                ]
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "internal/enveda-180/timsTOF": {
+        "cases": 128,
+        "paired": 0,
+        "stock": {
+          "queries": 128,
+          "mrr25": 0.9401041666666666,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 114,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 128,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 128,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "coverage": {
+          "eligible": 120,
+          "scoreable": 128,
+          "true_present": 128
+        },
+        "metrics": {
+          "fingerprint_bce_real_protected": {
+            "queries": 128,
+            "mrr25": 0.9256510416666667,
+            "delta_mrr25": -0.014453125,
+            "paired_scaffold_ci95": [
+              -0.024873046875000002,
+              -0.005074869791666654
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_zero_protected": {
+            "queries": 128,
+            "mrr25": 0.9263020833333333,
+            "delta_mrr25": -0.013802083333333333,
+            "paired_scaffold_ci95": [
+              -0.0234375,
+              -0.005335286458333322
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_real_raw": {
+            "queries": 128,
+            "mrr25": 0.2271968811107422,
+            "delta_mrr25": -0.7129072855559244,
+            "paired_scaffold_ci95": [
+              -0.7648300378135376,
+              -0.6568461046994803
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_084370206f882322b48cfb83",
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_180a954d5e127d3b7a97a57e",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_261f5c6a5837ee04d1c2f76e",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_428307fa802489e948773434",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_648c326dae887ab0ff761192",
+                  "m_65299b0734ff5db409e3cdd9",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_910f326ae78a04583a6055d0",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a07cb5fed12fd4fb0a83d0e4",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_d5fec4f1324f1f151a46b76c",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dc5aa0737c136d70d3be913e",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e46239bdaae8e88510c21036",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_ea1132c2df06cf3d3763e75b",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f9fbd103927d42cc2c3ddf7e",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685"
+                ]
+              },
+              "5": {
+                "count": 46,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_0b69968c1a7021dfeaf0473f",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_261f5c6a5837ee04d1c2f76e",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_428307fa802489e948773434",
+                  "m_441dae2502b9037a126a1726",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_648c326dae887ab0ff761192",
+                  "m_679934fd0c835e53066db72b",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dd2576d259854491446442f1",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f9fbd103927d42cc2c3ddf7e",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe385e50bad2b2bf2b765a85",
+                  "m_fe5e031801e8e351d6ee2685",
+                  "m_fffd38b785f3cfd53dd6d551"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_zero_raw": {
+            "queries": 128,
+            "mrr25": 0.17835060267148356,
+            "delta_mrr25": -0.7617535639951831,
+            "paired_scaffold_ci95": [
+              -0.8055011761399962,
+              -0.7143855005931502
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 6,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_084370206f882322b48cfb83",
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_180a954d5e127d3b7a97a57e",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_2af840b663723301ad8647aa",
+                  "m_2fa922f05ad8ed9d239cef40",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_428307fa802489e948773434",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_648c326dae887ab0ff761192",
+                  "m_65299b0734ff5db409e3cdd9",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_910f326ae78a04583a6055d0",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a07cb5fed12fd4fb0a83d0e4",
+                  "m_a0cb52f33037baa96c930c8d",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_d5fec4f1324f1f151a46b76c",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dc5aa0737c136d70d3be913e",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e46239bdaae8e88510c21036",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_ea1132c2df06cf3d3763e75b",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f863e5b5ff611a6b0d73dbf6",
+                  "m_f9fbd103927d42cc2c3ddf7e",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685"
+                ]
+              },
+              "5": {
+                "count": 30,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_084370206f882322b48cfb83",
+                  "m_0b69968c1a7021dfeaf0473f",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_2af840b663723301ad8647aa",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32d5bc3fe39bc3d026c635d1",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_441dae2502b9037a126a1726",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_648c326dae887ab0ff761192",
+                  "m_679934fd0c835e53066db72b",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_a68c211774da7e0ce4941138",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dd2576d259854491446442f1",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f9fbd103927d42cc2c3ddf7e",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685",
+                  "m_fffd38b785f3cfd53dd6d551"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_protected": {
+            "queries": 128,
+            "mrr25": 0.9299479166666667,
+            "delta_mrr25": -0.01015625,
+            "paired_scaffold_ci95": [
+              -0.01901041666666667,
+              -0.002604166666666667
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_zero_protected": {
+            "queries": 128,
+            "mrr25": 0.9282552083333333,
+            "delta_mrr25": -0.011848958333333333,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              -0.004557291666666667
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_raw": {
+            "queries": 128,
+            "mrr25": 0.33875304473903767,
+            "delta_mrr25": -0.601351121927629,
+            "paired_scaffold_ci95": [
+              -0.6632206433417137,
+              -0.5348252621843568
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 22,
+                "gained": [
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_edc725f83f8c63115d6230db"
+                ],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_084370206f882322b48cfb83",
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_180a954d5e127d3b7a97a57e",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_2af840b663723301ad8647aa",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_428307fa802489e948773434",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_648c326dae887ab0ff761192",
+                  "m_65299b0734ff5db409e3cdd9",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a07cb5fed12fd4fb0a83d0e4",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_d5fec4f1324f1f151a46b76c",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_ea1132c2df06cf3d3763e75b",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f863e5b5ff611a6b0d73dbf6",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_32d5bc3fe39bc3d026c635d1",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_441dae2502b9037a126a1726",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_679934fd0c835e53066db72b",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_827f6e31554308f527e20a55",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_a68c211774da7e0ce4941138",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_dd2576d259854491446442f1",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_ea1132c2df06cf3d3763e75b",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685",
+                  "m_fffd38b785f3cfd53dd6d551"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_zero_raw": {
+            "queries": 128,
+            "mrr25": 0.16553664410360666,
+            "delta_mrr25": -0.77456752256306,
+            "paired_scaffold_ci95": [
+              -0.815445497610821,
+              -0.7298205465042703
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 5,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_084370206f882322b48cfb83",
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_180a954d5e127d3b7a97a57e",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_2af840b663723301ad8647aa",
+                  "m_2fa922f05ad8ed9d239cef40",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_428307fa802489e948773434",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_5bbb889e8c9cc7a19497afe4",
+                  "m_648c326dae887ab0ff761192",
+                  "m_65299b0734ff5db409e3cdd9",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_910f326ae78a04583a6055d0",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a07cb5fed12fd4fb0a83d0e4",
+                  "m_a0cb52f33037baa96c930c8d",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_d5fec4f1324f1f151a46b76c",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dbd6eaf433fc099434378943",
+                  "m_dc5aa0737c136d70d3be913e",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_ea1132c2df06cf3d3763e75b",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f863e5b5ff611a6b0d73dbf6",
+                  "m_f9fbd103927d42cc2c3ddf7e",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685"
+                ]
+              },
+              "5": {
+                "count": 29,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_03354e925d2328f1cc8ef3ee",
+                  "m_063cb4927b1c0d8df6c7d9e0",
+                  "m_084370206f882322b48cfb83",
+                  "m_0b69968c1a7021dfeaf0473f",
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_19905685624b8e581f879c55",
+                  "m_1e7d91c143b0621b7a0f9aaa",
+                  "m_1ffc101607ccfb93988aef57",
+                  "m_208569830102b6c95d802889",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_25da6133c36f480316575253",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af840b663723301ad8647aa",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32d5bc3fe39bc3d026c635d1",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3795a006249a508b68dc0c3f",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_37e6520ddd44d4964cd106ed",
+                  "m_3833f697469287c308c75b80",
+                  "m_3869af92f03b4e67a3d463b3",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_441dae2502b9037a126a1726",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_5a6d95bbde3dc2acd1ef3848",
+                  "m_679934fd0c835e53066db72b",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_7fb30f66c9bbfa565d72e29c",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_8ac0ed100e795901595a525a",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_a68c211774da7e0ce4941138",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_bf33b5f0d27c7278fa4f8f32",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_c65957a5beead14b67e69432",
+                  "m_c803d1e111898728c827baff",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_d5fec4f1324f1f151a46b76c",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dd2576d259854491446442f1",
+                  "m_e15adc4c4a1e1f1393c27552",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_e3017495e1ece9d0e78af130",
+                  "m_e470d91408683c68afb0a516",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e74ea93c7bf6eb7f58614d32",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f863e5b5ff611a6b0d73dbf6",
+                  "m_fbe158b97869ecd750a5f342",
+                  "m_fe5e031801e8e351d6ee2685",
+                  "m_fffd38b785f3cfd53dd6d551"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "consensus_real": {
+            "queries": 128,
+            "mrr25": 0.8342447916666667,
+            "delta_mrr25": -0.105859375,
+            "paired_scaffold_ci95": [
+              -0.15169596354166667,
+              -0.065625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 94,
+                "gained": [],
+                "lost": [
+                  "m_0e0391ded34d949a765db99e",
+                  "m_10fd75a876ca82a08e3cc834",
+                  "m_174db1130a1bef70fb9f67f5",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_453d0c5a197b8b15811ef5ca",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_827f6e31554308f527e20a55",
+                  "m_89f7cef54b0335621fb1ce0c",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_93c2b3da56e7f2d492d80e61",
+                  "m_a07cb5fed12fd4fb0a83d0e4",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_c65190573335eec0e0d4f16f",
+                  "m_e2764cc4d96502a0dc92c462",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_fbe158b97869ecd750a5f342"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "consensus_zero": {
+            "queries": 128,
+            "mrr25": 0.826953125,
+            "delta_mrr25": -0.11315104166666667,
+            "paired_scaffold_ci95": [
+              -0.16080729166666669,
+              -0.07017903645833333
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 93,
+                "gained": [],
+                "lost": [
+                  "m_01bf0304c5d8ed20a47e55bb",
+                  "m_22a873399b22c41da7eb5028",
+                  "m_23c36a630c55e5f958a40edb",
+                  "m_36e0b561ef26c68c52e60b9a",
+                  "m_3c0726acd2a81c608f243f6a",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_77233e39fc69471420fcfcde",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_827f6e31554308f527e20a55",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_9078467f5144fb8e566ec328",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_ea16643230b3fe2d6edff0d2",
+                  "m_eb7371a8e451b94bff9d31b6",
+                  "m_f863e5b5ff611a6b0d73dbf6",
+                  "m_fe5e031801e8e351d6ee2685"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        },
+        "paired_metrics": {},
+        "contrasts": {
+          "fingerprint_bce_real_protected_vs_zero": {
+            "queries": 128,
+            "mrr25": 0.9256510416666667,
+            "delta_mrr25": -0.0006510416666666661,
+            "paired_scaffold_ci95": [
+              -0.0063802083333333315,
+              0.005078125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "fingerprint_bce_real_raw_vs_zero": {
+            "queries": 128,
+            "mrr25": 0.2271968811107422,
+            "delta_mrr25": 0.04884627843925866,
+            "paired_scaffold_ci95": [
+              0.007386972948121218,
+              0.09349962156577858
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": [
+                  "m_2af840b663723301ad8647aa",
+                  "m_2fa922f05ad8ed9d239cef40",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_a0cb52f33037baa96c930c8d",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_f863e5b5ff611a6b0d73dbf6"
+                ],
+                "lost": [
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_261f5c6a5837ee04d1c2f76e"
+                ]
+              },
+              "5": {
+                "count": 46,
+                "gained": [
+                  "m_084370206f882322b48cfb83",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_2af840b663723301ad8647aa",
+                  "m_310006fdf6d277815812a624",
+                  "m_32d5bc3fe39bc3d026c635d1",
+                  "m_351211e117176a1fb333bce3",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_576560612a9ca994d988c274",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_a68c211774da7e0ce4941138",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_ce92f73509a8d4f5764a9a7b"
+                ],
+                "lost": [
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_261f5c6a5837ee04d1c2f76e",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_428307fa802489e948773434",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_8d425ac5b4af1bf55d463f92",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_fe385e50bad2b2bf2b765a85"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_protected_vs_zero": {
+            "queries": 128,
+            "mrr25": 0.9299479166666667,
+            "delta_mrr25": 0.0016927083333333334,
+            "paired_scaffold_ci95": [
+              -0.005989583333333333,
+              0.008857421875000012
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_cosine_ce_real_raw_vs_zero": {
+            "queries": 128,
+            "mrr25": 0.33875304473903767,
+            "delta_mrr25": 0.173216400635431,
+            "paired_scaffold_ci95": [
+              0.12167366186234291,
+              0.2266338767987787
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 22,
+                "gained": [
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2fa922f05ad8ed9d239cef40",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_5bbb889e8c9cc7a19497afe4",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_910f326ae78a04583a6055d0",
+                  "m_a0cb52f33037baa96c930c8d",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dbd6eaf433fc099434378943",
+                  "m_dc5aa0737c136d70d3be913e",
+                  "m_edc725f83f8c63115d6230db",
+                  "m_f9fbd103927d42cc2c3ddf7e"
+                ],
+                "lost": [
+                  "m_15087311d40b39e4a97b0a18"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [
+                  "m_084370206f882322b48cfb83",
+                  "m_0b69968c1a7021dfeaf0473f",
+                  "m_19905685624b8e581f879c55",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_2af840b663723301ad8647aa",
+                  "m_310006fdf6d277815812a624",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_351211e117176a1fb333bce3",
+                  "m_37b30cdf12ee6b851e4f8965",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_4e64362d30511d7298ba747c",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_516a07add39b6b1c9dd5ffb1",
+                  "m_53d1a8cc45f41e42519c0f8d",
+                  "m_683fc4decebc35c760bd3332",
+                  "m_6a7141f424caacfeedb94a5f",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_70c0058362f8a7133ab59631",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_9b30881389850cfa98baf32e",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_abef817b1dfee2bdbd4c52ce",
+                  "m_ade988d1ba7a699767da18ec",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_c803d1e111898728c827baff",
+                  "m_d5fec4f1324f1f151a46b76c",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f863e5b5ff611a6b0d73dbf6"
+                ],
+                "lost": [
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_135479621d7b2b3eb17d4c55",
+                  "m_15087311d40b39e4a97b0a18",
+                  "m_2af7e395de2a72fd650152e4",
+                  "m_6a131f84d9e1669637508c70",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_a4a3e9db4f1111c4d1c13da6",
+                  "m_cf70f949cf94aec8ca9541fc",
+                  "m_ea1132c2df06cf3d3763e75b"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_vs_bce_protected": {
+            "queries": 128,
+            "mrr25": 0.9299479166666667,
+            "delta_mrr25": 0.0042968749999999995,
+            "paired_scaffold_ci95": [
+              -0.0019531250000000004,
+              0.011197916666666667
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "candidate_vs_bce_raw": {
+            "queries": 128,
+            "mrr25": 0.33875304473903767,
+            "delta_mrr25": 0.11155616362829543,
+            "paired_scaffold_ci95": [
+              0.057387002098918206,
+              0.16885892533300706
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 22,
+                "gained": [
+                  "m_261f5c6a5837ee04d1c2f76e",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_4731eb398a8ae24d8bb49fdc",
+                  "m_508215739463ba453569c151",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_910f326ae78a04583a6055d0",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_dc5aa0737c136d70d3be913e",
+                  "m_e46239bdaae8e88510c21036",
+                  "m_edc725f83f8c63115d6230db",
+                  "m_f9fbd103927d42cc2c3ddf7e"
+                ],
+                "lost": [
+                  "m_2af840b663723301ad8647aa",
+                  "m_6c69e137743d9e689a902ce8",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_f863e5b5ff611a6b0d73dbf6"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [
+                  "m_0b69968c1a7021dfeaf0473f",
+                  "m_19905685624b8e581f879c55",
+                  "m_233a92cfd3ddbd2f9aca7cd4",
+                  "m_261f5c6a5837ee04d1c2f76e",
+                  "m_27638c1c5aaef3bc03e32c30",
+                  "m_2847778d31953c0b18305450",
+                  "m_2a53a2c07c0f19afdd8670c7",
+                  "m_31d0dec1d3b0c353e7efe79d",
+                  "m_32ec6a8b8732feddd3559cf5",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_428307fa802489e948773434",
+                  "m_512b8ffcc79750d8c2fb2aa3",
+                  "m_648c326dae887ab0ff761192",
+                  "m_74443aa45c09e25fc11f63a0",
+                  "m_7c1eca437bf84c71ba54edfd",
+                  "m_7fd91257b7ebb18ddffcfcd5",
+                  "m_83c9505ce6ab4802dc80696b",
+                  "m_93b1051f984042ce78e54c79",
+                  "m_a3dc5def2a78ebff55bcfb24",
+                  "m_a4af6a1b0170c16eb2f632c8",
+                  "m_aa148dfee39e57f377ae3bab",
+                  "m_aa1d9d42f002a1ebb995c449",
+                  "m_bec11b5dff55d1ab10939e8c",
+                  "m_c803d1e111898728c827baff",
+                  "m_d9b6a493d4c116221e6b9066",
+                  "m_e51b4a65ae855ba75b0f951f",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_ed24a8fe8d4509a6ee7a623b",
+                  "m_f071aa1ee494fe0541f99fbb",
+                  "m_f9fbd103927d42cc2c3ddf7e",
+                  "m_fe385e50bad2b2bf2b765a85"
+                ],
+                "lost": [
+                  "m_0dfa86595badeb0ce24f540b",
+                  "m_28034ba81de578c53b3a51c4",
+                  "m_32d5bc3fe39bc3d026c635d1",
+                  "m_483275a8f0b944eb01c17f14",
+                  "m_576560612a9ca994d988c274",
+                  "m_76a4dc6cb0ef7071322b166e",
+                  "m_7d8a77b1ced51e7428c87d66",
+                  "m_a5001b40dff89af0cfcdc0fb",
+                  "m_a68c211774da7e0ce4941138",
+                  "m_b53fcd7706627cfaf770f64e",
+                  "m_bacf7c3147f6513866fc284e",
+                  "m_ce92f73509a8d4f5764a9a7b",
+                  "m_ea1132c2df06cf3d3763e75b"
+                ]
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "result_sha256": "6e9f7534458fc82f095571177509e240ef2a0a85cd81fc496b9f6de9e3f6ed07",
+  "rows": "075-native-objective-main-transfer-2026-11-29.csv"
+}

@@ -1,0 +1,275 @@
+{
+  "phase": "grade",
+  "predict_ref": "jiyujia/enveda-075-e18057-pubchem-formula-rrf/2",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "competition_submission": false,
+  "predict_runtime_sha256": "81f50ae5a1046741358daef5317d901f13c6ad603dc8eaa9f7b531b18ffa662a",
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-28T21:13:35+00:00",
+  "kernel_status": "COMPLETE",
+  "prior_prediction": {
+    "ref": "jiyujia/enveda-075-e18057-pubchem-formula-rrf/1",
+    "status": "ERROR",
+    "detail": "The seal aggregated query dictionary keys instead of row values",
+    "runtime_sha256": "52773f9735b4c06ed4ba3d50a3e628815628439cc0fd320baada4c8054ae7455"
+  },
+  "prediction_seal_sha256": "c0be2c3059e0c721b93a842a49f40fcb8e596f016e4b95bb023231d9292d1958",
+  "prediction": {
+    "status": "sealed",
+    "cases": 57,
+    "policy": "Within each frozen formula or native-10-ppm view, pool only up to 100 officially unique archived structures from each of the four exact PubChem C34 proposal routes. Fix the literal of each official identity to its best original C34 score, with CID and literal tie-breaks. Compare unchanged global C34 order with equal reciprocal-rank fusion of the archived trained formula-only prior among represented formulas and each structure’s original C34 rank within its formula. Use k=10 for both ranks and original C34 order for ties. The formula model, prior order, candidate union, identity representatives and budget are frozen before grading. The only candidate inputs are the sealed shortlists. Primary is pure top25 in the native-10-ppm view. The head20/new5 arm holds the original first 20 and admits only identities absent from the entire original stock slate.",
+    "primary": "native_10ppm/formula_rrf/top25",
+    "inputs": {
+      "allfp": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+      "allfp_pin": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+      "strict_pin": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "head": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+      "head_pin": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+      "proposal": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal_pin": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0"
+    },
+    "predictions_sha256": "c91df10f88a7b663a6dfb7777b024c944497d47a93458984ffd973a09763c1b9",
+    "new_model_requests": 0,
+    "strict_source_rows_read": 0,
+    "retained_union_slots": {
+      "formula": 7242,
+      "native_10ppm": 6787
+    }
+  },
+  "grade_ref": "jiyujia/enveda-075-e18057-pubchem-formula-rrf-score/1",
+  "grade_mounts": [
+    "jiyujia/enveda-075-e18057-pubchem-formula-rrf/2",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2"
+  ],
+  "grade_runtime_sha256": "14c3ceccb691dd929e22307c0d1d507810834924be41d0c82e47af461b9dab38",
+  "rows": "075-e18057-pubchem-formula-rrf-2026-11-29.csv",
+  "result": {
+    "status": "scored",
+    "cases": 57,
+    "inputs": {
+      "predict": "jiyujia/enveda-075-e18057-pubchem-formula-rrf/2",
+      "predict_pin": "c0be2c3059e0c721b93a842a49f40fcb8e596f016e4b95bb023231d9292d1958",
+      "blind_inputs": {
+        "allfp": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+        "allfp_pin": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+        "strict_pin": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+        "head": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+        "head_pin": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+        "proposal": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+        "proposal_pin": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0"
+      },
+      "label": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "label_pin": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552"
+    },
+    "prediction_seal_sha256": "c0be2c3059e0c721b93a842a49f40fcb8e596f016e4b95bb023231d9292d1958",
+    "rows_sha256": "2964896ba1cd7aef375c72e857529164c75affde726f89707775c134eb9f34d4",
+    "policy": "Within each frozen formula or native-10-ppm view, pool only up to 100 officially unique archived structures from each of the four exact PubChem C34 proposal routes. Fix the literal of each official identity to its best original C34 score, with CID and literal tie-breaks. Compare unchanged global C34 order with equal reciprocal-rank fusion of the archived trained formula-only prior among represented formulas and each structure’s original C34 rank within its formula. Use k=10 for both ranks and original C34 order for ties. The formula model, prior order, candidate union, identity representatives and budget are frozen before grading. The only candidate inputs are the sealed shortlists. Primary is pure top25 in the native-10-ppm view. The head20/new5 arm holds the original first 20 and admits only identities absent from the entire original stock slate.",
+    "primary": "native_10ppm/formula_rrf/top25",
+    "groups": {
+      "all": {
+        "cases": 57,
+        "stock": {
+          "mrr25": 0.0043859649122807015,
+          "top1": 0,
+          "top5": 1,
+          "top25": 1
+        },
+        "views": {
+          "formula": {
+            "archived_union_hits": 3,
+            "top25": {
+              "c34": {
+                "mrr25": 0.008771929824561403,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "formula_rrf": {
+                "mrr25": 0.008771929824561403,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            },
+            "stock_head20_new5": {
+              "c34": {
+                "mrr25": 0.0043859649122807015,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "formula_rrf": {
+                "mrr25": 0.0043859649122807015,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            }
+          },
+          "native_10ppm": {
+            "archived_union_hits": 3,
+            "top25": {
+              "c34": {
+                "mrr25": 0.008771929824561403,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "formula_rrf": {
+                "mrr25": 0.008771929824561403,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            },
+            "stock_head20_new5": {
+              "c34": {
+                "mrr25": 0.0043859649122807015,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "formula_rrf": {
+                "mrr25": 0.0043859649122807015,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "stock_misses": {
+        "cases": 56,
+        "stock": {
+          "mrr25": 0.0,
+          "top1": 0,
+          "top5": 0,
+          "top25": 0
+        },
+        "views": {
+          "formula": {
+            "archived_union_hits": 2,
+            "top25": {
+              "c34": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "formula_rrf": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            },
+            "stock_head20_new5": {
+              "c34": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "formula_rrf": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            }
+          },
+          "native_10ppm": {
+            "archived_union_hits": 2,
+            "top25": {
+              "c34": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "formula_rrf": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            },
+            "stock_head20_new5": {
+              "c34": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "formula_rrf": {
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              },
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

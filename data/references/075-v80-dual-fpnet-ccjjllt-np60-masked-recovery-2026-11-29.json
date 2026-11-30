@@ -1,0 +1,927 @@
+{
+  "phase": "archive_grade",
+  "ref": "ccjjllt/enveda-075-np60-b-fpnet-recover-grade/2",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "predictor": "ccjjllt/enveda-075-np60-b-fpnet-mask-1129t/1",
+  "predictor_status": "ERROR",
+  "pretrained_checkpoint_exposure": "unresolved",
+  "recovery_evidence_sha256": "c84c3159c7dac18f4a3165a8f0a0b6c47ad43b57abec61c60b3d4c03020b39d9",
+  "package": {
+    "path": "/private/tmp/enveda-np60-mask-recovery-grade-v2-1129f",
+    "report": "075-v80-dual-fpnet-ccjjllt-np60-masked-recovery-2026-11-29.json",
+    "stage": {
+      "ref": "ccjjllt/enveda-075-np60-b-fpnet-recover-grade/2",
+      "mounts": [],
+      "outputs": [
+        "np60_b_fpnet_masked_gpu_score.json",
+        "np60_b_fpnet_masked_gpu_score_rows.csv"
+      ],
+      "runtime_sha256": "775645e2a3dbd92b53a99240dcc8252b3d84ce770d8e882c7d9721bf0a9d45d1",
+      "runtime_bytes": 188958,
+      "archive_files": 21,
+      "metadata_sha256": "f5cb0169e00e69eb6337437a76e8ae098d3fb3ad173b4a4f886a53e06525bf06",
+      "recovery_evidence_sha256": "c84c3159c7dac18f4a3165a8f0a0b6c47ad43b57abec61c60b3d4c03020b39d9"
+    },
+    "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+    "snapshot_sha256": {
+      "np60_production_guard_control_v4.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "np60_production_guard_control_B.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "np60_production_guard_control_B_fpnet_a.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "np60_sealed_exclusion_sensitivity_v4.csv": "5d051f657cc9cb6b30df6c2e55e32c433adafc23cde4e8658b3c886d0390d50d",
+      "np60_sealed_exclusion_sensitivity_B.csv": "1820e08a37e3cf720ca635f83a6eceebe95beb4c38f30153c9b59ffeb5483cd5",
+      "np60_sealed_exclusion_sensitivity_B_fpnet_a.csv": "68db8a3202a9c26a85d982d0a37f3bcb10b8da416f864b7e5a56f3cd42475aea"
+    }
+  },
+  "competition_submission": false,
+  "checked_utc": "2026-11-29T09:59:57+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "prior_error": {
+    "ref": "ccjjllt/enveda-075-np60-b-fpnet-recover-grade/1",
+    "reason": "Kaggle did not mount output from the failed GPU version"
+  },
+  "result": {
+    "status": "scored",
+    "scope": "Recovered exact terminal GPU output archive, independently graded on CPU",
+    "predictor": "ccjjllt/enveda-075-np60-b-fpnet-mask-1129t/1",
+    "predictor_notebook_sha256": "84abfdc28804420bcd470dad5dafc4c11b82ed9d4361c2a7a6b935bd98f0799c",
+    "predictor_status": "ERROR",
+    "predictor_error": "'builtin_function_or_method' object has no attribute 'monotonic'",
+    "predictor_receipt_sha256": null,
+    "recovery_evidence_sha256": "c84c3159c7dac18f4a3165a8f0a0b6c47ad43b57abec61c60b3d4c03020b39d9",
+    "snapshot_sha256": {
+      "np60_production_guard_control_v4.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "np60_production_guard_control_B.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "np60_production_guard_control_B_fpnet_a.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "np60_sealed_exclusion_sensitivity_v4.csv": "5d051f657cc9cb6b30df6c2e55e32c433adafc23cde4e8658b3c886d0390d50d",
+      "np60_sealed_exclusion_sensitivity_B.csv": "1820e08a37e3cf720ca635f83a6eceebe95beb4c38f30153c9b59ffeb5483cd5",
+      "np60_sealed_exclusion_sensitivity_B_fpnet_a.csv": "68db8a3202a9c26a85d982d0a37f3bcb10b8da416f864b7e5a56f3cd42475aea"
+    },
+    "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+    "rows_sha256": "dfc09b026e6e65b90e82cad26fa0517149704d08004af8eca054bafeca4a3379",
+    "metric_rdkit": "2026.03.3",
+    "cases": 60,
+    "candidate_budget": 25,
+    "competition_submission": false,
+    "pretrained_checkpoint_exposure": "unresolved",
+    "actions": {
+      "production_guard_control": {
+        "head_rows": 0,
+        "tail_rows": 0,
+        "tail_insertions": 0
+      },
+      "sealed_exclusion_sensitivity": {
+        "head_rows": 1,
+        "tail_rows": 28,
+        "tail_insertions": 95
+      }
+    },
+    "sensitivity_guarded": 60,
+    "overall": {
+      "queries": 60,
+      "arms": {
+        "control_v4": {
+          "mrr25": 0.43156433843933845,
+          "hits": {
+            "1": 18,
+            "5": 36,
+            "25": 48
+          },
+          "hit_rate": {
+            "1": 0.3,
+            "5": 0.6,
+            "25": 0.8
+          }
+        },
+        "control_B": {
+          "mrr25": 0.43156433843933845,
+          "hits": {
+            "1": 18,
+            "5": 36,
+            "25": 48
+          },
+          "hit_rate": {
+            "1": 0.3,
+            "5": 0.6,
+            "25": 0.8
+          }
+        },
+        "control_B_fpnet_a": {
+          "mrr25": 0.43156433843933845,
+          "hits": {
+            "1": 18,
+            "5": 36,
+            "25": 48
+          },
+          "hit_rate": {
+            "1": 0.3,
+            "5": 0.6,
+            "25": 0.8
+          }
+        },
+        "sensitivity_v4": {
+          "mrr25": 0.43676774614274616,
+          "hits": {
+            "1": 18,
+            "5": 37,
+            "25": 48
+          },
+          "hit_rate": {
+            "1": 0.3,
+            "5": 0.6166666666666667,
+            "25": 0.8
+          }
+        },
+        "sensitivity_B": {
+          "mrr25": 0.43676774614274616,
+          "hits": {
+            "1": 18,
+            "5": 37,
+            "25": 48
+          },
+          "hit_rate": {
+            "1": 0.3,
+            "5": 0.6166666666666667,
+            "25": 0.8
+          }
+        },
+        "sensitivity_B_fpnet_a": {
+          "mrr25": 0.43897459726264076,
+          "hits": {
+            "1": 18,
+            "5": 37,
+            "25": 51
+          },
+          "hit_rate": {
+            "1": 0.3,
+            "5": 0.6166666666666667,
+            "25": 0.85
+          }
+        }
+      },
+      "paired": {
+        "sensitivity_vs_control_v4": {
+          "earlier": "control_v4",
+          "later": "sensitivity_v4",
+          "delta_mrr25": 0.005203407703407703,
+          "improved": 2,
+          "worsened": 1,
+          "new_hits": {
+            "1": 0,
+            "5": 1,
+            "25": 0
+          },
+          "lost_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 0
+          },
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              -0.00021729682746631868,
+              0.014375321648048918
+            ]
+          }
+        },
+        "sensitivity_B_vs_v4": {
+          "earlier": "sensitivity_v4",
+          "later": "sensitivity_B",
+          "delta_mrr25": 0.0,
+          "improved": 0,
+          "worsened": 0,
+          "new_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 0
+          },
+          "lost_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 0
+          },
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sensitivity_fpnet_a_vs_B": {
+          "earlier": "sensitivity_B",
+          "later": "sensitivity_B_fpnet_a",
+          "delta_mrr25": 0.0022068511198945983,
+          "improved": 3,
+          "worsened": 0,
+          "new_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 3
+          },
+          "lost_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 0
+          },
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.004867515737080954
+            ]
+          }
+        },
+        "sensitivity_combined_vs_v4": {
+          "earlier": "sensitivity_v4",
+          "later": "sensitivity_B_fpnet_a",
+          "delta_mrr25": 0.0022068511198945983,
+          "improved": 3,
+          "worsened": 0,
+          "new_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 3
+          },
+          "lost_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 0
+          },
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.004867515737080954
+            ]
+          }
+        },
+        "sensitivity_vs_control_final": {
+          "earlier": "control_B_fpnet_a",
+          "later": "sensitivity_B_fpnet_a",
+          "delta_mrr25": 0.007410258823302302,
+          "improved": 5,
+          "worsened": 1,
+          "new_hits": {
+            "1": 0,
+            "5": 1,
+            "25": 3
+          },
+          "lost_hits": {
+            "1": 0,
+            "5": 0,
+            "25": 0
+          },
+          "interval": {
+            "groups": 48,
+            "draws": 4000,
+            "percentile_95": [
+              0.0011439380291839308,
+              0.016832514124032298
+            ]
+          }
+        }
+      }
+    },
+    "by_source": {
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+        "queries": 4,
+        "arms": {
+          "control_v4": {
+            "mrr25": 0.6428571428571429,
+            "hits": {
+              "1": 2,
+              "5": 3,
+              "25": 4
+            },
+            "hit_rate": {
+              "1": 0.5,
+              "5": 0.75,
+              "25": 1.0
+            }
+          },
+          "control_B": {
+            "mrr25": 0.6428571428571429,
+            "hits": {
+              "1": 2,
+              "5": 3,
+              "25": 4
+            },
+            "hit_rate": {
+              "1": 0.5,
+              "5": 0.75,
+              "25": 1.0
+            }
+          },
+          "control_B_fpnet_a": {
+            "mrr25": 0.6428571428571429,
+            "hits": {
+              "1": 2,
+              "5": 3,
+              "25": 4
+            },
+            "hit_rate": {
+              "1": 0.5,
+              "5": 0.75,
+              "25": 1.0
+            }
+          },
+          "sensitivity_v4": {
+            "mrr25": 0.6428571428571429,
+            "hits": {
+              "1": 2,
+              "5": 3,
+              "25": 4
+            },
+            "hit_rate": {
+              "1": 0.5,
+              "5": 0.75,
+              "25": 1.0
+            }
+          },
+          "sensitivity_B": {
+            "mrr25": 0.6428571428571429,
+            "hits": {
+              "1": 2,
+              "5": 3,
+              "25": 4
+            },
+            "hit_rate": {
+              "1": 0.5,
+              "5": 0.75,
+              "25": 1.0
+            }
+          },
+          "sensitivity_B_fpnet_a": {
+            "mrr25": 0.6428571428571429,
+            "hits": {
+              "1": 2,
+              "5": 3,
+              "25": 4
+            },
+            "hit_rate": {
+              "1": 0.5,
+              "5": 0.75,
+              "25": 1.0
+            }
+          }
+        },
+        "paired": {
+          "sensitivity_vs_control_v4": {
+            "earlier": "control_v4",
+            "later": "sensitivity_v4",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_B_vs_v4": {
+            "earlier": "sensitivity_v4",
+            "later": "sensitivity_B",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_fpnet_a_vs_B": {
+            "earlier": "sensitivity_B",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_combined_vs_v4": {
+            "earlier": "sensitivity_v4",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_vs_control_final": {
+            "earlier": "control_B_fpnet_a",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 3,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "MassBank_Eawag": {
+        "queries": 13,
+        "arms": {
+          "control_v4": {
+            "mrr25": 0.7044289044289045,
+            "hits": {
+              "1": 8,
+              "5": 10,
+              "25": 12
+            },
+            "hit_rate": {
+              "1": 0.6153846153846154,
+              "5": 0.7692307692307693,
+              "25": 0.9230769230769231
+            }
+          },
+          "control_B": {
+            "mrr25": 0.7044289044289045,
+            "hits": {
+              "1": 8,
+              "5": 10,
+              "25": 12
+            },
+            "hit_rate": {
+              "1": 0.6153846153846154,
+              "5": 0.7692307692307693,
+              "25": 0.9230769230769231
+            }
+          },
+          "control_B_fpnet_a": {
+            "mrr25": 0.7044289044289045,
+            "hits": {
+              "1": 8,
+              "5": 10,
+              "25": 12
+            },
+            "hit_rate": {
+              "1": 0.6153846153846154,
+              "5": 0.7692307692307693,
+              "25": 0.9230769230769231
+            }
+          },
+          "sensitivity_v4": {
+            "mrr25": 0.7289377289377289,
+            "hits": {
+              "1": 8,
+              "5": 11,
+              "25": 12
+            },
+            "hit_rate": {
+              "1": 0.6153846153846154,
+              "5": 0.8461538461538461,
+              "25": 0.9230769230769231
+            }
+          },
+          "sensitivity_B": {
+            "mrr25": 0.7289377289377289,
+            "hits": {
+              "1": 8,
+              "5": 11,
+              "25": 12
+            },
+            "hit_rate": {
+              "1": 0.6153846153846154,
+              "5": 0.8461538461538461,
+              "25": 0.9230769230769231
+            }
+          },
+          "sensitivity_B_fpnet_a": {
+            "mrr25": 0.7289377289377289,
+            "hits": {
+              "1": 8,
+              "5": 11,
+              "25": 12
+            },
+            "hit_rate": {
+              "1": 0.6153846153846154,
+              "5": 0.8461538461538461,
+              "25": 0.9230769230769231
+            }
+          }
+        },
+        "paired": {
+          "sensitivity_vs_control_v4": {
+            "earlier": "control_v4",
+            "later": "sensitivity_v4",
+            "delta_mrr25": 0.024508824508824505,
+            "improved": 2,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 1,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.061804861804861805
+              ]
+            }
+          },
+          "sensitivity_B_vs_v4": {
+            "earlier": "sensitivity_v4",
+            "later": "sensitivity_B",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_fpnet_a_vs_B": {
+            "earlier": "sensitivity_B",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_combined_vs_v4": {
+            "earlier": "sensitivity_v4",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_vs_control_final": {
+            "earlier": "control_B_fpnet_a",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.024508824508824505,
+            "improved": 2,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 1,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 9,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.061804861804861805
+              ]
+            }
+          }
+        }
+      },
+      "MycoMSBase": {
+        "queries": 43,
+        "arms": {
+          "control_v4": {
+            "mrr25": 0.3294152552873483,
+            "hits": {
+              "1": 8,
+              "5": 23,
+              "25": 32
+            },
+            "hit_rate": {
+              "1": 0.18604651162790697,
+              "5": 0.5348837209302325,
+              "25": 0.7441860465116279
+            }
+          },
+          "control_B": {
+            "mrr25": 0.3294152552873483,
+            "hits": {
+              "1": 8,
+              "5": 23,
+              "25": 32
+            },
+            "hit_rate": {
+              "1": 0.18604651162790697,
+              "5": 0.5348837209302325,
+              "25": 0.7441860465116279
+            }
+          },
+          "control_B_fpnet_a": {
+            "mrr25": 0.3294152552873483,
+            "hits": {
+              "1": 8,
+              "5": 23,
+              "25": 32
+            },
+            "hit_rate": {
+              "1": 0.18604651162790697,
+              "5": 0.5348837209302325,
+              "25": 0.7441860465116279
+            }
+          },
+          "sensitivity_v4": {
+            "mrr25": 0.32926617955687726,
+            "hits": {
+              "1": 8,
+              "5": 23,
+              "25": 32
+            },
+            "hit_rate": {
+              "1": 0.18604651162790697,
+              "5": 0.5348837209302325,
+              "25": 0.7441860465116279
+            }
+          },
+          "sensitivity_B": {
+            "mrr25": 0.32926617955687726,
+            "hits": {
+              "1": 8,
+              "5": 23,
+              "25": 32
+            },
+            "hit_rate": {
+              "1": 0.18604651162790697,
+              "5": 0.5348837209302325,
+              "25": 0.7441860465116279
+            }
+          },
+          "sensitivity_B_fpnet_a": {
+            "mrr25": 0.3323455067009162,
+            "hits": {
+              "1": 8,
+              "5": 23,
+              "25": 35
+            },
+            "hit_rate": {
+              "1": 0.18604651162790697,
+              "5": 0.5348837209302325,
+              "25": 0.813953488372093
+            }
+          }
+        },
+        "paired": {
+          "sensitivity_vs_control_v4": {
+            "earlier": "control_v4",
+            "later": "sensitivity_v4",
+            "delta_mrr25": -0.0001490757304710791,
+            "improved": 0,
+            "worsened": 1,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0004930966469428001,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_B_vs_v4": {
+            "earlier": "sensitivity_v4",
+            "later": "sensitivity_B",
+            "delta_mrr25": 0.0,
+            "improved": 0,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sensitivity_fpnet_a_vs_B": {
+            "earlier": "sensitivity_B",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0030793271440389745,
+            "improved": 3,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 3
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0067193675889328066
+              ]
+            }
+          },
+          "sensitivity_combined_vs_v4": {
+            "earlier": "sensitivity_v4",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0030793271440389745,
+            "improved": 3,
+            "worsened": 0,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 3
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0067193675889328066
+              ]
+            }
+          },
+          "sensitivity_vs_control_final": {
+            "earlier": "control_B_fpnet_a",
+            "later": "sensitivity_B_fpnet_a",
+            "delta_mrr25": 0.0029302514135678952,
+            "improved": 3,
+            "worsened": 1,
+            "new_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 3
+            },
+            "lost_hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0
+            },
+            "interval": {
+              "groups": 36,
+              "draws": 4000,
+              "percentile_95": [
+                -0.0001456876456876455,
+                0.006620553359683795
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "result_sha256": "df58828c8e4fd943f10177dc2c4242ecd1b53dc67426db570d1f72250ce18e6d",
+  "rows": "075-v80-dual-fpnet-ccjjllt-np60-masked-recovery-2026-11-29.csv"
+}

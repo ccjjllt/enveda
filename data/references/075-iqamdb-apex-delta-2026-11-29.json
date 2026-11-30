@@ -1,0 +1,248 @@
+{
+  "phase": "coverage",
+  "ref": "jiyujia/enveda-075-iqamdb-apex-delta/1",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "competition_submission": false,
+  "source_sha256": "096bd76c344a4ee6a410ee6b45babe5b01fc7889399c335e19b50b877fc4c90c",
+  "package": {
+    "report": "075-iqamdb-apex-delta-2026-11-29.json",
+    "path": "/private/tmp/enveda-075-iqamdb-apex-delta-pinned-1129z",
+    "source": "rounds/075-frontier/library_support/iqamdb_apex_delta.py",
+    "asset_seal": "e96d4e44870e494564309361404c2785bd1cd2bbf4c29df80f6533034637cef2",
+    "projection_sha256": "8e045d92d3fab3315a67bb6e73b235c01d7750af593e45bca2137cc1914f46ae",
+    "runtime_sha256": "00c8c5ae001e8cd8175fce7e82c31b3f8b2dd53d478dc8b137f0944cc39a0819",
+    "metadata_sha256": "e9cd3552cac8cab7f982286e3f6c0027908e75537afccdff5bd3ca2f9a0abd57"
+  },
+  "checked_utc": "2026-11-29T08:34:18+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "result_sha256": "09a2b885ea172e0eda39d0b123f83a7d37c0d3b49797dd3094273f91ecfd6c50",
+  "rows_file": "075-iqamdb-apex-delta-2026-11-29-rows.json",
+  "result": {
+    "status": "audited",
+    "role": "private_offline_reference_coverage_metadata",
+    "benchmark_labels_read": false,
+    "competition_submission": false,
+    "source_kernel": "jiyujia/enveda-075-iqamdb-gnps-assets/1",
+    "source_receipt_sha256": "e96d4e44870e494564309361404c2785bd1cd2bbf4c29df80f6533034637cef2",
+    "source_projection_sha256": "8e045d92d3fab3315a67bb6e73b235c01d7750af593e45bca2137cc1914f46ae",
+    "scope": {
+      "acquisition_rows": 317,
+      "recorded_adduct": "[M+H]+",
+      "recorded_polarity": "Positive",
+      "query_spectra": 292,
+      "output_spectra": 292,
+      "distinct_supplied_raw_keys": 288,
+      "spectra_without_official_identity": 0,
+      "distinct_metric_identities": 276,
+      "tolerance_da": 0.02,
+      "exact_accession": "Literal CCMSLIB namespace token in listed fields after trimming. Fields without CCMSLIB entries cannot establish source-accession coverage.",
+      "precursor_match": "Same normalized identity, recorded precursor within tolerance, recorded positive polarity and one consistent declared adduct. Selected and experimental audited separately.",
+      "training": "Official train source spectrum IDs and normalized structure metadata only. The official spectrum_id is a source accession only when it preserves the CCMSLIB namespace. No test, held-query table, benchmark labels or training peaks opened.",
+      "peaks_compared": false
+    },
+    "sources": {
+      "A": {
+        "ref": "taeyangg4/casmi26-extlib-gnps-full/1",
+        "file": "ext_meta.parquet",
+        "sha256": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+        "rows": 198581,
+        "schema": [
+          "inchikey14",
+          "normalized_smiles",
+          "adduct",
+          "ionization_mode",
+          "instrument_type",
+          "precursor_mz",
+          "source_library",
+          "source_id",
+          "licence"
+        ],
+        "consumed_columns": [
+          "normalized_smiles",
+          "precursor_mz",
+          "ionization_mode",
+          "source_library",
+          "source_id",
+          "adduct",
+          "inchikey14"
+        ],
+        "accession_fields": {
+          "source_id": {
+            "nonempty_rows": 198581,
+            "ccmslib_namespace_rows": 197466
+          }
+        },
+        "adduct_fields": [
+          "adduct"
+        ],
+        "raw_key_fields": [
+          "inchikey14"
+        ],
+        "counts": {
+          "inchikey14:raw_key_prefix_rows": 198581,
+          "positive_with_recorded_precursor": 197418,
+          "positive_with_recorded_m_plus_h_and_precursor": 103543
+        },
+        "exact_overlap_diagnostics": {
+          "unique_inputs": 150265,
+          "exact_heavy_composition_candidates": 6855
+        },
+        "matched_distinct_identities": 1,
+        "query_spectrum_counts": {
+          "spectra_with_accession_overlap": 0,
+          "spectra_with_identity_overlap": 1,
+          "spectra_with_full_raw_key_overlap": 0,
+          "spectra_with_raw_key_prefix_overlap": 1
+        },
+        "exact_accession_namespace_observed": true,
+        "declared_same_adduct_positive_precursor_observed": true
+      },
+      "B": {
+        "ref": "samartalwar/casmi-2026-spectral-library-massbankharmonized/1",
+        "file": "spectra.parquet",
+        "sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+        "rows": 139744,
+        "schema": [
+          "spectrum_id",
+          "source",
+          "source_institution",
+          "name",
+          "smiles",
+          "inchikey",
+          "formula",
+          "exact_mass",
+          "precursor_mz",
+          "adduct",
+          "ion_mode",
+          "ms_type",
+          "instrument_type",
+          "collision_energy",
+          "resolution",
+          "retention_time_min",
+          "num_peaks",
+          "mzs",
+          "intensities",
+          "license",
+          "authors",
+          "publication",
+          "copyright",
+          "is_casmi_subset"
+        ],
+        "consumed_columns": [
+          "smiles",
+          "precursor_mz",
+          "ion_mode",
+          "source",
+          "source_institution",
+          "authors",
+          "spectrum_id",
+          "adduct",
+          "inchikey",
+          "is_casmi_subset"
+        ],
+        "accession_fields": {
+          "spectrum_id": {
+            "nonempty_rows": 139744
+          }
+        },
+        "adduct_fields": [
+          "adduct"
+        ],
+        "raw_key_fields": [
+          "inchikey"
+        ],
+        "counts": {
+          "inchikey:full_raw_key_rows": 139744,
+          "inchikey:raw_key_prefix_rows": 139744,
+          "positive_with_recorded_precursor": 77201,
+          "positive_with_recorded_m_plus_h_and_precursor": 67923
+        },
+        "exact_overlap_diagnostics": {
+          "unique_inputs": 20422,
+          "exact_heavy_composition_candidates": 822
+        },
+        "matched_distinct_identities": 32,
+        "query_spectrum_counts": {
+          "spectra_with_accession_overlap": 0,
+          "spectra_with_identity_overlap": 36,
+          "spectra_with_full_raw_key_overlap": 15,
+          "spectra_with_raw_key_prefix_overlap": 36,
+          "spectra_with_selected:any_polarity_precursor": 31,
+          "spectra_with_selected:same_polarity_precursor": 31,
+          "spectra_with_selected:same_recorded_adduct": 31,
+          "spectra_with_experimental:any_polarity_precursor": 31,
+          "spectra_with_experimental:same_polarity_precursor": 31,
+          "spectra_with_experimental:same_recorded_adduct": 31,
+          "spectra_with_selected:unknown_or_conflicting_adduct": 1,
+          "spectra_with_experimental:unknown_or_conflicting_adduct": 1
+        },
+        "exact_accession_namespace_observed": false,
+        "declared_same_adduct_positive_precursor_observed": true
+      },
+      "official_train": {
+        "ref": "enveda-CASMI26-molecule-id-mass-spectra",
+        "file": "train.parquet",
+        "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "rows": 2539608,
+        "schema": [
+          "ingest_lib",
+          "normalized_smiles",
+          "inchikey",
+          "inchikey14",
+          "molecular_formula",
+          "ionization_mode",
+          "instrument_type",
+          "adduct",
+          "adduct_orig",
+          "precursor_mz",
+          "precursor_error_ppm",
+          "ms2_mzs",
+          "ms2_normalized_intensities",
+          "num_peaks",
+          "base_peak_intensity",
+          "collision_energy_ev",
+          "collision_energy_orig",
+          "collision_energy_orig_units"
+        ],
+        "consumed_columns": [
+          "normalized_smiles",
+          "ingest_lib"
+        ],
+        "accession_fields": {},
+        "adduct_fields": [],
+        "raw_key_fields": [],
+        "counts": {},
+        "exact_overlap_diagnostics": {
+          "unique_inputs": 277566,
+          "exact_heavy_composition_candidates": 9497
+        },
+        "matched_distinct_identities": 276,
+        "query_spectrum_counts": {
+          "spectra_with_accession_overlap": 0,
+          "spectra_with_identity_overlap": 292,
+          "spectra_with_full_raw_key_overlap": 0,
+          "spectra_with_raw_key_prefix_overlap": 0
+        },
+        "exact_accession_namespace_observed": false,
+        "declared_same_adduct_positive_precursor_observed": null
+      }
+    },
+    "aggregate": {
+      "distinct_identities_seen_apex": 32,
+      "distinct_identities_new_to_apex": 244,
+      "distinct_apex_new_identities_seen_train": 244,
+      "distinct_identities_absent_apex_and_train": 0,
+      "spectra_with_any_apex_accession_overlap": 0,
+      "spectra_with_exact_train_ccmslib_overlap": 0,
+      "spectra_with_any_apex_identity_overlap": 36,
+      "spectra_with_identity_new_to_apex": 256,
+      "spectra_with_positive_and_same_adduct_selected_precursor": 31,
+      "spectra_with_positive_and_same_adduct_experimental_precursor": 31
+    },
+    "rows_sha256": "fab7d66add6eb4be21c6ccb1d2152be8c54cda55937c8d3d88abda647c998488",
+    "seconds": 359.904
+  }
+}

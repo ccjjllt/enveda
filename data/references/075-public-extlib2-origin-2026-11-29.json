@@ -1,0 +1,99 @@
+{
+  "public_notebook_ref": "gengsr/casmi26-public-sovereign-extlib2-validation/1",
+  "public_notebook_url": "https://www.kaggle.com/code/gengsr/casmi26-public-sovereign-extlib2-validation/versions/1",
+  "official_score_bound_to_version": null,
+  "visible_actual_rows": 12,
+  "visible_total_rows": 400,
+  "visible_overlay": {
+    "heads_changed": 7,
+    "tier_2_changes": 3,
+    "mass_rejects": 0,
+    "seconds": 75.7
+  },
+  "dataset_ref": "nakhun/casmi26-extlib2/1",
+  "dataset_url": "https://www.kaggle.com/datasets/nakhun/casmi26-extlib2/versions/1",
+  "dataset_provenance_files": {
+    "extlib2/build_log.txt": "e7b71f15cc65bd56b64286156c24ba78d6800e245bf159c4084217414c03794f",
+    "extlib2/ext2_summary.json": "e6d91b42b14d1bad7ba600a2bd77ff3a8ba26bb70c1f2563a9b489e110b3d2df"
+  },
+  "metadata": {
+    "file": "extlib2/ext2_meta.parquet",
+    "sha256": "85a20dc86673da64298656a04b6e0fcd651cba9752d0afade913caa428a75b26",
+    "bytes": 14203359,
+    "rows": 490840,
+    "fields": [
+      "source",
+      "precursor_mz",
+      "adduct",
+      "ionization_mode",
+      "normalized_smiles",
+      "inchikey14",
+      "exact_mass",
+      "instrument",
+      "name",
+      "n_peaks"
+    ],
+    "source_rows": {
+      "GNPS2": 432221,
+      "MassBank": 44480,
+      "MSnLib": 14139
+    },
+    "explicit_gnps_nist14_matches_rows": 3359,
+    "row_level_license_and_accession": false
+  },
+  "reference_key_comparison": {
+    "stock_a_or_b_unique_inchikey14": 164100,
+    "direct_msnlib_unique_inchikey14": 3944,
+    "direct_msnlib_new_inchikey14": 3095,
+    "unique_totals_and_new_vs_stock_by_origin": {
+      "MassBank": [5497, 150],
+      "MSnLib:mcebio": [1353, 988],
+      "MSnLib:nihnp": [1419, 1266],
+      "MSnLib:targetmol": [1299, 907]
+    },
+    "scope": "Raw connectivity keys. The per-origin counts can overlap. These are structural intersections, before spectral matching or independent scoring."
+  },
+  "score_only_raw_key_coverage": {
+    "direct_msnlib_np60": {"matches": 0, "cases": 60},
+    "direct_msnlib_mb110": {"matches": 0, "cases": 110},
+    "direct_msnlib_casmi2022_full": {
+      "matches": 8,
+      "new_vs_stock": 5,
+      "cases": 177,
+      "unique_truth_keys": 176,
+      "positive_mode_matches": 6,
+      "positive_mode_new_vs_stock": 3,
+      "protonated_matches": 3,
+      "protonated_new_vs_stock": 1
+    },
+    "casmi2022_cold_eligible": {
+      "cases": 42,
+      "eligibility_ref": "jiyujia/enveda-075-casmi2022-holdout-exposure/3",
+      "eligibility_file": "casmi2022_holdout_eligible_ids.json",
+      "eligibility_sha256": "e4e1eced0999ad7b884a7e40ec89773ce4d8824fc65f2c1e0ae4a4b2b2b1544a",
+      "labels_ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+      "labels_file": "casmi2022_holdout_labels.csv",
+      "labels_sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+      "direct_msnlib": 0,
+      "direct_massbank": 0,
+      "gnps2_msnlib_bridge": 0,
+      "stock_a_or_b": 1
+    },
+    "massbank_mb110": {
+      "matches": 106,
+      "new_vs_stock": 77,
+      "cases": 110,
+      "scope": "The library and the benchmark panel use the same MassBank 2026.11 release, so these intersections cannot establish source-independent coverage."
+    }
+  },
+  "bounded_blind_scope": {
+    "proposed_origins": ["MSnLib:mcebio", "MSnLib:nihnp", "MSnLib:targetmol"],
+    "original_release_url": "https://zenodo.org/records/16984129",
+    "original_release_license": "CC-BY-4.0",
+    "excluded": {
+      "GNPS2": "Mixed aggregate with explicit NIST14 records and no row accession.",
+      "MassBank": "The aggregate lacks a per-record origin/license bridge."
+    }
+  },
+  "decision": "Stop deployment work on the current release. The traceable direct MSnLib origins add no held-out connectivity match on NP60, MB110, or the 42 eligible CASMI2022 cases."
+}

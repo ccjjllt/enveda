@@ -1,0 +1,1411 @@
+{
+  "phase": "score",
+  "account": "jiyujia",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "source_pins": {
+    "data": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_broad_adaptive.py",
+      "sha256": "70924cad2a9b71aaf9585b96841a4eb144a0aee70b6fe7149564f60b4c544110"
+    },
+    "v1": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_broad_pool.py",
+      "sha256": "b9eff39eeef761437880bba001834517b6fc144e1e77889ad10acc05cee607ee"
+    },
+    "base": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_fit.py",
+      "sha256": "efc5ec5eeebf7b395d25940cfa3202737cf99e13144ca401111c6756327a574c"
+    },
+    "fit": {
+      "path": "/private/tmp/enveda-native-broad-adaptive-fit-pack-1129t.py",
+      "sha256": "a15268be976c08c97c98a7a938854a64282af991152ddaf54f8adb088149519e"
+    }
+  },
+  "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+  "checked_utc": "2026-11-29T07:14:28+00:00",
+  "status": "VERIFIED",
+  "train_package": {
+    "ref": "jiyujia/enveda-075-native-broad-adaptive-train/1",
+    "role": "train",
+    "source_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+    "source_seal": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+    "runtime_sha256": "a7f05e4ec23445464be2aa22b5141f3a31df3b8f1062a6ecea454d1e740753bb",
+    "metadata_sha256": "7576e3c70581db142c40218ea42edff8a1eb7c8326e8963c1bd46f4c38e02f57",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2",
+      "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ],
+    "datasets": [
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "artifacts": [
+      "native_broad_pool_seal.json",
+      "native_broad_pool_decks.parquet",
+      "native_broad_pool_structures.parquet",
+      "native_broad_pool_adaptive_density.json"
+    ]
+  },
+  "validation_package": {
+    "ref": "jiyujia/enveda-075-native-broad-adaptive-validation/1",
+    "role": "validation",
+    "source_ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+    "source_seal": "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253",
+    "runtime_sha256": "f1859408d693764a3a6c67d53692e070586ae0b3bb9fdc4ca6d4ca802bf0c153",
+    "metadata_sha256": "6e5142a85584ea6d4a4cb0b1ff6fdc86b63bb1a94a502a21077ee1dbe9e6a2dc",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-validation/2",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2",
+      "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ],
+    "datasets": [
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "artifacts": [
+      "native_broad_pool_seal.json",
+      "native_broad_pool_decks.parquet",
+      "native_broad_pool_structures.parquet",
+      "native_broad_pool_adaptive_density.json"
+    ]
+  },
+  "admission_detail": "accepted",
+  "kernel_status": "COMPLETE",
+  "pool": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-broad-adaptive-train/1",
+      "seal_sha256": "e4e57eac2008d516ace0c4ecd283a62d68573ee62844508e3a40414a7330e778",
+      "seal": {
+        "status": "sealed",
+        "role": "train",
+        "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "catalog_manifest": "4fc9371aad09032f707508b6fe4d340b4c1c73dec6d85ff447ec31f2677160de",
+        "catalog_arrays": {
+          "casmi26-pubchem-tier/pc_mass.npy": {
+            "bytes": 847004040,
+            "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+          },
+          "casmi26-pubchem-tier/pc_off.npy": {
+            "bytes": 847004048,
+            "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+          },
+          "casmi26-pubchem-tier/pc_smiles.npy": {
+            "bytes": 5520120190,
+            "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+          },
+          "delta_pc_mass.npy": {
+            "bytes": 290552,
+            "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011"
+          },
+          "delta_pc_off.npy": {
+            "bytes": 290560,
+            "sha256": "edb3c5565dab80f7c7cddb7d6070f8f79f8fbfb758f9becb0c98c27cea85f5fb"
+          },
+          "delta_pc_smiles.npy": {
+            "bytes": 2320603,
+            "sha256": "604c68274fb313bd032fd16315b3c928cd619f29137bd4cb67bfc6c38fae4d75"
+          },
+          "growth_pc_mass.npy": {
+            "bytes": 89544,
+            "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b"
+          },
+          "growth_pc_off.npy": {
+            "bytes": 89552,
+            "sha256": "07ba3dc94264691e8a74912aa85c9e64415a4511d41e58055de36fdda34cce5e"
+          },
+          "growth_pc_smiles.npy": {
+            "bytes": 559296,
+            "sha256": "578590187454a7b01d3af9f994ab7cd148041a8fcab913bffa44a99909167ab4"
+          }
+        },
+        "measured_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "measured_seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+        "measured_outputs": {
+          "candidate_objective_native_structures.parquet": {
+            "sha256": "63f8e0737c015747dfd36218c6a63afb866be23bf98c811249f6c1efaddc7ecf",
+            "bytes": 359022
+          },
+          "candidate_objective_native_queries.parquet": {
+            "sha256": "bc30b51f7918b2083b96977886387daf1148c7f41a02199004cfd3cf123d542e",
+            "bytes": 25444419
+          }
+        },
+        "rdkit": "2026.03.3",
+        "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "external_exclusions": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "blocked_identity_or_aliases": 24698,
+        "blocked_scaffold_hashes": 13659,
+        "deterministic_role_bit": 0,
+        "raw_sample": [
+          512,
+          1024
+        ],
+        "width_includes_positive": {
+          "hard64": 64,
+          "random64": 64,
+          "random256": 256,
+          "hybrid256": 256
+        },
+        "queries": 96,
+        "catalogue_literals": 21253,
+        "counts": {
+          "index_window_rows": 1444069,
+          "sampled_rows": 633452,
+          "protected_identity_or_scaffold": 492611,
+          "other_or_mixed_partition": 116623,
+          "accepted_distinct": 21459,
+          "official_identity_duplicates": 2734,
+          "queries": 96,
+          "full64": 95,
+          "full256": 59,
+          "no_eligible": 0,
+          "outside_main_tier_mass_range": 0,
+          "positive_fingerprint_ties": 0,
+          "accepted_same_formula": 9241,
+          "early_protected_scaffold": 402350,
+          "outside_chemistry_scope": 25
+        },
+        "mass_band_edges_da": [
+          150,
+          250,
+          350,
+          450,
+          600,
+          800,
+          1000,
+          1250
+        ],
+        "mass_band_counts": {
+          "1": {
+            "index_window_rows": 35365,
+            "sampled_rows": 16384,
+            "protected_identity_or_scaffold": 15250,
+            "other_or_mixed_partition": 935,
+            "accepted_distinct": 186,
+            "official_identity_duplicates": 13,
+            "queries": 2,
+            "full64": 2,
+            "full256": 0,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 160,
+            "early_protected_scaffold": 6674
+          },
+          "2": {
+            "index_window_rows": 736935,
+            "sampled_rows": 348134,
+            "protected_identity_or_scaffold": 289371,
+            "other_or_mixed_partition": 47755,
+            "official_identity_duplicates": 1421,
+            "accepted_distinct": 9575,
+            "queries": 47,
+            "full64": 46,
+            "full256": 17,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 4515,
+            "early_protected_scaffold": 243642,
+            "outside_chemistry_scope": 12
+          },
+          "3": {
+            "index_window_rows": 671769,
+            "sampled_rows": 268934,
+            "other_or_mixed_partition": 67933,
+            "protected_identity_or_scaffold": 187990,
+            "official_identity_duplicates": 1300,
+            "accepted_distinct": 11698,
+            "queries": 47,
+            "full64": 47,
+            "full256": 42,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 4566,
+            "early_protected_scaffold": 152034,
+            "outside_chemistry_scope": 13
+          }
+        },
+        "query_role_cap": 96,
+        "identity_tie_rule": "Compare tie_key across positive and decoys",
+        "fallback": "Keep underfull and empty queries in the report. No replacement, widened window, or truth from an external panel.",
+        "cross_role": "Require same assignment for every official/raw alias and raw/canonical generic scaffold tag. Any shared tag implies both public candidates have the same role. Public negatives also exclude all CR1 pilot identities, aliases and generic scaffold tags, and audited external scopes. RIKEN exclusion is scaffold only. Non-pilot official literature or unknown source aliases are unaudited.",
+        "scope": "Controlled PubChem negative supply for measured official Enveda-180 timsTOF [M+H]+. The official positive is carried by reference. The precursor, candidate count and negative source alone do not establish real C41 or hidden retrieval gains.",
+        "models_trained": 0,
+        "competition_submission": false,
+        "elapsed_s": 3171.227,
+        "outputs": {
+          "native_broad_pool_decks.parquet": {
+            "sha256": "bebe522a6ee06833af0fa8738f00a2b732fd018d104bb05e739de9a010385bb7",
+            "bytes": 203498
+          },
+          "native_broad_pool_structures.parquet": {
+            "sha256": "297799ab6b1a489ab8832e074f3dc80c5030b983f6125c5e148e0fc2fd7780ca",
+            "bytes": 3311765
+          }
+        },
+        "adaptive_sampling": {
+          "raw_limit": 8192,
+          "target_negatives": 255,
+          "v1_source_sha256": "b9eff39eeef761437880bba001834517b6fc144e1e77889ad10acc05cee607ee",
+          "v1_prefix": [
+            512,
+            1024
+          ],
+          "v1_full256": 0,
+          "added_full256": 59,
+          "stop_counts": {
+            "raw_limit": 32,
+            "target_after_extension": 59,
+            "window_exhausted": 5
+          },
+          "prefix_anchors_exact": 4,
+          "early_fast_windows": 93,
+          "density": {
+            "name": "native_broad_pool_adaptive_density.json",
+            "sha256": "fdec3d1e58ec064b29e38cfedc0b53b68369dfff175c4d65141d01cb42c08ef5",
+            "bytes": 90517
+          }
+        }
+      },
+      "density": "075-native-objective-broad-adaptive-2026-11-29-train-density.json"
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-broad-adaptive-validation/1",
+      "seal_sha256": "9002c870942a6440ae76b2e0a9ade158624b972eca6545cce81c88babbfc3926",
+      "seal": {
+        "status": "sealed",
+        "role": "validation",
+        "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "catalog_manifest": "4fc9371aad09032f707508b6fe4d340b4c1c73dec6d85ff447ec31f2677160de",
+        "catalog_arrays": {
+          "casmi26-pubchem-tier/pc_mass.npy": {
+            "bytes": 847004040,
+            "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+          },
+          "casmi26-pubchem-tier/pc_off.npy": {
+            "bytes": 847004048,
+            "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+          },
+          "casmi26-pubchem-tier/pc_smiles.npy": {
+            "bytes": 5520120190,
+            "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+          },
+          "delta_pc_mass.npy": {
+            "bytes": 290552,
+            "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011"
+          },
+          "delta_pc_off.npy": {
+            "bytes": 290560,
+            "sha256": "edb3c5565dab80f7c7cddb7d6070f8f79f8fbfb758f9becb0c98c27cea85f5fb"
+          },
+          "delta_pc_smiles.npy": {
+            "bytes": 2320603,
+            "sha256": "604c68274fb313bd032fd16315b3c928cd619f29137bd4cb67bfc6c38fae4d75"
+          },
+          "growth_pc_mass.npy": {
+            "bytes": 89544,
+            "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b"
+          },
+          "growth_pc_off.npy": {
+            "bytes": 89552,
+            "sha256": "07ba3dc94264691e8a74912aa85c9e64415a4511d41e58055de36fdda34cce5e"
+          },
+          "growth_pc_smiles.npy": {
+            "bytes": 559296,
+            "sha256": "578590187454a7b01d3af9f994ab7cd148041a8fcab913bffa44a99909167ab4"
+          }
+        },
+        "measured_ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+        "measured_seal_sha256": "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253",
+        "measured_outputs": {
+          "candidate_objective_native_structures.parquet": {
+            "sha256": "b722f69410bdbcea19ae61fcae44a3649c2fc011976ac16fd8f1eaa023fd6f5c",
+            "bytes": 62444
+          },
+          "candidate_objective_native_queries.parquet": {
+            "sha256": "d8cf572d6b682328adbcd0665e0c673850e87faec489d3f39829eae4a9401f87",
+            "bytes": 2158633
+          }
+        },
+        "rdkit": "2026.03.3",
+        "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "external_exclusions": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "blocked_identity_or_aliases": 24698,
+        "blocked_scaffold_hashes": 13659,
+        "deterministic_role_bit": 1,
+        "raw_sample": [
+          512,
+          1024
+        ],
+        "width_includes_positive": {
+          "hard64": 64,
+          "random64": 64,
+          "random256": 256,
+          "hybrid256": 256
+        },
+        "queries": 64,
+        "catalogue_literals": 13136,
+        "counts": {
+          "index_window_rows": 1008446,
+          "sampled_rows": 418232,
+          "protected_identity_or_scaffold": 321769,
+          "other_or_mixed_partition": 79918,
+          "official_identity_duplicates": 1944,
+          "accepted_distinct": 14589,
+          "queries": 64,
+          "full64": 64,
+          "full256": 43,
+          "no_eligible": 0,
+          "outside_main_tier_mass_range": 0,
+          "positive_fingerprint_ties": 0,
+          "accepted_same_formula": 7172,
+          "early_protected_scaffold": 260017,
+          "outside_chemistry_scope": 12
+        },
+        "mass_band_edges_da": [
+          150,
+          250,
+          350,
+          450,
+          600,
+          800,
+          1000,
+          1250
+        ],
+        "mass_band_counts": {
+          "2": {
+            "index_window_rows": 570469,
+            "sampled_rows": 242142,
+            "protected_identity_or_scaffold": 200946,
+            "other_or_mixed_partition": 33727,
+            "official_identity_duplicates": 989,
+            "accepted_distinct": 6474,
+            "queries": 32,
+            "full64": 32,
+            "full256": 13,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 3197,
+            "early_protected_scaffold": 165462,
+            "outside_chemistry_scope": 6
+          },
+          "3": {
+            "index_window_rows": 437977,
+            "sampled_rows": 176090,
+            "protected_identity_or_scaffold": 120823,
+            "other_or_mixed_partition": 46191,
+            "official_identity_duplicates": 955,
+            "accepted_distinct": 8115,
+            "queries": 32,
+            "full64": 32,
+            "full256": 30,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 3975,
+            "early_protected_scaffold": 94555,
+            "outside_chemistry_scope": 6
+          }
+        },
+        "query_role_cap": 64,
+        "identity_tie_rule": "Compare tie_key across positive and decoys",
+        "fallback": "Keep underfull and empty queries in the report. No replacement, widened window, or truth from an external panel.",
+        "cross_role": "Require same assignment for every official/raw alias and raw/canonical generic scaffold tag. Any shared tag implies both public candidates have the same role. Public negatives also exclude all CR1 pilot identities, aliases and generic scaffold tags, and audited external scopes. RIKEN exclusion is scaffold only. Non-pilot official literature or unknown source aliases are unaudited.",
+        "scope": "Controlled PubChem negative supply for measured official Enveda-180 timsTOF [M+H]+. The official positive is carried by reference. The precursor, candidate count and negative source alone do not establish real C41 or hidden retrieval gains.",
+        "models_trained": 0,
+        "competition_submission": false,
+        "elapsed_s": 1352.984,
+        "outputs": {
+          "native_broad_pool_decks.parquet": {
+            "sha256": "c54198fbef3eb5c912ef5222caa5cc9cc7fad5c313027a41b506066033535f1a",
+            "bytes": 132593
+          },
+          "native_broad_pool_structures.parquet": {
+            "sha256": "d436c902d3961c9cc9157857aa57e7b074607fa59dd3c617594faa3bc5f5ab17",
+            "bytes": 2003355
+          }
+        },
+        "adaptive_sampling": {
+          "raw_limit": 8192,
+          "target_negatives": 255,
+          "v1_source_sha256": "b9eff39eeef761437880bba001834517b6fc144e1e77889ad10acc05cee607ee",
+          "v1_prefix": [
+            512,
+            1024
+          ],
+          "v1_full256": 0,
+          "added_full256": 43,
+          "stop_counts": {
+            "target_after_extension": 43,
+            "raw_limit": 21
+          },
+          "prefix_anchors_exact": 4,
+          "early_fast_windows": 61,
+          "density": {
+            "name": "native_broad_pool_adaptive_density.json",
+            "sha256": "5e4bfa7bd0df19ead93b038b69059c52feda3f18152974f6b32fe7916810f314",
+            "bytes": 60792
+          }
+        }
+      },
+      "density": "075-native-objective-broad-adaptive-2026-11-29-validation-density.json"
+    }
+  },
+  "fit_package": {
+    "ref": "jiyujia/enveda-075-native-broad-adaptive-fit/1",
+    "runtime_sha256": "4db1ace82d9774bb71121179ca2278214cefefe9ea21c3780866b8c8c257257d",
+    "metadata_sha256": "96c06b9d7dce9bdbb0ac97303237bf9bc73670a50c2da89ca86c6585e416ffbf",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "jiyujia/enveda-075-native-broad-adaptive-train/1"
+    ],
+    "device": "cpu",
+    "build_source_sha256": "69bc920c03d137fc6373bc9d94af2a4f4de450dade6ca6caec1be3366106bbdc",
+    "alternate_gpu_runtime_sha256": "296c79d3433f0a195e37a175d4f437a053f672f441507349a8ac28db9e18f986",
+    "alternate_gpu_metadata_sha256": "76412c030e0bf4d2f88d5df654441d26d3de66b9310ba483fbce709236dbd564"
+  },
+  "fit_fallback": {
+    "preferred_device": "CPU",
+    "alternate_device": "GPU",
+    "package": {
+      "ref": "jiyujia/enveda-075-native-broad-adaptive-fit/1",
+      "runtime_sha256": "4db1ace82d9774bb71121179ca2278214cefefe9ea21c3780866b8c8c257257d",
+      "metadata_sha256": "96c06b9d7dce9bdbb0ac97303237bf9bc73670a50c2da89ca86c6585e416ffbf",
+      "mounts": [
+        "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "jiyujia/enveda-075-native-broad-adaptive-train/1"
+      ],
+      "device": "cpu",
+      "build_source_sha256": "69bc920c03d137fc6373bc9d94af2a4f4de450dade6ca6caec1be3366106bbdc",
+      "alternate_gpu_runtime_sha256": "296c79d3433f0a195e37a175d4f437a053f672f441507349a8ac28db9e18f986",
+      "alternate_gpu_metadata_sha256": "76412c030e0bf4d2f88d5df654441d26d3de66b9310ba483fbce709236dbd564"
+    },
+    "previous_gpu_status": "WAITING_FOR_SLOT",
+    "previous_gpu_reason": "Kernel push error: Maximum batch GPU session count of 2 reached."
+  },
+  "device": "CPU",
+  "fit_ref": "jiyujia/enveda-075-native-broad-adaptive-fit/1",
+  "fit_seal_sha256": "84cb5a9fc72f0bdabfaadb47b423dbd07f30b1652596f848959c5a0a31d293fe",
+  "fit": {
+    "status": "sealed",
+    "role": "fit_only",
+    "inputs": [
+      "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+      "jiyujia/enveda-075-native-broad-adaptive-train/1",
+      "e4e57eac2008d516ace0c4ecd283a62d68573ee62844508e3a40414a7330e778"
+    ],
+    "decks": {
+      "hard64": 64,
+      "random64": 64,
+      "random256": 256,
+      "hybrid256": 256
+    },
+    "queries": 59,
+    "seed": 27191,
+    "epochs": 12,
+    "device": "cpu",
+    "gpu": null,
+    "losses": {
+      "hard64": [
+        4.15778923034668,
+        4.134397029876709,
+        4.1200852394104,
+        4.099918365478516,
+        4.0795793533325195,
+        4.058602333068848,
+        4.0398101806640625,
+        4.017557144165039,
+        3.996678352355957,
+        3.97821307182312,
+        3.9534404277801514,
+        3.932602643966675
+      ],
+      "random64": [
+        4.087917327880859,
+        4.062355041503906,
+        4.045982837677002,
+        4.023784160614014,
+        4.00059700012207,
+        3.977411985397339,
+        3.956808567047119,
+        3.9312212467193604,
+        3.9079205989837646,
+        3.88796067237854,
+        3.8595101833343506,
+        3.8352715969085693
+      ],
+      "random256": [
+        5.467227935791016,
+        5.441275596618652,
+        5.424829483032227,
+        5.402446746826172,
+        5.378763198852539,
+        5.355441570281982,
+        5.334549427032471,
+        5.3088884353637695,
+        5.285127639770508,
+        5.264884948730469,
+        5.235939025878906,
+        5.211230754852295
+      ],
+      "hybrid256": [
+        5.467227935791016,
+        5.441275596618652,
+        5.424829483032227,
+        5.402446746826172,
+        5.378763198852539,
+        5.355441570281982,
+        5.334549427032471,
+        5.3088884353637695,
+        5.285127639770508,
+        5.264884948730469,
+        5.235939025878906,
+        5.211230754852295
+      ]
+    },
+    "outputs": {
+      "hard64.pt": {
+        "bytes": 34089604,
+        "sha256": "7a9b3d7761e81080de148a42a14ccb297a84cbab2ed80802166c9f0426411bdf"
+      },
+      "random64.pt": {
+        "bytes": 34090078,
+        "sha256": "bc4fc78999d9e5f136a4196f53c3f6fa7c34d21bdf2dd78f7fdd7ba1d2c050f8"
+      },
+      "random256.pt": {
+        "bytes": 34090091,
+        "sha256": "b284655326290d47041944ff2effc11a1751532adc9cdbc940a15f0d79ae360e"
+      },
+      "hybrid256.pt": {
+        "bytes": 34090091,
+        "sha256": "9a8cc4fb456c1842be9c2d6f5482ce6215ab381ba1da60e496b4f5c08030f02c"
+      }
+    },
+    "seconds": 20.54862882699996,
+    "competition_submission": false
+  },
+  "score_package": {
+    "ref": "jiyujia/enveda-075-native-broad-adaptive-score/1",
+    "runtime_sha256": "522ddac68a816683f079003a2ae0d4f671b9a6a4700b8a5e50482fa2e5b1fe7c",
+    "metadata_sha256": "56ee493390968f6aadb3158a8b533db9bfb53afcc6c834a9a411d10fe578dd0f",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-validation/2",
+      "jiyujia/enveda-075-native-broad-adaptive-validation/1",
+      "jiyujia/enveda-075-native-broad-adaptive-fit/1"
+    ],
+    "device": "cpu",
+    "build_source_sha256": "69bc920c03d137fc6373bc9d94af2a4f4de450dade6ca6caec1be3366106bbdc"
+  },
+  "score_ref": "jiyujia/enveda-075-native-broad-adaptive-score/1",
+  "result": {
+    "status": "scored",
+    "inputs": [
+      "jiyujia/enveda-075-native-candidate-objective-validation/2",
+      "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253",
+      "jiyujia/enveda-075-native-broad-adaptive-validation/1",
+      "9002c870942a6440ae76b2e0a9ade158624b972eca6545cce81c88babbfc3926"
+    ],
+    "fit_ref": "jiyujia/enveda-075-native-broad-adaptive-fit/1",
+    "fit_seal_sha256": "84cb5a9fc72f0bdabfaadb47b423dbd07f30b1652596f848959c5a0a31d293fe",
+    "queries": 43,
+    "matched_wrong": 41,
+    "primary_deck": "random256",
+    "metrics": {
+      "hard64/real/hard64": {
+        "queries": 43,
+        "mrr25": 0.07453540168403666,
+        "top1": 1,
+        "top5": 3,
+        "top25": 20
+      },
+      "hard64/real/random64": {
+        "queries": 43,
+        "mrr25": 0.09007659683499494,
+        "top1": 1,
+        "top5": 4,
+        "top25": 26
+      },
+      "hard64/real/random256": {
+        "queries": 43,
+        "mrr25": 0.03789999031178319,
+        "top1": 1,
+        "top5": 2,
+        "top25": 9
+      },
+      "hard64/real/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.03789999031178319,
+        "top1": 1,
+        "top5": 2,
+        "top25": 9
+      },
+      "hard64/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.07264746770844331,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "hard64/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.10448836030443541,
+        "top1": 2,
+        "top5": 5,
+        "top25": 25
+      },
+      "hard64/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.044314755241085475,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hard64/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.044314755241085475,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hard64/zero/hard64": {
+        "queries": 43,
+        "mrr25": 0.09553638796186074,
+        "top1": 2,
+        "top5": 5,
+        "top25": 21
+      },
+      "hard64/zero/random64": {
+        "queries": 43,
+        "mrr25": 0.1388885970786881,
+        "top1": 3,
+        "top5": 9,
+        "top25": 24
+      },
+      "hard64/zero/random256": {
+        "queries": 43,
+        "mrr25": 0.06278230813114534,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "hard64/zero/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.06278230813114534,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random64/real/hard64": {
+        "queries": 43,
+        "mrr25": 0.06878122793720685,
+        "top1": 1,
+        "top5": 3,
+        "top25": 20
+      },
+      "random64/real/random64": {
+        "queries": 43,
+        "mrr25": 0.10041889461609321,
+        "top1": 1,
+        "top5": 5,
+        "top25": 26
+      },
+      "random64/real/random256": {
+        "queries": 43,
+        "mrr25": 0.03753814285691248,
+        "top1": 1,
+        "top5": 1,
+        "top25": 9
+      },
+      "random64/real/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.03753814285691248,
+        "top1": 1,
+        "top5": 1,
+        "top25": 9
+      },
+      "random64/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.071199851353895,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "random64/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.11044138354829974,
+        "top1": 2,
+        "top5": 5,
+        "top25": 27
+      },
+      "random64/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.04450243523414255,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random64/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.04450243523414255,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random64/zero/hard64": {
+        "queries": 43,
+        "mrr25": 0.09542564599065365,
+        "top1": 2,
+        "top5": 5,
+        "top25": 21
+      },
+      "random64/zero/random64": {
+        "queries": 43,
+        "mrr25": 0.1388885970786881,
+        "top1": 3,
+        "top5": 9,
+        "top25": 24
+      },
+      "random64/zero/random256": {
+        "queries": 43,
+        "mrr25": 0.06310530554716601,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random64/zero/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.06310530554716601,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random256/real/hard64": {
+        "queries": 43,
+        "mrr25": 0.06842735054844576,
+        "top1": 1,
+        "top5": 3,
+        "top25": 20
+      },
+      "random256/real/random64": {
+        "queries": 43,
+        "mrr25": 0.09983607949839436,
+        "top1": 1,
+        "top5": 5,
+        "top25": 26
+      },
+      "random256/real/random256": {
+        "queries": 43,
+        "mrr25": 0.036607910298772944,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "random256/real/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.036607910298772944,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "random256/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.07163892624153828,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "random256/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.11049056024646903,
+        "top1": 2,
+        "top5": 5,
+        "top25": 27
+      },
+      "random256/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random256/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random256/zero/hard64": {
+        "queries": 43,
+        "mrr25": 0.09542564599065365,
+        "top1": 2,
+        "top5": 5,
+        "top25": 21
+      },
+      "random256/zero/random64": {
+        "queries": 43,
+        "mrr25": 0.1388885970786881,
+        "top1": 3,
+        "top5": 9,
+        "top25": 24
+      },
+      "random256/zero/random256": {
+        "queries": 43,
+        "mrr25": 0.06310530554716601,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random256/zero/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.06310530554716601,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "hybrid256/real/hard64": {
+        "queries": 43,
+        "mrr25": 0.06842735054844576,
+        "top1": 1,
+        "top5": 3,
+        "top25": 20
+      },
+      "hybrid256/real/random64": {
+        "queries": 43,
+        "mrr25": 0.09983607949839436,
+        "top1": 1,
+        "top5": 5,
+        "top25": 26
+      },
+      "hybrid256/real/random256": {
+        "queries": 43,
+        "mrr25": 0.036607910298772944,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "hybrid256/real/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.036607910298772944,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "hybrid256/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.07163892624153828,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "hybrid256/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.11049056024646903,
+        "top1": 2,
+        "top5": 5,
+        "top25": 27
+      },
+      "hybrid256/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hybrid256/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hybrid256/zero/hard64": {
+        "queries": 43,
+        "mrr25": 0.09542564599065365,
+        "top1": 2,
+        "top5": 5,
+        "top25": 21
+      },
+      "hybrid256/zero/random64": {
+        "queries": 43,
+        "mrr25": 0.1388885970786881,
+        "top1": 3,
+        "top5": 9,
+        "top25": 24
+      },
+      "hybrid256/zero/random256": {
+        "queries": 43,
+        "mrr25": 0.06310530554716601,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "hybrid256/zero/hybrid256": {
+        "queries": 43,
+        "mrr25": 0.06310530554716601,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      }
+    },
+    "paired_metrics": {
+      "hard64/real/hard64": {
+        "queries": 41,
+        "mrr25": 0.07711082954985395,
+        "top1": 1,
+        "top5": 3,
+        "top25": 19
+      },
+      "hard64/real/random64": {
+        "queries": 41,
+        "mrr25": 0.09192992676190526,
+        "top1": 1,
+        "top5": 4,
+        "top25": 24
+      },
+      "hard64/real/random256": {
+        "queries": 41,
+        "mrr25": 0.039748770326992124,
+        "top1": 1,
+        "top5": 2,
+        "top25": 9
+      },
+      "hard64/real/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.039748770326992124,
+        "top1": 1,
+        "top5": 2,
+        "top25": 9
+      },
+      "hard64/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.07264746770844331,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "hard64/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.10448836030443541,
+        "top1": 2,
+        "top5": 5,
+        "top25": 25
+      },
+      "hard64/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.044314755241085475,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hard64/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.044314755241085475,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hard64/zero/hard64": {
+        "queries": 41,
+        "mrr25": 0.09897718737463441,
+        "top1": 2,
+        "top5": 5,
+        "top25": 20
+      },
+      "hard64/zero/random64": {
+        "queries": 41,
+        "mrr25": 0.14290523015337436,
+        "top1": 3,
+        "top5": 9,
+        "top25": 22
+      },
+      "hard64/zero/random256": {
+        "queries": 41,
+        "mrr25": 0.06584485974729877,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "hard64/zero/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.06584485974729877,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random64/real/hard64": {
+        "queries": 41,
+        "mrr25": 0.07107596440073975,
+        "top1": 1,
+        "top5": 3,
+        "top25": 19
+      },
+      "random64/real/random64": {
+        "queries": 41,
+        "mrr25": 0.10273254164932788,
+        "top1": 1,
+        "top5": 5,
+        "top25": 24
+      },
+      "random64/real/random256": {
+        "queries": 41,
+        "mrr25": 0.03936927177676187,
+        "top1": 1,
+        "top5": 1,
+        "top25": 9
+      },
+      "random64/real/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.03936927177676187,
+        "top1": 1,
+        "top5": 1,
+        "top25": 9
+      },
+      "random64/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.071199851353895,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "random64/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.11044138354829974,
+        "top1": 2,
+        "top5": 5,
+        "top25": 27
+      },
+      "random64/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.04450243523414255,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random64/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.04450243523414255,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random64/zero/hard64": {
+        "queries": 41,
+        "mrr25": 0.09886104335605138,
+        "top1": 2,
+        "top5": 5,
+        "top25": 20
+      },
+      "random64/zero/random64": {
+        "queries": 41,
+        "mrr25": 0.14290523015337436,
+        "top1": 3,
+        "top5": 9,
+        "top25": 22
+      },
+      "random64/zero/random256": {
+        "queries": 41,
+        "mrr25": 0.06618361313483265,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random64/zero/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.06618361313483265,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random256/real/hard64": {
+        "queries": 41,
+        "mrr25": 0.07070482470033175,
+        "top1": 1,
+        "top5": 3,
+        "top25": 19
+      },
+      "random256/real/random64": {
+        "queries": 41,
+        "mrr25": 0.10212129652588763,
+        "top1": 1,
+        "top5": 5,
+        "top25": 24
+      },
+      "random256/real/random256": {
+        "queries": 41,
+        "mrr25": 0.038393662020664306,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "random256/real/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.038393662020664306,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "random256/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.07163892624153828,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "random256/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.11049056024646903,
+        "top1": 2,
+        "top5": 5,
+        "top25": 27
+      },
+      "random256/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random256/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "random256/zero/hard64": {
+        "queries": 41,
+        "mrr25": 0.09886104335605138,
+        "top1": 2,
+        "top5": 5,
+        "top25": 20
+      },
+      "random256/zero/random64": {
+        "queries": 41,
+        "mrr25": 0.14290523015337436,
+        "top1": 3,
+        "top5": 9,
+        "top25": 22
+      },
+      "random256/zero/random256": {
+        "queries": 41,
+        "mrr25": 0.06618361313483265,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "random256/zero/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.06618361313483265,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "hybrid256/real/hard64": {
+        "queries": 41,
+        "mrr25": 0.07070482470033175,
+        "top1": 1,
+        "top5": 3,
+        "top25": 19
+      },
+      "hybrid256/real/random64": {
+        "queries": 41,
+        "mrr25": 0.10212129652588763,
+        "top1": 1,
+        "top5": 5,
+        "top25": 24
+      },
+      "hybrid256/real/random256": {
+        "queries": 41,
+        "mrr25": 0.038393662020664306,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "hybrid256/real/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.038393662020664306,
+        "top1": 1,
+        "top5": 1,
+        "top25": 8
+      },
+      "hybrid256/wrong/hard64": {
+        "queries": 41,
+        "mrr25": 0.07163892624153828,
+        "top1": 1,
+        "top5": 2,
+        "top25": 21
+      },
+      "hybrid256/wrong/random64": {
+        "queries": 41,
+        "mrr25": 0.11049056024646903,
+        "top1": 2,
+        "top5": 5,
+        "top25": 27
+      },
+      "hybrid256/wrong/random256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hybrid256/wrong/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.044618579252725596,
+        "top1": 1,
+        "top5": 2,
+        "top25": 8
+      },
+      "hybrid256/zero/hard64": {
+        "queries": 41,
+        "mrr25": 0.09886104335605138,
+        "top1": 2,
+        "top5": 5,
+        "top25": 20
+      },
+      "hybrid256/zero/random64": {
+        "queries": 41,
+        "mrr25": 0.14290523015337436,
+        "top1": 3,
+        "top5": 9,
+        "top25": 22
+      },
+      "hybrid256/zero/random256": {
+        "queries": 41,
+        "mrr25": 0.06618361313483265,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      },
+      "hybrid256/zero/hybrid256": {
+        "queries": 41,
+        "mrr25": 0.06618361313483265,
+        "top1": 2,
+        "top5": 2,
+        "top25": 9
+      }
+    },
+    "rows": {
+      "bytes": 39628,
+      "sha256": "1cc02bb97967e3f5408d21f377b794ed67579eeb0612443693797bb0646d01d9"
+    },
+    "competition_submission": false
+  },
+  "result_sha256": "178f9cfb9a68f59aaa9ef3782acca2f6689cf056365a207ec459f8de4749c73d",
+  "rows": "075-native-objective-broad-adaptive-2026-11-29-rows.json"
+}

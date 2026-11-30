@@ -1,0 +1,1149 @@
+{
+  "phase": "grade",
+  "predict_ref": "jiyujia/enveda-075-v4-pc-dual-margin/2",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "predict_runtime_sha256": "d4afdf33783440846f275c8e0a341700e75199f481157c305ee8336551bd4c29",
+  "predict_mounts": [
+    "jiyujia/enveda-075-npx-pc-head-interaction/1",
+    "jiyujia/enveda-075-0511-np60-native-top5/1"
+  ],
+  "status": "VERIFIED",
+  "checked_utc": "2026-11-28T21:31:16+00:00",
+  "kernel_status": "COMPLETE",
+  "prior_prediction": {
+    "ref": "jiyujia/enveda-075-v4-pc-dual-margin/1",
+    "status": "ERROR",
+    "detail": "The prior comparator omits stock; original stock is independently pinned inside the physical-score archive."
+  },
+  "prediction_seal_sha256": "3c5554c3ecdaca20cd2e4a8102bb19f1ff71bdb8c58ff4b0997b705e7dc0fdcb",
+  "prediction": {
+    "cases": 170,
+    "decisions": {
+      "mb110": {
+        "dual_positive": 19,
+        "missing_finite_literal_pair": 4,
+        "normalized_margin": 18,
+        "not_stock_near": 82,
+        "paired": 24,
+        "stock_near": 28
+      },
+      "np60": {
+        "dual_positive": 1,
+        "missing_finite_literal_pair": 1,
+        "normalized_margin": 1,
+        "not_stock_near": 56,
+        "paired": 3,
+        "stock_near": 4
+      }
+    },
+    "inputs": {
+      "mb110": {
+        "cases": 110,
+        "provenance_pin": "9c688b6f3e10297cf17687f92d7f0fb5a2f542b8e8f7e6d591450946804fee05",
+        "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+        "seal_name": "mb110_koushik_seal.json",
+        "seal_pin": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b"
+      },
+      "np60": {
+        "cases": 60,
+        "provenance_pin": "106d2f4316cdae413fb655b3f4b0059eb483bfc3d630ff20dec0d237decb266f",
+        "ref": "jiyujia/enveda-075-0511-np60-native-top5/1",
+        "seal_name": "np60_koushik_seal.json",
+        "seal_pin": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7"
+      },
+      "prior": {
+        "pred": "9951eb2d2d6946408a4ed4d975d0f097bfa401fb4a393dd9907779e9b111e259",
+        "ref": "jiyujia/enveda-075-npx-pc-head-interaction/1",
+        "seal": "085b5545302cb6f7dca083d8eefc13f92fee22a515787dd6174505fd9e695b2c"
+      }
+    },
+    "lane_pins": {
+      "mb110": {
+        "gl": {
+          "gl_work/gl_in.json": "6d929eaaaa1eba1f9097129ceaf915209adf4ed999e2dc6e376926d6c42bbd26",
+          "gl_work/gl_out.json": "adcdacaa050d0e6e63b025e67097b007af035001037877e5f9051f246182d387",
+          "gl_work/gl_out.json.meta.json": "5bb0958f76b439c82c718560e8c617bbf23f20f1e9ea6c1c4b42edefe1f41dd0"
+        },
+        "ice": {
+          "ice_work/ice_in.json": "6d929eaaaa1eba1f9097129ceaf915209adf4ed999e2dc6e376926d6c42bbd26",
+          "ice_work/ice_out.json": "40ce2d5cf5dab85469151ce2bb17016741adf8585bf060f75fd3819588dc97af",
+          "ice_work/ice_out.json.meta.json": "4f4a418ec18c654df36ec2fc4768e0def2a790381053a688d977bc559a99286e"
+        }
+      },
+      "np60": {
+        "gl": {
+          "gl_work/gl_in.json": "44f9dbe123ec0e1242a9899460eca60dce69777037b97e37c1a8de583337395b",
+          "gl_work/gl_out.json": "cc66cd418bf33292227b430d02ee6fe2f13600926ec970baeb78ce4a729c3f01",
+          "gl_work/gl_out.json.meta.json": "34287402acdc33ff6d24de8b64e7fef89f140f535019b89d18da96aa102cb563"
+        },
+        "ice": {
+          "ice_work/ice_in.json": "3fbfd6d7c3bf45693525a27e520c52051f49d111388452ff43a795934585ac89",
+          "ice_work/ice_out.json": "e483847fbba85e69ce93c0265afec6c2815c2a3a8db8442e1322ae4f036c56f2",
+          "ice_work/ice_out.json.meta.json": "4a340a56dc710da8b8aa003fa4f1f47d14445ab5316ed329e460197b0aba5421"
+        }
+      }
+    },
+    "new_model_requests": 0,
+    "panels": {
+      "mb110": 110,
+      "np60": 60
+    },
+    "policy": "Start with the sealed v4 replay. Nominate only the same C41 head ranked 2–5 in both the original stock and joint slates; honor the original v4 APEX and 0.825 weak-reference guard. Preserve all candidates and exchange only the incumbent and challenger. Require exact candidate literals in both source score maps, the same nonempty ordered native spectra including collision energy, and strict positive challenger-minus-incumbent scores in both models. A separate preset arm requires both gaps to reach 0.05 of their within-request 10th-to-90th percentile span on the same finite literal pool, with at least five literals and a positive span in both models. No thresholds fitted. Anonymous native artifacts identify accepted scans by full payload SHA-256, including both original and model energy fields. Original accession IDs are absent from native scoring requests. NP60 and MB110 are retrospective development panels.",
+    "predictions_sha256": "cf0ef80c007897bf9f7f1f2cc85126f127b539e52d942e4819f9f8367576f333",
+    "status": "sealed"
+  },
+  "grade_ref": "jiyujia/enveda-075-v4-pc-dual-margin-score/2",
+  "grade_mounts": [
+    "jiyujia/enveda-075-v4-pc-dual-margin/2"
+  ],
+  "grade_runtime_sha256": "20348033fd08673d400751b6ee4acd19990bfb2654e50789c322e1f363671143",
+  "prior_grade": {
+    "ref": "jiyujia/enveda-075-v4-pc-dual-margin-score/1",
+    "status": "ERROR",
+    "detail": "Array wrapper held exact per-query predictions plus counters; grade now verifies and unpacks it"
+  },
+  "result_sha256": "3b89f4799db3d009ac6429a395cdd28679bd23aadae09c664dac621386f6482d",
+  "rows": "075-v4-pc-dual-margin-2026-11-29.csv",
+  "result": {
+    "by_panel": {
+      "mb110": {
+        "by_source": {
+          "BAFG": {
+            "dual_positive": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 2
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 2
+            },
+            "normalized_margin": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 2
+            },
+            "stock_near": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 2
+            }
+          },
+          "Eawag": {
+            "dual_positive": {
+              "actions": 16,
+              "cutoffs": {
+                "1": {
+                  "count": 17,
+                  "gained": [
+                    "U014",
+                    "U026",
+                    "U032"
+                  ],
+                  "lost": []
+                },
+                "5": {
+                  "count": 26,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 34,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.02203065134099617,
+              "mrr25": 0.2483613177071595,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0513634352881699
+              ],
+              "queries": 87
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 14,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 26,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 34,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.2263306663661633,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 87
+            },
+            "normalized_margin": {
+              "actions": 16,
+              "cutoffs": {
+                "1": {
+                  "count": 17,
+                  "gained": [
+                    "U014",
+                    "U026",
+                    "U032"
+                  ],
+                  "lost": []
+                },
+                "5": {
+                  "count": 26,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 34,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.02203065134099617,
+              "mrr25": 0.2483613177071595,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0513634352881699
+              ],
+              "queries": 87
+            },
+            "stock_near": {
+              "actions": 25,
+              "cutoffs": {
+                "1": {
+                  "count": 18,
+                  "gained": [
+                    "U004",
+                    "U014",
+                    "U026",
+                    "U032",
+                    "U105"
+                  ],
+                  "lost": [
+                    "U101"
+                  ]
+                },
+                "5": {
+                  "count": 26,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 34,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.02681992337164751,
+              "mrr25": 0.25315058973781085,
+              "paired_scaffold_ci95": [
+                -0.005619573544433094,
+                0.06373675907144472
+              ],
+              "queries": 87
+            }
+          },
+          "MSSJ": {
+            "dual_positive": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 1
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 1
+            },
+            "normalized_margin": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 1
+            },
+            "stock_near": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 1,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 1.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 1
+            }
+          },
+          "MUI": {
+            "dual_positive": {
+              "actions": 3,
+              "cutoffs": {
+                "1": {
+                  "count": 13,
+                  "gained": [],
+                  "lost": [
+                    "U079"
+                  ]
+                },
+                "5": {
+                  "count": 16,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 18,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": -0.03333333333333334,
+              "mrr25": 0.6952380952380952,
+              "paired_scaffold_ci95": [
+                -0.125,
+                0.0
+              ],
+              "queries": 20
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 14,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 16,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 18,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.7285714285714285,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 20
+            },
+            "normalized_margin": {
+              "actions": 2,
+              "cutoffs": {
+                "1": {
+                  "count": 14,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 16,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 18,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.7285714285714285,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 20
+            },
+            "stock_near": {
+              "actions": 3,
+              "cutoffs": {
+                "1": {
+                  "count": 13,
+                  "gained": [],
+                  "lost": [
+                    "U079"
+                  ]
+                },
+                "5": {
+                  "count": 16,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 18,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": -0.03333333333333334,
+              "mrr25": 0.6952380952380952,
+              "paired_scaffold_ci95": [
+                -0.125,
+                0.0
+              ],
+              "queries": 20
+            }
+          }
+        },
+        "overall": {
+          "dual_positive": {
+            "actions": 19,
+            "cutoffs": {
+              "1": {
+                "count": 33,
+                "gained": [
+                  "U014",
+                  "U026",
+                  "U032"
+                ],
+                "lost": [
+                  "U079"
+                ]
+              },
+              "5": {
+                "count": 45,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 55,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.011363636363636364,
+            "mrr25": 0.3501108776844071,
+            "paired_scaffold_ci95": [
+              -0.011904761904761906,
+              0.035400620015295536
+            ],
+            "queries": 110
+          },
+          "joint": {
+            "cutoffs": {
+              "1": {
+                "count": 31,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 45,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 55,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.0,
+            "mrr25": 0.3387472413207707,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "queries": 110
+          },
+          "normalized_margin": {
+            "actions": 18,
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [
+                  "U014",
+                  "U026",
+                  "U032"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 45,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 55,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.017424242424242425,
+            "mrr25": 0.3561714837450131,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.03968253968253969
+            ],
+            "queries": 110
+          },
+          "stock_near": {
+            "actions": 28,
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": [
+                  "U004",
+                  "U014",
+                  "U026",
+                  "U032",
+                  "U105"
+                ],
+                "lost": [
+                  "U079",
+                  "U101"
+                ]
+              },
+              "5": {
+                "count": 45,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 55,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.015151515151515152,
+            "mrr25": 0.35389875647228586,
+            "paired_scaffold_ci95": [
+              -0.016026376146788993,
+              0.04611686604253352
+            ],
+            "queries": 110
+          }
+        }
+      },
+      "np60": {
+        "by_source": {
+          "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+            "dual_positive": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.6428571428571429,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 4
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.6428571428571429,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 4
+            },
+            "normalized_margin": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.6428571428571429,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 4
+            },
+            "stock_near": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 2,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 3,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 4,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.6428571428571429,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 4
+            }
+          },
+          "MassBank_Eawag": {
+            "dual_positive": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 11,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 12,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.7289377289377289,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 13
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 11,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 12,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.7289377289377289,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 13
+            },
+            "normalized_margin": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 11,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 12,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.7289377289377289,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 13
+            },
+            "stock_near": {
+              "actions": 0,
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 11,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 12,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.7289377289377289,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 13
+            }
+          },
+          "MycoMSBase": {
+            "dual_positive": {
+              "actions": 1,
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 23,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 32,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.32926617955687726,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 43
+            },
+            "joint": {
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 23,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 32,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.32926617955687726,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 43
+            },
+            "normalized_margin": {
+              "actions": 1,
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 23,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 32,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.32926617955687726,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 43
+            },
+            "stock_near": {
+              "actions": 4,
+              "cutoffs": {
+                "1": {
+                  "count": 8,
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "count": 23,
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "count": 32,
+                  "gained": [],
+                  "lost": []
+                }
+              },
+              "delta_mrr25": 0.0,
+              "mrr25": 0.32926617955687726,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "queries": 43
+            }
+          }
+        },
+        "overall": {
+          "dual_positive": {
+            "actions": 1,
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 37,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 48,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.0,
+            "mrr25": 0.43676774614274616,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "queries": 60
+          },
+          "joint": {
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 37,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 48,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.0,
+            "mrr25": 0.43676774614274616,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "queries": 60
+          },
+          "normalized_margin": {
+            "actions": 1,
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 37,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 48,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.0,
+            "mrr25": 0.43676774614274616,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "queries": 60
+          },
+          "stock_near": {
+            "actions": 4,
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 37,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 48,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "delta_mrr25": 0.0,
+            "mrr25": 0.43676774614274616,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "queries": 60
+          }
+        }
+      }
+    },
+    "cases": 170,
+    "control_rows_sha256": "e09de5049f4d47152fb08368503bae9e73b513299f6f65078ffe73b4fc0f46a2",
+    "policy": "Start with the sealed v4 replay. Nominate only the same C41 head ranked 2–5 in both the original stock and joint slates; honor the original v4 APEX and 0.825 weak-reference guard. Preserve all candidates and exchange only the incumbent and challenger. Require exact candidate literals in both source score maps, the same nonempty ordered native spectra including collision energy, and strict positive challenger-minus-incumbent scores in both models. A separate preset arm requires both gaps to reach 0.05 of their within-request 10th-to-90th percentile span on the same finite literal pool, with at least five literals and a positive span in both models. No thresholds fitted. Anonymous native artifacts identify accepted scans by full payload SHA-256, including both original and model energy fields. Original accession IDs are absent from native scoring requests. NP60 and MB110 are retrospective development panels.",
+    "prediction_seal_sha256": "3c5554c3ecdaca20cd2e4a8102bb19f1ff71bdb8c58ff4b0997b705e7dc0fdcb",
+    "rows_sha256": "d4a63e40a5f1b46deb6ed3de0d78de48ff49ff64836c2dd14a0fe2591ed4d0f5",
+    "status": "scored"
+  }
+}

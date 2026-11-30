@@ -1,0 +1,58 @@
+{
+  "checked_utc": "2026-11-28T16:50:31Z",
+  "status": "PUBLIC_WEIGHT_AND_INFERENCE_VERIFIED",
+  "publication": {
+    "dataset": "prvsiyan/casmi26-cr1-contrastive-weights/1",
+    "dataset_id": 13552503,
+    "license": "CC BY-NC-SA 4.0",
+    "source": "https://www.kaggle.com/datasets/prvsiyan/casmi26-cr1-contrastive-weights/versions/1",
+    "files": {
+      "README.md": {"bytes": 2672, "observed_sha256": "bc2b3bd63757189b895d6ba13279abaa7d687b03f9cc0f644e35b3d240f6bfed"},
+      "inference.py": {"bytes": 3299, "observed_sha256": "1efc1bb2558ed5913afe0d6c17369cfcd78ca2614e02fedb4cfb5e2e06b3bc92"},
+      "weights.pt": {"bytes": 17656931, "author_sha256": "fb6fe74e36392da8dae0f8488674d971f45dd5d8be400932dc21f48513beed5a"}
+    }
+  },
+  "training_provenance": {
+    "source": "Author's official Kaggle dataset description and released README",
+    "declared_spectral_inputs": "Official Enveda CASMI 2026 competition training data only; author explicitly states separate MassBank harmonized spectra were not used",
+    "declared_identity_count": 91313,
+    "epoch_selection_identity_count": 2000,
+    "selected_epoch": 39,
+    "declared_exclusions": "Scorer-validation, natural-product panel, separate heldout identities",
+    "external_proprietary_nist_dependency_disclosed": false,
+    "signed_or_complete_per_source_manifest_found": false,
+    "repeatable_training_code_found": false,
+    "public_author_index_queries": ["prvsiyan CR1", "prvsiyan contrastive"],
+    "competition_ruling": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330#3558024",
+    "decision": "Private independent benchmark only on the author-declared official-train lineage, with checkpoint digest verified on mount. Production or competition submission remains unqualified until executable training and permissible input reconstruction are established."
+  },
+  "author_proxy_evidence": {
+    "heldout_identities": 600,
+    "single_scorer_mrr25_before": 0.63680,
+    "single_scorer_mrr25_after": 0.67435,
+    "two_scorer_post_hoc_delta_mrr25": 0.02021,
+    "two_scorer_post_hoc_ci95": [0.00678, 0.03368],
+    "natural_products_panel_prior_weighted_delta_mrr25": 0.00658,
+    "natural_products_panel_prior_weighted_ci95": [-0.00759, 0.02179],
+    "official_public_leaderboard_score": null
+  },
+  "published_adapter": {
+    "kernel": "adityaraj0612/casmi26-exp346-sovereign-cr1-apex/1",
+    "source": "https://www.kaggle.com/code/adityaraj0612/casmi26-exp346-sovereign-cr1-apex/versions/1",
+    "source_sha256": "6add8a1c9f72892b3f5403e9676ccf465dc8c5bcd974c2af71b0b2994215ec85",
+    "cell_index_zero_based": 56,
+    "official_session_log_sha256": "39b92e14c545ff5b5f05276082056168a6b90489942a43b3f3471e57870b49dc",
+    "visible_rows": 400,
+    "attempted_changed_lists": 12,
+    "attempted_first_place_swaps": 1,
+    "elapsed_seconds": 7.51,
+    "status": "failed closed",
+    "error": "The public adapter opens its temporary output in binary mode and passes it to csv.writer, which rejects text writes",
+    "published_adapter_applied": false
+  },
+  "benchmark_scope": {
+    "replay_interface": "Author CR1Scorer with CPU PyTorch, normalized recorded spectra, RDKit tautomer-canonical non-stereo radius-2 Morgan 1024-bit fingerprints, list-conditioned comparison",
+    "heldout_candidates": "E180121's true official connectivity identities have zero overlap in all 2,539,608 official training rows by the prior exact audit; the historical candidate pipeline had reference sources without the complete later v80 masking. Existing E18057, NP60 and MB110 can assess transfer with their independent candidate and spectrum receipts",
+    "training_overlap_evidence": "075-fiddle-e180-score-2026-11-28.json"
+  }
+}

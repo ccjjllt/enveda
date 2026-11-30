@@ -1,0 +1,2271 @@
+{
+  "phase": "score",
+  "native_ref": "jiyujia/enveda-075-native-head-main-c41/1",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "auxiliary_source_sha256": "246aded6350b285ef490c275a35f54982ab282da2e8b4993175bed5364fc1cf6",
+  "checked_utc": "2026-11-29T06:58:44+00:00",
+  "status": "VERIFIED",
+  "predict_package": {
+    "ref": "jiyujia/enveda-075-native-head-main-aux/1",
+    "mounts": [
+      "jiyujia/enveda-075-native-head-main-c41/1",
+      "jiyujia/enveda-075-native-head-labels-fit/1"
+    ],
+    "runtime_sha256": "bb3eac93160f6c0f0970c93e512b2fe65d50776899ec0286407f22090901aad2",
+    "metadata_sha256": "bc4c5a4d5eb58c884f76b5f32147c1e6af0b3538562559701d87f71bd8081751",
+    "outputs": [
+      "native_head_main_auxiliary_seal.json",
+      "native_head_main_auxiliary_model.json",
+      "native_head_main_auxiliary_predictions.json"
+    ]
+  },
+  "admission_detail": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "error": "RuntimeError",
+  "detail": "Kaggle did not admit exact phase: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))\n",
+  "resume_reason": "Kaggle transport EOF",
+  "source_package_unchanged": true,
+  "predict_ref": "jiyujia/enveda-075-native-head-main-aux/1",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 256,
+    "fit_cases": 256,
+    "no_validation_labels": true,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "input_native": {
+      "ref": "jiyujia/enveda-075-native-head-main-c41/1",
+      "pin": "21593fc771447d9b181daa54596da064edc0e5f3baf9aa6f4a18a641b66bd204",
+      "stem": "native_head_main_c41",
+      "native_dir": "native_head_main_c41_native",
+      "custody": "blind",
+      "blind": {
+        "ref": "jiyujia/enveda-075-native-head-training-roster-blind/1",
+        "pin": "8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8",
+        "scans_sha256": "2a6c7fbf3c32cb3f0af1b59456a84830451b878053cd956440eac4bba0f6ac03",
+        "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+        "query_sha256": "3faa51166ceb5e8c70d626b1901d08c11bf8b9774b0f6da155fcc642b2abc9a3"
+      }
+    },
+    "fit_ref": "jiyujia/enveda-075-native-head-labels-fit/1",
+    "fit_seal_sha256": "c2f39bf014b61255a9f5b7abdf1921e044026dc00c3d3858fc12a2d1094ea990",
+    "model_request_sha256": "a54a2fbf0bde7909ecc27c3488d37e7f73b88e27e34ffeaa18fe333039fb3621",
+    "held_ids_sha256": "620091a876dd1641d777fc9a283d0fadc43a6f283858ab75e8df8f9e0eab6a64",
+    "policy": "Same immutable Main candidate slates and native-paired top-five slots across arms. Both ridged listwise models see the same source evidence and native completeness mask. The augmented model additionally sees matched ICEBERG and GLACIER differences. Source evidence uses literal source ranks and normalized score differences. Four deterministic scaffold-disjoint fit-only folds choose each confidence threshold by highest out-of-fold total reciprocal-rank gain, with ties favoring the higher threshold. Held labels never enter fitting, threshold selection or prediction. A swap requires strictly positive gain above its threshold and preserves the original candidate set.",
+    "artifacts": {
+      "native_head_main_auxiliary_predictions.json": "327e0550578d5ceed3e6f71fc0b23725f273b38a1ea2f2879e1c991735463118",
+      "native_head_main_auxiliary_model.json": "7b3d27ccbb331eaa5d9719a6085687342c0d8fec85f0ffdbd7ce055b90a9ece1"
+    },
+    "fit_diagnostics": {
+      "head": 254,
+      "tail": 0,
+      "absent": 2,
+      "comparable": 256,
+      "eligible_challenger_truth": 27
+    },
+    "confidence": {
+      "source": {
+        "threshold": 0.4,
+        "fit_queries": 256,
+        "fold_sizes": [
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          }
+        ],
+        "grid": [
+          {
+            "threshold": 0.0,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.025,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.05,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.1,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.2,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.4,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 1.0,
+            "swaps": 0,
+            "delta_mrr25": 0.0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          }
+        ]
+      },
+      "source_physics": {
+        "threshold": 0.05,
+        "fit_queries": 256,
+        "fold_sizes": [
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          }
+        ],
+        "grid": [
+          {
+            "threshold": 0.0,
+            "swaps": 6,
+            "delta_mrr25": 0.013020833333333334,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.025,
+            "swaps": 6,
+            "delta_mrr25": 0.013020833333333334,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.05,
+            "swaps": 6,
+            "delta_mrr25": 0.013020833333333334,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.1,
+            "swaps": 4,
+            "delta_mrr25": 0.009114583333333334,
+            "gained_correct_head": 4,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.2,
+            "swaps": 3,
+            "delta_mrr25": 0.007161458333333334,
+            "gained_correct_head": 3,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.4,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 1.0,
+            "swaps": 0,
+            "delta_mrr25": 0.0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          }
+        ]
+      }
+    }
+  },
+  "prediction_seal_sha256": "7c8f60a419c3d9619add133f78c873d6d31312af94efb8e2d6bce1cb4998824d",
+  "grade_ref": "jiyujia/enveda-075-native-head-main-aux-score/1",
+  "grade": {
+    "ref": "jiyujia/enveda-075-native-head-main-aux-score",
+    "mounts": [
+      "jiyujia/enveda-075-native-head-main-aux/1",
+      "jiyujia/enveda-075-native-head-labels-validation/1"
+    ],
+    "runtime_sha256": "b971b6cd15d8c8ca8ef11a64f94737cac24764b3a88c97070bcea8a20c189350",
+    "metadata_sha256": "f5029e486407dd60580e6a46b72f2e1bba708735baaed61cfa8ade43784d9d28",
+    "outputs": [
+      "native_head_main_auxiliary_result.json",
+      "native_head_main_auxiliary_rows.csv"
+    ]
+  },
+  "result": {
+    "status": "scored",
+    "cases": 256,
+    "predict_ref": "jiyujia/enveda-075-native-head-main-aux/1",
+    "prediction_seal_sha256": "7c8f60a419c3d9619add133f78c873d6d31312af94efb8e2d6bce1cb4998824d",
+    "label_ref": "jiyujia/enveda-075-native-head-labels-validation/1",
+    "label_seal_sha256": "5a7ee3be37d144b90a67c010ee49c4eca6a8075c772a08f944c709560c36d0b7",
+    "rows_sha256": "43dec52b2ab78af55060b92644c76f223198749201f692489a77f49b9a217c8e",
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "groups": {
+      "all": {
+        "queries": 256,
+        "comparable_queries": 255,
+        "correct_incumbents_at_risk": 226,
+        "eligible_true_challengers": 27,
+        "oracle_delta_mrr25": 0.056966145833333336,
+        "arms": {
+          "stock": {
+            "queries": 256,
+            "mrr25": 0.9361436631944444,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 227,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_raw": {
+            "queries": 256,
+            "mrr25": 0.9498155381944444,
+            "delta_mrr25": 0.013671875,
+            "paired_scaffold_ci95": [
+              0.00390625,
+              0.025390625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 234,
+                "gained": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 11,
+            "gained_correct_head": 8,
+            "lost_correct_head": 1
+          },
+          "source_physics_raw": {
+            "queries": 256,
+            "mrr25": 0.9484483506944444,
+            "delta_mrr25": 0.0123046875,
+            "paired_scaffold_ci95": [
+              -0.0069010416666666664,
+              0.02975423177083334
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 234,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a",
+                  "m_648c326dae887ab0ff761192",
+                  "m_7451ba2a5dfccb12732b5698",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 20,
+            "gained_correct_head": 12,
+            "lost_correct_head": 5
+          },
+          "source_oof": {
+            "queries": 256,
+            "mrr25": 0.9459092881944444,
+            "delta_mrr25": 0.009765625,
+            "paired_scaffold_ci95": [
+              0.001953125,
+              0.01953125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 232,
+                "gained": [
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 5,
+            "gained_correct_head": 5,
+            "lost_correct_head": 0
+          },
+          "source_physics_oof": {
+            "queries": 256,
+            "mrr25": 0.9490993923611111,
+            "delta_mrr25": 0.012955729166666666,
+            "paired_scaffold_ci95": [
+              -0.0044921875000000005,
+              0.0291015625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 234,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_e757b4e24b0d5ba82bd311ec",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a",
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 17,
+            "gained_correct_head": 11,
+            "lost_correct_head": 4
+          }
+        },
+        "contrasts": {
+          "physics_beyond_source_raw": {
+            "queries": 256,
+            "mrr25": 0.9484483506944444,
+            "delta_mrr25": -0.0013671875000000001,
+            "paired_scaffold_ci95": [
+              -0.016731770833333333,
+              0.01282877604166668
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 234,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_577af287e11fad498d58835a",
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "physics_beyond_source_oof": {
+            "queries": 256,
+            "mrr25": 0.9490993923611111,
+            "delta_mrr25": 0.0031901041666666666,
+            "paired_scaffold_ci95": [
+              -0.012109375,
+              0.0173828125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 234,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a",
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_source_raw": {
+            "queries": 256,
+            "mrr25": 0.9459092881944444,
+            "delta_mrr25": -0.00390625,
+            "paired_scaffold_ci95": [
+              -0.01171875,
+              0.00390625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 232,
+                "gained": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ],
+                "lost": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_97b873f0a03cc15d00a09e05"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_physics_raw": {
+            "queries": 256,
+            "mrr25": 0.9490993923611111,
+            "delta_mrr25": 0.000651041666666667,
+            "paired_scaffold_ci95": [
+              -0.005859375,
+              0.0078125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 234,
+                "gained": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ],
+                "lost": [
+                  "m_ab9a16462de07c40dfed757e"
+                ]
+              },
+              "5": {
+                "count": 254,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 256,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "split/external": {
+        "queries": 128,
+        "comparable_queries": 127,
+        "correct_incumbents_at_risk": 112,
+        "eligible_true_challengers": 13,
+        "oracle_delta_mrr25": 0.054036458333333336,
+        "arms": {
+          "stock": {
+            "queries": 128,
+            "mrr25": 0.9321831597222222,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 113,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_raw": {
+            "queries": 128,
+            "mrr25": 0.9556206597222222,
+            "delta_mrr25": 0.0234375,
+            "paired_scaffold_ci95": [
+              0.00390625,
+              0.046875
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 119,
+                "gained": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 9,
+            "gained_correct_head": 7,
+            "lost_correct_head": 1
+          },
+          "source_physics_raw": {
+            "queries": 128,
+            "mrr25": 0.9591362847222222,
+            "delta_mrr25": 0.026953125,
+            "paired_scaffold_ci95": [
+              -0.004947916666666668,
+              0.05820963541666669
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 120,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_ab9a16462de07c40dfed757e",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a",
+                  "m_7451ba2a5dfccb12732b5698"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 14,
+            "gained_correct_head": 10,
+            "lost_correct_head": 3
+          },
+          "source_oof": {
+            "queries": 128,
+            "mrr25": 0.9517144097222222,
+            "delta_mrr25": 0.01953125,
+            "paired_scaffold_ci95": [
+              0.00390625,
+              0.0390625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 118,
+                "gained": [
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 5,
+            "gained_correct_head": 5,
+            "lost_correct_head": 0
+          },
+          "source_physics_oof": {
+            "queries": 128,
+            "mrr25": 0.9604383680555556,
+            "delta_mrr25": 0.028255208333333334,
+            "paired_scaffold_ci95": [
+              -0.0007812500000000007,
+              0.05729166666666667
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 120,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 12,
+            "gained_correct_head": 9,
+            "lost_correct_head": 2
+          }
+        },
+        "contrasts": {
+          "physics_beyond_source_raw": {
+            "queries": 128,
+            "mrr25": 0.9591362847222222,
+            "delta_mrr25": 0.003515625,
+            "paired_scaffold_ci95": [
+              -0.01927734375,
+              0.026692708333333336
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 120,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_ab9a16462de07c40dfed757e"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "physics_beyond_source_oof": {
+            "queries": 128,
+            "mrr25": 0.9604383680555556,
+            "delta_mrr25": 0.008723958333333334,
+            "paired_scaffold_ci95": [
+              -0.015104166666666667,
+              0.032552083333333336
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 120,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_97b873f0a03cc15d00a09e05"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_source_raw": {
+            "queries": 128,
+            "mrr25": 0.9517144097222222,
+            "delta_mrr25": -0.00390625,
+            "paired_scaffold_ci95": [
+              -0.01953125,
+              0.0078125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 118,
+                "gained": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ],
+                "lost": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_97b873f0a03cc15d00a09e05"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_physics_raw": {
+            "queries": 128,
+            "mrr25": 0.9604383680555556,
+            "delta_mrr25": 0.001302083333333334,
+            "paired_scaffold_ci95": [
+              -0.01171875,
+              0.015625
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 120,
+                "gained": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ],
+                "lost": [
+                  "m_ab9a16462de07c40dfed757e"
+                ]
+              },
+              "5": {
+                "count": 126,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "split/internal": {
+        "queries": 128,
+        "comparable_queries": 128,
+        "correct_incumbents_at_risk": 114,
+        "eligible_true_challengers": 14,
+        "oracle_delta_mrr25": 0.059895833333333336,
+        "arms": {
+          "stock": {
+            "queries": 128,
+            "mrr25": 0.9401041666666666,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_raw": {
+            "queries": 128,
+            "mrr25": 0.9440104166666666,
+            "delta_mrr25": 0.00390625,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.01171875
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 115,
+                "gained": [
+                  "m_3ca02cc4bc7d374a24c62443"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 2,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          "source_physics_raw": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.0023437500000000003,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              0.01486328125000007
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 6,
+            "gained_correct_head": 2,
+            "lost_correct_head": 2
+          },
+          "source_oof": {
+            "queries": 128,
+            "mrr25": 0.9401041666666666,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_physics_oof": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.0023437500000000003,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              0.01486328125000007
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 5,
+            "gained_correct_head": 2,
+            "lost_correct_head": 2
+          }
+        },
+        "contrasts": {
+          "physics_beyond_source_raw": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.00625,
+            "paired_scaffold_ci95": [
+              -0.026562500000000003,
+              0.01171875
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "physics_beyond_source_oof": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.0023437500000000003,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              0.01486328125000007
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_source_raw": {
+            "queries": 128,
+            "mrr25": 0.9401041666666666,
+            "delta_mrr25": -0.00390625,
+            "paired_scaffold_ci95": [
+              -0.01171875,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": [
+                  "m_3ca02cc4bc7d374a24c62443"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_physics_raw": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "source/enveda-180": {
+        "queries": 128,
+        "comparable_queries": 128,
+        "correct_incumbents_at_risk": 114,
+        "eligible_true_challengers": 14,
+        "oracle_delta_mrr25": 0.059895833333333336,
+        "arms": {
+          "stock": {
+            "queries": 128,
+            "mrr25": 0.9401041666666666,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_raw": {
+            "queries": 128,
+            "mrr25": 0.9440104166666666,
+            "delta_mrr25": 0.00390625,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.01171875
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 115,
+                "gained": [
+                  "m_3ca02cc4bc7d374a24c62443"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 2,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          "source_physics_raw": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.0023437500000000003,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              0.01486328125000007
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 6,
+            "gained_correct_head": 2,
+            "lost_correct_head": 2
+          },
+          "source_oof": {
+            "queries": 128,
+            "mrr25": 0.9401041666666666,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_physics_oof": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.0023437500000000003,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              0.01486328125000007
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 5,
+            "gained_correct_head": 2,
+            "lost_correct_head": 2
+          }
+        },
+        "contrasts": {
+          "physics_beyond_source_raw": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.00625,
+            "paired_scaffold_ci95": [
+              -0.026562500000000003,
+              0.01171875
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_3ca02cc4bc7d374a24c62443",
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "physics_beyond_source_oof": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": -0.0023437500000000003,
+            "paired_scaffold_ci95": [
+              -0.02109375,
+              0.01486328125000007
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [
+                  "m_8c3b800c840f0f980ea76345",
+                  "m_e757b4e24b0d5ba82bd311ec"
+                ],
+                "lost": [
+                  "m_648c326dae887ab0ff761192",
+                  "m_a07cb5fed12fd4fb0a83d0e4"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_source_raw": {
+            "queries": 128,
+            "mrr25": 0.9401041666666666,
+            "delta_mrr25": -0.00390625,
+            "paired_scaffold_ci95": [
+              -0.01171875,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": [
+                  "m_3ca02cc4bc7d374a24c62443"
+                ]
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_physics_raw": {
+            "queries": 128,
+            "mrr25": 0.9377604166666667,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 114,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 128,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "source/gnps": {
+        "queries": 64,
+        "comparable_queries": 63,
+        "correct_incumbents_at_risk": 50,
+        "eligible_true_challengers": 11,
+        "oracle_delta_mrr25": 0.09244791666666667,
+        "arms": {
+          "stock": {
+            "queries": 64,
+            "mrr25": 0.8799913194444444,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_raw": {
+            "queries": 64,
+            "mrr25": 0.9268663194444444,
+            "delta_mrr25": 0.046875,
+            "paired_scaffold_ci95": [
+              0.015625,
+              0.0859375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 57,
+                "gained": [
+                  "m_3b3894274dae8f70645e613b",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 7,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          "source_physics_raw": {
+            "queries": 64,
+            "mrr25": 0.9411892361111112,
+            "delta_mrr25": 0.06119791666666667,
+            "paired_scaffold_ci95": [
+              0.015625,
+              0.11328125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 10,
+            "gained_correct_head": 8,
+            "lost_correct_head": 1
+          },
+          "source_oof": {
+            "queries": 64,
+            "mrr25": 0.9190538194444444,
+            "delta_mrr25": 0.0390625,
+            "paired_scaffold_ci95": [
+              0.0078125,
+              0.078125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": [
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 5,
+            "gained_correct_head": 5,
+            "lost_correct_head": 0
+          },
+          "source_physics_oof": {
+            "queries": 64,
+            "mrr25": 0.9411892361111112,
+            "delta_mrr25": 0.06119791666666667,
+            "paired_scaffold_ci95": [
+              0.015625,
+              0.11328125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3",
+                  "m_7aefabd1243c739155a9c447",
+                  "m_858d271db961242a18572bf3",
+                  "m_b27af6ed33f23b27105e9485",
+                  "m_faf8adfc43715ed0a57feffc",
+                  "m_ffa826dae131f8434a974341"
+                ],
+                "lost": [
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 10,
+            "gained_correct_head": 8,
+            "lost_correct_head": 1
+          }
+        },
+        "contrasts": {
+          "physics_beyond_source_raw": {
+            "queries": 64,
+            "mrr25": 0.9411892361111112,
+            "delta_mrr25": 0.014322916666666668,
+            "paired_scaffold_ci95": [
+              -0.015625,
+              0.0546875
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_4c248aa037c6e7e4e46e56f3"
+                ],
+                "lost": [
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "physics_beyond_source_oof": {
+            "queries": 64,
+            "mrr25": 0.9411892361111112,
+            "delta_mrr25": 0.022135416666666668,
+            "paired_scaffold_ci95": [
+              -0.01171875,
+              0.06380208333333334
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": [
+                  "m_032ff26b5d46d956d4ef8c85",
+                  "m_3b3894274dae8f70645e613b",
+                  "m_4c248aa037c6e7e4e46e56f3"
+                ],
+                "lost": [
+                  "m_577af287e11fad498d58835a"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_source_raw": {
+            "queries": 64,
+            "mrr25": 0.9190538194444444,
+            "delta_mrr25": -0.0078125,
+            "paired_scaffold_ci95": [
+              -0.0234375,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": [],
+                "lost": [
+                  "m_3b3894274dae8f70645e613b"
+                ]
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_physics_raw": {
+            "queries": 64,
+            "mrr25": 0.9411892361111112,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      },
+      "source/pluskal_ms2": {
+        "queries": 64,
+        "comparable_queries": 64,
+        "correct_incumbents_at_risk": 62,
+        "eligible_true_challengers": 2,
+        "oracle_delta_mrr25": 0.015625,
+        "arms": {
+          "stock": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_raw": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              -0.0234375,
+              0.0234375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_97b873f0a03cc15d00a09e05"
+                ],
+                "lost": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 2,
+            "gained_correct_head": 1,
+            "lost_correct_head": 1
+          },
+          "source_physics_raw": {
+            "queries": 64,
+            "mrr25": 0.9770833333333333,
+            "delta_mrr25": -0.0072916666666666685,
+            "paired_scaffold_ci95": [
+              -0.04791666666666666,
+              0.03125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_97b873f0a03cc15d00a09e05",
+                  "m_ab9a16462de07c40dfed757e"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf",
+                  "m_7451ba2a5dfccb12732b5698"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 4,
+            "gained_correct_head": 2,
+            "lost_correct_head": 2
+          },
+          "source_oof": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [],
+                "lost": []
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          },
+          "source_physics_oof": {
+            "queries": 64,
+            "mrr25": 0.9796875,
+            "delta_mrr25": -0.004687500000000001,
+            "paired_scaffold_ci95": [
+              -0.037500000000000006,
+              0.0234375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_97b873f0a03cc15d00a09e05"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            },
+            "swaps": 2,
+            "gained_correct_head": 1,
+            "lost_correct_head": 1
+          }
+        },
+        "contrasts": {
+          "physics_beyond_source_raw": {
+            "queries": 64,
+            "mrr25": 0.9770833333333333,
+            "delta_mrr25": -0.007291666666666668,
+            "paired_scaffold_ci95": [
+              -0.04010416666666667,
+              0.020833333333333332
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_ab9a16462de07c40dfed757e"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "physics_beyond_source_oof": {
+            "queries": 64,
+            "mrr25": 0.9796875,
+            "delta_mrr25": -0.004687500000000001,
+            "paired_scaffold_ci95": [
+              -0.037500000000000006,
+              0.0234375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_97b873f0a03cc15d00a09e05"
+                ],
+                "lost": [
+                  "m_213d86e0fad75bf8a296f9bf"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_source_raw": {
+            "queries": 64,
+            "mrr25": 0.984375,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              -0.0234375,
+              0.0234375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ],
+                "lost": [
+                  "m_97b873f0a03cc15d00a09e05"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          },
+          "oof_beyond_physics_raw": {
+            "queries": 64,
+            "mrr25": 0.9796875,
+            "delta_mrr25": 0.002604166666666668,
+            "paired_scaffold_ci95": [
+              -0.0234375,
+              0.03125
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": [
+                  "m_7451ba2a5dfccb12732b5698"
+                ],
+                "lost": [
+                  "m_ab9a16462de07c40dfed757e"
+                ]
+              },
+              "5": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              },
+              "25": {
+                "count": 64,
+                "gained": [],
+                "lost": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "confidence": {
+      "source": {
+        "threshold": 0.4,
+        "fit_queries": 256,
+        "fold_sizes": [
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          }
+        ],
+        "grid": [
+          {
+            "threshold": 0.0,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.025,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.05,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.1,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.2,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.4,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 1.0,
+            "swaps": 0,
+            "delta_mrr25": 0.0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          }
+        ]
+      },
+      "source_physics": {
+        "threshold": 0.05,
+        "fit_queries": 256,
+        "fold_sizes": [
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          },
+          {
+            "train": 192,
+            "held": 64,
+            "status": "fit"
+          }
+        ],
+        "grid": [
+          {
+            "threshold": 0.0,
+            "swaps": 6,
+            "delta_mrr25": 0.013020833333333334,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.025,
+            "swaps": 6,
+            "delta_mrr25": 0.013020833333333334,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.05,
+            "swaps": 6,
+            "delta_mrr25": 0.013020833333333334,
+            "gained_correct_head": 6,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.1,
+            "swaps": 4,
+            "delta_mrr25": 0.009114583333333334,
+            "gained_correct_head": 4,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.2,
+            "swaps": 3,
+            "delta_mrr25": 0.007161458333333334,
+            "gained_correct_head": 3,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 0.4,
+            "swaps": 1,
+            "delta_mrr25": 0.001953125,
+            "gained_correct_head": 1,
+            "lost_correct_head": 0
+          },
+          {
+            "threshold": 1.0,
+            "swaps": 0,
+            "delta_mrr25": 0.0,
+            "gained_correct_head": 0,
+            "lost_correct_head": 0
+          }
+        ]
+      }
+    },
+    "fit_diagnostics": {
+      "head": 254,
+      "tail": 0,
+      "absent": 2,
+      "comparable": 256,
+      "eligible_challenger_truth": 27
+    }
+  },
+  "result_sha256": "d2efd5dcfe5975d6067970259725a680445123a72a4a964499fb7a1c2ef95ab5",
+  "rows": "075-native-head-main-auxiliary-2026-11-29.csv"
+}

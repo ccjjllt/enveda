@@ -1,0 +1,306 @@
+{
+  "phase": "score",
+  "ref": "jiyujia/enveda-075-e18057-native-loss-union/2",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "source_sha256": "565bedade303e339895d78a566a55ee44410a2e258b2ef42ef43b87786a8cc65",
+  "package": {
+    "owner": "jiyujia",
+    "report": "075-e18057-native-loss-union-2026-11-29.json",
+    "label": "local.enveda.e18057-native-loss-union-v2-watch-1129g",
+    "path": "/private/tmp/enveda-e18057-native-loss-union-v2-1129g",
+    "mounts": [
+      "jiyujia/enveda-075-native-objective-e18057-slate-adapt/1",
+      "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    ],
+    "grade_mounts": [
+      "jiyujia/enveda-075-e18057-native-loss-union/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2"
+    ],
+    "metadata_sha256": "78e04f41a4c242ec3a8317f8d8280d26b58840ab122646ada2159e6e932a8042",
+    "runtime_sha256": "9ee52638b9f8cd3607e913345c7b7e13e1b20df0231e392d6c89a9d956dec42a",
+    "version_option": "--prediction-version",
+    "previous_error": {
+      "ref": "jiyujia/enveda-075-e18057-native-loss-union/1",
+      "runtime_sha256": "b591da16018132232639ea6a8eb96fb544ab2556b048e30aea4bf6994c38c86a",
+      "kernel_status": "ERROR",
+      "timestamp": "2026-11-29T10:34:03+00:00",
+      "log_sha256": "c9805a09984df983ea011421da328ba58a763705787b20daf751ddb21b6de490",
+      "cause": "NameError: name 'inputs' is not defined in the RDKit bootstrap before reading spectra"
+    }
+  },
+  "checked_utc": "2026-11-29T10:49:37+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "previous_error": {
+    "ref": "jiyujia/enveda-075-e18057-native-loss-union/1",
+    "runtime_sha256": "b591da16018132232639ea6a8eb96fb544ab2556b048e30aea4bf6994c38c86a",
+    "kernel_status": "ERROR",
+    "timestamp": "2026-11-29T10:34:03+00:00",
+    "log_sha256": "c9805a09984df983ea011421da328ba58a763705787b20daf751ddb21b6de490",
+    "cause": "NameError: name 'inputs' is not defined in the RDKit bootstrap before reading spectra"
+  },
+  "admission_detail": null,
+  "prediction": {
+    "status": "sealed",
+    "cases": 57,
+    "scans": 201,
+    "inputs": {
+      "archive_ref": "jiyujia/enveda-075-native-objective-e18057-slate-adapt/1",
+      "archive_sha256": "d937c591c9c7057bc223fba86f068e4a765a10c6b1ee2eaff0b8ed61ac1d1f26",
+      "archive_predictions_sha256": "407645ab52816f650bfe2102c2f77cccce0549fe5dac18d1e1208a61a89fcbcc",
+      "blind_ref": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    },
+    "no_labels": true,
+    "competition_submission": false,
+    "candidate_pairs": 19930,
+    "paired_queries": 44,
+    "measured_queries": 51,
+    "changed_queries": {
+      "measured": 51,
+      "mass_shift": 51,
+      "paired_measured": 44,
+      "paired_wrong": 43
+    },
+    "predictions_sha256": "f9502bf0ec4e5e6eb6330834e479abfae81b2648a71f06a8acc4c5442eea92cb",
+    "policy": "Freeze four uncombined native-10ppm ranking families at 100 distinct official identities each. Prefer each family's measured FIDDLE route and refill from the other fixed formula routes only when it has fewer than 100 identities. Form the same per-query union for every method. The baseline is rank-only equal RRF at offset 20. All methods keep formula slots fixed. In each same-formula group use the same acyclic heavy-atom single-bond formula loss hypotheses from the earlier native-adduct transfer. Include H- and authentic water-deficit or ammonium bookkeeping only for the supported ion. Weight a matched neutral loss by square-root intensity and capped inverse support frequency across the scoreable candidates in the group. Measured scores subtract mean neighboring shifts; the placebo uses only shifted positions. Require positive differential support on two distinct scans per promoted candidate. The wrong-spectrum arm uses equal scan and peak budgets, same ion, instrument and finite measured energy, with distinct query and peak bytes within 10 Da. All arms use the same graph and equal rank fusion weights. No fit or label-dependent parameters. These are neutral-loss mass compatibilities, not identifications of fragments or reaction mechanisms.",
+    "arms": [
+      "rank_only",
+      "measured",
+      "mass_shift",
+      "paired_measured",
+      "paired_wrong"
+    ]
+  },
+  "prediction_seal_sha256": "cd7b8c74cdf86f8fd3026b351f81afd951a6a644c2132c7856a66e9bcd446768",
+  "score_ref": "jiyujia/enveda-075-e18057-native-loss-union-score/1",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-e18057-native-loss-union-score/1",
+    "mounts": [
+      "jiyujia/enveda-075-e18057-native-loss-union/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2"
+    ],
+    "outputs": [
+      "e18057_native_loss_union_grade.json",
+      "e18057_native_loss_union_ranks.csv"
+    ],
+    "runtime_sha256": "ad234ba214fd55c6cf1ea48f72f74d0fff025994dd66c49c7b033a1fee81226b",
+    "metadata_sha256": "eb76c63afa23db2b1a6abf5ff626154005efc7171fadbf145774ff10e50b5714"
+  },
+  "result": {
+    "status": "scored",
+    "cases": 57,
+    "competition_submission": false,
+    "predictions": "jiyujia/enveda-075-e18057-native-loss-union/2",
+    "prediction_sha256": "cd7b8c74cdf86f8fd3026b351f81afd951a6a644c2132c7856a66e9bcd446768",
+    "same_candidates": true,
+    "policy": "Freeze four uncombined native-10ppm ranking families at 100 distinct official identities each. Prefer each family's measured FIDDLE route and refill from the other fixed formula routes only when it has fewer than 100 identities. Form the same per-query union for every method. The baseline is rank-only equal RRF at offset 20. All methods keep formula slots fixed. In each same-formula group use the same acyclic heavy-atom single-bond formula loss hypotheses from the earlier native-adduct transfer. Include H- and authentic water-deficit or ammonium bookkeeping only for the supported ion. Weight a matched neutral loss by square-root intensity and capped inverse support frequency across the scoreable candidates in the group. Measured scores subtract mean neighboring shifts; the placebo uses only shifted positions. Require positive differential support on two distinct scans per promoted candidate. The wrong-spectrum arm uses equal scan and peak budgets, same ion, instrument and finite measured energy, with distinct query and peak bytes within 10 Da. All arms use the same graph and equal rank fusion weights. No fit or label-dependent parameters. These are neutral-loss mass compatibilities, not identifications of fragments or reaction mechanisms.",
+    "union_hits": 7,
+    "union_stock_misses": 6,
+    "all": {
+      "stock": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0043859649122807015
+      },
+      "rank_only_direct": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 0,
+        "top25": 2,
+        "top100": 2,
+        "mrr25": 0.003289473684210526
+      },
+      "rank_only_protected": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0043859649122807015
+      },
+      "measured_direct": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 2,
+        "mrr25": 0.005847953216374269
+      },
+      "measured_protected": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0043859649122807015
+      },
+      "mass_shift_direct": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 0,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0012531328320802004
+      },
+      "mass_shift_protected": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0043859649122807015
+      },
+      "paired_measured_direct": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 2,
+        "mrr25": 0.0043859649122807015
+      },
+      "paired_measured_protected": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0043859649122807015
+      },
+      "paired_wrong_direct": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 0,
+        "top25": 0,
+        "top100": 3,
+        "mrr25": 0.0
+      },
+      "paired_wrong_protected": {
+        "cases": 57,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.0043859649122807015
+      }
+    },
+    "paired": {
+      "rank_only_direct": {
+        "cases": 44,
+        "top1": 0,
+        "top5": 0,
+        "top25": 2,
+        "top100": 2,
+        "mrr25": 0.004261363636363636
+      },
+      "rank_only_protected": {
+        "cases": 44,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.005681818181818182
+      },
+      "paired_measured_direct": {
+        "cases": 44,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 2,
+        "mrr25": 0.005681818181818182
+      },
+      "paired_measured_protected": {
+        "cases": 44,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.005681818181818182
+      },
+      "paired_wrong_direct": {
+        "cases": 44,
+        "top1": 0,
+        "top5": 0,
+        "top25": 0,
+        "top100": 3,
+        "mrr25": 0.0
+      },
+      "paired_wrong_protected": {
+        "cases": 44,
+        "top1": 0,
+        "top5": 1,
+        "top25": 1,
+        "top100": 1,
+        "mrr25": 0.005681818181818182
+      }
+    },
+    "contrasts": {
+      "direct": {
+        "measured_vs_rank": {
+          "delta_mrr25": 0.0025584795321637425,
+          "paired_interval95": [
+            -0.006578947368421052,
+            0.01425438596491228
+          ],
+          "gained": 0,
+          "lost": 1
+        },
+        "measured_vs_shift": {
+          "delta_mrr25": 0.004594820384294067,
+          "paired_interval95": [
+            0.0,
+            0.013784461152882203
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "measured_vs_wrong": {
+          "delta_mrr25": 0.005681818181818182,
+          "paired_interval95": [
+            0.0,
+            0.017045454545454544
+          ],
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "protected": {
+        "measured_vs_rank": {
+          "delta_mrr25": 0.0,
+          "paired_interval95": [
+            0.0,
+            0.0
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "measured_vs_shift": {
+          "delta_mrr25": 0.0,
+          "paired_interval95": [
+            0.0,
+            0.0
+          ],
+          "gained": 0,
+          "lost": 0
+        },
+        "measured_vs_wrong": {
+          "delta_mrr25": 0.0,
+          "paired_interval95": [
+            0.0,
+            0.0
+          ],
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "rows_sha256": "5de6d3d05047226b35f0564313a71e3c78718a64cdcdeaaa65a5496ce47235ee"
+  },
+  "result_sha256": "ce6e5b014511548f3e3698a071ba4fef71860fe0787b02954592b9ffbdda181e",
+  "rows": "075-e18057-native-loss-union-2026-11-29.csv"
+}

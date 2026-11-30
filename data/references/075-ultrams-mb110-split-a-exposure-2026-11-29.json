@@ -1,0 +1,4444 @@
+{
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "competition_submission": false,
+  "scope": "Independent MB110 label-side MSnLib Split A heavy composition classification",
+  "source_sha256": "d52d77139c06d8662972fa638981894cf9f88fb3a5da1e1b73017b939d19fd4a",
+  "status": "MEASURED",
+  "checked_utc": "2026-11-28T20:26:52+00:00",
+  "scope_ref": "jiyujia/enveda-075-ultrams-mb110-head-exposure/1",
+  "source_runtime_sha256": "921b56ec18c4698516806ad21a05b02a37f36d38a7e8ddbd4e772e675d621582",
+  "grade_ref": "jiyujia/enveda-075-ultrams-mb110-score/1",
+  "grade_sha256": "7c657c913c3237efb0a938c0a0c6aee023b8a1b7b1bc67185ee186fa87c7d171",
+  "phase": "exposure",
+  "last_accepted": "jiyujia/enveda-075-ultrams-mb110-head-exposure/1",
+  "ref": "jiyujia/enveda-075-ultrams-mb110-head-exposure/1",
+  "result_sha256": "828a5d73ba5d0338b79bbd9aa47b924b1f8a6776fa9fdcc9eeb3ea5332b1714a",
+  "rows_sha256": "f3479b5685450e362bca4d5b7ee7a118f8089e269596b1212b110749c804a234",
+  "result": {
+    "status": "scored",
+    "cases": 110,
+    "score_ref": "jiyujia/enveda-075-ultrams-mb110-score/1",
+    "score_sha256": "7c657c913c3237efb0a938c0a0c6aee023b8a1b7b1bc67185ee186fa87c7d171",
+    "source_rows_sha256": "03f4ef453093fe2ddaf876168a2f92b536161459abb6e5910949dbe0d854f720",
+    "rows_sha256": "f3479b5685450e362bca4d5b7ee7a118f8089e269596b1212b110749c804a234",
+    "labels_ref": "jiyujia/enveda-075b-external-massbank-202611/1",
+    "labels_sha256": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+    "query_metadata_sha256": "74929665fcceed3eb50e38f1bba500f7d208e21f7874c397b94df9071b6e75d5",
+    "formula_table": {
+      "url": "https://huggingface.co/datasets/dsadd4/UltraMS-MSnLib-Benchmark/resolve/57ea342e927d4f4a76665c25484cefe9d16cda8b/split_A_full_msnlib/formula_split.csv.gz",
+      "sha256": "d52d77139c06d8662972fa638981894cf9f88fb3a5da1e1b73017b939d19fd4a",
+      "bytes": 86748,
+      "folds": {
+        "train": [
+          16885,
+          446667
+        ],
+        "val": [
+          2110,
+          55980
+        ],
+        "test": [
+          2112,
+          57437
+        ]
+      },
+      "distinct_train_heavy": 8396,
+      "distinct_trainval_heavy": 9030,
+      "distinct_all_heavy": 9574
+    },
+    "groups": {
+      "all": {
+        "cases": 110,
+        "stock_misses": 57,
+        "candidate_truth_present": 75,
+        "paired_wrong_cases": 97,
+        "metrics": {
+          "pure": {
+            "c34": {
+              "cases": 110,
+              "mrr25": 0.2473683047299648,
+              "top1": 19,
+              "top5": 36,
+              "top25": 59
+            },
+            "ultrams": {
+              "cases": 110,
+              "mrr25": 0.03186895175531539,
+              "top1": 1,
+              "top5": 5,
+              "top25": 19
+            },
+            "rrf25": {
+              "cases": 110,
+              "mrr25": 0.12726318815391124,
+              "top1": 6,
+              "top5": 22,
+              "top25": 51
+            },
+            "wrong_spectrum": {
+              "cases": 97,
+              "mrr25": 0.025012015475933003,
+              "top1": 0,
+              "top5": 5,
+              "top25": 16
+            }
+          },
+          "hybrid": {
+            "c34": {
+              "cases": 110,
+              "mrr25": 0.3084248327430146,
+              "top1": 29,
+              "top5": 41,
+              "top25": 58
+            },
+            "ultrams": {
+              "cases": 110,
+              "mrr25": 0.30592089728453364,
+              "top1": 29,
+              "top5": 41,
+              "top25": 52
+            },
+            "rrf25": {
+              "cases": 110,
+              "mrr25": 0.3070737299591054,
+              "top1": 29,
+              "top5": 41,
+              "top25": 55
+            },
+            "wrong_spectrum": {
+              "cases": 97,
+              "mrr25": 0.27031284866336414,
+              "top1": 22,
+              "top5": 33,
+              "top25": 43
+            }
+          },
+          "stock": {
+            "cases": 110,
+            "mrr25": 0.3063341204250295,
+            "top1": 29,
+            "top5": 41,
+            "top25": 53
+          }
+        },
+        "comparisons": {
+          "pure": {
+            "ultrams_vs_c34": {
+              "cases": 110,
+              "delta_mrr25": -0.21549935297464942,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.2986948392410577,
+                  -0.14030853818800246
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": [
+                    "U002",
+                    "U004",
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U032",
+                    "U038",
+                    "U040",
+                    "U043",
+                    "U053",
+                    "U087",
+                    "U091",
+                    "U097",
+                    "U102",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U003"
+                  ],
+                  "lost": [
+                    "U001",
+                    "U002",
+                    "U004",
+                    "U008",
+                    "U010",
+                    "U012",
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U033",
+                    "U040",
+                    "U041",
+                    "U042",
+                    "U043",
+                    "U053",
+                    "U056",
+                    "U066",
+                    "U071",
+                    "U080",
+                    "U085",
+                    "U087",
+                    "U091",
+                    "U094",
+                    "U097",
+                    "U099",
+                    "U100",
+                    "U102",
+                    "U103",
+                    "U104",
+                    "U105",
+                    "U107",
+                    "U108"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U005"
+                  ],
+                  "lost": [
+                    "U001",
+                    "U002",
+                    "U010",
+                    "U012",
+                    "U014",
+                    "U018",
+                    "U024",
+                    "U026",
+                    "U030",
+                    "U033",
+                    "U040",
+                    "U041",
+                    "U042",
+                    "U044",
+                    "U047",
+                    "U048",
+                    "U054",
+                    "U066",
+                    "U067",
+                    "U071",
+                    "U076",
+                    "U080",
+                    "U081",
+                    "U082",
+                    "U083",
+                    "U084",
+                    "U085",
+                    "U087",
+                    "U088",
+                    "U090",
+                    "U091",
+                    "U092",
+                    "U094",
+                    "U096",
+                    "U097",
+                    "U098",
+                    "U099",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 110,
+              "delta_mrr25": -0.12010511657605356,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.18274611008174105,
+                  -0.05781158443689206
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [
+                    "U056",
+                    "U060"
+                  ],
+                  "lost": [
+                    "U002",
+                    "U004",
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U040",
+                    "U043",
+                    "U087",
+                    "U091",
+                    "U097",
+                    "U102",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U003",
+                    "U059"
+                  ],
+                  "lost": [
+                    "U010",
+                    "U033",
+                    "U040",
+                    "U041",
+                    "U042",
+                    "U066",
+                    "U071",
+                    "U080",
+                    "U085",
+                    "U087",
+                    "U091",
+                    "U094",
+                    "U097",
+                    "U099",
+                    "U104",
+                    "U107"
+                  ]
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U018",
+                    "U024",
+                    "U030",
+                    "U054",
+                    "U067",
+                    "U083",
+                    "U084",
+                    "U098"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 97,
+              "delta_mrr25": 0.0008187545558679582,
+              "paired_scaffold_ci95": {
+                "groups": 86,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.01924048174048174,
+                  0.019663480458935005
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [
+                    "U003",
+                    "U032",
+                    "U060"
+                  ],
+                  "lost": [
+                    "U005",
+                    "U007",
+                    "U026",
+                    "U091"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U003",
+                    "U004",
+                    "U029",
+                    "U032",
+                    "U043",
+                    "U053",
+                    "U056",
+                    "U059",
+                    "U064",
+                    "U100",
+                    "U102",
+                    "U105"
+                  ],
+                  "lost": [
+                    "U007",
+                    "U014",
+                    "U026",
+                    "U036",
+                    "U037",
+                    "U089",
+                    "U090",
+                    "U091",
+                    "U103",
+                    "U107"
+                  ]
+                }
+              }
+            }
+          },
+          "hybrid": {
+            "ultrams_vs_c34": {
+              "cases": 110,
+              "delta_mrr25": -0.002503935458480913,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.004619608786275453,
+                  -0.0008043758043758043
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U010",
+                    "U029",
+                    "U042",
+                    "U047",
+                    "U082",
+                    "U108"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 110,
+              "delta_mrr25": -0.001351102783909108,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0031923894313088063,
+                  0.00030912123303427654
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U059"
+                  ],
+                  "lost": [
+                    "U010",
+                    "U042",
+                    "U047",
+                    "U082"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 97,
+              "delta_mrr25": -0.000859106529209622,
+              "paired_scaffold_ci95": {
+                "groups": 86,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.002240143369175627,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U005",
+                    "U007"
+                  ]
+                }
+              }
+            },
+            "c34_vs_stock": {
+              "cases": 110,
+              "delta_mrr25": 0.002090712317985045,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0004297173414820473,
+                  0.004197379197379197
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U010",
+                    "U029",
+                    "U042",
+                    "U047",
+                    "U082",
+                    "U108"
+                  ],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_stock": {
+              "cases": 110,
+              "delta_mrr25": -0.00041322314049586776,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0012285012285012285,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_stock": {
+              "cases": 110,
+              "delta_mrr25": 0.0007396095340759371,
+              "paired_scaffold_ci95": {
+                "groups": 95,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0007836990595611285,
+                  0.0024931841010187978
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U029",
+                    "U059",
+                    "U108"
+                  ],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            },
+            "wrong_spectrum_vs_stock": {
+              "cases": 97,
+              "delta_mrr25": 0.00039050296782255537,
+              "paired_scaffold_ci95": {
+                "groups": 86,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0009775171065493646,
+                  0.0019157088122605363
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U005",
+                    "U007"
+                  ],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "paired_wrong": {
+          "cases": 97,
+          "stock_misses": 55,
+          "candidate_truth_present": 65,
+          "paired_wrong_cases": 97,
+          "metrics": {
+            "pure": {
+              "c34": {
+                "cases": 97,
+                "mrr25": 0.2412179359064164,
+                "top1": 17,
+                "top5": 30,
+                "top25": 49
+              },
+              "ultrams": {
+                "cases": 97,
+                "mrr25": 0.025830770031800957,
+                "top1": 0,
+                "top5": 4,
+                "top25": 18
+              },
+              "rrf25": {
+                "cases": 97,
+                "mrr25": 0.12564017386070278,
+                "top1": 5,
+                "top5": 19,
+                "top25": 43
+              },
+              "wrong_spectrum": {
+                "cases": 97,
+                "mrr25": 0.025012015475933003,
+                "top1": 0,
+                "top5": 5,
+                "top25": 16
+              }
+            },
+            "hybrid": {
+              "c34": {
+                "cases": 97,
+                "mrr25": 0.27180233855491587,
+                "top1": 22,
+                "top5": 33,
+                "top25": 46
+              },
+              "ultrams": {
+                "cases": 97,
+                "mrr25": 0.2694537421341545,
+                "top1": 22,
+                "top5": 33,
+                "top25": 41
+              },
+              "rrf25": {
+                "cases": 97,
+                "mrr25": 0.2707610781568648,
+                "top1": 22,
+                "top5": 33,
+                "top25": 44
+              },
+              "wrong_spectrum": {
+                "cases": 97,
+                "mrr25": 0.27031284866336414,
+                "top1": 22,
+                "top5": 33,
+                "top25": 43
+              }
+            },
+            "stock": {
+              "cases": 97,
+              "mrr25": 0.2699223456955416,
+              "top1": 22,
+              "top5": 33,
+              "top25": 42
+            }
+          },
+          "comparisons": {
+            "pure": {
+              "ultrams_vs_c34": {
+                "cases": 97,
+                "delta_mrr25": -0.21538716587461545,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.3060615391788108,
+                    -0.13044878081491354
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": [
+                      "U004",
+                      "U014",
+                      "U026",
+                      "U029",
+                      "U032",
+                      "U038",
+                      "U040",
+                      "U043",
+                      "U053",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U102",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U003"
+                    ],
+                    "lost": [
+                      "U001",
+                      "U004",
+                      "U008",
+                      "U010",
+                      "U014",
+                      "U026",
+                      "U029",
+                      "U033",
+                      "U040",
+                      "U041",
+                      "U043",
+                      "U053",
+                      "U056",
+                      "U071",
+                      "U080",
+                      "U085",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U099",
+                      "U100",
+                      "U102",
+                      "U103",
+                      "U104",
+                      "U105",
+                      "U107",
+                      "U108"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U005"
+                    ],
+                    "lost": [
+                      "U001",
+                      "U010",
+                      "U014",
+                      "U018",
+                      "U024",
+                      "U026",
+                      "U030",
+                      "U033",
+                      "U040",
+                      "U041",
+                      "U047",
+                      "U048",
+                      "U054",
+                      "U071",
+                      "U076",
+                      "U080",
+                      "U081",
+                      "U082",
+                      "U084",
+                      "U085",
+                      "U087",
+                      "U090",
+                      "U091",
+                      "U092",
+                      "U096",
+                      "U097",
+                      "U098",
+                      "U099",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 97,
+                "delta_mrr25": -0.11557776204571364,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.1864068316769565,
+                    -0.04802059847267357
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [
+                      "U056",
+                      "U060"
+                    ],
+                    "lost": [
+                      "U004",
+                      "U014",
+                      "U026",
+                      "U029",
+                      "U040",
+                      "U043",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U102",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U003",
+                      "U059"
+                    ],
+                    "lost": [
+                      "U010",
+                      "U033",
+                      "U040",
+                      "U041",
+                      "U071",
+                      "U080",
+                      "U085",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U099",
+                      "U104",
+                      "U107"
+                    ]
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U018",
+                      "U024",
+                      "U030",
+                      "U054",
+                      "U084",
+                      "U098"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 97,
+                "delta_mrr25": 0.0008187545558679582,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.01924048174048174,
+                    0.019663480458935005
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [
+                      "U003",
+                      "U032",
+                      "U060"
+                    ],
+                    "lost": [
+                      "U005",
+                      "U007",
+                      "U026",
+                      "U091"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U003",
+                      "U004",
+                      "U029",
+                      "U032",
+                      "U043",
+                      "U053",
+                      "U056",
+                      "U059",
+                      "U064",
+                      "U100",
+                      "U102",
+                      "U105"
+                    ],
+                    "lost": [
+                      "U007",
+                      "U014",
+                      "U026",
+                      "U036",
+                      "U037",
+                      "U089",
+                      "U090",
+                      "U091",
+                      "U103",
+                      "U107"
+                    ]
+                  }
+                }
+              }
+            },
+            "hybrid": {
+              "ultrams_vs_c34": {
+                "cases": 97,
+                "delta_mrr25": -0.002348596420761369,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.004591530581629592,
+                    -0.0004940711462450593
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U010",
+                      "U029",
+                      "U047",
+                      "U082",
+                      "U108"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 97,
+                "delta_mrr25": -0.001041260398051075,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.0030397139092791267,
+                    0.0007381361136301847
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U059"
+                    ],
+                    "lost": [
+                      "U010",
+                      "U047",
+                      "U082"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 97,
+                "delta_mrr25": -0.000859106529209622,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.002240143369175627,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U005",
+                      "U007"
+                    ]
+                  }
+                }
+              },
+              "c34_vs_stock": {
+                "cases": 97,
+                "delta_mrr25": 0.0018799928593743027,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0003540073633531577,
+                    0.004046677959721438
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U010",
+                      "U029",
+                      "U047",
+                      "U082",
+                      "U108"
+                    ],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_stock": {
+                "cases": 97,
+                "delta_mrr25": -0.00046860356138706655,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.0014354066985645933,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_stock": {
+                "cases": 97,
+                "delta_mrr25": 0.0008387324613232277,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.0009105477855477855,
+                    0.002707856598016781
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U029",
+                      "U059",
+                      "U108"
+                    ],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              },
+              "wrong_spectrum_vs_stock": {
+                "cases": 97,
+                "delta_mrr25": 0.00039050296782255537,
+                "paired_scaffold_ci95": {
+                  "groups": 86,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.0009775171065493646,
+                    0.0019157088122605363
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U005",
+                      "U007"
+                    ],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "split_a_train_heavy_present": {
+        "cases": 84,
+        "stock_misses": 44,
+        "candidate_truth_present": 54,
+        "paired_wrong_cases": 75,
+        "metrics": {
+          "pure": {
+            "c34": {
+              "cases": 84,
+              "mrr25": 0.23826291605794714,
+              "top1": 14,
+              "top5": 26,
+              "top25": 43
+            },
+            "ultrams": {
+              "cases": 84,
+              "mrr25": 0.01374493561993562,
+              "top1": 0,
+              "top5": 1,
+              "top25": 9
+            },
+            "rrf25": {
+              "cases": 84,
+              "mrr25": 0.09851903629260224,
+              "top1": 3,
+              "top5": 12,
+              "top25": 37
+            },
+            "wrong_spectrum": {
+              "cases": 75,
+              "mrr25": 0.019793317793317795,
+              "top1": 0,
+              "top5": 3,
+              "top25": 8
+            }
+          },
+          "hybrid": {
+            "c34": {
+              "cases": 84,
+              "mrr25": 0.3333870164227307,
+              "top1": 25,
+              "top5": 32,
+              "top25": 44
+            },
+            "ultrams": {
+              "cases": 84,
+              "mrr25": 0.3306749467463753,
+              "top1": 25,
+              "top5": 32,
+              "top25": 39
+            },
+            "rrf25": {
+              "cases": 84,
+              "mrr25": 0.3316885768360923,
+              "top1": 25,
+              "top5": 32,
+              "top25": 41
+            },
+            "wrong_spectrum": {
+              "cases": 75,
+              "mrr25": 0.30024482924482926,
+              "top1": 20,
+              "top5": 26,
+              "top25": 33
+            }
+          },
+          "stock": {
+            "cases": 84,
+            "mrr25": 0.3312160722875009,
+            "top1": 25,
+            "top5": 32,
+            "top25": 40
+          }
+        },
+        "comparisons": {
+          "pure": {
+            "ultrams_vs_c34": {
+              "cases": 84,
+              "delta_mrr25": -0.22451798043801152,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.321565166625706,
+                  -0.13263367305844423
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": [
+                    "U002",
+                    "U004",
+                    "U038",
+                    "U040",
+                    "U043",
+                    "U053",
+                    "U087",
+                    "U091",
+                    "U097",
+                    "U102",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                },
+                "5": {
+                  "gained": [],
+                  "lost": [
+                    "U001",
+                    "U002",
+                    "U004",
+                    "U010",
+                    "U033",
+                    "U040",
+                    "U041",
+                    "U042",
+                    "U043",
+                    "U053",
+                    "U056",
+                    "U071",
+                    "U080",
+                    "U085",
+                    "U087",
+                    "U091",
+                    "U094",
+                    "U097",
+                    "U099",
+                    "U100",
+                    "U102",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U001",
+                    "U002",
+                    "U010",
+                    "U018",
+                    "U030",
+                    "U033",
+                    "U040",
+                    "U041",
+                    "U042",
+                    "U044",
+                    "U047",
+                    "U048",
+                    "U054",
+                    "U071",
+                    "U076",
+                    "U080",
+                    "U082",
+                    "U083",
+                    "U084",
+                    "U085",
+                    "U087",
+                    "U088",
+                    "U090",
+                    "U091",
+                    "U092",
+                    "U094",
+                    "U096",
+                    "U097",
+                    "U098",
+                    "U099",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 84,
+              "delta_mrr25": -0.13974387976534489,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.2134869894716442,
+                  -0.07121232840637028
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [
+                    "U056"
+                  ],
+                  "lost": [
+                    "U002",
+                    "U004",
+                    "U040",
+                    "U043",
+                    "U087",
+                    "U091",
+                    "U097",
+                    "U102",
+                    "U103",
+                    "U104",
+                    "U107",
+                    "U108"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U059"
+                  ],
+                  "lost": [
+                    "U010",
+                    "U033",
+                    "U040",
+                    "U041",
+                    "U042",
+                    "U071",
+                    "U080",
+                    "U085",
+                    "U087",
+                    "U091",
+                    "U094",
+                    "U097",
+                    "U099",
+                    "U104",
+                    "U107"
+                  ]
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U018",
+                    "U030",
+                    "U054",
+                    "U083",
+                    "U084",
+                    "U098"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 75,
+              "delta_mrr25": -0.004398989898989899,
+              "paired_scaffold_ci95": {
+                "groups": 64,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.02355854929384341,
+                  0.01134996843952068
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": [
+                    "U007",
+                    "U091"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U004",
+                    "U043",
+                    "U053",
+                    "U056",
+                    "U059",
+                    "U064",
+                    "U100",
+                    "U102"
+                  ],
+                  "lost": [
+                    "U007",
+                    "U036",
+                    "U037",
+                    "U090",
+                    "U091",
+                    "U103",
+                    "U107"
+                  ]
+                }
+              }
+            }
+          },
+          "hybrid": {
+            "ultrams_vs_c34": {
+              "cases": 84,
+              "delta_mrr25": -0.0027120696763553906,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0052917861359419805,
+                  -0.0005903187721369539
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U010",
+                    "U042",
+                    "U047",
+                    "U082",
+                    "U108"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 84,
+              "delta_mrr25": -0.0016984395866383444,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.004060449977735237,
+                  0.0004450561515778906
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U059"
+                  ],
+                  "lost": [
+                    "U010",
+                    "U042",
+                    "U047",
+                    "U082"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 75,
+              "delta_mrr25": -0.0005555555555555556,
+              "paired_scaffold_ci95": {
+                "groups": 64,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.001838235294117647,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U007"
+                  ]
+                }
+              }
+            },
+            "c34_vs_stock": {
+              "cases": 84,
+              "delta_mrr25": 0.0021709441352298496,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  0.00042157454948152606,
+                  0.0047918090681248575
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U010",
+                    "U042",
+                    "U047",
+                    "U082",
+                    "U108"
+                  ],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_stock": {
+              "cases": 84,
+              "delta_mrr25": -0.0005411255411255411,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0015856236786469344,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_stock": {
+              "cases": 84,
+              "delta_mrr25": 0.00047250454859150507,
+              "paired_scaffold_ci95": {
+                "groups": 71,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.001095290251916758,
+                  0.0023375409069658717
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U059",
+                    "U108"
+                  ],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            },
+            "wrong_spectrum_vs_stock": {
+              "cases": 75,
+              "delta_mrr25": -5.050505050505055e-05,
+              "paired_scaffold_ci95": {
+                "groups": 64,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.001748251748251748,
+                  0.0016891891891891893
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U007"
+                  ],
+                  "lost": [
+                    "U086"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "paired_wrong": {
+          "cases": 75,
+          "stock_misses": 42,
+          "candidate_truth_present": 48,
+          "paired_wrong_cases": 75,
+          "metrics": {
+            "pure": {
+              "c34": {
+                "cases": 75,
+                "mrr25": 0.23943022356065835,
+                "top1": 13,
+                "top5": 23,
+                "top25": 37
+              },
+              "ultrams": {
+                "cases": 75,
+                "mrr25": 0.015394327894327894,
+                "top1": 0,
+                "top5": 1,
+                "top25": 9
+              },
+              "rrf25": {
+                "cases": 75,
+                "mrr25": 0.10384993621515361,
+                "top1": 3,
+                "top5": 11,
+                "top25": 32
+              },
+              "wrong_spectrum": {
+                "cases": 75,
+                "mrr25": 0.019793317793317795,
+                "top1": 0,
+                "top5": 3,
+                "top25": 8
+              }
+            },
+            "hybrid": {
+              "c34": {
+                "cases": 75,
+                "mrr25": 0.3020918710918711,
+                "top1": 20,
+                "top5": 26,
+                "top25": 36
+              },
+              "ultrams": {
+                "cases": 75,
+                "mrr25": 0.29968927368927367,
+                "top1": 20,
+                "top5": 26,
+                "top25": 32
+              },
+              "rrf25": {
+                "cases": 75,
+                "mrr25": 0.3008245393897568,
+                "top1": 20,
+                "top5": 26,
+                "top25": 34
+              },
+              "wrong_spectrum": {
+                "cases": 75,
+                "mrr25": 0.30024482924482926,
+                "top1": 20,
+                "top5": 26,
+                "top25": 33
+              }
+            },
+            "stock": {
+              "cases": 75,
+              "mrr25": 0.3002953342953343,
+              "top1": 20,
+              "top5": 26,
+              "top25": 33
+            }
+          },
+          "comparisons": {
+            "pure": {
+              "ultrams_vs_c34": {
+                "cases": 75,
+                "delta_mrr25": -0.22403589566633045,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.33025717900347346,
+                    -0.12327620657015742
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": [
+                      "U004",
+                      "U038",
+                      "U040",
+                      "U043",
+                      "U053",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U102",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": [
+                      "U001",
+                      "U004",
+                      "U010",
+                      "U033",
+                      "U040",
+                      "U041",
+                      "U043",
+                      "U053",
+                      "U056",
+                      "U071",
+                      "U080",
+                      "U085",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U099",
+                      "U100",
+                      "U102",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U001",
+                      "U010",
+                      "U018",
+                      "U030",
+                      "U033",
+                      "U040",
+                      "U041",
+                      "U047",
+                      "U048",
+                      "U054",
+                      "U071",
+                      "U076",
+                      "U080",
+                      "U082",
+                      "U084",
+                      "U085",
+                      "U087",
+                      "U090",
+                      "U091",
+                      "U092",
+                      "U096",
+                      "U097",
+                      "U098",
+                      "U099",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 75,
+                "delta_mrr25": -0.13558028734550473,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.21616716372539352,
+                    -0.060895361339077844
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [
+                      "U056"
+                    ],
+                    "lost": [
+                      "U004",
+                      "U040",
+                      "U043",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U102",
+                      "U103",
+                      "U104",
+                      "U107",
+                      "U108"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U059"
+                    ],
+                    "lost": [
+                      "U010",
+                      "U033",
+                      "U040",
+                      "U041",
+                      "U071",
+                      "U080",
+                      "U085",
+                      "U087",
+                      "U091",
+                      "U097",
+                      "U099",
+                      "U104",
+                      "U107"
+                    ]
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U018",
+                      "U030",
+                      "U054",
+                      "U084",
+                      "U098"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 75,
+                "delta_mrr25": -0.004398989898989899,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.02355854929384341,
+                    0.01134996843952068
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": [
+                      "U007",
+                      "U091"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U004",
+                      "U043",
+                      "U053",
+                      "U056",
+                      "U059",
+                      "U064",
+                      "U100",
+                      "U102"
+                    ],
+                    "lost": [
+                      "U007",
+                      "U036",
+                      "U037",
+                      "U090",
+                      "U091",
+                      "U103",
+                      "U107"
+                    ]
+                  }
+                }
+              }
+            },
+            "hybrid": {
+              "ultrams_vs_c34": {
+                "cases": 75,
+                "delta_mrr25": -0.0024025974025974023,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.004834054834054834,
+                    -0.0005555555555555556
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U010",
+                      "U047",
+                      "U082",
+                      "U108"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 75,
+                "delta_mrr25": -0.001267331702114311,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.003533713760986488,
+                    0.0006384919428397689
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U059"
+                    ],
+                    "lost": [
+                      "U010",
+                      "U047",
+                      "U082"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 75,
+                "delta_mrr25": -0.0005555555555555556,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.001838235294117647,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U007"
+                    ]
+                  }
+                }
+              },
+              "c34_vs_stock": {
+                "cases": 75,
+                "delta_mrr25": 0.0017965367965367966,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -4.9840510366826204e-05,
+                    0.004135168314272792
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U010",
+                      "U047",
+                      "U082",
+                      "U108"
+                    ],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_stock": {
+                "cases": 75,
+                "delta_mrr25": -0.0006060606060606061,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.00186799501867995,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_stock": {
+                "cases": 75,
+                "delta_mrr25": 0.0005292050944224857,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.001272402404028372,
+                    0.002607597716293368
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U059",
+                      "U108"
+                    ],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              },
+              "wrong_spectrum_vs_stock": {
+                "cases": 75,
+                "delta_mrr25": -5.050505050505055e-05,
+                "paired_scaffold_ci95": {
+                  "groups": 64,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.001748251748251748,
+                    0.0016891891891891893
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U007"
+                    ],
+                    "lost": [
+                      "U086"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "split_a_train_heavy_absent": {
+        "cases": 26,
+        "stock_misses": 13,
+        "candidate_truth_present": 21,
+        "paired_wrong_cases": 22,
+        "metrics": {
+          "pure": {
+            "c34": {
+              "cases": 26,
+              "mrr25": 0.2767857142857143,
+              "top1": 5,
+              "top5": 10,
+              "top25": 16
+            },
+            "ultrams": {
+              "cases": 26,
+              "mrr25": 0.09042346542346544,
+              "top1": 1,
+              "top5": 4,
+              "top25": 10
+            },
+            "rrf25": {
+              "cases": 26,
+              "mrr25": 0.22012890955198647,
+              "top1": 3,
+              "top5": 10,
+              "top25": 14
+            },
+            "wrong_spectrum": {
+              "cases": 22,
+              "mrr25": 0.0428030303030303,
+              "top1": 0,
+              "top5": 2,
+              "top25": 8
+            }
+          },
+          "hybrid": {
+            "c34": {
+              "cases": 26,
+              "mrr25": 0.2277777777777778,
+              "top1": 4,
+              "top5": 9,
+              "top25": 14
+            },
+            "ultrams": {
+              "cases": 26,
+              "mrr25": 0.22594627594627592,
+              "top1": 4,
+              "top5": 9,
+              "top25": 13
+            },
+            "rrf25": {
+              "cases": 26,
+              "mrr25": 0.22754884004884005,
+              "top1": 4,
+              "top5": 9,
+              "top25": 14
+            },
+            "wrong_spectrum": {
+              "cases": 22,
+              "mrr25": 0.16827200577200577,
+              "top1": 2,
+              "top5": 7,
+              "top25": 10
+            }
+          },
+          "stock": {
+            "cases": 26,
+            "mrr25": 0.22594627594627592,
+            "top1": 4,
+            "top5": 9,
+            "top25": 13
+          }
+        },
+        "comparisons": {
+          "pure": {
+            "ultrams_vs_c34": {
+              "cases": 26,
+              "delta_mrr25": -0.1863622488622489,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.3291132478632478,
+                  -0.058621933621933624
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": [
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U032"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U003"
+                  ],
+                  "lost": [
+                    "U008",
+                    "U012",
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U066",
+                    "U105"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U005"
+                  ],
+                  "lost": [
+                    "U012",
+                    "U014",
+                    "U024",
+                    "U026",
+                    "U066",
+                    "U067",
+                    "U081"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 26,
+              "delta_mrr25": -0.05665680473372781,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.16530830280830283,
+                  0.04721987414295107
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [
+                    "U060"
+                  ],
+                  "lost": [
+                    "U014",
+                    "U026",
+                    "U029"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U003"
+                  ],
+                  "lost": [
+                    "U066"
+                  ]
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U024",
+                    "U067"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 22,
+              "delta_mrr25": 0.018606519742883378,
+              "paired_scaffold_ci95": {
+                "groups": 22,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.03423438934802571,
+                  0.08009641873278238
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [
+                    "U003",
+                    "U032",
+                    "U060"
+                  ],
+                  "lost": [
+                    "U005",
+                    "U026"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U003",
+                    "U029",
+                    "U032",
+                    "U105"
+                  ],
+                  "lost": [
+                    "U014",
+                    "U026",
+                    "U089"
+                  ]
+                }
+              }
+            }
+          },
+          "hybrid": {
+            "ultrams_vs_c34": {
+              "cases": 26,
+              "delta_mrr25": -0.0018315018315018315,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.005494505494505494,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U029"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 26,
+              "delta_mrr25": -0.00022893772893772894,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0006868131868131868,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 22,
+              "delta_mrr25": -0.0018939393939393938,
+              "paired_scaffold_ci95": {
+                "groups": 22,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.005681818181818182,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U005"
+                  ]
+                }
+              }
+            },
+            "c34_vs_stock": {
+              "cases": 26,
+              "delta_mrr25": 0.0018315018315018315,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.005494505494505494
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U029"
+                  ],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_stock": {
+              "cases": 26,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rrf25_vs_stock": {
+              "cases": 26,
+              "delta_mrr25": 0.0016025641025641025,
+              "paired_scaffold_ci95": {
+                "groups": 26,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.004807692307692308
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U029"
+                  ],
+                  "lost": []
+                }
+              }
+            },
+            "wrong_spectrum_vs_stock": {
+              "cases": 22,
+              "delta_mrr25": 0.0018939393939393938,
+              "paired_scaffold_ci95": {
+                "groups": 22,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.005681818181818182
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U005"
+                  ],
+                  "lost": []
+                }
+              }
+            }
+          }
+        },
+        "paired_wrong": {
+          "cases": 22,
+          "stock_misses": 13,
+          "candidate_truth_present": 17,
+          "paired_wrong_cases": 22,
+          "metrics": {
+            "pure": {
+              "c34": {
+                "cases": 22,
+                "mrr25": 0.2473124098124098,
+                "top1": 4,
+                "top5": 7,
+                "top25": 12
+              },
+              "ultrams": {
+                "cases": 22,
+                "mrr25": 0.06140955004591368,
+                "top1": 0,
+                "top5": 3,
+                "top25": 9
+              },
+              "rrf25": {
+                "cases": 22,
+                "mrr25": 0.1999250749250749,
+                "top1": 2,
+                "top5": 8,
+                "top25": 11
+              },
+              "wrong_spectrum": {
+                "cases": 22,
+                "mrr25": 0.0428030303030303,
+                "top1": 0,
+                "top5": 2,
+                "top25": 8
+              }
+            },
+            "hybrid": {
+              "c34": {
+                "cases": 22,
+                "mrr25": 0.16854256854256855,
+                "top1": 2,
+                "top5": 7,
+                "top25": 10
+              },
+              "ultrams": {
+                "cases": 22,
+                "mrr25": 0.16637806637806637,
+                "top1": 2,
+                "top5": 7,
+                "top25": 9
+              },
+              "rrf25": {
+                "cases": 22,
+                "mrr25": 0.16827200577200577,
+                "top1": 2,
+                "top5": 7,
+                "top25": 10
+              },
+              "wrong_spectrum": {
+                "cases": 22,
+                "mrr25": 0.16827200577200577,
+                "top1": 2,
+                "top5": 7,
+                "top25": 10
+              }
+            },
+            "stock": {
+              "cases": 22,
+              "mrr25": 0.16637806637806637,
+              "top1": 2,
+              "top5": 7,
+              "top25": 9
+            }
+          },
+          "comparisons": {
+            "pure": {
+              "ultrams_vs_c34": {
+                "cases": 22,
+                "delta_mrr25": -0.18590285976649612,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.3595328282828283,
+                    -0.03944477239931785
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": [
+                      "U014",
+                      "U026",
+                      "U029",
+                      "U032"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U003"
+                    ],
+                    "lost": [
+                      "U008",
+                      "U014",
+                      "U026",
+                      "U029",
+                      "U105"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U005"
+                    ],
+                    "lost": [
+                      "U014",
+                      "U024",
+                      "U026",
+                      "U081"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 22,
+                "delta_mrr25": -0.04738733488733489,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.1685966810966811,
+                    0.06893106893106894
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [
+                      "U060"
+                    ],
+                    "lost": [
+                      "U014",
+                      "U026",
+                      "U029"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U003"
+                    ],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U024"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 22,
+                "delta_mrr25": 0.018606519742883378,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.03423438934802571,
+                    0.08009641873278238
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [
+                      "U003",
+                      "U032",
+                      "U060"
+                    ],
+                    "lost": [
+                      "U005",
+                      "U026"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U003",
+                      "U029",
+                      "U032",
+                      "U105"
+                    ],
+                    "lost": [
+                      "U014",
+                      "U026",
+                      "U089"
+                    ]
+                  }
+                }
+              }
+            },
+            "hybrid": {
+              "ultrams_vs_c34": {
+                "cases": 22,
+                "delta_mrr25": -0.0021645021645021645,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.006493506493506493,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U029"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 22,
+                "delta_mrr25": -0.00027056277056277056,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.0008116883116883116,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 22,
+                "delta_mrr25": -0.0018939393939393938,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.005681818181818182,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U005"
+                    ]
+                  }
+                }
+              },
+              "c34_vs_stock": {
+                "cases": 22,
+                "delta_mrr25": 0.0021645021645021645,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.006493506493506493
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U029"
+                    ],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_stock": {
+                "cases": 22,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "rrf25_vs_stock": {
+                "cases": 22,
+                "delta_mrr25": 0.0018939393939393938,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.005681818181818182
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U029"
+                    ],
+                    "lost": []
+                  }
+                }
+              },
+              "wrong_spectrum_vs_stock": {
+                "cases": 22,
+                "delta_mrr25": 0.0018939393939393938,
+                "paired_scaffold_ci95": {
+                  "groups": 22,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.005681818181818182
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U005"
+                    ],
+                    "lost": []
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "split_a_trainval_heavy_absent": {
+        "cases": 25,
+        "stock_misses": 13,
+        "candidate_truth_present": 20,
+        "paired_wrong_cases": 21,
+        "metrics": {
+          "pure": {
+            "c34": {
+              "cases": 25,
+              "mrr25": 0.27785714285714286,
+              "top1": 5,
+              "top5": 9,
+              "top25": 15
+            },
+            "ultrams": {
+              "cases": 25,
+              "mrr25": 0.09154040404040405,
+              "top1": 1,
+              "top5": 4,
+              "top25": 9
+            },
+            "rrf25": {
+              "cases": 25,
+              "mrr25": 0.2156007326007326,
+              "top1": 3,
+              "top5": 9,
+              "top25": 13
+            },
+            "wrong_spectrum": {
+              "cases": 21,
+              "mrr25": 0.04484126984126984,
+              "top1": 0,
+              "top5": 2,
+              "top25": 8
+            }
+          },
+          "hybrid": {
+            "c34": {
+              "cases": 25,
+              "mrr25": 0.2268888888888889,
+              "top1": 4,
+              "top5": 8,
+              "top25": 13
+            },
+            "ultrams": {
+              "cases": 25,
+              "mrr25": 0.22498412698412695,
+              "top1": 4,
+              "top5": 8,
+              "top25": 12
+            },
+            "rrf25": {
+              "cases": 25,
+              "mrr25": 0.22665079365079366,
+              "top1": 4,
+              "top5": 8,
+              "top25": 13
+            },
+            "wrong_spectrum": {
+              "cases": 21,
+              "mrr25": 0.16438019652305366,
+              "top1": 2,
+              "top5": 6,
+              "top25": 9
+            }
+          },
+          "stock": {
+            "cases": 25,
+            "mrr25": 0.22498412698412695,
+            "top1": 4,
+            "top5": 8,
+            "top25": 12
+          }
+        },
+        "comparisons": {
+          "pure": {
+            "ultrams_vs_c34": {
+              "cases": 25,
+              "delta_mrr25": -0.18631673881673882,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.336038961038961,
+                  -0.04992784992784993
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": [
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U032"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U003"
+                  ],
+                  "lost": [
+                    "U008",
+                    "U012",
+                    "U014",
+                    "U026",
+                    "U029",
+                    "U066"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U005"
+                  ],
+                  "lost": [
+                    "U012",
+                    "U014",
+                    "U024",
+                    "U026",
+                    "U066",
+                    "U067",
+                    "U081"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 25,
+              "delta_mrr25": -0.06225641025641026,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.16967155067155068,
+                  0.04029914529914531
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [
+                    "U060"
+                  ],
+                  "lost": [
+                    "U014",
+                    "U026",
+                    "U029"
+                  ]
+                },
+                "5": {
+                  "gained": [
+                    "U003"
+                  ],
+                  "lost": [
+                    "U066"
+                  ]
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U024",
+                    "U067"
+                  ]
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 21,
+              "delta_mrr25": 0.016516354016354016,
+              "paired_scaffold_ci95": {
+                "groups": 21,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.03694083694083694,
+                  0.08086820586820587
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [
+                    "U003",
+                    "U032",
+                    "U060"
+                  ],
+                  "lost": [
+                    "U005",
+                    "U026"
+                  ]
+                },
+                "25": {
+                  "gained": [
+                    "U003",
+                    "U029",
+                    "U032"
+                  ],
+                  "lost": [
+                    "U014",
+                    "U026",
+                    "U089"
+                  ]
+                }
+              }
+            }
+          },
+          "hybrid": {
+            "ultrams_vs_c34": {
+              "cases": 25,
+              "delta_mrr25": -0.0019047619047619048,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.005714285714285714,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U029"
+                  ]
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 25,
+              "delta_mrr25": -0.0002380952380952381,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.0007142857142857143,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 21,
+              "delta_mrr25": -0.001984126984126984,
+              "paired_scaffold_ci95": {
+                "groups": 21,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.005952380952380952,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": [
+                    "U005"
+                  ]
+                }
+              }
+            },
+            "c34_vs_stock": {
+              "cases": 25,
+              "delta_mrr25": 0.0019047619047619048,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.005714285714285714
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U029"
+                  ],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_stock": {
+              "cases": 25,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rrf25_vs_stock": {
+              "cases": 25,
+              "delta_mrr25": 0.0016666666666666666,
+              "paired_scaffold_ci95": {
+                "groups": 25,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.005
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U029"
+                  ],
+                  "lost": []
+                }
+              }
+            },
+            "wrong_spectrum_vs_stock": {
+              "cases": 21,
+              "delta_mrr25": 0.001984126984126984,
+              "paired_scaffold_ci95": {
+                "groups": 21,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.005952380952380952
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U005"
+                  ],
+                  "lost": []
+                }
+              }
+            }
+          }
+        },
+        "paired_wrong": {
+          "cases": 21,
+          "stock_misses": 13,
+          "candidate_truth_present": 16,
+          "paired_wrong_cases": 21,
+          "metrics": {
+            "pure": {
+              "c34": {
+                "cases": 21,
+                "mrr25": 0.24718442932728646,
+                "top1": 4,
+                "top5": 6,
+                "top25": 11
+              },
+              "ultrams": {
+                "cases": 21,
+                "mrr25": 0.061357623857623854,
+                "top1": 0,
+                "top5": 3,
+                "top25": 8
+              },
+              "rrf25": {
+                "cases": 21,
+                "mrr25": 0.19357230071515785,
+                "top1": 2,
+                "top5": 7,
+                "top25": 10
+              },
+              "wrong_spectrum": {
+                "cases": 21,
+                "mrr25": 0.04484126984126984,
+                "top1": 0,
+                "top5": 2,
+                "top25": 8
+              }
+            },
+            "hybrid": {
+              "c34": {
+                "cases": 21,
+                "mrr25": 0.16466364323507182,
+                "top1": 2,
+                "top5": 6,
+                "top25": 9
+              },
+              "ultrams": {
+                "cases": 21,
+                "mrr25": 0.16239606953892669,
+                "top1": 2,
+                "top5": 6,
+                "top25": 8
+              },
+              "rrf25": {
+                "cases": 21,
+                "mrr25": 0.16438019652305366,
+                "top1": 2,
+                "top5": 6,
+                "top25": 9
+              },
+              "wrong_spectrum": {
+                "cases": 21,
+                "mrr25": 0.16438019652305366,
+                "top1": 2,
+                "top5": 6,
+                "top25": 9
+              }
+            },
+            "stock": {
+              "cases": 21,
+              "mrr25": 0.16239606953892669,
+              "top1": 2,
+              "top5": 6,
+              "top25": 8
+            }
+          },
+          "comparisons": {
+            "pure": {
+              "ultrams_vs_c34": {
+                "cases": 21,
+                "delta_mrr25": -0.18582680546966263,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.3637566137566138,
+                    -0.02619047619047619
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": [
+                      "U014",
+                      "U026",
+                      "U029",
+                      "U032"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U003"
+                    ],
+                    "lost": [
+                      "U008",
+                      "U014",
+                      "U026",
+                      "U029"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U005"
+                    ],
+                    "lost": [
+                      "U014",
+                      "U024",
+                      "U026",
+                      "U081"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 21,
+                "delta_mrr25": -0.053612128612128614,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.18174893889179605,
+                    0.06992703064131636
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [
+                      "U060"
+                    ],
+                    "lost": [
+                      "U014",
+                      "U026",
+                      "U029"
+                    ]
+                  },
+                  "5": {
+                    "gained": [
+                      "U003"
+                    ],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U024"
+                    ]
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 21,
+                "delta_mrr25": 0.016516354016354016,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.03694083694083694,
+                    0.08086820586820587
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [
+                      "U003",
+                      "U032",
+                      "U060"
+                    ],
+                    "lost": [
+                      "U005",
+                      "U026"
+                    ]
+                  },
+                  "25": {
+                    "gained": [
+                      "U003",
+                      "U029",
+                      "U032"
+                    ],
+                    "lost": [
+                      "U014",
+                      "U026",
+                      "U089"
+                    ]
+                  }
+                }
+              }
+            },
+            "hybrid": {
+              "ultrams_vs_c34": {
+                "cases": 21,
+                "delta_mrr25": -0.0022675736961451248,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.006802721088435374,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U029"
+                    ]
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 21,
+                "delta_mrr25": -0.0002834467120181406,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.0008503401360544217,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 21,
+                "delta_mrr25": -0.001984126984126984,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.005952380952380952,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": [
+                      "U005"
+                    ]
+                  }
+                }
+              },
+              "c34_vs_stock": {
+                "cases": 21,
+                "delta_mrr25": 0.0022675736961451248,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.006802721088435374
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U029"
+                    ],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_stock": {
+                "cases": 21,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "rrf25_vs_stock": {
+                "cases": 21,
+                "delta_mrr25": 0.001984126984126984,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.005952380952380952
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U029"
+                    ],
+                    "lost": []
+                  }
+                }
+              },
+              "wrong_spectrum_vs_stock": {
+                "cases": 21,
+                "delta_mrr25": 0.001984126984126984,
+                "paired_scaffold_ci95": {
+                  "groups": 21,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.005952380952380952
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U005"
+                    ],
+                    "lost": []
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "split_a_train_absent_val_present": {
+        "cases": 1,
+        "stock_misses": 0,
+        "candidate_truth_present": 1,
+        "paired_wrong_cases": 1,
+        "metrics": {
+          "pure": {
+            "c34": {
+              "cases": 1,
+              "mrr25": 0.25,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "ultrams": {
+              "cases": 1,
+              "mrr25": 0.0625,
+              "top1": 0,
+              "top5": 0,
+              "top25": 1
+            },
+            "rrf25": {
+              "cases": 1,
+              "mrr25": 0.3333333333333333,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "wrong_spectrum": {
+              "cases": 1,
+              "mrr25": 0.0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            }
+          },
+          "hybrid": {
+            "c34": {
+              "cases": 1,
+              "mrr25": 0.25,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "ultrams": {
+              "cases": 1,
+              "mrr25": 0.25,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "rrf25": {
+              "cases": 1,
+              "mrr25": 0.25,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "wrong_spectrum": {
+              "cases": 1,
+              "mrr25": 0.25,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            }
+          },
+          "stock": {
+            "cases": 1,
+            "mrr25": 0.25,
+            "top1": 0,
+            "top5": 1,
+            "top25": 1
+          }
+        },
+        "comparisons": {
+          "pure": {
+            "ultrams_vs_c34": {
+              "cases": 1,
+              "delta_mrr25": -0.1875,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  -0.1875,
+                  -0.1875
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": [
+                    "U105"
+                  ]
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 1,
+              "delta_mrr25": 0.08333333333333331,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.08333333333333331,
+                  0.08333333333333331
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 1,
+              "delta_mrr25": 0.0625,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0625,
+                  0.0625
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [
+                    "U105"
+                  ],
+                  "lost": []
+                }
+              }
+            }
+          },
+          "hybrid": {
+            "ultrams_vs_c34": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rrf25_vs_c34": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_wrong_spectrum": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "c34_vs_stock": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "ultrams_vs_stock": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "rrf25_vs_stock": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            },
+            "wrong_spectrum_vs_stock": {
+              "cases": 1,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": {
+                "groups": 1,
+                "draws": 4000,
+                "percentile_95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "cutoffs": {
+                "1": {
+                  "gained": [],
+                  "lost": []
+                },
+                "5": {
+                  "gained": [],
+                  "lost": []
+                },
+                "25": {
+                  "gained": [],
+                  "lost": []
+                }
+              }
+            }
+          }
+        },
+        "paired_wrong": {
+          "cases": 1,
+          "stock_misses": 0,
+          "candidate_truth_present": 1,
+          "paired_wrong_cases": 1,
+          "metrics": {
+            "pure": {
+              "c34": {
+                "cases": 1,
+                "mrr25": 0.25,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "ultrams": {
+                "cases": 1,
+                "mrr25": 0.0625,
+                "top1": 0,
+                "top5": 0,
+                "top25": 1
+              },
+              "rrf25": {
+                "cases": 1,
+                "mrr25": 0.3333333333333333,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "wrong_spectrum": {
+                "cases": 1,
+                "mrr25": 0.0,
+                "top1": 0,
+                "top5": 0,
+                "top25": 0
+              }
+            },
+            "hybrid": {
+              "c34": {
+                "cases": 1,
+                "mrr25": 0.25,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "ultrams": {
+                "cases": 1,
+                "mrr25": 0.25,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "rrf25": {
+                "cases": 1,
+                "mrr25": 0.25,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              },
+              "wrong_spectrum": {
+                "cases": 1,
+                "mrr25": 0.25,
+                "top1": 0,
+                "top5": 1,
+                "top25": 1
+              }
+            },
+            "stock": {
+              "cases": 1,
+              "mrr25": 0.25,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            }
+          },
+          "comparisons": {
+            "pure": {
+              "ultrams_vs_c34": {
+                "cases": 1,
+                "delta_mrr25": -0.1875,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    -0.1875,
+                    -0.1875
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": [
+                      "U105"
+                    ]
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 1,
+                "delta_mrr25": 0.08333333333333331,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.08333333333333331,
+                    0.08333333333333331
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 1,
+                "delta_mrr25": 0.0625,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0625,
+                    0.0625
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [
+                      "U105"
+                    ],
+                    "lost": []
+                  }
+                }
+              }
+            },
+            "hybrid": {
+              "ultrams_vs_c34": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "rrf25_vs_c34": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_wrong_spectrum": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "c34_vs_stock": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "ultrams_vs_stock": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "rrf25_vs_stock": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              },
+              "wrong_spectrum_vs_stock": {
+                "cases": 1,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": {
+                  "groups": 1,
+                  "draws": 4000,
+                  "percentile_95": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "cutoffs": {
+                  "1": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "5": {
+                    "gained": [],
+                    "lost": []
+                  },
+                  "25": {
+                    "gained": [],
+                    "lost": []
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scope": "Composition exposure in official MSnLib Split A for the selected supervised projection. Train composition is the training-fold control. Train-plus-validation absence is the conservative group. Composition presence leaves exact identity exposure unknown. Backbone spectrum ancestry, structural scaffold overlap and ZINC20 structure-pretraining exposure remain unaudited."
+  }
+}

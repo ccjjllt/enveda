@@ -1,0 +1,143 @@
+{
+  "status": "STATICALLY_PLAUSIBLE_SINGLE_DEVICE_RUNTIME_NOT_VERIFIED",
+  "tracked_on": "2026-11-29 Asia/Shanghai",
+  "checked_utc": "2026-11-28T16:13:55+00:00",
+  "scope": "只读证据。未启动、停止或重复 Kaggle GPU 作业，未改变赛用入口。",
+  "candidate": {
+    "source": "artifacts/075-frontier/production-v80-guarded-npx-v4/experiment.ipynb",
+    "sha256": "9411e9065d97696f68fcde749f05b403d7fd923f3a651b33a0860d0d3c8589bf",
+    "metadata_sha256": "2cb696a4e739541b1a0ea6d2c9c20cfe1e123e702eb976cc3ddf6d128e9fc4a9",
+    "code_cells": 25,
+    "frozen_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+    "dataset_sources_in_same_order_as_stock": 15,
+    "scorer_kernel_source": [
+      "popwenman/casmi26-scorer-train-v80"
+    ],
+    "pinned_gpu_docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4",
+    "allow_internet": false
+  },
+  "static_device_path": {
+    "python_texts_reviewed": 114,
+    "explicit_secondary_or_distributed_device_matches": [],
+    "engine_2": "Frozen cell 32 的独立进程使用默认 cuda；CPU multiprocessing 用于候选处理。",
+    "pubchem": "Frozen cell 34 加载 FPNet A/B/fold0 到同一个 device，取 logits 后释放 ModelBank，再启动 CPU worker。",
+    "engine_1_and_forward": "Frozen cell 37 默认 cuda，同卡加载 ModelBank 与 V1FE 模型；cell 41 删除 V、E、bank 后执行 ICEBERG、GLACIER、N1，同步进程逐一使用默认 cuda。Frozen cell 28 仅断言至少能读取一个 GPU 名称。",
+    "scorers": "外层 cell 5/7 在独立进程顺序运行 public 与 v80 neural scorer，使用 cuda；public scorer 失败时，要求的神经控制不能通过。",
+    "other": "P5 原样重跑 Engine 1，UNIQ FPNet 使用默认 cuda；FR3–25 与固定 VT 的 runner 默认用 CPU。APEX、NPX 和 C41 没有新增 GPU 模型。",
+    "architecture": "归档实际运行 torch 2.11.0+cu130；FPNet 归档源按 compute capability major>=8 选 bf16，T4 路径为 fp16。另一硬件可能改变舍入、模型输出及列表位次。未取得 torch.cuda.get_arch_list 或完整资产的跨架构执行记录。",
+    "limits": "外层、冻结 Notebook 和内嵌脚本静态代码未发现第二块卡的硬索引。第三方资产的动态代码、CUDA 二进制以及各阶段峰值均仍须实测。"
+  },
+  "completed_visible_baseline": {
+    "kaggle": "https://www.kaggle.com/code/jiyujia/enveda-0511-koushik-smoke/versions/1",
+    "official_submission_ref": 59042751,
+    "official_public_score": 0.511,
+    "gpu_names_reported": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "processed_queries": 12,
+    "schema_rows": 400,
+    "placeholders": 388,
+    "frozen_receipt_elapsed_s": 1151.38,
+    "frozen_receipt_sha256": "dea9a540435599806f661379b409b726536d114df3cc5d39e2b31cc569507ae3",
+    "frozen_log_sha256": "860a6d22ddbb11e0d3a8968b86e18ed06f8dbe87cef12f3f2f8fff95e7eecb6e",
+    "gpu_allocated_peak_measurements": [
+      {
+        "file": "ice_work/ice_out.json.meta.json",
+        "sha256": "04ddf385dfae7465372f82481d0cb2b2d134539ecab74c1ea1c6d064f373d07d",
+        "status": "ok",
+        "device": "cuda",
+        "torch": "2.11.0+cu130",
+        "n_mols": 12,
+        "n_mols_scored": 11,
+        "n_pred": 1599,
+        "n_pred_fail": 0,
+        "max_mem_gb": 3.81,
+        "seconds": 69.91
+      },
+      {
+        "file": "gl_work/gl_out.json.meta.json",
+        "sha256": "dcd431a86036888e9e38d544ff8452ab99150a683a84f06192eade3f508ff6ef",
+        "status": "ok",
+        "device": "cuda",
+        "torch": "2.11.0+cu130",
+        "n_mols": 11,
+        "n_mols_scored": 11,
+        "n_pred": 1599,
+        "n_pred_fail": 0,
+        "bs_final": 32,
+        "max_mem_gb": 0.33,
+        "seconds": 40.06
+      },
+      {
+        "file": "n1_work/n1_out.json.meta.json",
+        "sha256": "440ac408a13073d2fbb6bdeb5942a25a21bb84744b1f34b837cd6a34f8c0234d",
+        "status": "ok",
+        "device": "cuda",
+        "torch": "2.11.0+cu130",
+        "n_mols": 11,
+        "n_mols_done": 11,
+        "n_pred": 1938,
+        "n_pred_fail": 0,
+        "bs_final": 32,
+        "max_mem_gb": 0.33,
+        "seconds": 38.32
+      }
+    ],
+    "limits": "显存为各 runner 报告的 PyTorch 最大已分配量，未覆盖 Eng1、PubChem、神经重排、显存预留或完整隐藏负载。累计可见日志末行约 2203.22 秒，仅可见会话。",
+    "visible_p5": {
+      "sha256": "e4dc6c60ee81d8c92b9409c43f3360ba4d755c945675fb1eca9b35bb3280332f",
+      "status": "parent file kept after an error",
+      "reason": "可见 12 题 P5 rerun roster 与 400 行提交断言不符，保留父名单。单看最终 CSV 无法判断 P5 是否执行。"
+    }
+  },
+  "availability": {
+    "competition_requirements": "公开规则限定 GPU ≤9h、断网、submission.csv，无二卡要求。",
+    "retired_p100": "Kaggle 自 2026-09-15 停用 P100，遗留选择转 T4×2；不能得到单卡，也没有独立排队替代证据。",
+    "l4": "CLI 有 NvidiaL4 元数据示例，平台只向部分竞赛提供受限 L4。当前赛的公开官方规则及 jiyujia SDK GetCompetition 都没有可确认的 L4 允许字段。",
+    "official_sdk_2_2_5__0_1_38": {
+      "GetCompetition_field_names": [
+        "awardsPoints",
+        "category",
+        "dateCreated",
+        "deadline",
+        "description",
+        "enabledDate",
+        "evaluationMetric",
+        "hostName",
+        "id",
+        "isKernelsSubmissionsOnly",
+        "licenseName",
+        "maxDailySubmissions",
+        "maxTeamSize",
+        "newEntrantDeadline",
+        "organizationName",
+        "ref",
+        "reward",
+        "tags",
+        "teamCount",
+        "thumbnailImageUrl",
+        "title",
+        "url",
+        "userHasEntered",
+        "userRank"
+      ],
+      "GetAcceleratorQuotaStatistics_shape_specific": false,
+      "jiyujia_gpu_used_seconds": 16854.712,
+      "jiyujia_gpu_total_seconds": 108000.0
+    },
+    "nine_hours": "9 小时来自规则。双 T4 正式 0.511 完成仅证明该提交获分。隐藏执行用时、单卡峰值及 400 题单卡运行时间没有可用实测。"
+  },
+  "next_evidence": {
+    "first_if_capacity_allows": "同一 T4×2 资源上在首个 torch import 前固定 CUDA_VISIBLE_DEVICES=0，执行独立断网可见及隔离实谱对照。这只检验单设备代码，并不绕开 T4×2 队列。",
+    "qualified_other_shape": "只有 Kaggle 对本赛和 jiyujia 明确开放单卡 shape 后，才用同镜像、同资产、同候选规则做另一卡架构预检。",
+    "measure": "记录 nvidia-smi 名称、显存和驱动，torch.cuda.device_count/get_device_capability/get_arch_list，逐阶段 allocated/reserved peak、覆盖与耗时，核对阶段告警、保护名单及逐题前25。外推须用代表完整负载的谱数和候选数并留足9小时余量。"
+  },
+  "official_sources": {
+    "requirements": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/evaluation",
+    "retirement_and_l4_scope": "https://www.kaggle.com/product-announcements/735239",
+    "cli_accelerator_metadata": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md",
+    "generic_verification": "https://www.kaggle.com/discussions/product-feedback/751699"
+  }
+}

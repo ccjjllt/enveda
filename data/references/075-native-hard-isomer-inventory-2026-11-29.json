@@ -1,0 +1,633 @@
+{
+  "phase": "audit",
+  "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+  "kernel_status": "COMPLETE",
+  "device": "CPU",
+  "competition_submission": false,
+  "package": {
+    "path": "/private/tmp/enveda-native-hard-isomer-inventory-1129f",
+    "report": "075-native-hard-isomer-inventory-2026-11-29.json",
+    "mode": "hard",
+    "version": 1,
+    "slug": "enveda-075-native-hard-isomer-inventory",
+    "output": "native_hard_isomer_inventory.json",
+    "runtime_sha256": "479696f1ee26790785d70117e8b26d56540be0beac8d14e0a8f4b0606619f208",
+    "metadata_sha256": "e98be4e97a70b1c4cd01495a8f72e31dfa3338d1e764a43a3a9864b5b3004c62",
+    "mounts": [
+      "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2",
+      "jiyujia/enveda-075-native-head-training-roster-labels/1",
+      "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+      "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "jiyujia/enveda-075-native-reciprocal-pairs-train/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "competition": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "launcher_label": "local.enveda.hard-audit-watch-1129f"
+  },
+  "detail": null,
+  "error": null,
+  "admission_detail": null,
+  "checked_utc": "2026-11-29T10:02:22+00:00",
+  "status": "VERIFIED",
+  "result": {
+    "status": "audited",
+    "pins": {
+      "ref": "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "sha256": "9b2deb821d94e0771ac2531f6528308ce04d4ab5053fd0aba8d6b25550197192"
+    },
+    "scope": "Aggregate native measured support only. No peak arrays read or model run.",
+    "settings": {
+      "similarity": "archived RDKit Morgan radius 2, fpSize=2048",
+      "thresholds": [
+        0.4,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "positive_channel": [
+        "enveda-180",
+        "timsTOF",
+        "[M+H]+"
+      ],
+      "exact_observed_energy": [
+        20,
+        40,
+        60
+      ],
+      "ppm": 10,
+      "predeclared_held_fold": 4
+    },
+    "original_selection": "One score-key-distinct pair per formula, scaffold fold and exact common dual-energy count.",
+    "exclusions": {
+      "np60": {
+        "ref": null,
+        "file": "np60 pinned label bundle",
+        "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+        "cases": 60,
+        "official_raw_and_core": true
+      },
+      "mb110": {
+        "ref": null,
+        "file": "mb110 pinned label bundle",
+        "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+        "cases": 110,
+        "official_raw_and_core": true
+      },
+      "class1": {
+        "ref": null,
+        "file": "class1 pinned label bundle",
+        "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+        "cases": 48,
+        "official_raw_and_core": true
+      },
+      "e18057": {
+        "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "file": "labels.parquet",
+        "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+        "cases": 57,
+        "official_raw_and_core": true
+      },
+      "e180121": {
+        "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "file": "e180121_score_only_labels.json",
+        "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+        "cases": 121,
+        "official_raw_and_core": true
+      },
+      "casmi2022": {
+        "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+        "file": "casmi2022_holdout_labels.csv",
+        "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+        "cases": 177,
+        "official_raw_and_core": true
+      },
+      "riken80": {
+        "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "file": "riken_pc_guard_roster.json",
+        "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+        "cases": 80,
+        "official_raw_and_core": false
+      },
+      "main": {
+        "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "cases": 512,
+        "keys": 1125,
+        "cores": 1698
+      },
+      "old_fits": {
+        "hplus": {
+          "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+          "identities": 3336
+        },
+        "reciprocal": {
+          "ref": "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+          "identities": 1330
+        }
+      },
+      "old_fit_keys": 3364,
+      "old_fit_cores": 4505,
+      "old_fit_formulas": 2214
+    },
+    "audit": {
+      "source_pairs": 3515,
+      "candidate_chemistries": 6850,
+      "raw_rows_read": 17960,
+      "main_connected_candidates": 5331,
+      "old_fit_connected_candidates": 676
+    },
+    "by_threshold": {
+      "0.4": {
+        "raw_verified": {
+          "edges": 3515,
+          "identities": 6850,
+          "formulas": 2372,
+          "disjoint_pairs": 3339,
+          "exact_positive_energies": {
+            "3": 1912,
+            "2": 1590,
+            "1": 13
+          },
+          "same_core_edges": 2969,
+          "by_fold": {
+            "3": 917,
+            "2": 702,
+            "0": 581,
+            "1": 684,
+            "4": 631
+          }
+        },
+        "external_clean": {
+          "edges": 712,
+          "identities": 1403,
+          "formulas": 610,
+          "disjoint_pairs": 691,
+          "exact_positive_energies": {
+            "2": 376,
+            "3": 335,
+            "1": 1
+          },
+          "same_core_edges": 593,
+          "by_fold": {
+            "4": 171,
+            "1": 152,
+            "0": 111,
+            "2": 136,
+            "3": 142
+          }
+        },
+        "old_fit_and_external_clean": {
+          "edges": 362,
+          "identities": 713,
+          "formulas": 325,
+          "disjoint_pairs": 351,
+          "exact_positive_energies": {
+            "2": 187,
+            "3": 174,
+            "1": 1
+          },
+          "same_core_edges": 319,
+          "by_fold": {
+            "4": 79,
+            "1": 79,
+            "2": 72,
+            "3": 77,
+            "0": 55
+          }
+        },
+        "prospective_held": {
+          "edges": 77,
+          "identities": 154,
+          "formulas": 75,
+          "disjoint_pairs": 77,
+          "exact_positive_energies": {
+            "2": 45,
+            "3": 32
+          },
+          "same_core_edges": 67,
+          "by_fold": {
+            "4": 77
+          }
+        },
+        "strict_old_formula_held": {
+          "edges": 47,
+          "identities": 94,
+          "formulas": 46,
+          "disjoint_pairs": 47,
+          "exact_positive_energies": {
+            "2": 27,
+            "3": 20
+          },
+          "same_core_edges": 43,
+          "by_fold": {
+            "4": 47
+          }
+        },
+        "prospective_held_also_above_model_fp_threshold": {
+          "edges": 77,
+          "identities": 154,
+          "formulas": 75,
+          "disjoint_pairs": 77,
+          "exact_positive_energies": {
+            "2": 45,
+            "3": 32
+          },
+          "same_core_edges": 67,
+          "by_fold": {
+            "4": 77
+          }
+        },
+        "prospectively_compatible_fit": {
+          "edges": 465,
+          "identities": 916,
+          "formulas": 416,
+          "disjoint_pairs": 451,
+          "exact_positive_energies": {
+            "3": 218,
+            "2": 246,
+            "1": 1
+          },
+          "same_core_edges": 381,
+          "by_fold": {
+            "1": 125,
+            "0": 101,
+            "2": 118,
+            "3": 121
+          }
+        },
+        "held_pair_manifest_sha256": "1ade416e538613d872b420119598c8c4d6358e41b2515e48850ba4806a96bd60"
+      },
+      "0.6": {
+        "raw_verified": {
+          "edges": 2067,
+          "identities": 4084,
+          "formulas": 1632,
+          "disjoint_pairs": 2019,
+          "exact_positive_energies": {
+            "3": 1120,
+            "2": 939,
+            "1": 8
+          },
+          "same_core_edges": 1943,
+          "by_fold": {
+            "3": 516,
+            "2": 416,
+            "0": 342,
+            "4": 376,
+            "1": 417
+          }
+        },
+        "external_clean": {
+          "edges": 491,
+          "identities": 973,
+          "formulas": 441,
+          "disjoint_pairs": 482,
+          "exact_positive_energies": {
+            "2": 262,
+            "3": 228,
+            "1": 1
+          },
+          "same_core_edges": 452,
+          "by_fold": {
+            "1": 110,
+            "4": 116,
+            "0": 74,
+            "3": 95,
+            "2": 96
+          }
+        },
+        "old_fit_and_external_clean": {
+          "edges": 252,
+          "identities": 498,
+          "formulas": 231,
+          "disjoint_pairs": 246,
+          "exact_positive_energies": {
+            "2": 136,
+            "3": 115,
+            "1": 1
+          },
+          "same_core_edges": 238,
+          "by_fold": {
+            "1": 59,
+            "4": 51,
+            "2": 55,
+            "0": 38,
+            "3": 49
+          }
+        },
+        "prospective_held": {
+          "edges": 51,
+          "identities": 102,
+          "formulas": 50,
+          "disjoint_pairs": 51,
+          "exact_positive_energies": {
+            "2": 32,
+            "3": 19
+          },
+          "same_core_edges": 45,
+          "by_fold": {
+            "4": 51
+          }
+        },
+        "strict_old_formula_held": {
+          "edges": 28,
+          "identities": 56,
+          "formulas": 28,
+          "disjoint_pairs": 28,
+          "exact_positive_energies": {
+            "2": 17,
+            "3": 11
+          },
+          "same_core_edges": 26,
+          "by_fold": {
+            "4": 28
+          }
+        },
+        "prospective_held_also_above_model_fp_threshold": {
+          "edges": 51,
+          "identities": 102,
+          "formulas": 50,
+          "disjoint_pairs": 51,
+          "exact_positive_energies": {
+            "2": 32,
+            "3": 19
+          },
+          "same_core_edges": 45,
+          "by_fold": {
+            "4": 51
+          }
+        },
+        "prospectively_compatible_fit": {
+          "edges": 345,
+          "identities": 682,
+          "formulas": 316,
+          "disjoint_pairs": 337,
+          "exact_positive_energies": {
+            "2": 182,
+            "3": 162,
+            "1": 1
+          },
+          "same_core_edges": 316,
+          "by_fold": {
+            "1": 104,
+            "0": 71,
+            "3": 84,
+            "2": 86
+          }
+        },
+        "held_pair_manifest_sha256": "ad08f62e3aee4417a02c22604b0152d4fe0b12bb4ce930932c9bf45ca7662c9e"
+      },
+      "0.7": {
+        "raw_verified": {
+          "edges": 928,
+          "identities": 1843,
+          "formulas": 815,
+          "disjoint_pairs": 915,
+          "exact_positive_energies": {
+            "3": 494,
+            "2": 432,
+            "1": 2
+          },
+          "same_core_edges": 896,
+          "by_fold": {
+            "3": 226,
+            "2": 189,
+            "0": 147,
+            "1": 179,
+            "4": 187
+          }
+        },
+        "external_clean": {
+          "edges": 270,
+          "identities": 534,
+          "formulas": 247,
+          "disjoint_pairs": 264,
+          "exact_positive_energies": {
+            "2": 144,
+            "3": 125,
+            "1": 1
+          },
+          "same_core_edges": 257,
+          "by_fold": {
+            "4": 64,
+            "2": 53,
+            "1": 58,
+            "0": 44,
+            "3": 51
+          }
+        },
+        "old_fit_and_external_clean": {
+          "edges": 146,
+          "identities": 289,
+          "formulas": 137,
+          "disjoint_pairs": 143,
+          "exact_positive_energies": {
+            "3": 63,
+            "2": 82,
+            "1": 1
+          },
+          "same_core_edges": 142,
+          "by_fold": {
+            "2": 32,
+            "4": 28,
+            "1": 33,
+            "0": 23,
+            "3": 30
+          }
+        },
+        "prospective_held": {
+          "edges": 28,
+          "identities": 56,
+          "formulas": 27,
+          "disjoint_pairs": 28,
+          "exact_positive_energies": {
+            "2": 17,
+            "3": 11
+          },
+          "same_core_edges": 26,
+          "by_fold": {
+            "4": 28
+          }
+        },
+        "strict_old_formula_held": {
+          "edges": 13,
+          "identities": 26,
+          "formulas": 13,
+          "disjoint_pairs": 13,
+          "exact_positive_energies": {
+            "2": 6,
+            "3": 7
+          },
+          "same_core_edges": 13,
+          "by_fold": {
+            "4": 13
+          }
+        },
+        "prospective_held_also_above_model_fp_threshold": {
+          "edges": 28,
+          "identities": 56,
+          "formulas": 27,
+          "disjoint_pairs": 28,
+          "exact_positive_energies": {
+            "2": 17,
+            "3": 11
+          },
+          "same_core_edges": 26,
+          "by_fold": {
+            "4": 28
+          }
+        },
+        "prospectively_compatible_fit": {
+          "edges": 194,
+          "identities": 382,
+          "formulas": 180,
+          "disjoint_pairs": 188,
+          "exact_positive_energies": {
+            "3": 93,
+            "2": 100,
+            "1": 1
+          },
+          "same_core_edges": 185,
+          "by_fold": {
+            "1": 57,
+            "0": 43,
+            "2": 48,
+            "3": 46
+          }
+        },
+        "held_pair_manifest_sha256": "e9df30dcec965754182b5815409162d0e6968bffb77bac41fd5407efd2943775"
+      },
+      "0.8": {
+        "raw_verified": {
+          "edges": 207,
+          "identities": 414,
+          "formulas": 199,
+          "disjoint_pairs": 207,
+          "exact_positive_energies": {
+            "3": 113,
+            "2": 93,
+            "1": 1
+          },
+          "same_core_edges": 200,
+          "by_fold": {
+            "3": 45,
+            "2": 46,
+            "1": 51,
+            "4": 28,
+            "0": 37
+          }
+        },
+        "external_clean": {
+          "edges": 63,
+          "identities": 126,
+          "formulas": 62,
+          "disjoint_pairs": 63,
+          "exact_positive_energies": {
+            "3": 32,
+            "2": 30,
+            "1": 1
+          },
+          "same_core_edges": 58,
+          "by_fold": {
+            "1": 17,
+            "0": 10,
+            "3": 10,
+            "4": 14,
+            "2": 12
+          }
+        },
+        "old_fit_and_external_clean": {
+          "edges": 31,
+          "identities": 62,
+          "formulas": 31,
+          "disjoint_pairs": 31,
+          "exact_positive_energies": {
+            "3": 13,
+            "2": 17,
+            "1": 1
+          },
+          "same_core_edges": 31,
+          "by_fold": {
+            "1": 8,
+            "3": 5,
+            "2": 7,
+            "4": 7,
+            "0": 4
+          }
+        },
+        "prospective_held": {
+          "edges": 7,
+          "identities": 14,
+          "formulas": 7,
+          "disjoint_pairs": 7,
+          "exact_positive_energies": {
+            "2": 4,
+            "3": 3
+          },
+          "same_core_edges": 7,
+          "by_fold": {
+            "4": 7
+          }
+        },
+        "strict_old_formula_held": {
+          "edges": 5,
+          "identities": 10,
+          "formulas": 5,
+          "disjoint_pairs": 5,
+          "exact_positive_energies": {
+            "2": 3,
+            "3": 2
+          },
+          "same_core_edges": 5,
+          "by_fold": {
+            "4": 5
+          }
+        },
+        "prospective_held_also_above_model_fp_threshold": {
+          "edges": 7,
+          "identities": 14,
+          "formulas": 7,
+          "disjoint_pairs": 7,
+          "exact_positive_energies": {
+            "2": 4,
+            "3": 3
+          },
+          "same_core_edges": 7,
+          "by_fold": {
+            "4": 7
+          }
+        },
+        "prospectively_compatible_fit": {
+          "edges": 49,
+          "identities": 98,
+          "formulas": 49,
+          "disjoint_pairs": 49,
+          "exact_positive_energies": {
+            "3": 27,
+            "2": 21,
+            "1": 1
+          },
+          "same_core_edges": 45,
+          "by_fold": {
+            "1": 17,
+            "0": 10,
+            "3": 10,
+            "2": 12
+          }
+        },
+        "held_pair_manifest_sha256": "bef0ec147eff2e5892168ad797c7c648045f548babd909e2cb4182c17d718b70"
+      }
+    },
+    "competition_submission": false,
+    "models_trained": 0,
+    "seconds": 241.216
+  },
+  "result_sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+}

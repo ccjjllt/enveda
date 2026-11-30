@@ -1,0 +1,48 @@
+{
+  "status": "AUDITED",
+  "checked_utc": "2026-11-28T18:52:58+00:00",
+  "cohort": "E18057",
+  "method": "Join each original C34 target from pc_lists.json to the independently verified neutral formula. Calculate (formula monoisotopic mass - target) / target * 1e6. Independently filter to original top25 misses with an exact PubChem identity witness.",
+  "sources": {
+    "c34_candidates": {
+      "ref": "jiyujia/enveda-075-0511-e18057-confirmation/1",
+      "artifact": "pc_lists.json",
+      "sha256": "365b28ec7bf3705f942fc412a4036b6f742eb9153bed1ad97feffa691ccd0e12",
+      "receipt": "075-0511-e18057-confirmation-2026-11-28.json",
+      "receipt_sha256": "ff31b36ab0a26995edbb48eded642b359c2efc43039a54e08dd9c48c18aa076c"
+    },
+    "independent_formula": {
+      "ref": "jiyujia/enveda-075-e18057-catalog-formula-score/2",
+      "receipt": "075-e18057-catalog-formula-2026-11-28.json",
+      "receipt_sha256": "7d58e50bce309dd5160f8d9516ae789c1f940c8b15dadcd1e190b3de3e22f5bd",
+      "case_field": "result.rows.correct_formula"
+    },
+    "pubchem_witness": {
+      "ref": "jiyujia/enveda-075-los-pubchem-origin-witness/1",
+      "sha256": "1c13a0abf673095daff48ecf1bbeadbfad670b84af464bac6dfbeb5328f3df29",
+      "receipt": "075-e180-los-pubchem-origin-witness-2026-11-29.json",
+      "receipt_sha256": "400096a4810ae4c0b5cf598b7b0a5be3d3d4e82fa44fa7ae13ce2cb19723b7ab"
+    },
+    "real_stage_score": {
+      "ref": "jiyujia/enveda-075-e18057-real-stage-replay/1",
+      "receipt": "075-e18057-real-stage-replay-2026-11-28.json",
+      "receipt_sha256": "0c381a4ad706be2aa3485f1080bac1dfba49f036d59ed35965ef74989f8d0283"
+    }
+  },
+  "native_window_ppm": 10,
+  "all": {
+    "cases": 57,
+    "true_formula_within_native_window": 57,
+    "c34_lists_with_25": 57,
+    "raw_pc_top25_hits": 1,
+    "physical_pc_top25_hits": 1
+  },
+  "pubchem_witnessed_original_misses": {
+    "cases": 51,
+    "true_formula_within_native_window": 51,
+    "min_ppm": -3.9544,
+    "max_ppm": 5.1626
+  },
+  "decision": "Keep the native mass window in the current blind PubChem run. Attribute remaining misses upstream of the C34 list by separating coverage of the original tier/delta/growth stores, global library-key suppression, and ranking/truncation.",
+  "scope": "Theoretical neutral mass and exact public identity witness audit. The stored index mass encoding and presence of these identities in the original candidate stores have not been inspected."
+}

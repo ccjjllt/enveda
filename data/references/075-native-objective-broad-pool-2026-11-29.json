@@ -1,0 +1,499 @@
+{
+  "phase": "density",
+  "account": "jiyujia",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "source_pins": {
+    "data": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_broad_pool.py",
+      "sha256": "b9eff39eeef761437880bba001834517b6fc144e1e77889ad10acc05cee607ee"
+    },
+    "fit": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_broad_fit.py",
+      "sha256": "69bc920c03d137fc6373bc9d94af2a4f4de450dade6ca6caec1be3366106bbdc"
+    },
+    "base": {
+      "path": "rounds/075-frontier/source_rank_fusion/native_candidate_objective_fit.py",
+      "sha256": "efc5ec5eeebf7b395d25940cfa3202737cf99e13144ca401111c6756327a574c"
+    }
+  },
+  "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+  "checked_utc": "2026-11-29T07:07:24+00:00",
+  "status": "SUPPLY_VERIFIED_ONLY",
+  "train_package": {
+    "ref": "jiyujia/enveda-075-native-broad-pool-train/1",
+    "role": "train",
+    "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2",
+      "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ],
+    "runtime_sha256": "f17ed9ec9e38e137498910a86f6553bf18e25999d0ee91b6fafd56168cdd6d2e",
+    "metadata_sha256": "fd3c7a3c34f553aba760270fad366def759d2b95486216f6b9f31f4da873573f",
+    "artifacts": [
+      "native_broad_pool_seal.json",
+      "native_broad_pool_decks.parquet",
+      "native_broad_pool_structures.parquet"
+    ]
+  },
+  "validation_package": {
+    "ref": "jiyujia/enveda-075-native-broad-pool-validation/1",
+    "role": "validation",
+    "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-validation/2",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2",
+      "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+    ],
+    "runtime_sha256": "191d9052d1a7dbe069d53eda902cde04c8630833f11291b0a6e363c2a3cddd8c",
+    "metadata_sha256": "7740700f7d531436393cee2ad737090d5dcb3d3a397cad808ef3e739a1950ddb",
+    "artifacts": [
+      "native_broad_pool_seal.json",
+      "native_broad_pool_decks.parquet",
+      "native_broad_pool_structures.parquet"
+    ]
+  },
+  "kernel_status": "COMPLETE",
+  "pool": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-broad-pool-train/1",
+      "seal_sha256": "0051e37ac368b7cd4505061fe151bf9a73f6e091980cf1a4339fb59d1b6d61dc",
+      "seal": {
+        "status": "sealed",
+        "role": "train",
+        "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "catalog_manifest": "4fc9371aad09032f707508b6fe4d340b4c1c73dec6d85ff447ec31f2677160de",
+        "catalog_arrays": {
+          "casmi26-pubchem-tier/pc_mass.npy": {
+            "bytes": 847004040,
+            "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+          },
+          "casmi26-pubchem-tier/pc_off.npy": {
+            "bytes": 847004048,
+            "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+          },
+          "casmi26-pubchem-tier/pc_smiles.npy": {
+            "bytes": 5520120190,
+            "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+          },
+          "delta_pc_mass.npy": {
+            "bytes": 290552,
+            "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011"
+          },
+          "delta_pc_off.npy": {
+            "bytes": 290560,
+            "sha256": "edb3c5565dab80f7c7cddb7d6070f8f79f8fbfb758f9becb0c98c27cea85f5fb"
+          },
+          "delta_pc_smiles.npy": {
+            "bytes": 2320603,
+            "sha256": "604c68274fb313bd032fd16315b3c928cd619f29137bd4cb67bfc6c38fae4d75"
+          },
+          "growth_pc_mass.npy": {
+            "bytes": 89544,
+            "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b"
+          },
+          "growth_pc_off.npy": {
+            "bytes": 89552,
+            "sha256": "07ba3dc94264691e8a74912aa85c9e64415a4511d41e58055de36fdda34cce5e"
+          },
+          "growth_pc_smiles.npy": {
+            "bytes": 559296,
+            "sha256": "578590187454a7b01d3af9f994ab7cd148041a8fcab913bffa44a99909167ab4"
+          }
+        },
+        "measured_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "measured_seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+        "measured_outputs": {
+          "candidate_objective_native_structures.parquet": {
+            "sha256": "63f8e0737c015747dfd36218c6a63afb866be23bf98c811249f6c1efaddc7ecf",
+            "bytes": 359022
+          },
+          "candidate_objective_native_queries.parquet": {
+            "sha256": "bc30b51f7918b2083b96977886387daf1148c7f41a02199004cfd3cf123d542e",
+            "bytes": 25444419
+          }
+        },
+        "rdkit": "2026.03.3",
+        "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "external_exclusions": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "blocked_identity_or_aliases": 24698,
+        "blocked_scaffold_hashes": 13659,
+        "deterministic_role_bit": 0,
+        "raw_sample": [
+          512,
+          1024
+        ],
+        "width_includes_positive": {
+          "hard64": 64,
+          "random64": 64,
+          "random256": 256,
+          "hybrid256": 256
+        },
+        "queries": 512,
+        "catalogue_literals": 20987,
+        "counts": {
+          "index_window_rows": 7888452,
+          "sampled_rows": 524288,
+          "protected_identity_or_scaffold": 395354,
+          "other_or_mixed_partition": 106885,
+          "accepted_distinct": 21442,
+          "queries": 512,
+          "full64": 76,
+          "full256": 0,
+          "no_eligible": 0,
+          "outside_main_tier_mass_range": 0,
+          "positive_fingerprint_ties": 0,
+          "accepted_same_formula": 9272,
+          "official_identity_duplicates": 586,
+          "outside_chemistry_scope": 21
+        },
+        "mass_band_edges_da": [
+          150,
+          250,
+          350,
+          450,
+          600,
+          800,
+          1000,
+          1250
+        ],
+        "mass_band_counts": {
+          "1": {
+            "index_window_rows": 35365,
+            "sampled_rows": 2048,
+            "protected_identity_or_scaffold": 1919,
+            "other_or_mixed_partition": 114,
+            "accepted_distinct": 15,
+            "queries": 2,
+            "full64": 0,
+            "full256": 0,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 13
+          },
+          "2": {
+            "index_window_rows": 4162502,
+            "sampled_rows": 261120,
+            "protected_identity_or_scaffold": 216648,
+            "other_or_mixed_partition": 36198,
+            "official_identity_duplicates": 235,
+            "accepted_distinct": 8030,
+            "queries": 255,
+            "full64": 6,
+            "full256": 0,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 3706,
+            "outside_chemistry_scope": 9
+          },
+          "3": {
+            "index_window_rows": 3690585,
+            "sampled_rows": 261120,
+            "other_or_mixed_partition": 70573,
+            "protected_identity_or_scaffold": 176787,
+            "official_identity_duplicates": 351,
+            "accepted_distinct": 13397,
+            "queries": 255,
+            "full64": 70,
+            "full256": 0,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 5553,
+            "outside_chemistry_scope": 12
+          }
+        },
+        "query_role_cap": 512,
+        "identity_tie_rule": "Compare tie_key across positive and decoys",
+        "fallback": "Keep underfull and empty queries in the report. No replacement, widened window, or truth from an external panel.",
+        "cross_role": "Require same assignment for every official/raw alias and raw/canonical generic scaffold tag. Any shared tag implies both public candidates have the same role. Public negatives also exclude all CR1 pilot identities, aliases and generic scaffold tags, and audited external scopes. RIKEN exclusion is scaffold only. Non-pilot official literature or unknown source aliases are unaudited.",
+        "scope": "Controlled PubChem negative supply for measured official Enveda-180 timsTOF [M+H]+. The official positive is carried by reference. The precursor, candidate count and negative source alone do not establish real C41 or hidden retrieval gains.",
+        "models_trained": 0,
+        "competition_submission": false,
+        "elapsed_s": 6453.886,
+        "outputs": {
+          "native_broad_pool_decks.parquet": {
+            "sha256": "3ebb53fff739700ce1d3fd9afee05668829cb78c8f5fd956b2a8a6aa90d9ef2b",
+            "bytes": 322053
+          },
+          "native_broad_pool_structures.parquet": {
+            "sha256": "21b52d1d298d24a179bc74dde35d9c95023dd2f3dc3a33537def520f639beb21",
+            "bytes": 3379436
+          }
+        }
+      }
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-broad-pool-validation/1",
+      "seal_sha256": "5e1d6eb9464b30d3eba5583c67e283e88f9970c5a77d68f7298952140033e5a5",
+      "seal": {
+        "status": "sealed",
+        "role": "validation",
+        "catalog": "dmitriigluzdov/casmi26-pubchem-popularity-prior/13",
+        "catalog_manifest": "4fc9371aad09032f707508b6fe4d340b4c1c73dec6d85ff447ec31f2677160de",
+        "catalog_arrays": {
+          "casmi26-pubchem-tier/pc_mass.npy": {
+            "bytes": 847004040,
+            "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+          },
+          "casmi26-pubchem-tier/pc_off.npy": {
+            "bytes": 847004048,
+            "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+          },
+          "casmi26-pubchem-tier/pc_smiles.npy": {
+            "bytes": 5520120190,
+            "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+          },
+          "delta_pc_mass.npy": {
+            "bytes": 290552,
+            "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011"
+          },
+          "delta_pc_off.npy": {
+            "bytes": 290560,
+            "sha256": "edb3c5565dab80f7c7cddb7d6070f8f79f8fbfb758f9becb0c98c27cea85f5fb"
+          },
+          "delta_pc_smiles.npy": {
+            "bytes": 2320603,
+            "sha256": "604c68274fb313bd032fd16315b3c928cd619f29137bd4cb67bfc6c38fae4d75"
+          },
+          "growth_pc_mass.npy": {
+            "bytes": 89544,
+            "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b"
+          },
+          "growth_pc_off.npy": {
+            "bytes": 89552,
+            "sha256": "07ba3dc94264691e8a74912aa85c9e64415a4511d41e58055de36fdda34cce5e"
+          },
+          "growth_pc_smiles.npy": {
+            "bytes": 559296,
+            "sha256": "578590187454a7b01d3af9f994ab7cd148041a8fcab913bffa44a99909167ab4"
+          }
+        },
+        "measured_ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+        "measured_seal_sha256": "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253",
+        "measured_outputs": {
+          "candidate_objective_native_structures.parquet": {
+            "sha256": "b722f69410bdbcea19ae61fcae44a3649c2fc011976ac16fd8f1eaa023fd6f5c",
+            "bytes": 62444
+          },
+          "candidate_objective_native_queries.parquet": {
+            "sha256": "d8cf572d6b682328adbcd0665e0c673850e87faec489d3f39829eae4a9401f87",
+            "bytes": 2158633
+          }
+        },
+        "rdkit": "2026.03.3",
+        "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "external_exclusions": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "blocked_identity_or_aliases": 24698,
+        "blocked_scaffold_hashes": 13659,
+        "deterministic_role_bit": 1,
+        "raw_sample": [
+          512,
+          1024
+        ],
+        "width_includes_positive": {
+          "hard64": 64,
+          "random64": 64,
+          "random256": 256,
+          "hybrid256": 256
+        },
+        "queries": 155,
+        "catalogue_literals": 5871,
+        "counts": {
+          "index_window_rows": 2439568,
+          "sampled_rows": 158720,
+          "protected_identity_or_scaffold": 122857,
+          "other_or_mixed_partition": 29504,
+          "official_identity_duplicates": 207,
+          "accepted_distinct": 6146,
+          "queries": 155,
+          "full64": 11,
+          "full256": 0,
+          "no_eligible": 0,
+          "outside_main_tier_mass_range": 0,
+          "positive_fingerprint_ties": 0,
+          "accepted_same_formula": 3366,
+          "outside_chemistry_scope": 6
+        },
+        "mass_band_edges_da": [
+          150,
+          250,
+          350,
+          450,
+          600,
+          800,
+          1000,
+          1250
+        ],
+        "mass_band_counts": {
+          "2": {
+            "index_window_rows": 1874175,
+            "sampled_rows": 115712,
+            "protected_identity_or_scaffold": 93526,
+            "other_or_mixed_partition": 18111,
+            "official_identity_duplicates": 141,
+            "accepted_distinct": 3930,
+            "queries": 113,
+            "full64": 2,
+            "full256": 0,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 2340,
+            "outside_chemistry_scope": 4
+          },
+          "3": {
+            "index_window_rows": 565393,
+            "sampled_rows": 43008,
+            "protected_identity_or_scaffold": 29331,
+            "other_or_mixed_partition": 11393,
+            "official_identity_duplicates": 66,
+            "accepted_distinct": 2216,
+            "queries": 42,
+            "full64": 9,
+            "full256": 0,
+            "no_eligible": 0,
+            "outside_main_tier_mass_range": 0,
+            "positive_fingerprint_ties": 0,
+            "accepted_same_formula": 1026,
+            "outside_chemistry_scope": 2
+          }
+        },
+        "query_role_cap": 256,
+        "identity_tie_rule": "Compare tie_key across positive and decoys",
+        "fallback": "Keep underfull and empty queries in the report. No replacement, widened window, or truth from an external panel.",
+        "cross_role": "Require same assignment for every official/raw alias and raw/canonical generic scaffold tag. Any shared tag implies both public candidates have the same role. Public negatives also exclude all CR1 pilot identities, aliases and generic scaffold tags, and audited external scopes. RIKEN exclusion is scaffold only. Non-pilot official literature or unknown source aliases are unaudited.",
+        "scope": "Controlled PubChem negative supply for measured official Enveda-180 timsTOF [M+H]+. The official positive is carried by reference. The precursor, candidate count and negative source alone do not establish real C41 or hidden retrieval gains.",
+        "models_trained": 0,
+        "competition_submission": false,
+        "elapsed_s": 1816.767,
+        "outputs": {
+          "native_broad_pool_decks.parquet": {
+            "sha256": "b6b6acc28bf1f3b05c32c8ad5e2fd834734e696f2a1b836b45c94fdc91044033",
+            "bytes": 95119
+          },
+          "native_broad_pool_structures.parquet": {
+            "sha256": "6fba241095fcadb2fed47e810c19a349e694ff2d4c2a17e28646cbd60654b092",
+            "bytes": 938908
+          }
+        }
+      }
+    }
+  },
+  "complete_width256_queries": {
+    "train": 0,
+    "validation": 0
+  }
+}

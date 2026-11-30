@@ -1,0 +1,335 @@
+{
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "study": "Protected historical MassBank110 top20, 5 slots for outside-deep structural rescue",
+  "code_sha256": "97c49b9c41c216787cf4391efa21c3eec49c9472890c6fe8e6a1729457b888e3",
+  "status": "SCORED",
+  "phase": "grade",
+  "prediction_runtime_sha256": "e19909a7799875718910b38d43d6a6ac11ae96b9431702556d2e3f6867051ea6",
+  "prediction_deps": [
+    "jiyujia/enveda-075-mb110-deep-c34-pareto/1"
+  ],
+  "checked_utc": "2026-11-28T18:17:37+00:00",
+  "prediction": "jiyujia/enveda-075-cr1-mb110-deep-tail/1",
+  "prediction_status": "COMPLETE",
+  "prediction_seal": {
+    "status": "sealed",
+    "query_sha256": "74929665fcceed3eb50e38f1bba500f7d208e21f7874c397b94df9071b6e75d5",
+    "deep": "jiyujia/enveda-075-mb110-deep-c34-pareto/1",
+    "deep_sha256": "d73f35b5e599c459c168a37c39554688404ff8586e73523d63ac16c532f1111b",
+    "deep_prediction_sha256": "d92916fed980d1399c4d10d8577e9319cc48a4cfa21fba007dc6d71556676e99",
+    "stock_sha256": "a2277d569ccf838c11cc2b8fd36cf6bcb1b6565ffbe3c4312017480eaac7c5a1",
+    "weights_sha256": "fb6fe74e36392da8dae0f8488674d971f45dd5d8be400932dc21f48513beed5a",
+    "inference_sha256": "1efc1bb2558ed5913afe0d6c17369cfcd78ca2614e02fedb4cfb5e2e06b3bc92",
+    "cases": 110,
+    "scans": 170,
+    "donor_cases": 97,
+    "candidates": 8093,
+    "protected_head": 20,
+    "output_budget": 25,
+    "policy": "Keep the exact historical top 20. Both candidate arms rank the same eligible archived C34 ranks 26-100 after previous all-source identity exclusions; use at most five missing identities. Raw CR1 similarities use the original measured spectra and frozen author weights; C34 uses its native order. Wrong-spectrum controls substitute only the MS2 peaks, paired by the exact instrument, adduct, polarity and recorded eV pattern, with at most 10 Da gap per scan. No donor means no scored wrong-spectrum comparison.",
+    "prediction_sha256": "f9e80f4b8bb818cda6860f61426a9f31031070cd488a4eaef63a4f675cd5c2c1",
+    "seconds": 218.392037148
+  },
+  "prediction_seal_sha256": "56144e12327957b9e0efab429ff283dec88d0c627d4553877ff08e7f91071fd9",
+  "grade_runtime_sha256": "651687bba67fa48cd4822d71f29e4014b81a530a16adaf078fab173433ef4a20",
+  "grade_deps": [
+    "jiyujia/enveda-075-mb110-deep-c34-pareto/1",
+    "jiyujia/enveda-075-cr1-mb110-deep-tail/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1"
+  ],
+  "grade": "jiyujia/enveda-075-cr1-mb110-deep-tail-score/1",
+  "grade_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "prediction_seal_sha256": "56144e12327957b9e0efab429ff283dec88d0c627d4553877ff08e7f91071fd9",
+    "labels_sha256": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+    "cases": 110,
+    "donor_cases": 97,
+    "out_of_stock_truth_in_pool": 16,
+    "overall": {
+      "stock": {
+        "queries": 110,
+        "mrr25": 0.3368516738288762,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 33,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 41,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 58,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "c34": {
+        "queries": 110,
+        "mrr25": 0.3375954155943571,
+        "delta_mrr25": 0.0007437417654808959,
+        "paired_scaffold_ci95": [
+          -0.000696854828888077,
+          0.0022755273170551515
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 33,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 41,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 60,
+            "gained": [
+              "U046",
+              "U063",
+              "U072"
+            ],
+            "lost": [
+              "U082"
+            ]
+          }
+        }
+      },
+      "cr1": {
+        "queries": 110,
+        "mrr25": 0.337682645887121,
+        "delta_mrr25": 0.0008309720582447855,
+        "paired_scaffold_ci95": [
+          -0.0006831207033315706,
+          0.002538412327547842
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 33,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 41,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 60,
+            "gained": [
+              "U062",
+              "U072",
+              "U089"
+            ],
+            "lost": [
+              "U082"
+            ]
+          }
+        }
+      }
+    },
+    "cr1_vs_c34": {
+      "queries": 110,
+      "mrr25": 0.337682645887121,
+      "delta_mrr25": 8.723029276388959e-05,
+      "paired_scaffold_ci95": [
+        -0.0014816728262482019,
+        0.0017379782617490866
+      ],
+      "cutoffs": {
+        "1": {
+          "count": 33,
+          "gained": [],
+          "lost": []
+        },
+        "5": {
+          "count": 41,
+          "gained": [],
+          "lost": []
+        },
+        "25": {
+          "count": 60,
+          "gained": [
+            "U062",
+            "U089"
+          ],
+          "lost": [
+            "U046",
+            "U063"
+          ]
+        }
+      }
+    },
+    "matched": {
+      "stock": {
+        "queries": 97,
+        "mrr25": 0.3010845285844488,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 26,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 32,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 47,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "c34": {
+        "queries": 97,
+        "mrr25": 0.3019279470813859,
+        "delta_mrr25": 0.0008434184969370984,
+        "paired_scaffold_ci95": [
+          -0.0008333333333333333,
+          0.0025904279663080004
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 26,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 32,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 49,
+            "gained": [
+              "U046",
+              "U063",
+              "U072"
+            ],
+            "lost": [
+              "U082"
+            ]
+          }
+        }
+      },
+      "cr1": {
+        "queries": 97,
+        "mrr25": 0.3020268680319429,
+        "delta_mrr25": 0.0009423394474940866,
+        "paired_scaffold_ci95": [
+          -0.0007604601056435917,
+          0.0028852248362077
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 26,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 32,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 49,
+            "gained": [
+              "U062",
+              "U072",
+              "U089"
+            ],
+            "lost": [
+              "U082"
+            ]
+          }
+        }
+      },
+      "wrong_cr1": {
+        "queries": 97,
+        "mrr25": 0.30112357888123104,
+        "delta_mrr25": 3.9050296782255584e-05,
+        "paired_scaffold_ci95": [
+          -0.0012121212121212121,
+          0.0014204545454545453
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 26,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 32,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 47,
+            "gained": [
+              "U005"
+            ],
+            "lost": [
+              "U082"
+            ]
+          }
+        }
+      }
+    },
+    "measured_vs_wrong": {
+      "queries": 97,
+      "mrr25": 0.3020268680319429,
+      "delta_mrr25": 0.0009032891507118312,
+      "paired_scaffold_ci95": [
+        -0.0008658621252960875,
+        0.002819624339903596
+      ],
+      "cutoffs": {
+        "1": {
+          "count": 26,
+          "gained": [],
+          "lost": []
+        },
+        "5": {
+          "count": 32,
+          "gained": [],
+          "lost": []
+        },
+        "25": {
+          "count": 49,
+          "gained": [
+            "U062",
+            "U072",
+            "U089"
+          ],
+          "lost": [
+            "U005"
+          ]
+        }
+      }
+    },
+    "scope": "Previously frozen historical MassBank110, same raw 170 positive scans; private CR1 research only.",
+    "rows_sha256": "df6dde722418ea77bc398ced925eccc6ef9c1cc3133ae7d45a1be00d73181d29"
+  },
+  "result_sha256": "31b7240d9b302a4b44b72359e15a307900a2670013f063f586e1496aa6023533"
+}

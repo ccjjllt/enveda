@@ -1,0 +1,730 @@
+{
+  "phase": "score",
+  "ref": "jiyujia/enveda-075-native-reciprocal-assignment-fit/1",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "prepared": {
+    "train": {
+      "path": "/private/tmp/enveda-native-reciprocal-pairs-train-1129d",
+      "runtime_sha256": "6d6ff5ee606c962f62b14307c01fbdfd114808479c6c2e61aa8b88f7c2281654",
+      "metadata_sha256": "1fa8d55aa9ff81860dea4a00eb70ffeba671d55ce3c6a6425687e642a67c5b01"
+    },
+    "validation": {
+      "path": "/private/tmp/enveda-native-reciprocal-pairs-validation-1129d",
+      "runtime_sha256": "f5f5567a3687bf2c8bebc3484e4802ed7addbf1b2cafcb92946bfa6aaef1fb2f",
+      "metadata_sha256": "d2173f21c90173939c88dfb6117d6cef0f60369ddca78b58420c9865db75faf1"
+    }
+  },
+  "prep_source_sha256": "16aa10743f444ff0fb303edd572783fe43d000b04f3241af784e604aa16d26b7",
+  "fit_source_sha256": "a2523e5b26e6ee51d167617b17144c8275d61b92053606c00cc95ac978934d0d",
+  "waits_for": "jiyujia/enveda-075-casmi2022-v4-fpnet-tail-score/1",
+  "checked_utc": "2026-11-29T16:54:20+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "error": null,
+  "detail": null,
+  "data": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+      "sha256": "3e45e7635582e968b0a0de4bdf093cd1649d4984b057dbc05ddb7264f8f01ce3",
+      "seal": {
+        "status": "sealed",
+        "role": "train",
+        "scope": "Reciprocal measured official Enveda-180 spectra with identical elemental formula, acquisition channel and explicitly recorded single eV. Distinct canonical structures and Morgan vectors, measured precursors within 10 ppm, same-molecule pairs never cross roles. Original external and 512-panel exclusions are preserved. Train removes all formulas selected in held pairs. Positive candidates are observed and provided to the model; this is conditional supervised data and not an estimate of natural candidate recall.",
+        "channel": [
+          "enveda-180",
+          "timsTOF",
+          "[M+H]+"
+        ],
+        "ppm": 10,
+        "inventory_ref": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "roles": [
+          "train",
+          "validation"
+        ],
+        "seed": "native-reciprocal-measured-pairs/2026-11-29/v1/",
+        "old_frozen_hplus_training": null,
+        "protected_head": {
+          "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+          "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+        },
+        "competition_submission": false,
+        "models_trained": 0,
+        "external_exclusion": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation": {
+          "protected_head_components": 512,
+          "all_quarantined_components": 3857,
+          "shared_expanded_cores": 621
+        },
+        "reciprocal_pairs": 665,
+        "cohorts": {
+          "train": {
+            "mass_compatible_reciprocal_edges": 5734,
+            "pairs": 665,
+            "identities": 1330,
+            "spectra": 1330,
+            "formulas": 513,
+            "native_candidate_ids": 3321,
+            "same_scaffold_pairs": 17
+          },
+          "validation": {
+            "mass_compatible_reciprocal_edges": 181,
+            "pairs": 59,
+            "identities": 118,
+            "spectra": 118,
+            "formulas": 57,
+            "native_candidate_ids": 533,
+            "same_scaffold_pairs": 1
+          }
+        },
+        "deduplication": {
+          "ambiguous_aliases": 0,
+          "native_rows": 13389,
+          "recorded_ev_rows": 9750,
+          "no_explicit_singleton_ev": 3639,
+          "offsets_selected": 9750,
+          "unusable_peak_rows": 0,
+          "distinct_peak_signatures": 9750,
+          "duplicated_within_identity_scans_removed": 0
+        },
+        "pair_selection_sha256": {
+          "validation": "e79177a64e9bcd6d535a2e92cafe75052d1f3aefd389acc5bbad675c57a977d8",
+          "train": "c3793d0b4fade3ca34a867081283869d196e875468f6df258fb25c72a45aa0d5"
+        },
+        "held_formula_sha256": "847b2449c144abd2d567e24f8afb3ed4551976c4da5c127d7b467cdd344c22b3",
+        "outputs": {
+          "native_reciprocal_pair_structures.parquet": {
+            "bytes": 107251,
+            "sha256": "c316d7a23e46929415f877b5730d8bd567d6ca66d883afa7fe882d0a37a3e0e1"
+          },
+          "native_reciprocal_pair_scans.parquet": {
+            "bytes": 5893268,
+            "sha256": "67d7049bb3ab021ea6ba5824ea74c8df871ca1c20ae98175f535e74dfe47501c"
+          },
+          "native_reciprocal_pair_pairs.parquet": {
+            "bytes": 45603,
+            "sha256": "fc345c22b09e6971fadada221f4389d4c498aeee7097f7e587b5ccda32f3c466"
+          }
+        },
+        "seconds": 132.87
+      }
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-pairs-validation/1",
+      "sha256": "02e12df7cc133dcbd4c9c7a1004e9097f0684cd6054b51e06c701d42926f26ec",
+      "seal": {
+        "status": "sealed",
+        "role": "validation",
+        "scope": "Reciprocal measured official Enveda-180 spectra with identical elemental formula, acquisition channel and explicitly recorded single eV. Distinct canonical structures and Morgan vectors, measured precursors within 10 ppm, same-molecule pairs never cross roles. Original external and 512-panel exclusions are preserved. Train removes all formulas selected in held pairs. Positive candidates are observed and provided to the model; this is conditional supervised data and not an estimate of natural candidate recall.",
+        "channel": [
+          "enveda-180",
+          "timsTOF",
+          "[M+H]+"
+        ],
+        "ppm": 10,
+        "inventory_ref": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "roles": [
+          "train",
+          "validation"
+        ],
+        "seed": "native-reciprocal-measured-pairs/2026-11-29/v1/",
+        "old_frozen_hplus_training": {
+          "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+          "seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+          "fit_identities": 3336,
+          "selected_held_identities": 118,
+          "identity_or_alias_overlap": 0,
+          "scaffold_component_overlap": 0,
+          "formula_overlap": 46
+        },
+        "protected_head": {
+          "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+          "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+        },
+        "competition_submission": false,
+        "models_trained": 0,
+        "external_exclusion": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation": {
+          "protected_head_components": 512,
+          "all_quarantined_components": 3857,
+          "shared_expanded_cores": 621
+        },
+        "reciprocal_pairs": 59,
+        "cohorts": {
+          "train": {
+            "mass_compatible_reciprocal_edges": 5734,
+            "pairs": 665,
+            "identities": 1330,
+            "spectra": 1330,
+            "formulas": 513,
+            "native_candidate_ids": 3321,
+            "same_scaffold_pairs": 17
+          },
+          "validation": {
+            "mass_compatible_reciprocal_edges": 181,
+            "pairs": 59,
+            "identities": 118,
+            "spectra": 118,
+            "formulas": 57,
+            "native_candidate_ids": 533,
+            "same_scaffold_pairs": 1
+          }
+        },
+        "deduplication": {
+          "ambiguous_aliases": 0,
+          "native_rows": 13389,
+          "recorded_ev_rows": 9750,
+          "no_explicit_singleton_ev": 3639,
+          "offsets_selected": 9750,
+          "unusable_peak_rows": 0,
+          "distinct_peak_signatures": 9750,
+          "duplicated_within_identity_scans_removed": 0
+        },
+        "pair_selection_sha256": {
+          "validation": "e79177a64e9bcd6d535a2e92cafe75052d1f3aefd389acc5bbad675c57a977d8",
+          "train": "c3793d0b4fade3ca34a867081283869d196e875468f6df258fb25c72a45aa0d5"
+        },
+        "held_formula_sha256": "847b2449c144abd2d567e24f8afb3ed4551976c4da5c127d7b467cdd344c22b3",
+        "outputs": {
+          "native_reciprocal_pair_structures.parquet": {
+            "bytes": 12533,
+            "sha256": "f0cdf1039b90e7eea5c907694882ff7cdb633453790cac3b02d18903cbbe1dee"
+          },
+          "native_reciprocal_pair_scans.parquet": {
+            "bytes": 549623,
+            "sha256": "dcff0cd65b17306280bdd1c10953e33fc766d6038fb74f846ef888109af74c2a"
+          },
+          "native_reciprocal_pair_pairs.parquet": {
+            "bytes": 7465,
+            "sha256": "025794f3f42f957a6b96a7a714728ef697d97c1f7d1166e5e178d3eb100dc891"
+          }
+        },
+        "seconds": 131.691
+      }
+    }
+  },
+  "warm_controls": true,
+  "previous_observation": {
+    "condition": "within-pair scaffold equality is distinct from cross-role leakage",
+    "prep_restarted": false
+  },
+  "fit_package": {
+    "path": "/private/tmp/enveda-native-reciprocal-fit-exact-1129d",
+    "report": "075-native-reciprocal-assignment-2026-11-29.json",
+    "runtime_sha256": "bb4141fe9257ef06236e9d31af1f3c3af85960a40e142317882f1c31805fbf9b",
+    "metadata_sha256": "75ac6640345bd48f9dd07d6f5c682e088d20074709b3f288a2554fda287619d8",
+    "pins": {
+      "train": "3e45e7635582e968b0a0de4bdf093cd1649d4984b057dbc05ddb7264f8f01ce3",
+      "validation": "02e12df7cc133dcbd4c9c7a1004e9097f0684cd6054b51e06c701d42926f26ec"
+    }
+  },
+  "admission_detail": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+  "fit": {
+    "status": "sealed",
+    "policy": "Same measured formula, source, ion, instrument and recorded energy. Use one shared measured precursor for the two spectra. Compare mean endpoint logistic loss with the logistic loss of their mean margin. Both objectives use identical spectra, candidates, schedule and starting state.",
+    "scope": "fit_only",
+    "train": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+      "sha256": "3e45e7635582e968b0a0de4bdf093cd1649d4984b057dbc05ddb7264f8f01ce3"
+    },
+    "parent": {
+      "ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+      "sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+      "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+    },
+    "train_pairs": 665,
+    "formula_count": 513,
+    "epochs": 12,
+    "batch": 128,
+    "seed": 27191,
+    "losses": {
+      "cold_per_scan": [
+        0.69538813829422,
+        0.6850444674491882,
+        0.6767265200614929,
+        0.6687373518943787,
+        0.6596533060073853,
+        0.6519878506660461,
+        0.6421962976455688,
+        0.6326255202293396,
+        0.6207255125045776,
+        0.6091182231903076,
+        0.5960459113121033,
+        0.5820512771606445
+      ],
+      "cold_reciprocal": [
+        0.6921935081481934,
+        0.6819483041763306,
+        0.6736297011375427,
+        0.6656903624534607,
+        0.6565657258033752,
+        0.6488946080207825,
+        0.6390221118927002,
+        0.6293100714683533,
+        0.6172524094581604,
+        0.6055816411972046,
+        0.5921532511711121,
+        0.5778586268424988
+      ],
+      "warm_per_scan": [
+        0.2223644256591797,
+        0.1996612250804901,
+        0.18323379755020142,
+        0.17585372924804688,
+        0.16265197098255157,
+        0.15616106986999512,
+        0.14512981474399567,
+        0.13877448439598083,
+        0.13238519430160522,
+        0.12840911746025085,
+        0.12050747871398926,
+        0.1148395910859108
+      ],
+      "warm_reciprocal": [
+        0.20008940994739532,
+        0.1800020933151245,
+        0.16512523591518402,
+        0.1575242578983307,
+        0.14520031213760376,
+        0.1390465646982193,
+        0.12853045761585236,
+        0.12340722978115082,
+        0.11639793962240219,
+        0.1125018373131752,
+        0.10630912333726883,
+        0.10009055584669113
+      ]
+    },
+    "outputs": {
+      "cold_per_scan.pt": {
+        "bytes": 34090143,
+        "sha256": "e06a0466003d2389e738ace01aaffd11b27a40bfd8100130f4222c29e3d7cd7d"
+      },
+      "cold_reciprocal.pt": {
+        "bytes": 34090169,
+        "sha256": "b46152c094310aa8ca9e2bb1329bb760871beaa0c2fd80588ec1014e18df8e2d"
+      },
+      "warm_per_scan.pt": {
+        "bytes": 34090143,
+        "sha256": "f0ff0f4a9a1e1b613ff827f291104eda20b99da8510f0156f3a6e2b879e9df39"
+      },
+      "warm_reciprocal.pt": {
+        "bytes": 34090169,
+        "sha256": "247650a9bbb1c28cc039b50fd8dd7d7ee5bf97f7f1bbdd4eafa4a3d94baeae08"
+      }
+    },
+    "seconds": 12.458,
+    "device": "Tesla T4",
+    "competition_submission": false
+  },
+  "fit_sha256": "e44f438871bf63813f7c3313bace5b120edb8ffcbf2a707dc92034e51c191957",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-native-reciprocal-assignment-score/1",
+    "mounts": [
+      "jiyujia/enveda-075-native-reciprocal-pairs-validation/1",
+      "jiyujia/enveda-075-native-reciprocal-assignment-fit/1"
+    ],
+    "outputs": [
+      "native_reciprocal_assignment_result.json",
+      "native_reciprocal_assignment_rows.json"
+    ],
+    "pins": {
+      "held": {
+        "ref": "jiyujia/enveda-075-native-reciprocal-pairs-validation/1",
+        "sha256": "02e12df7cc133dcbd4c9c7a1004e9097f0684cd6054b51e06c701d42926f26ec"
+      },
+      "fit": {
+        "ref": "jiyujia/enveda-075-native-reciprocal-assignment-fit/1",
+        "sha256": "e44f438871bf63813f7c3313bace5b120edb8ffcbf2a707dc92034e51c191957"
+      },
+      "parent": {
+        "ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+        "sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+        "train_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825"
+      }
+    },
+    "runtime_sha256": "9759408804df7a3ede36310c2f42ee541b57bd7742b8aa4b259eb6bfb5de9970",
+    "metadata_sha256": "3d4db1455fe1aea5ac4316061cbc4da3206273e325b9af471882cd082d4b5bff"
+  },
+  "result": {
+    "status": "scored",
+    "held_pairs": 59,
+    "within_pair_shared_scaffold": 1,
+    "fits": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-assignment-fit/1",
+      "sha256": "e44f438871bf63813f7c3313bace5b120edb8ffcbf2a707dc92034e51c191957"
+    },
+    "held": {
+      "ref": "jiyujia/enveda-075-native-reciprocal-pairs-validation/1",
+      "sha256": "02e12df7cc133dcbd4c9c7a1004e9097f0684cd6054b51e06c701d42926f26ec"
+    },
+    "policy": "Same measured formula, source, ion, instrument and recorded energy. Use one shared measured precursor for the two spectra. Compare mean endpoint logistic loss with the logistic loss of their mean margin. Both objectives use identical spectra, candidates, schedule and starting state.",
+    "metrics": {
+      "parent": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.9035087719298246,
+            "mrr2": 0.8793859649122807,
+            "both_correct": 0.543859649122807,
+            "average_margin": 0.04854397315597325
+          },
+          "assignment_interval95": [
+            0.8245614035087719,
+            0.9736842105263158
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5219298245614035,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 8.496276119299102e-10
+          },
+          "assignment_interval95": [
+            0.42105263157894735,
+            0.6228070175438597
+          ]
+        },
+        "residual": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.9035087719298246,
+            "mrr2": 0.8837719298245614,
+            "both_correct": 0.5789473684210527,
+            "average_margin": 0.04854397230634564
+          },
+          "assignment_interval95": [
+            0.8245614035087719,
+            0.9736842105263158
+          ]
+        }
+      },
+      "cold_per_scan": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.631578947368421,
+            "mrr2": 0.756578947368421,
+            "both_correct": 0.05263157894736842,
+            "average_margin": 0.0019649823375961235
+          },
+          "assignment_interval95": [
+            0.5087719298245614,
+            0.7543859649122807
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5877192982456141,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 1.8299671641567296e-09
+          },
+          "assignment_interval95": [
+            0.5087719298245614,
+            0.6666666666666666
+          ]
+        },
+        "residual": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.631578947368421,
+            "mrr2": 0.7916666666666666,
+            "both_correct": 0.2631578947368421,
+            "average_margin": 0.0019649805076289596
+          },
+          "assignment_interval95": [
+            0.5087719298245614,
+            0.7543859649122807
+          ]
+        }
+      },
+      "cold_reciprocal": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.6578947368421053,
+            "mrr2": 0.7609649122807017,
+            "both_correct": 0.07017543859649122,
+            "average_margin": 0.002009902149438858
+          },
+          "assignment_interval95": [
+            0.5350877192982456,
+            0.7719298245614035
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5087719298245614,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 6.535597014845463e-11
+          },
+          "assignment_interval95": [
+            0.42105263157894735,
+            0.5964912280701754
+          ]
+        },
+        "residual": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.6578947368421053,
+            "mrr2": 0.8048245614035088,
+            "both_correct": 0.2807017543859649,
+            "average_margin": 0.002009902084082888
+          },
+          "assignment_interval95": [
+            0.5350877192982456,
+            0.7719298245614035
+          ]
+        }
+      },
+      "warm_per_scan": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.9035087719298246,
+            "mrr2": 0.8969298245614035,
+            "both_correct": 0.6140350877192983,
+            "average_margin": 0.051512968971541055
+          },
+          "assignment_interval95": [
+            0.8245614035087719,
+            0.9736842105263158
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5614035087719298,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 9.149835820783648e-10
+          },
+          "assignment_interval95": [
+            0.47368421052631576,
+            0.6491228070175439
+          ]
+        },
+        "residual": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.9035087719298246,
+            "mrr2": 0.8881578947368421,
+            "both_correct": 0.5964912280701754,
+            "average_margin": 0.051512968187269415
+          },
+          "assignment_interval95": [
+            0.8245614035087719,
+            0.9736842105263158
+          ]
+        }
+      },
+      "warm_reciprocal": {
+        "real": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.868421052631579,
+            "mrr2": 0.8881578947368421,
+            "both_correct": 0.5789473684210527,
+            "average_margin": 0.0511614117902099
+          },
+          "assignment_interval95": [
+            0.7807017543859649,
+            0.9473684210526315
+          ]
+        },
+        "zero": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.5307017543859649,
+            "mrr2": 0.75,
+            "both_correct": 0.0,
+            "average_margin": 9.803395522268194e-10
+          },
+          "assignment_interval95": [
+            0.4298245614035088,
+            0.631578947368421
+          ]
+        },
+        "residual": {
+          "pairs": 59,
+          "formula_count": 57,
+          "metrics": {
+            "assignment": 0.868421052631579,
+            "mrr2": 0.8793859649122807,
+            "both_correct": 0.5614035087719298,
+            "average_margin": 0.051161410679158414
+          },
+          "assignment_interval95": [
+            0.7807017543859649,
+            0.9473684210526315
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "cold_reciprocal": {
+        "pairs": 59,
+        "formula_count": 57,
+        "metrics": {
+          "assignment": 0.02631578947368421,
+          "mrr2": 0.0043859649122807015,
+          "both_correct": 0.017543859649122806,
+          "average_margin": 4.4919811842734357e-05
+        },
+        "assignment_interval95": [
+          0.0,
+          0.07017543859649122
+        ]
+      },
+      "warm_reciprocal": {
+        "pairs": 59,
+        "formula_count": 57,
+        "metrics": {
+          "assignment": -0.03508771929824561,
+          "mrr2": -0.008771929824561403,
+          "both_correct": -0.03508771929824561,
+          "average_margin": -0.0003515571813311493
+        },
+        "assignment_interval95": [
+          -0.08771929824561403,
+          0.0
+        ]
+      }
+    },
+    "rows": {
+      "bytes": 68300,
+      "sha256": "eb5656fa35d82de7492c7aefae65b809f1f8ea729fa7d46122d4454af703b13c"
+    },
+    "competition_submission": false,
+    "scope": "Paired real spectra and same-formula structures. Correct assignment vs swapped is conditional on these two candidates."
+  },
+  "result_sha256": "9a470c2298281c56380c0a6fe08dd694f877faca7b367c243ac00770f62ac111",
+  "rows": "075-native-reciprocal-assignment-2026-11-29-rows.json"
+}

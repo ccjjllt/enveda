@@ -1,0 +1,242 @@
+{
+  "phase": "materialize",
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "competition_submission": false,
+  "packages": {
+    "train": {
+      "ref": "jiyujia/enveda-075-hard-collision-energy-train/1",
+      "mounts": [
+        "jiyujia/enveda-075-dual-energy-pair-supply/2",
+        "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+        "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+        "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+        "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+        "jiyujia/enveda-075-native-hard-pairs-m060-validation/1"
+      ],
+      "outputs": [
+        "native_hard_collision_energy_rows.parquet",
+        "native_hard_collision_energy_seal.json"
+      ],
+      "runtime_sha256": "a33d6a2ed59c282f6fd45a8de99a6ef1f18a0116e52c8db7af66946575b83eec",
+      "metadata_sha256": "59da9bb4b8259e267b31cd18ae9808ae08efad5abc2550488b1d8315a26220fe",
+      "path": "/private/tmp/enveda-native-hard-collision-energy-train-1129g",
+      "anchor": {
+        "ref": "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+        "sha256": "e1c46eda85e13ebe0671122aa54135249c35276adb7555a7960dbe1610e8a9d2"
+      },
+      "audit": {
+        "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+        "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+      },
+      "pair_selection_sha256": {
+        "train": "f7c677ff312cf09a36193cab1c7bc11fc8bc3f7531b40f26e9d292721d62dba1",
+        "validation": "a720ce644500b879ae8d1a1f5f0c04b472de1dcacf08be8a0a08f3ae1c9fbd67"
+      }
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-hard-collision-energy-validation/1",
+      "mounts": [
+        "jiyujia/enveda-075-dual-energy-pair-supply/2",
+        "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+        "jiyujia/enveda-075-native-candidate-objective-train/2",
+        "jiyujia/enveda-075-native-reciprocal-pairs-train/1",
+        "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+        "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+        "jiyujia/enveda-075-native-hard-pairs-m060-validation/1"
+      ],
+      "outputs": [
+        "native_hard_collision_energy_rows.parquet",
+        "native_hard_collision_energy_seal.json"
+      ],
+      "runtime_sha256": "88f69e43027bf1a00e16b61b7d1dd3a73d7b912a0cf1fe32a51d75f40c25fe06",
+      "metadata_sha256": "c1aced80cdf4f24a8951cd3dc1496f0f2735590339d5e794a97b7779e8e6b547",
+      "path": "/private/tmp/enveda-native-hard-collision-energy-validation-1129g",
+      "anchor": {
+        "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+        "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+      },
+      "audit": {
+        "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+        "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+      },
+      "pair_selection_sha256": {
+        "train": "f7c677ff312cf09a36193cab1c7bc11fc8bc3f7531b40f26e9d292721d62dba1",
+        "validation": "a720ce644500b879ae8d1a1f5f0c04b472de1dcacf08be8a0a08f3ae1c9fbd67"
+      }
+    }
+  },
+  "checked_utc": "2026-11-29T10:30:08+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "data": {
+    "train": {
+      "ref": "jiyujia/enveda-075-hard-collision-energy-train/1",
+      "sha256": "2e08df3e431d8330fca4a9820f146e9e2ab28a3a42da158d599863b66ea3fba0",
+      "seal": {
+        "status": "sealed",
+        "role": "train",
+        "policy": "40 eV remains frozen. Additional pairs use the same members and equal explicitly measured eV, an unchanged positive protonated timsTOF channel, and 10 ppm matching both between endpoints and between each endpoint and its own 40 eV anchor. No interpolation or replacement.",
+        "anchor_eV": 40,
+        "allowed_eV": [
+          20,
+          40,
+          60
+        ],
+        "ppm": 10,
+        "channel": [
+          "enveda-180",
+          "timsTOF",
+          "[M+H]+"
+        ],
+        "held_fold": 4,
+        "anchor": {
+          "ref": "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+          "sha256": "e1c46eda85e13ebe0671122aa54135249c35276adb7555a7960dbe1610e8a9d2"
+        },
+        "pair_selection_sha256": {
+          "train": "f7c677ff312cf09a36193cab1c7bc11fc8bc3f7531b40f26e9d292721d62dba1",
+          "validation": "a720ce644500b879ae8d1a1f5f0c04b472de1dcacf08be8a0a08f3ae1c9fbd67"
+        },
+        "anchor_pairs": 337,
+        "input_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "source_archive": {
+          "ref": "jiyujia/enveda-075-dual-energy-pair-supply/2",
+          "sha256": "9b2deb821d94e0771ac2531f6528308ce04d4ab5053fd0aba8d6b25550197192"
+        },
+        "source_audit": {
+          "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+          "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+        },
+        "coverage": {
+          "train": {
+            "20,40,60": 157,
+            "40": 1,
+            "40,60": 179
+          },
+          "validation": {
+            "20,40": 1,
+            "20,40,60": 19,
+            "40,60": 31
+          }
+        },
+        "extra_rows": 493,
+        "skipped": {
+          "missing_endpoint": 181
+        },
+        "peak_deduplication": {
+          "offsets_selected": 1949,
+          "unusable_peak_rows": 0,
+          "distinct_peak_signatures": 1949,
+          "duplicated_within_identity_scans_removed": 0
+        },
+        "raw_row_reuse": 0,
+        "outputs": {
+          "native_hard_collision_energy_rows.parquet": {
+            "bytes": 4383544,
+            "sha256": "583205f45fe770a07df65a286f34f76d9fad26d6d32718a6c74e992d57d52a6d"
+          }
+        },
+        "models_trained": 0,
+        "competition_submission": false,
+        "seconds": 146.271
+      }
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-hard-collision-energy-validation/1",
+      "sha256": "b1ca5c93eef43f84ea969ad462e6e18d2a396ffb3f776151994c066a70210404",
+      "seal": {
+        "status": "sealed",
+        "role": "validation",
+        "policy": "40 eV remains frozen. Additional pairs use the same members and equal explicitly measured eV, an unchanged positive protonated timsTOF channel, and 10 ppm matching both between endpoints and between each endpoint and its own 40 eV anchor. No interpolation or replacement.",
+        "anchor_eV": 40,
+        "allowed_eV": [
+          20,
+          40,
+          60
+        ],
+        "ppm": 10,
+        "channel": [
+          "enveda-180",
+          "timsTOF",
+          "[M+H]+"
+        ],
+        "held_fold": 4,
+        "anchor": {
+          "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+          "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+        },
+        "pair_selection_sha256": {
+          "train": "f7c677ff312cf09a36193cab1c7bc11fc8bc3f7531b40f26e9d292721d62dba1",
+          "validation": "a720ce644500b879ae8d1a1f5f0c04b472de1dcacf08be8a0a08f3ae1c9fbd67"
+        },
+        "anchor_pairs": 51,
+        "input_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "source_archive": {
+          "ref": "jiyujia/enveda-075-dual-energy-pair-supply/2",
+          "sha256": "9b2deb821d94e0771ac2531f6528308ce04d4ab5053fd0aba8d6b25550197192"
+        },
+        "source_audit": {
+          "ref": "jiyujia/enveda-075-native-hard-isomer-inventory/1",
+          "sha256": "589ee974a889d122e6b2d04bc8e70d53916df7d2f6429c4724b9d5e7695459e3"
+        },
+        "coverage": {
+          "train": {
+            "20,40,60": 157,
+            "40": 1,
+            "40,60": 179
+          },
+          "validation": {
+            "20,40": 1,
+            "20,40,60": 19,
+            "40,60": 31
+          }
+        },
+        "extra_rows": 70,
+        "skipped": {
+          "missing_endpoint": 32
+        },
+        "peak_deduplication": {
+          "offsets_selected": 1949,
+          "unusable_peak_rows": 0,
+          "distinct_peak_signatures": 1949,
+          "duplicated_within_identity_scans_removed": 0
+        },
+        "raw_row_reuse": 0,
+        "outputs": {
+          "native_hard_collision_energy_rows.parquet": {
+            "bytes": 524483,
+            "sha256": "71bd5ddf04a47e7e07fe7c5a56f3a379558c95cd57cf92f9d4bfd9f7bec08934"
+          }
+        },
+        "models_trained": 0,
+        "competition_submission": false,
+        "seconds": 161.662
+      }
+    }
+  },
+  "coverage": {
+    "train": {
+      "20,40,60": 157,
+      "40": 1,
+      "40,60": 179
+    },
+    "validation": {
+      "20,40": 1,
+      "20,40,60": 19,
+      "40,60": 31
+    }
+  }
+}

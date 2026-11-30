@@ -1,0 +1,339 @@
+{
+  "phase": "coverage",
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "competition_submission": false,
+  "author_seal_sha256": "90e33d4e0bd4243b0d7dfd4dc3a9012dcecd171af5314e9ac57efa70b72760f7",
+  "ref": "jiyujia/enveda-075-li2023-plant-mzvault-coverage/1",
+  "mounts": [
+    "jiyujia/enveda-075-li2023-plant-mzvault-assets/1"
+  ],
+  "datasets": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "taeyangg4/casmi26-extlib-gnps-full/1",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized/1"
+  ],
+  "package": {
+    "source_sha256": "72a79a8a4294ef57cd10544678052a4595e36ad7ac1cb30cfba251dca2b3ddcb",
+    "runtime_sha256": "75c96e35f678fb167ab23716f8900f396d1f598a35228207feee959c314feea6",
+    "metadata_sha256": "2c1a8a21164882561f856a927d7d7d5bd33235a7d9fa65f6a6dbf467d07ec851"
+  },
+  "checked_utc": "2026-11-29T07:56:47+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "result": {
+    "status": "audited",
+    "device": "CPU",
+    "internet": false,
+    "competition_submission": false,
+    "benchmark_labels_read": false,
+    "rdkit": "2026.03.3",
+    "author_ref": "jiyujia/enveda-075-li2023-plant-mzvault-assets/1",
+    "author_seal_sha256": "90e33d4e0bd4243b0d7dfd4dc3a9012dcecd171af5314e9ac57efa70b72760f7",
+    "source": {
+      "record": "https://zenodo.org/records/6916522",
+      "version": "v1",
+      "paper": "https://doi.org/10.3390/ijms24032249",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://zenodo.org/records/6916522/files/Creation%20of%20a%20Plant%20Metabolite%20Spectral%20Library%20for%20Untargeted%20and%20targeted%20Metabolomics.db?download=1",
+      "author_standards_measured": 544,
+      "author_standards_retained": 502
+    },
+    "database": {
+      "file": "li2023_plant_mzvault.db",
+      "bytes": 5898240,
+      "md5": "993ad3bf4fa6f24b4547b999893f57b2",
+      "sha256": "2f32b743d522c7b19e9bdf0855fd4c996b9acc7ccb0ed9a5d2087bd8e72499cc"
+    },
+    "original_apex": {
+      "A": {
+        "ref": "taeyangg4/casmi26-extlib-gnps-full/1",
+        "file": "ext_meta.parquet",
+        "sha256": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+        "rows": 198581,
+        "counts": {
+          "filtered_in": 198464,
+          "reported_positive_precursor": 197418,
+          "reported_negative_precursor": 1156,
+          "reported_precursor_unknown_polarity": 0,
+          "blocked_source": 117
+        },
+        "metadata_columns": [
+          "normalized_smiles",
+          "precursor_mz",
+          "ionization_mode"
+        ],
+        "provenance_columns": [
+          "source_library"
+        ]
+      },
+      "B": {
+        "ref": "samartalwar/casmi-2026-spectral-library-massbankharmonized/1",
+        "file": "spectra.parquet",
+        "sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+        "rows": 139744,
+        "counts": {
+          "filtered_in": 139096,
+          "reported_positive_precursor": 77201,
+          "reported_negative_precursor": 38562,
+          "reported_precursor_unknown_polarity": 0,
+          "casmi_subset_flag": 648
+        },
+        "metadata_columns": [
+          "smiles",
+          "precursor_mz",
+          "ion_mode"
+        ],
+        "provenance_columns": [
+          "source",
+          "source_institution",
+          "authors"
+        ]
+      }
+    },
+    "counts": {
+      "compound_rows": 506,
+      "compound_without_smiles": 73,
+      "spectrum_rows": 1897,
+      "declared_adduct_rows": 0,
+      "measured_metadata_rows": 1896,
+      "measured_without_metric_identity": 328,
+      "spectrum_unavailable_in_metadata": 1,
+      "metric_identities": 419,
+      "measured_metric_identities": 419,
+      "measured_rows_with_metric_identity": 1568,
+      "measured_rows_by_mass_compatibility": {
+        "unique_mass_compatible_adduct": 753,
+        "no_mass_compatible_adduct": 674,
+        "outside_neutral_scoring_scope": 141
+      },
+      "unique_mass_compatible_rows": 753,
+      "unique_mass_compatible_identities": 282,
+      "unique_mass_compatible_by_adduct": {
+        "[M-H]-": 356,
+        "[M+H]+": 397
+      }
+    },
+    "exact_structure_scan": {
+      "unique_inputs": 169281,
+      "exact_heavy_composition_candidates": 11817
+    },
+    "structure_overlap": {
+      "stock_metadata": {
+        "A": {
+          "identities_in_bank": 172,
+          "identities_outside_bank": 247,
+          "measured_identities_in_bank": 172,
+          "measured_identities_outside_bank": 247
+        },
+        "B": {
+          "identities_in_bank": 375,
+          "identities_outside_bank": 44,
+          "measured_identities_in_bank": 375,
+          "measured_identities_outside_bank": 44
+        },
+        "either": {
+          "identities_in_bank": 379,
+          "identities_outside_bank": 40,
+          "measured_identities_in_bank": 379,
+          "measured_identities_outside_bank": 40
+        }
+      },
+      "filtered_metadata": {
+        "A": {
+          "identities_in_bank": 169,
+          "identities_outside_bank": 250,
+          "measured_identities_in_bank": 169,
+          "measured_identities_outside_bank": 250
+        },
+        "B": {
+          "identities_in_bank": 375,
+          "identities_outside_bank": 44,
+          "measured_identities_in_bank": 375,
+          "measured_identities_outside_bank": 44
+        },
+        "either": {
+          "identities_in_bank": 379,
+          "identities_outside_bank": 40,
+          "measured_identities_in_bank": 379,
+          "measured_identities_outside_bank": 40
+        }
+      }
+    },
+    "precursor_overlap": {
+      "stock_metadata": {
+        "A": {
+          "any_reported_precursor_match": 129,
+          "same_reported_polarity": 129,
+          "unknown_comparator_polarity_without_same_match": 0,
+          "opposite_polarity_only": 0,
+          "rows_without_same_reported_polarity": 1439,
+          "rows_without_any_reported_precursor_match": 1439,
+          "identities_with_same_reported_polarity": 55,
+          "uniquely_mass_compatible_rows_without_same_match": 683,
+          "uniquely_mass_compatible_rows_with_new_identity": 416,
+          "+": {
+            "author_rows": 780,
+            "any_reported_precursor_match": 123,
+            "same_reported_polarity": 123,
+            "uniquely_mass_compatible_rows_without_same_match": 328
+          },
+          "-": {
+            "author_rows": 788,
+            "any_reported_precursor_match": 6,
+            "same_reported_polarity": 6,
+            "uniquely_mass_compatible_rows_without_same_match": 355
+          }
+        },
+        "B": {
+          "any_reported_precursor_match": 1199,
+          "same_reported_polarity": 1199,
+          "unknown_comparator_polarity_without_same_match": 0,
+          "opposite_polarity_only": 0,
+          "rows_without_same_reported_polarity": 369,
+          "rows_without_any_reported_precursor_match": 369,
+          "identities_with_same_reported_polarity": 325,
+          "uniquely_mass_compatible_rows_without_same_match": 94,
+          "uniquely_mass_compatible_rows_with_new_identity": 25,
+          "+": {
+            "author_rows": 780,
+            "any_reported_precursor_match": 576,
+            "same_reported_polarity": 576,
+            "uniquely_mass_compatible_rows_without_same_match": 64
+          },
+          "-": {
+            "author_rows": 788,
+            "any_reported_precursor_match": 623,
+            "same_reported_polarity": 623,
+            "uniquely_mass_compatible_rows_without_same_match": 30
+          }
+        },
+        "either": {
+          "any_reported_precursor_match": 1203,
+          "same_reported_polarity": 1203,
+          "unknown_comparator_polarity_without_same_match": 0,
+          "opposite_polarity_only": 0,
+          "rows_without_same_reported_polarity": 365,
+          "rows_without_any_reported_precursor_match": 365,
+          "identities_with_same_reported_polarity": 327,
+          "uniquely_mass_compatible_rows_without_same_match": 91,
+          "uniquely_mass_compatible_rows_with_new_identity": 25,
+          "+": {
+            "author_rows": 780,
+            "any_reported_precursor_match": 580,
+            "same_reported_polarity": 580,
+            "uniquely_mass_compatible_rows_without_same_match": 61
+          },
+          "-": {
+            "author_rows": 788,
+            "any_reported_precursor_match": 623,
+            "same_reported_polarity": 623,
+            "uniquely_mass_compatible_rows_without_same_match": 30
+          }
+        }
+      },
+      "filtered_metadata": {
+        "A": {
+          "any_reported_precursor_match": 129,
+          "same_reported_polarity": 129,
+          "unknown_comparator_polarity_without_same_match": 0,
+          "opposite_polarity_only": 0,
+          "rows_without_same_reported_polarity": 1439,
+          "rows_without_any_reported_precursor_match": 1439,
+          "identities_with_same_reported_polarity": 55,
+          "uniquely_mass_compatible_rows_without_same_match": 683,
+          "uniquely_mass_compatible_rows_with_new_identity": 423,
+          "+": {
+            "author_rows": 780,
+            "any_reported_precursor_match": 123,
+            "same_reported_polarity": 123,
+            "uniquely_mass_compatible_rows_without_same_match": 328
+          },
+          "-": {
+            "author_rows": 788,
+            "any_reported_precursor_match": 6,
+            "same_reported_polarity": 6,
+            "uniquely_mass_compatible_rows_without_same_match": 355
+          }
+        },
+        "B": {
+          "any_reported_precursor_match": 1199,
+          "same_reported_polarity": 1199,
+          "unknown_comparator_polarity_without_same_match": 0,
+          "opposite_polarity_only": 0,
+          "rows_without_same_reported_polarity": 369,
+          "rows_without_any_reported_precursor_match": 369,
+          "identities_with_same_reported_polarity": 325,
+          "uniquely_mass_compatible_rows_without_same_match": 94,
+          "uniquely_mass_compatible_rows_with_new_identity": 25,
+          "+": {
+            "author_rows": 780,
+            "any_reported_precursor_match": 576,
+            "same_reported_polarity": 576,
+            "uniquely_mass_compatible_rows_without_same_match": 64
+          },
+          "-": {
+            "author_rows": 788,
+            "any_reported_precursor_match": 623,
+            "same_reported_polarity": 623,
+            "uniquely_mass_compatible_rows_without_same_match": 30
+          }
+        },
+        "either": {
+          "any_reported_precursor_match": 1203,
+          "same_reported_polarity": 1203,
+          "unknown_comparator_polarity_without_same_match": 0,
+          "opposite_polarity_only": 0,
+          "rows_without_same_reported_polarity": 365,
+          "rows_without_any_reported_precursor_match": 365,
+          "identities_with_same_reported_polarity": 327,
+          "uniquely_mass_compatible_rows_without_same_match": 91,
+          "uniquely_mass_compatible_rows_with_new_identity": 25,
+          "+": {
+            "author_rows": 780,
+            "any_reported_precursor_match": 580,
+            "same_reported_polarity": 580,
+            "uniquely_mass_compatible_rows_without_same_match": 61
+          },
+          "-": {
+            "author_rows": 788,
+            "any_reported_precursor_match": 623,
+            "same_reported_polarity": 623,
+            "uniquely_mass_compatible_rows_without_same_match": 30
+          }
+        }
+      }
+    },
+    "observed_precursor_window_da": 0.02,
+    "plausible_adduct_mass_floor_da": 0.003,
+    "plausible_adduct_mass_ppm": 10,
+    "candidate_adducts": {
+      "+": {
+        "[M+H]+": 1.007276466621,
+        "[M+Na]+": 22.989218,
+        "[M+K]+": 38.963158,
+        "[M+NH4]+": 18.033823,
+        "[M-H2O+H]+": -17.003288217378998,
+        "[M-2H2O+H]+": -35.013852901378996
+      },
+      "-": {
+        "[M-H]-": -1.007276466621,
+        "[M-H2O-H]-": -19.017841150621,
+        "[M+CH2O2-H]-": 44.998202837379,
+        "[M+Cl]-": 34.969401262
+      }
+    },
+    "polarity_policy": "Use reported polarity only. Unknown comparator polarity has no same-polarity credit.",
+    "adduct_policy": "Mass compatibility is inferred only for a single neutral authored SMILES, among the fixed same-polarity APEX shifts. Author adduct fields are empty.",
+    "energy_policy": "Preserve raw SQLite strings. The author describes NCE; the file values have no unit.",
+    "peaks_decoded": false,
+    "near_duplicates_audited": false,
+    "scope": "Stock metadata records the literal original banks. Filtered metadata excludes unknown provenance, flagged CASMI subset, and explicit NIST, CASMI2022 and Enveda tokens. Coverage is not a spectral match or an evaluation score.",
+    "rows_file": "li2023_mzvault_overlap_rows.json",
+    "rows_sha256": "98fec1290a5c01f9cf8a7cad2c95d637e2c06db27a24b6bfc958a576cc29d1c2",
+    "seconds": 291.668
+  },
+  "result_sha256": "468834ecf1afa77fb9e718cf8af5ec1293ae8e3097599ad1dc5fe58515929173",
+  "rows": "075-li2023-plant-mzvault-coverage-2026-11-29-rows.json"
+}

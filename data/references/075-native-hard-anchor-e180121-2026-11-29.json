@@ -1,0 +1,939 @@
+{
+  "phase": "score",
+  "ref": "jiyujia/enveda-075-hard-anchor-e180121/1",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "source_sha256": "a8bc2f540261da61a82901ff609743615c71e09ceba2dcb2ef0ac632cdb1130a",
+  "package": {
+    "owner": "jiyujia",
+    "report": "075-native-hard-anchor-e180121-2026-11-29.json",
+    "label": "local.enveda.hard-anchor-e180121-watch-1129g",
+    "path": "/private/tmp/enveda-hard-anchor-e180121-1129g",
+    "mounts": [
+      "jiyujia/enveda-075-e180-full-blind-input/1",
+      "jiyujia/enveda-075-hard-energy-kernel-fit/1",
+      "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+      "jiyujia/enveda-075-hard-collision-energy-train/1"
+    ],
+    "grade_mounts": [
+      "jiyujia/enveda-075-hard-anchor-e180121/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+    ],
+    "label_sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+    "fit": {
+      "ref": "jiyujia/enveda-075-hard-energy-kernel-fit/1",
+      "sha256": "64b9348e63aa9eba165c5acb9584aef3f40013f69f7231453f97eb1c5cc84399"
+    },
+    "metadata_sha256": "ea6faeec4a44035c1159ffbcac83f510a1e0edd5a91e315000c3ebf23e61683e",
+    "runtime_sha256": "75204d1eb4e48269d3c9ee09fedec4cacb8831257dd33f3e697757332d3ca005"
+  },
+  "checked_utc": "2026-11-29T10:44:00+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 121,
+    "scans": 299,
+    "candidate_budget": 25,
+    "pins": {
+      "fit": {
+        "ref": "jiyujia/enveda-075-hard-energy-kernel-fit/1",
+        "sha256": "64b9348e63aa9eba165c5acb9584aef3f40013f69f7231453f97eb1c5cc84399"
+      },
+      "train": {
+        "anchor": {
+          "ref": "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+          "sha256": "e1c46eda85e13ebe0671122aa54135249c35276adb7555a7960dbe1610e8a9d2"
+        },
+        "sidecar": {
+          "ref": "jiyujia/enveda-075-hard-collision-energy-train/1",
+          "sha256": "2e08df3e431d8330fca4a9820f146e9e2ab28a3a42da158d599863b66ea3fba0"
+        }
+      },
+      "external_exclusion": {
+        "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "file": "e180121_score_only_labels.json",
+        "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+        "cases": 121,
+        "official_raw_and_core": true
+      },
+      "weights": {
+        "bytes": 4101507,
+        "sha256": "de305f8e24f044a74852d34ee9d2ff753a5cbc2fa069e6584fead543ff8d6a0b"
+      },
+      "spectra": "jiyujia/enveda-075-e180-full-blind-input/1",
+      "c34_sha256": "f9404c9276c1208e82c4dda93329f3fffd8096c8cedf98338feb76776765422f",
+      "c41_sha256": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7"
+    },
+    "no_labels": true,
+    "competition_submission": false,
+    "policy": "Keep literal C41 membership and positions 3–25. Score only its original first two when their distinct neutral identities have the same first C34 formula, their Morgan R2 1024 similarity is in [.60,1), and their neutral masses match a measured protonated timsTOF 40 eV scan within 10 ppm. Choose one valid scan by opaque spectrum ID. Use the frozen hard-fit anchor endpoint kernel to score second minus first. Swap at the historical fixed margin .02; report the zero-margin sensitivity separately. Choose the nearest 40 eV donor of another identity within 10 ppm with distinct peaks and use the recipient precursor. An empty spectrum must retain the stock order. Grade all 121 queries independently with the fit-excluded identity, alias and generic-scaffold label seal. The C41 archive is the PubChem branch, not the final ranker or a library guard. No fitting or threshold selection.",
+    "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+    "candidate_sha256": "cc3427131e936266de8662c4ea3e72204d3e1b335269aa729fcd6c32c0fe1131",
+    "predictions_sha256": "0fc6eaa599d3a5aeb06d7736ab3c521f862e48300d6fed8867ecdad4e86d6881",
+    "counts": {
+      "status": {
+        "below_hard_similarity": 80,
+        "scored": 33,
+        "top2_not_first_formula": 6,
+        "no_exact_40ev": 2
+      },
+      "valid_40ev": 119,
+      "paired": 4,
+      "actions": {
+        "measured": 14,
+        "measured_sign": 22,
+        "zero": 0,
+        "wrong": 3,
+        "wrong_sign": 3
+      }
+    }
+  },
+  "prediction_seal_sha256": "a915aa51b479b5b4a4d9312c4782a1192534cb4d4d389fe99e404387412aaf9f",
+  "score_ref": "jiyujia/enveda-075-hard-anchor-e180121-score/1",
+  "score_package": {
+    "ref": "jiyujia/enveda-075-hard-anchor-e180121-score/1",
+    "runtime_sha256": "076b4eaa670bb1d18738e6b30277f9f3f8569d1b22e498a252e5df065c5a1ae5",
+    "metadata_sha256": "2a93b45243c10cc0b60efc86d3429c99e56a67c41686a1ed285fe27e13b25514",
+    "mounts": [
+      "jiyujia/enveda-075-hard-anchor-e180121/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+    ],
+    "outputs": [
+      "native_hard_anchor_e180121_result.json",
+      "native_hard_anchor_e180121_rows.csv"
+    ]
+  },
+  "result": {
+    "status": "scored",
+    "cases": 121,
+    "prediction_ref": "jiyujia/enveda-075-hard-anchor-e180121/1",
+    "prediction_seal_sha256": "a915aa51b479b5b4a4d9312c4782a1192534cb4d4d389fe99e404387412aaf9f",
+    "policy": "Keep literal C41 membership and positions 3–25. Score only its original first two when their distinct neutral identities have the same first C34 formula, their Morgan R2 1024 similarity is in [.60,1), and their neutral masses match a measured protonated timsTOF 40 eV scan within 10 ppm. Choose one valid scan by opaque spectrum ID. Use the frozen hard-fit anchor endpoint kernel to score second minus first. Swap at the historical fixed margin .02; report the zero-margin sensitivity separately. Choose the nearest 40 eV donor of another identity within 10 ppm with distinct peaks and use the recipient precursor. An empty spectrum must retain the stock order. Grade all 121 queries independently with the fit-excluded identity, alias and generic-scaffold label seal. The C41 archive is the PubChem branch, not the final ranker or a library guard. No fitting or threshold selection.",
+    "rows_sha256": "ce5331a394c9959c58a5c5f9a9755850530953edefe321ac9ebd5a306e4ea66f",
+    "competition_submission": false,
+    "models_trained": 0,
+    "fit": {
+      "ref": "jiyujia/enveda-075-hard-energy-kernel-fit/1",
+      "sha256": "64b9348e63aa9eba165c5acb9584aef3f40013f69f7231453f97eb1c5cc84399"
+    },
+    "groups": {
+      "all": {
+        "c41": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured": {
+          "queries": 121,
+          "mrr25": 0.7367238821784277,
+          "delta_mrr25": -0.024793388429752067,
+          "paired_scaffold_ci95": [
+            -0.04918032786885246,
+            -0.004098360655737705
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 79,
+              "gained": [
+                "m_abdff2f814764ab58f0d1456f81b5c5f"
+              ],
+              "lost": [
+                "m_089967039cdd48a8ae0b9757807e3c58",
+                "m_0971286ba25e493fb83bf45b6645fd86",
+                "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                "m_70465cdbac9f41539ae809696d20ba14",
+                "m_709d5a05b2e9429490f0bc6048e5d6db",
+                "m_828b74df002f45209226b22eda6c00af",
+                "m_a95cfc3b6af74b04b3035c05b7815869"
+              ]
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured_sign": {
+          "queries": 121,
+          "mrr25": 0.7284594193685102,
+          "delta_mrr25": -0.03305785123966942,
+          "paired_scaffold_ci95": [
+            -0.06198347107438017,
+            -0.00819672131147541
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 77,
+              "gained": [
+                "m_abdff2f814764ab58f0d1456f81b5c5f",
+                "m_df5f3e7f5d674f76b85cc8aa791e7b8d"
+              ],
+              "lost": [
+                "m_089967039cdd48a8ae0b9757807e3c58",
+                "m_0971286ba25e493fb83bf45b6645fd86",
+                "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                "m_70465cdbac9f41539ae809696d20ba14",
+                "m_709d5a05b2e9429490f0bc6048e5d6db",
+                "m_828b74df002f45209226b22eda6c00af",
+                "m_87a34f2a05f7494f90a965ea2789e40c",
+                "m_a95cfc3b6af74b04b3035c05b7815869",
+                "m_b34a9049363d450a96517556d9dc184b",
+                "m_bf4d34c5f7ad4d3ba3278c26ac570856"
+              ]
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "zero": {
+          "queries": 121,
+          "mrr25": 0.7615172706081796,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 85,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong": {
+          "queries": 121,
+          "mrr25": 0.7532528077982623,
+          "delta_mrr25": -0.008264462809917356,
+          "paired_scaffold_ci95": [
+            -0.020833333333333332,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 83,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong_sign": {
+          "queries": 121,
+          "mrr25": 0.7532528077982623,
+          "delta_mrr25": -0.008264462809917356,
+          "paired_scaffold_ci95": [
+            -0.020833333333333332,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 83,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 105,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 108,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "eligible": {
+        "c41": {
+          "queries": 33,
+          "mrr25": 0.6414141414141414,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 30,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 31,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured": {
+          "queries": 33,
+          "mrr25": 0.5505050505050505,
+          "delta_mrr25": -0.09090909090909091,
+          "paired_scaffold_ci95": [
+            -0.171875,
+            -0.015151515151515152
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 10,
+              "gained": [
+                "m_abdff2f814764ab58f0d1456f81b5c5f"
+              ],
+              "lost": [
+                "m_089967039cdd48a8ae0b9757807e3c58",
+                "m_0971286ba25e493fb83bf45b6645fd86",
+                "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                "m_70465cdbac9f41539ae809696d20ba14",
+                "m_709d5a05b2e9429490f0bc6048e5d6db",
+                "m_828b74df002f45209226b22eda6c00af",
+                "m_a95cfc3b6af74b04b3035c05b7815869"
+              ]
+            },
+            "5": {
+              "count": 30,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 31,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured_sign": {
+          "queries": 33,
+          "mrr25": 0.5202020202020202,
+          "delta_mrr25": -0.12121212121212122,
+          "paired_scaffold_ci95": [
+            -0.21875,
+            -0.030303030303030304
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 8,
+              "gained": [
+                "m_abdff2f814764ab58f0d1456f81b5c5f",
+                "m_df5f3e7f5d674f76b85cc8aa791e7b8d"
+              ],
+              "lost": [
+                "m_089967039cdd48a8ae0b9757807e3c58",
+                "m_0971286ba25e493fb83bf45b6645fd86",
+                "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                "m_70465cdbac9f41539ae809696d20ba14",
+                "m_709d5a05b2e9429490f0bc6048e5d6db",
+                "m_828b74df002f45209226b22eda6c00af",
+                "m_87a34f2a05f7494f90a965ea2789e40c",
+                "m_a95cfc3b6af74b04b3035c05b7815869",
+                "m_b34a9049363d450a96517556d9dc184b",
+                "m_bf4d34c5f7ad4d3ba3278c26ac570856"
+              ]
+            },
+            "5": {
+              "count": 30,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 31,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "zero": {
+          "queries": 33,
+          "mrr25": 0.6414141414141414,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 16,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 30,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 31,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong": {
+          "queries": 33,
+          "mrr25": 0.6111111111111112,
+          "delta_mrr25": -0.030303030303030304,
+          "paired_scaffold_ci95": [
+            -0.07352941176470588,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 30,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 31,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong_sign": {
+          "queries": 33,
+          "mrr25": 0.6111111111111112,
+          "delta_mrr25": -0.030303030303030304,
+          "paired_scaffold_ci95": [
+            -0.07352941176470588,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 14,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 30,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 31,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "paired": {
+        "c41": {
+          "queries": 4,
+          "mrr25": 0.8125,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured": {
+          "queries": 4,
+          "mrr25": 0.6875,
+          "delta_mrr25": -0.125,
+          "paired_scaffold_ci95": [
+            -0.375,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": [
+                "m_70465cdbac9f41539ae809696d20ba14"
+              ]
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured_sign": {
+          "queries": 4,
+          "mrr25": 0.6875,
+          "delta_mrr25": -0.125,
+          "paired_scaffold_ci95": [
+            -0.375,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [],
+              "lost": [
+                "m_70465cdbac9f41539ae809696d20ba14"
+              ]
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "zero": {
+          "queries": 4,
+          "mrr25": 0.8125,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 3,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong": {
+          "queries": 4,
+          "mrr25": 0.5625,
+          "delta_mrr25": -0.25,
+          "paired_scaffold_ci95": [
+            -0.5,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong_sign": {
+          "queries": 4,
+          "mrr25": 0.5625,
+          "delta_mrr25": -0.25,
+          "paired_scaffold_ci95": [
+            -0.5,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured_vs_wrong": {
+          "queries": 4,
+          "mrr25": 0.6875,
+          "delta_mrr25": 0.125,
+          "paired_scaffold_ci95": [
+            -0.25,
+            0.5
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ],
+              "lost": [
+                "m_70465cdbac9f41539ae809696d20ba14"
+              ]
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured_sign_vs_wrong_sign": {
+          "queries": 4,
+          "mrr25": 0.6875,
+          "delta_mrr25": 0.125,
+          "paired_scaffold_ci95": [
+            -0.25,
+            0.5
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 2,
+              "gained": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ],
+              "lost": [
+                "m_70465cdbac9f41539ae809696d20ba14"
+              ]
+            },
+            "5": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 4,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      },
+      "eligible_unseen_truth_formula": {
+        "c41": {
+          "queries": 29,
+          "mrr25": 0.6580459770114943,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 15,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 26,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 27,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured": {
+          "queries": 29,
+          "mrr25": 0.5545977011494252,
+          "delta_mrr25": -0.10344827586206896,
+          "paired_scaffold_ci95": [
+            -0.18333333333333332,
+            -0.034482758620689655
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 9,
+              "gained": [],
+              "lost": [
+                "m_089967039cdd48a8ae0b9757807e3c58",
+                "m_0971286ba25e493fb83bf45b6645fd86",
+                "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                "m_70465cdbac9f41539ae809696d20ba14",
+                "m_709d5a05b2e9429490f0bc6048e5d6db",
+                "m_828b74df002f45209226b22eda6c00af"
+              ]
+            },
+            "5": {
+              "count": 26,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 27,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "measured_sign": {
+          "queries": 29,
+          "mrr25": 0.5201149425287357,
+          "delta_mrr25": -0.13793103448275862,
+          "paired_scaffold_ci95": [
+            -0.24074074074074073,
+            -0.05
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 7,
+              "gained": [
+                "m_df5f3e7f5d674f76b85cc8aa791e7b8d"
+              ],
+              "lost": [
+                "m_089967039cdd48a8ae0b9757807e3c58",
+                "m_0971286ba25e493fb83bf45b6645fd86",
+                "m_53a66e95e8fa4a5abe2c678cfa1c6fe5",
+                "m_70465cdbac9f41539ae809696d20ba14",
+                "m_709d5a05b2e9429490f0bc6048e5d6db",
+                "m_828b74df002f45209226b22eda6c00af",
+                "m_87a34f2a05f7494f90a965ea2789e40c",
+                "m_b34a9049363d450a96517556d9dc184b",
+                "m_bf4d34c5f7ad4d3ba3278c26ac570856"
+              ]
+            },
+            "5": {
+              "count": 26,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 27,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "zero": {
+          "queries": 29,
+          "mrr25": 0.6580459770114943,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 15,
+              "gained": [],
+              "lost": []
+            },
+            "5": {
+              "count": 26,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 27,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong": {
+          "queries": 29,
+          "mrr25": 0.6235632183908045,
+          "delta_mrr25": -0.034482758620689655,
+          "paired_scaffold_ci95": [
+            -0.08333333333333333,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 26,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 27,
+              "gained": [],
+              "lost": []
+            }
+          }
+        },
+        "wrong_sign": {
+          "queries": 29,
+          "mrr25": 0.6235632183908045,
+          "delta_mrr25": -0.034482758620689655,
+          "paired_scaffold_ci95": [
+            -0.08333333333333333,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 13,
+              "gained": [],
+              "lost": [
+                "m_225636a482e64e6eabfad72bf1ac7e72",
+                "m_760c7a8ddd384c03bf5c1e7d74eab3ee"
+              ]
+            },
+            "5": {
+              "count": 26,
+              "gained": [],
+              "lost": []
+            },
+            "25": {
+              "count": 27,
+              "gained": [],
+              "lost": []
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "status": {
+        "below_hard_similarity": 80,
+        "scored": 33,
+        "top2_not_first_formula": 6,
+        "no_exact_40ev": 2
+      },
+      "valid_40ev": 119,
+      "paired": 4,
+      "actions": {
+        "measured": 14,
+        "measured_sign": 22,
+        "zero": 0,
+        "wrong": 3,
+        "wrong_sign": 3
+      }
+    },
+    "score_label_sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+    "formula_exposure": {
+      "candidate_formula_seen": 7,
+      "truth_formula_seen": 7
+    },
+    "eligible_stock_top2": 21
+  },
+  "result_sha256": "3a444510ec08e90971eb5a6ff3e02c8da53c53698ffebb4d47c6426030164437",
+  "rows": "075-native-hard-anchor-e180121-2026-11-29.csv"
+}

@@ -1,0 +1,394 @@
+{
+  "phase": "grade",
+  "predict_ref": "jiyujia/enveda-075-mb110-c34-balanced-bands/2",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "predict_runtime_sha256": "892bc4111dbc058928048f4ee077e3714db2464c2e7c6a6b564187c51a8ba7d6",
+  "predict_mounts": [
+    "jiyujia/enveda-075-npx-vt-c41-joint/1",
+    "jiyujia/enveda-075b-massbank-pubchem-depth/2"
+  ],
+  "checked_utc": "2026-11-29T05:44:44+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "previous_predict": {
+    "ref": "jiyujia/enveda-075-mb110-c34-balanced-bands/1",
+    "status": "ERROR",
+    "reason": "Unused transitive replay import"
+  },
+  "prediction": {
+    "status": "sealed",
+    "cases": 110,
+    "policy": "Freeze the original v4 order and physical C41 archive. Use C34 ranks 26–50 and 51–100, excluding all original candidate identities. The first archived C41 candidate for each exact formula may anchor that formula, regardless of its position. Round-robin by C41 formula order, then C34 rank, and use the same at-most-four nominees per band within each query. Score the shared union of the nominees and their anchors on the identical accepted ICE and GL spectra. Pick the first candidate in each band with a strictly positive physical margin over its anchor in both models. Compare the first nominated candidate without the physical gate at the same slot budget. Reserve at most one slot at rank 5 or 25. No tuning, donor spectrum, label input, or intervention on protected, strong-library, or proxy-GL queries.",
+    "payload_sha256": "e68d295285246b4b0ddc1fd996f7b6c1903a7e410283061b522f41f74508180c",
+    "pins": {
+      "joint": "2fca8b879bc2c06b2ffa238283f6e3abffbee28929323d1bd5865ff783815b23",
+      "joint_orders": "62ffe05c47db339cb79198542ff4f92fd755edcd01fbe9e072b41a334b8da252",
+      "archive": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+      "trace": "68a63a93e59a460a393546ea5c6ae9875ce09c7251019509efd39d573e0a2499",
+      "depth": "ca1042629166b8935e1f08f726586246c763ee31f64de02865c41a19d5363f24",
+      "ledger": "2dd841a5e6372c47e209d286f9f117cd41ffe16e5d0096a2b60ffa69aee68933"
+    },
+    "device": "cpu",
+    "request_sha256": "48d7f5ab32d2911c416e28f73f14696ee1049e64c982dadd1265e1217ef062c0",
+    "model_metadata": {
+      "ice": {
+        "status": "ok",
+        "device": "cpu",
+        "seconds": 2803.44,
+        "n_cands": 1199,
+        "n_scored": 1199,
+        "rdkit": "2025.03.6",
+        "torch": "2.10.0+cu128"
+      },
+      "gl": {
+        "status": "ok",
+        "device": "cpu",
+        "seconds": 421.86,
+        "n_cands": 1199,
+        "n_scored": 1199,
+        "rdkit": "2025.03.6",
+        "torch": "2.10.0+cu128"
+      }
+    },
+    "budget": {
+      "queries": 110,
+      "anchors": 319,
+      "candidates": 880,
+      "candidate_spectra_per_model": 1754
+    },
+    "no_labels": true,
+    "competition_submission": false,
+    "query_count": 110,
+    "equal_nominee_spectra_per_band": 680,
+    "reasons": {
+      "scored": 110
+    }
+  },
+  "prediction_seal_sha256": "da0563f147010edaaf75458162a743a47e015fa57a4c2f57432eedb33c4c2c92",
+  "grade_ref": "jiyujia/enveda-075-mb110-c34-balanced-bands-score/1",
+  "grade_mounts": [
+    "jiyujia/enveda-075-mb110-c34-balanced-bands/2",
+    "jiyujia/enveda-075-npx-vt-c41-joint/1"
+  ],
+  "grade_runtime_sha256": "36bde55ab5100668c64ce3e20dc98867aed4d79e780378e2a8e8ad0d1df0d4d4",
+  "result": {
+    "status": "scored",
+    "cases": 110,
+    "prediction_seal_sha256": "da0563f147010edaaf75458162a743a47e015fa57a4c2f57432eedb33c4c2c92",
+    "rows_sha256": "5da5f833a83eee3c14ac62adf273aa4deb2d6133290fb54f0878c8f23c9552ef",
+    "label_sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+    "budget": {
+      "queries": 110,
+      "anchors": 319,
+      "candidates": 880,
+      "candidate_spectra_per_model": 1754
+    },
+    "no_labels_in_predict": true,
+    "metrics": {
+      "v4": {
+        "queries": 110,
+        "mrr25": 0.3387472413207707,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "near_dual_at5": {
+        "queries": 110,
+        "mrr25": 0.3387138188608777,
+        "delta_mrr25": -3.3422459893048136e-05,
+        "paired_scaffold_ci95": [
+          -0.00010813148788927339,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "near_dual_at25": {
+        "queries": 110,
+        "mrr25": 0.3387472413207707,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "near_rank_only_at5": {
+        "queries": 110,
+        "mrr25": 0.33721979149786635,
+        "delta_mrr25": -0.0015274498229043687,
+        "paired_scaffold_ci95": [
+          -0.0026872458180507725,
+          -0.0005733734198807725
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 43,
+            "gained": [],
+            "lost": [
+              "U041",
+              "U088"
+            ]
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "near_rank_only_at25": {
+        "queries": 110,
+        "mrr25": 0.3387472413207707,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "deep_dual_at5": {
+        "queries": 110,
+        "mrr25": 0.3387138188608777,
+        "delta_mrr25": -3.3422459893048136e-05,
+        "paired_scaffold_ci95": [
+          -0.00010813148788927339,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "deep_dual_at25": {
+        "queries": 110,
+        "mrr25": 0.3387472413207707,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "deep_rank_only_at5": {
+        "queries": 110,
+        "mrr25": 0.33721979149786635,
+        "delta_mrr25": -0.0015274498229043687,
+        "paired_scaffold_ci95": [
+          -0.0026872458180507725,
+          -0.0005733734198807725
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 43,
+            "gained": [],
+            "lost": [
+              "U041",
+              "U088"
+            ]
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "deep_rank_only_at25": {
+        "queries": 110,
+        "mrr25": 0.3387472413207707,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "equal_budget_contrasts": {
+      "5": {
+        "queries": 110,
+        "mrr25": 0.3387138188608777,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "25": {
+        "queries": 110,
+        "mrr25": 0.3387472413207707,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 31,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 55,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "miss_truth_nominated": {
+      "near": 0,
+      "deep": 0
+    }
+  },
+  "result_sha256": "d530e313d086fed250fc3ff1b718131c4de6f09ea761f0a71e9ef83add23144e",
+  "rows": "075-mb110-c34-balanced-bands-2026-11-29.csv"
+}

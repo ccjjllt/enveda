@@ -1,0 +1,1048 @@
+{
+  "phase": "score",
+  "ref": "jiyujia/enveda-075-frigid-e180121/1",
+  "account": "jiyujia",
+  "score_ref": "jiyujia/enveda-075-frigid-e180121-score/1",
+  "source_sha256": "36d3a455b04f6b2e11fce6544bec63c70f0d6366c7781521a53dd705ea953b90",
+  "competition_submission": false,
+  "private": true,
+  "internet": false,
+  "device": "T4x2",
+  "pending_public_sources": {
+    "weights": {
+      "ref": "jiyujia/enveda-075-frigid-revised-assets/1",
+      "receipt": "075-frigid-revised-assets-2026-11-29.json",
+      "file": "frigid_revised_assets.json",
+      "pin": "asset_seal_sha256"
+    },
+    "dependencies": {
+      "ref": "jiyujia/enveda-075-frigid-offline-deps/2",
+      "receipt": "075-frigid-offline-deps-v2-2026-11-29.json",
+      "file": "frigid_offline_wheels.json",
+      "pin": "dependency_seal_sha256"
+    }
+  },
+  "checked_utc": "2026-11-29T10:03:16+00:00",
+  "status": "VERIFIED",
+  "public_stages_verified": [
+    "dependencies"
+  ],
+  "stage": "dependencies",
+  "detail": null,
+  "public_stage_status": "REMOTE_ERROR",
+  "predictor": {
+    "ref": "jiyujia/enveda-075-frigid-e180121/1",
+    "stage": "predict",
+    "runtime_sha256": "4574d496fb4e1f909176dc8760a083322b8ad802ac5598bdff812fa06f652e6a",
+    "metadata_sha256": "c94af2c2cdff5f9236004160bf7378935391d24dfc9b0b0bed54fb8254235d17",
+    "kernel_sources": [
+      "jiyujia/enveda-075-frigid-revised-assets/1",
+      "jiyujia/enveda-075-frigid-offline-deps/2",
+      "jiyujia/enveda-075-e180-full-blind-input/1",
+      "jiyujia/enveda-075-e180121-catalog-pool/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "outputs": [
+      "frigid_e180121_prediction_seal.json",
+      "frigid_e180121_predictions.json"
+    ]
+  },
+  "public_source_sha256": {
+    "dependencies": "e724a654a9555b76ac6e403156b64b3ddcca1f79f9f461b8ee507f06f3d05aaf",
+    "weights": "04e5aeffe2edabdcf305218c9c3cae91c708d2a8d1f6700ba3a418a228abaca5"
+  },
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "competition_submission": false,
+    "labels_exported": false,
+    "cases": 121,
+    "scans": 299,
+    "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+    "pool_seal_sha256": "95a18c6d6dd1752205e423bf3c9a6869990fc4597e4c26ced27fcbc4f7fb15df",
+    "formula_artifact_sha256": "f6b5c7d36e9ef7bda7a7a0c861373162b0f19baa41972de8a757820e0ecb4b21",
+    "assets_ref": "jiyujia/enveda-075-frigid-revised-assets/1",
+    "asset_sha256": "04e5aeffe2edabdcf305218c9c3cae91c708d2a8d1f6700ba3a418a228abaca5",
+    "deps_ref": "jiyujia/enveda-075-frigid-offline-deps/2",
+    "deps_sha256": "e724a654a9555b76ac6e403156b64b3ddcca1f79f9f461b8ee507f06f3d05aaf",
+    "dlm_sha256": "b6177c2d43448380aba80ff41c01461ea34ca2ca93b213986954c5afb7f0f457",
+    "mist_sha256": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+    "frigid_commit": "5adba44b643e444b5b28e54645ce8dde11df2437",
+    "mist_commit": "48e339be6535546c87ba4f6b81a0f787c2e4ac40",
+    "ready": 121,
+    "matched_wrong": 16,
+    "arms": [
+      "real",
+      "formula_only",
+      "matched_wrong"
+    ],
+    "actual_arms": {
+      "real": 121,
+      "formula_only": 121,
+      "matched_wrong": 16
+    },
+    "planned_draws": 64,
+    "policy": "Use the first sealed blind C34 formula and the original recorded scan closest to 40 eV. Use fresh published CANOPUS augmented MIST EMA and exact author FRIGID DLM EMA. Formula-only and real-fingerprint arms receive the same 64 draws, explicit formula-only length grid, per-batch random seeds, temperature 1 and randomness 10. The matched wrong-spectrum arm replaces the fragments while retaining the original precursor, formula, instrument and single recorded energy. No token-length model, benchmark labels, correct formula or ICEBERG refinement enters the prediction. The final sequence must be a neutral connected molecule with the predicted formula and observed mass within 10 ppm. Rank by draw frequency and first occurrence, identically across all conditions.",
+    "models": {
+      "decoder_parameters": 170627160,
+      "mist_parameters": 72296996,
+      "mist_model_config": {
+        "hidden_size": 1024,
+        "peak_attn_layers": 4,
+        "num_heads": 16,
+        "refine_layers": 4,
+        "spectra_dropout": 0.1,
+        "pairwise_featurization": true,
+        "no_diffs": true,
+        "form_embedder": "pos-cos",
+        "output_size": 4096
+      }
+    },
+    "gpu": "Tesla T4",
+    "elapsed_s": 9989.18,
+    "prediction_sha256": "c1f280ce2a0e062ba46c9e3e108190bb561ae7dc8bf7c67d8911f3437e0c32e7"
+  },
+  "prediction_seal_sha256": "2be9ab7dcc811463c739176e6afd464f1daa06cf4db98b88a3af831257be3183",
+  "grader": {
+    "ref": "jiyujia/enveda-075-frigid-e180121-score/1",
+    "stage": "score",
+    "runtime_sha256": "d3aa3118aac3256581fe7b8fbbf37a7404579811d849e2b85fc26383347e4d55",
+    "metadata_sha256": "f2e6d41a5b67b03e4dc8c07a41718c0bdf53a536ba8e5b17235026687402fada",
+    "kernel_sources": [
+      "jiyujia/enveda-075-frigid-e180121/1",
+      "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+      "jiyujia/enveda-075-first-formula-baseline-e180/2",
+      "jiyujia/enveda-075-e180-full-blind-input/1",
+      "jiyujia/enveda-075-e180121-catalog-pool/1"
+    ],
+    "datasets": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "outputs": [
+      "frigid_e180121_score.json",
+      "frigid_e180121_rows.csv"
+    ]
+  },
+  "score": {
+    "status": "scored",
+    "cases": 121,
+    "competition_submission": false,
+    "rows_sha256": "78503118a78baba7f0e98e08722fe3f6d801faaace557807bea2f5896ee3d883",
+    "prediction_seal_sha256": "2be9ab7dcc811463c739176e6afd464f1daa06cf4db98b88a3af831257be3183",
+    "label_seal_sha256": "5bc8d3f093d28f8dd2bb24e0a545c83b081f3ab5301417d00177c2d28e17c16e",
+    "stock_sha256": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7",
+    "groups": {
+      "all": {
+        "cases": 121,
+        "metrics": {
+          "c41": {
+            "cases": 121,
+            "mrr25": 0.7615172706081796,
+            "hits": {
+              "1": 85,
+              "5": 105,
+              "25": 108,
+              "64": 108
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real": {
+            "cases": 121,
+            "mrr25": 0.004132231404958678,
+            "hits": {
+              "1": 0,
+              "5": 1,
+              "25": 1,
+              "64": 1
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 107
+          },
+          "formula_only": {
+            "cases": 121,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 108
+          },
+          "matched_wrong": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "real_tail": {
+            "cases": 121,
+            "mrr25": 0.7615172706081796,
+            "hits": {
+              "1": 85,
+              "5": 105,
+              "25": 108,
+              "64": 108
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only_tail": {
+            "cases": 121,
+            "mrr25": 0.7615172706081796,
+            "hits": {
+              "1": 85,
+              "5": 105,
+              "25": 108,
+              "64": 108
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          }
+        },
+        "comparisons": {
+          "real_vs_formula_only": {
+            "cases": 121,
+            "delta_mrr25": 0.004132231404958678,
+            "interval": {
+              "groups": 111,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.01282051282051282
+              ]
+            }
+          },
+          "real_vs_matched_wrong": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_tail_vs_c41": {
+            "cases": 121,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 111,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "formula_only_tail_vs_c41": {
+            "cases": 121,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 111,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "matched_wrong_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "c41_absent": {
+        "cases": 13,
+        "metrics": {
+          "c41": {
+            "cases": 13,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real": {
+            "cases": 13,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only": {
+            "cases": 13,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong": {
+            "cases": 1,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real_tail": {
+            "cases": 13,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only_tail": {
+            "cases": 13,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong_tail": {
+            "cases": 1,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          }
+        },
+        "comparisons": {
+          "real_vs_formula_only": {
+            "cases": 13,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 13,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_vs_matched_wrong": {
+            "cases": 1,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 1,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_tail_vs_c41": {
+            "cases": 13,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 13,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "formula_only_tail_vs_c41": {
+            "cases": 13,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 13,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "matched_wrong_tail_vs_c41": {
+            "cases": 1,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 1,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "scaffold_disjoint": {
+        "cases": 115,
+        "metrics": {
+          "c41": {
+            "cases": 115,
+            "mrr25": 0.762118171683389,
+            "hits": {
+              "1": 81,
+              "5": 100,
+              "25": 103,
+              "64": 103
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real": {
+            "cases": 115,
+            "mrr25": 0.004347826086956522,
+            "hits": {
+              "1": 0,
+              "5": 1,
+              "25": 1,
+              "64": 1
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 102
+          },
+          "formula_only": {
+            "cases": 115,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 103
+          },
+          "matched_wrong": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "real_tail": {
+            "cases": 115,
+            "mrr25": 0.762118171683389,
+            "hits": {
+              "1": 81,
+              "5": 100,
+              "25": 103,
+              "64": 103
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only_tail": {
+            "cases": 115,
+            "mrr25": 0.762118171683389,
+            "hits": {
+              "1": 81,
+              "5": 100,
+              "25": 103,
+              "64": 103
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          }
+        },
+        "comparisons": {
+          "real_vs_formula_only": {
+            "cases": 115,
+            "delta_mrr25": 0.004347826086956522,
+            "interval": {
+              "groups": 106,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.013392857142857142
+              ]
+            }
+          },
+          "real_vs_matched_wrong": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_tail_vs_c41": {
+            "cases": 115,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 106,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "formula_only_tail_vs_c41": {
+            "cases": 115,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 106,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "matched_wrong_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "first_formula_correct": {
+        "cases": 116,
+        "metrics": {
+          "c41": {
+            "cases": 116,
+            "mrr25": 0.7904619805481874,
+            "hits": {
+              "1": 85,
+              "5": 103,
+              "25": 106,
+              "64": 106
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real": {
+            "cases": 116,
+            "mrr25": 0.004310344827586207,
+            "hits": {
+              "1": 0,
+              "5": 1,
+              "25": 1,
+              "64": 1
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 105
+          },
+          "formula_only": {
+            "cases": 116,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 106
+          },
+          "matched_wrong": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "real_tail": {
+            "cases": 116,
+            "mrr25": 0.7904619805481874,
+            "hits": {
+              "1": 85,
+              "5": 103,
+              "25": 106,
+              "64": 106
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only_tail": {
+            "cases": 116,
+            "mrr25": 0.7904619805481874,
+            "hits": {
+              "1": 85,
+              "5": 103,
+              "25": 106,
+              "64": 106
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          }
+        },
+        "comparisons": {
+          "real_vs_formula_only": {
+            "cases": 116,
+            "delta_mrr25": 0.004310344827586207,
+            "interval": {
+              "groups": 106,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.013392857142857142
+              ]
+            }
+          },
+          "real_vs_matched_wrong": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_tail_vs_c41": {
+            "cases": 116,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 106,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "formula_only_tail_vs_c41": {
+            "cases": 116,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 106,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "matched_wrong_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "paired": {
+        "cases": 16,
+        "metrics": {
+          "c41": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "formula_only": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "matched_wrong": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "real_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          }
+        },
+        "comparisons": {
+          "real_vs_formula_only": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_vs_matched_wrong": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "formula_only_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "matched_wrong_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "paired_distinct_scaffold": {
+        "cases": 16,
+        "metrics": {
+          "c41": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "real": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "formula_only": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "matched_wrong": {
+            "cases": 16,
+            "mrr25": 0.0,
+            "hits": {
+              "1": 0,
+              "5": 0,
+              "25": 0,
+              "64": 0
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 15
+          },
+          "real_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "formula_only_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          },
+          "matched_wrong_tail": {
+            "cases": 16,
+            "mrr25": 0.7912660256410257,
+            "hits": {
+              "1": 12,
+              "5": 14,
+              "25": 15,
+              "64": 15
+            },
+            "hits_when_c41_absent": 0,
+            "lost_c41_hits": 0
+          }
+        },
+        "comparisons": {
+          "real_vs_formula_only": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_vs_matched_wrong": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "real_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "formula_only_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "matched_wrong_tail_vs_c41": {
+            "cases": 16,
+            "delta_mrr25": 0.0,
+            "interval": {
+              "groups": 16,
+              "draws": 4000,
+              "percentile_95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "exposure": "E180121 reference identities and scaffolds were independently frozen. Exposure to author DLM pretraining and CANOPUS augmented training stays unresolved."
+  },
+  "score_sha256": "5119703644886765270ade531daa292dbcaf05f73da935766dce7340c6fe1fae",
+  "ranks": "075-frigid-e180121-generation-2026-11-29.csv"
+}

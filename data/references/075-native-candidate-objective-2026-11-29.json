@@ -1,0 +1,315 @@
+{
+  "phase": "complete",
+  "account": "jiyujia",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "input_packages": {
+    "train": {
+      "package": "/private/tmp/enveda-native-candidate-objective-train-v2-1129q",
+      "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "mounts": [
+        "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+      ],
+      "runtime_sha256": "79731b3ebdcbd1dd0227b95e55e7dce4eb524cbc9283d5cad5e66c6c3ce8a643",
+      "metadata_sha256": "4e95bcf21241b7059027d999424dfd9fc3434a230fdfee993b68513ffe5d5605"
+    },
+    "validation": {
+      "package": "/private/tmp/enveda-native-candidate-objective-val-v2-1129q",
+      "ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+      "mounts": [
+        "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "jiyujia/enveda-075-native-head-training-roster-labels/1",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+        "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+        "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+      ],
+      "runtime_sha256": "db4b76b8723cb298cd6ef201d9e96b0787a4258d2a926ce951249fb9e4f5a9c7",
+      "metadata_sha256": "8a5dd36471418b0e3f74d5d8758c0195d993c5e835465a871ebb4aee77d3c148"
+    }
+  },
+  "objective_source_sha256": "efc5ec5eeebf7b395d25940cfa3202737cf99e13144ca401111c6756327a574c",
+  "checked_utc": "2026-11-29T05:53:18+00:00",
+  "status": "SCORED_WITH_FALLBACK",
+  "admission_detail": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+  "train_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+  "validation_ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+  "kernel_status": "NOT_ADMITTED",
+  "previous_attempt": {
+    "refs": [
+      "jiyujia/enveda-075-native-candidate-objective-train/1",
+      "jiyujia/enveda-075-native-candidate-objective-validation/1"
+    ],
+    "train_error": "KeyError: spectrum_id; official train omits native accession"
+  },
+  "input_seals": {
+    "train": {
+      "ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+      "seal": {
+        "status": "sealed",
+        "role": "train",
+        "scope": "Private controlled candidate-objective data. Positives come from measured official Enveda-180 timsTOF [M+H]+ rows. The known positive is injected for training/validation, with disjoint-fold candidate structures selected by the measured precursor and gold fingerprint similarity. These are not v4 candidate lists or a leaderboard estimate. The current 512 roster and pinned external labels contribute only to exclusion. RIKEN80 provides exact scaffold hashes but not complete cross-source identity evidence. External near-copy spectra and inherited provenance not described in official source fields are not audited.",
+        "competition_submission": false,
+        "models_trained": 0,
+        "inventory_ref": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "rdkit": "2026.03.3",
+        "channel": [
+          "enveda-180",
+          "timsTOF",
+          "[M+H]+"
+        ],
+        "seed": "candidate-objective-native-pairs/2026-11-29/v1/",
+        "ppm": 10,
+        "negative_cap_per_arm": 32,
+        "scan_key": "sha256 of frozen train file digest and zero-based Parquet row; no native accession",
+        "protected_head": {
+          "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+          "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+        },
+        "external_exclusion": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation": {
+          "protected_head_components": 512,
+          "all_quarantined_components": 3857,
+          "shared_expanded_cores": 621
+        },
+        "wrong_spectrum_rows": 0,
+        "cohorts": {
+          "train": {
+            "no_compatible_negatives": 2166,
+            "retained_scans": 4463,
+            "same_formula_scans": 3338,
+            "mass_only_scans": 2063,
+            "same_formula_negatives": 10102,
+            "mass_only_negatives": 3596,
+            "candidate_structures": 3336,
+            "query_cap": 8192,
+            "selected_identities": 3336,
+            "retained_identities": 2247
+          },
+          "validation": {
+            "no_compatible_negatives": 757,
+            "retained_scans": 307,
+            "same_formula_scans": 246,
+            "mass_only_scans": 85,
+            "same_formula_negatives": 310,
+            "mass_only_negatives": 99,
+            "candidate_structures": 534,
+            "query_cap": 1024,
+            "selected_identities": 534,
+            "retained_identities": 155
+          }
+        },
+        "outputs": {
+          "candidate_objective_native_structures.parquet": {
+            "sha256": "63f8e0737c015747dfd36218c6a63afb866be23bf98c811249f6c1efaddc7ecf",
+            "bytes": 359022
+          },
+          "candidate_objective_native_queries.parquet": {
+            "sha256": "bc30b51f7918b2083b96977886387daf1148c7f41a02199004cfd3cf123d542e",
+            "bytes": 25444419
+          }
+        },
+        "seconds": 83.103
+      }
+    },
+    "validation": {
+      "ref": "jiyujia/enveda-075-native-candidate-objective-validation/2",
+      "seal_sha256": "eaf125fd938ccece6ccf2dba2d25b5faeeac6eaa76bb0524aa38708021d02253",
+      "seal": {
+        "status": "sealed",
+        "role": "validation",
+        "scope": "Private controlled candidate-objective data. Positives come from measured official Enveda-180 timsTOF [M+H]+ rows. The known positive is injected for training/validation, with disjoint-fold candidate structures selected by the measured precursor and gold fingerprint similarity. These are not v4 candidate lists or a leaderboard estimate. The current 512 roster and pinned external labels contribute only to exclusion. RIKEN80 provides exact scaffold hashes but not complete cross-source identity evidence. External near-copy spectra and inherited provenance not described in official source fields are not audited.",
+        "competition_submission": false,
+        "models_trained": 0,
+        "inventory_ref": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "rdkit": "2026.03.3",
+        "channel": [
+          "enveda-180",
+          "timsTOF",
+          "[M+H]+"
+        ],
+        "seed": "candidate-objective-native-pairs/2026-11-29/v1/",
+        "ppm": 10,
+        "negative_cap_per_arm": 32,
+        "scan_key": "sha256 of frozen train file digest and zero-based Parquet row; no native accession",
+        "protected_head": {
+          "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+          "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+          "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512"
+        },
+        "external_exclusion": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation": {
+          "protected_head_components": 512,
+          "all_quarantined_components": 3857,
+          "shared_expanded_cores": 621
+        },
+        "wrong_spectrum_rows": 288,
+        "cohorts": {
+          "train": {
+            "no_compatible_negatives": 2166,
+            "retained_scans": 4463,
+            "same_formula_scans": 3338,
+            "mass_only_scans": 2063,
+            "same_formula_negatives": 10102,
+            "mass_only_negatives": 3596,
+            "candidate_structures": 3336,
+            "query_cap": 8192,
+            "selected_identities": 3336,
+            "retained_identities": 2247
+          },
+          "validation": {
+            "no_compatible_negatives": 757,
+            "retained_scans": 307,
+            "same_formula_scans": 246,
+            "mass_only_scans": 85,
+            "same_formula_negatives": 310,
+            "mass_only_negatives": 99,
+            "candidate_structures": 534,
+            "query_cap": 1024,
+            "selected_identities": 534,
+            "retained_identities": 155
+          }
+        },
+        "outputs": {
+          "candidate_objective_native_structures.parquet": {
+            "sha256": "b722f69410bdbcea19ae61fcae44a3649c2fc011976ac16fd8f1eaa023fd6f5c",
+            "bytes": 62444
+          },
+          "candidate_objective_native_queries.parquet": {
+            "sha256": "d8cf572d6b682328adbcd0665e0c673850e87faec489d3f39829eae4a9401f87",
+            "bytes": 2158633
+          }
+        },
+        "seconds": 99.812
+      }
+    }
+  },
+  "fit_package": {
+    "ref": "jiyujia/enveda-075-native-retrieval-objective-fit/1",
+    "runtime_sha256": "85fc88f9c1b5513dfb2103d80ee783e8f552fe4ad9594fe83e8ebd08ad8e2212",
+    "metadata_sha256": "b5d2c92913c2207c3926e68d7b2a791424537ff0beb62fe578a6055f7ba24154",
+    "mounts": [
+      "jiyujia/enveda-075-native-candidate-objective-train/2"
+    ]
+  },
+  "fallback_ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+  "fallback_grade": "075-native-objective-colab-grade-2026-11-29.json",
+  "fallback_grade_sha256": "65cf12428837c6e75750902619b4518255a4159e6d1d591ba942fa437cfbee9a",
+  "duplicate_kaggle_fit_status": "NOT_ADMITTED",
+  "retired_local_retries": [
+    "enveda-native-candidate-objective-chain-1129q",
+    "enveda-native-objective-e180121-watch-1129q"
+  ]
+}

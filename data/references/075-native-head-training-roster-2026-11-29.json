@@ -1,0 +1,250 @@
+{
+  "phase": "complete",
+  "account": "jiyujia",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "packages": {
+    "blind": {
+      "slug": "enveda-075-native-head-training-roster-blind",
+      "runtime_sha": "add09ec2de9eb3dd1f816972a3fca6b962b4653bc284468653786015c194588f",
+      "metadata_sha": "53554fb5d6767ec98d19bb7cf1e55a6fce7c7d6d1c47dcf4eb284bbfaa8c87ba"
+    },
+    "labels": {
+      "slug": "enveda-075-native-head-training-roster-labels",
+      "runtime_sha": "947ecdb21b5c6d4c9191b86b004004e4b581095f3b882b9a92ff0a89fe964cbb",
+      "metadata_sha": "8251d97d9af29180be12462965ead65e78795b67e3317f4a7da3dee8b7cdb600"
+    }
+  },
+  "mounts": [
+    "jiyujia/enveda-075-cr1-official-train-inventory/2",
+    "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2",
+    "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+    "jiyujia/enveda-075-casmi2022-holdout-labels/1"
+  ],
+  "checked_utc": "2026-11-29T04:24:31+00:00",
+  "status": "VERIFIED",
+  "kernel_status": "COMPLETE",
+  "verified": {
+    "blind": {
+      "ref": "jiyujia/enveda-075-native-head-training-roster-blind/1",
+      "seal_sha256": "8d8afb9f0e0aa52a6375e68247cb34a6538b78d8e882692445d0859489a191c8",
+      "seal": {
+        "status": "sealed",
+        "mode": "blind",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "isolation": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation_scope": "The RIKEN archive proves exact scaffold exclusion and RIKEN acquisitions are absent. Cross-source RIKEN identity beyond those cores and external model exposure are unresolved.",
+        "support_scope": "A measured protonated training-derived query roster. Exact v4 heads are not yet produced.",
+        "selection": "Fixed hash order within eligible source, native instrument and existing skeleton-disjoint inventory fold. One identity per inventory component and no Enveda-acquired identity in external controls.",
+        "excluded_inventory_components": 1180,
+        "quotas": {
+          "fit/enveda-180/timsTOF": {
+            "target": 256,
+            "preselected": 7012,
+            "kept": 256
+          },
+          "internal/enveda-180/timsTOF": {
+            "target": 128,
+            "preselected": 1615,
+            "kept": 128
+          },
+          "external/gnps/Orbitrap": {
+            "target": 64,
+            "preselected": 155,
+            "kept": 64
+          },
+          "external/pluskal_ms2/Orbitrap": {
+            "target": 64,
+            "preselected": 407,
+            "kept": 64
+          }
+        },
+        "cases": 512,
+        "scans": 988,
+        "original_energy_units": {
+          "eV": 763,
+          "NCE": 128,
+          "unknown": 97
+        },
+        "namespace_commitment": "880a9b26c1147bbd1554e7a668ab14db9521c5b62f69863f11a644ae8fa4294c",
+        "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+        "scans_sha256": "2a6c7fbf3c32cb3f0af1b59456a84830451b878053cd956440eac4bba0f6ac03",
+        "labels_exported": false,
+        "competition_submission": false,
+        "new_model_requests": 0,
+        "outputs": {
+          "test.parquet": {
+            "bytes": 4839317,
+            "sha256": "3faa51166ceb5e8c70d626b1901d08c11bf8b9774b0f6da155fcc642b2abc9a3"
+          },
+          "sample_submission.csv": {
+            "bytes": 15891,
+            "sha256": "1a3e815edbd0add0e698141b8b21e882e00171aaba53e8ff0fe45feeb3fddd26"
+          }
+        }
+      }
+    },
+    "labels": {
+      "ref": "jiyujia/enveda-075-native-head-training-roster-labels/1",
+      "seal_sha256": "21e2cfda949a1a3f2eb75a51edefe113217206f5ee5326bd0fc817b6618964fe",
+      "seal": {
+        "status": "sealed",
+        "mode": "labels",
+        "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+        "inventory": "jiyujia/enveda-075-cr1-official-train-inventory/2",
+        "inventory_seal_sha256": "5bf0852ecfc76479d85f4074fb9e71593848af1105b41207e072ab0d251e3702",
+        "isolation": {
+          "np60": {
+            "ref": null,
+            "file": "np60 pinned label bundle",
+            "sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+            "cases": 60,
+            "official_raw_and_core": true
+          },
+          "mb110": {
+            "ref": null,
+            "file": "mb110 pinned label bundle",
+            "sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+            "cases": 110,
+            "official_raw_and_core": true
+          },
+          "class1": {
+            "ref": null,
+            "file": "class1 pinned label bundle",
+            "sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+            "cases": 48,
+            "official_raw_and_core": true
+          },
+          "e18057": {
+            "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+            "file": "labels.parquet",
+            "sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+            "cases": 57,
+            "official_raw_and_core": true
+          },
+          "e180121": {
+            "ref": "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+            "file": "e180121_score_only_labels.json",
+            "sha256": "10f64f7caaefc607e13644cb566c803adf31f6fa7e48db36a6cde78c382686e6",
+            "cases": 121,
+            "official_raw_and_core": true
+          },
+          "casmi2022": {
+            "ref": "jiyujia/enveda-075-casmi2022-holdout-labels/1",
+            "file": "casmi2022_holdout_labels.csv",
+            "sha256": "53b100ffae2ad0adb38426af002979cbba6452fa3927f82bb6ccd42ad1f10c98",
+            "cases": 177,
+            "official_raw_and_core": true
+          },
+          "riken80": {
+            "ref": "jiyujia/enveda-075-riken-pc-guard-identity-audit/2",
+            "file": "riken_pc_guard_roster.json",
+            "sha256": "8de577f439e7b154b1a6302bb48b07b937e8801029045b96c185acc1e601caaf",
+            "cases": 80,
+            "official_raw_and_core": false
+          }
+        },
+        "isolation_scope": "The RIKEN archive proves exact scaffold exclusion and RIKEN acquisitions are absent. Cross-source RIKEN identity beyond those cores and external model exposure are unresolved.",
+        "support_scope": "A measured protonated training-derived query roster. Exact v4 heads are not yet produced.",
+        "selection": "Fixed hash order within eligible source, native instrument and existing skeleton-disjoint inventory fold. One identity per inventory component and no Enveda-acquired identity in external controls.",
+        "excluded_inventory_components": 1180,
+        "quotas": {
+          "fit/enveda-180/timsTOF": {
+            "target": 256,
+            "preselected": 7012,
+            "kept": 256
+          },
+          "internal/enveda-180/timsTOF": {
+            "target": 128,
+            "preselected": 1615,
+            "kept": 128
+          },
+          "external/gnps/Orbitrap": {
+            "target": 64,
+            "preselected": 155,
+            "kept": 64
+          },
+          "external/pluskal_ms2/Orbitrap": {
+            "target": 64,
+            "preselected": 407,
+            "kept": 64
+          }
+        },
+        "cases": 512,
+        "scans": 988,
+        "original_energy_units": {
+          "eV": 763,
+          "NCE": 128,
+          "unknown": 97
+        },
+        "namespace_commitment": "880a9b26c1147bbd1554e7a668ab14db9521c5b62f69863f11a644ae8fa4294c",
+        "roster_sha256": "2c5bf13a1e60e61bff2f13ddd262874a2837b750208e9c12692f6592c29fa512",
+        "scans_sha256": "2a6c7fbf3c32cb3f0af1b59456a84830451b878053cd956440eac4bba0f6ac03",
+        "labels_exported": true,
+        "competition_submission": false,
+        "new_model_requests": 0,
+        "outputs": {
+          "native_head_training_labels.json": {
+            "bytes": 147003,
+            "sha256": "df1514b856c9ce3f22125987dc375539e0fdbbd0b2e0c112863bb0714df2c51d"
+          }
+        }
+      }
+    }
+  }
+}
