@@ -1,0 +1,136 @@
+{
+  "checked_utc": "2026-11-28T08:06:59+00:00",
+  "paper": "https://arxiv.org/html/2607.04774v2",
+  "source_commit": "4ebbdb462109c6779175a07b950f75bda62f3f1c",
+  "source": "https://github.com/du-lab-data-science/MARLIN/tree/4ebbdb462109c6779175a07b950f75bda62f3f1c",
+  "prior_local_audit": "October 4/5 recorded a literature lead and had not verified a released checkpoint. No MARLIN trial was identified in the repository history. The official release and its public metadata are now verifiable.",
+  "public_release": {
+    "record": "https://zenodo.org/records/23632849",
+    "created": "2026-10-25T04:25:10.946592+00:00",
+    "files": [
+      {
+        "key": "marlin_weights_and_data.tar.gz",
+        "size": 1856304504,
+        "checksum": "md5:91580dd7afa32517b92cd2f3e5a61057"
+      }
+    ],
+    "license": "cc-by-nc-4.0",
+    "code_license": "Apache-2.0",
+    "sha256sums": {
+      "weights/marlin_decoder.ckpt": "80aaf2856119cbb818fb5e4f367ebb0bba518a3b668b2421274247b81f461f9d",
+      "weights/dreams_fp/backbone_finetuned_fp.pt": "8727550866eba37de6cadd7ffdf0e0b8e9fae5761ccc974e82dd8c983e5077a4",
+      "weights/dreams_fp/head.pt": "b2a4cb701b721c5916ac3abcf2bdd9593da31ad09cdfbac43e6535e8579047a4",
+      "weights/mistcf/mistcf_nplib1.ckpt": "6e0f9564416ac0d4868dae1be55b73c773e162147973ff50c018745711ce5a6b",
+      "data/marlin/dreams_embeddings_nplib1.npz": "ee0193d50c4c760eaecacbf9bb70bb77c15ad24140dfae12d55fe1501a6b56e6",
+      "data/marlin/top5_formulas_natural.json": "49e50e08dcc23dad27e835451c544597fddd73df0fb4454a6da491eb47dad842",
+      "data/marlin/exclude_inchikeys_valtest.csv": "4b2854861868b6a8b912f5660bca7746f71e1b07331d3f69ab0e5b5a7fa2c3a6",
+      "weights/frigid/DLM.ckpt": "b6177c2d43448380aba80ff41c01461ea34ca2ca93b213986954c5afb7f0f457",
+      "weights/frigid/mist_canopus.pt": "2ddefb5cdf05982bed94f2a449a15e82edb39caaf7c9161e7e624880dcf6c57b",
+      "weights/dreams/ssl_model.ckpt": "4b73da583a4b4e4abef4bb3ab496dc12f716ed484ea0e4066ad45d6952856fef",
+      "weights/dreams/embedding_model.ckpt": "630ba2e5fd0d2ac288fe32772ed73f9bc7d0f4c45759490cc856a96087dd12f4"
+    }
+  },
+  "decoder": {
+    "published_training_steps": 1930000,
+    "structure_dataset": "datamol-io/safe-gpt@16d0be9ad6177ae683a32a86204530e8ee624a0f (ZINC20/UniChem structure corpus)",
+    "initialization": "FRIGID DLM.ckpt; authors describe its separate SAFE fingerprint-to-molecule pretraining on up to 230M structures",
+    "conditioning": "RDKit mass, isotope and radius-2 4096-bit fingerprint computed from each molecule; controlled random bit corruption; neither fine-tuned DreaMS outputs nor ICEBERG scores feed this decoder training path.",
+    "sources": [
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/scripts/train_decoder.sh",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/configs/train_marlin_decoder.yaml",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/data.py",
+      "https://proceedings.mlr.press/v306/bohde26a.html",
+      "https://github.com/coleygroup/FRIGID/blob/main/configs/fp2mol_pretraining.yaml",
+      "https://huggingface.co/datasets/datamol-io/safe-gpt"
+    ]
+  },
+  "dreams": {
+    "official_base": "DreaMS GeMS/GNPS SSL; MARLIN uses a separately fine-tuned full backbone and fingerprint head, not only the base checkpoint.",
+    "fine_tuning": "NPLIB1 real spectra and raw peaks regenerated using ICEBERG for FRIGID canopus_aug_filt structures; frac_orig=0.3 in the released recipe.",
+    "source_issue": "Author prep_iceberg_aug.py leaves generator/intensity checkpoint variables unfilled; no exact model1/model2 SHA or training dataset was located. The checkpoints used to regenerate these new peak lists cannot be inferred solely from the names of the augmentation molecules. This does not establish that NIST was used.",
+    "decision": "Hold the released fine-tuned DreaMS encoder for this competition until the simulator pair is identified.",
+    "sources": [
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/README.md#training",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/scripts/train_dreams_encoder.sh",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/prep_iceberg_aug.py",
+      "https://github.com/coleygroup/ms-pred",
+      "https://github.com/samgoldman97/mist#data"
+    ]
+  },
+  "mist": {
+    "published_route": "Same MARLIN decoder plus official FRIGID mist_canopus.pt; the encoder uses subformulae assigned from a PREDICTED formula.",
+    "inference_source": [
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/configs/infer_nplib1_mist.yaml",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/encoders.py",
+      "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/746430#3538189"
+    ],
+    "asset_mirror": "kvswim/frigidckpts-casmi26/1; await byte-level verification on Kaggle against author SHA.",
+    "external_input_gap": "Released marlin.predict for unlabeled MGF is DreaMS-only. Published MIST benchmark path uses NPLIB-specific MIST-CF/SIRIUS top-1 formula and subformula files plus evaluation labels; blind adaptation requires measured precursor and independently predicted formulas, with no truth SMILES consumed."
+  },
+  "published_benchmark": {
+    "nplib1_test_spectra": 803,
+    "dreams_top1": 0.1694,
+    "dreams_top10": 0.2354,
+    "mist_top1": 0.1918,
+    "mist_top10": 0.2665,
+    "paper_measure": "NPLIB1 exact-match, not competition MRR. Benchmark config conditions on reference neutral mass; 788/803 exactly equal recorded protonated mass per authors. External pilot must set neutral mass from measured precursor/adduct.",
+    "l40s_seconds_per_spectrum_at_384": 34,
+    "t4_timing": null
+  },
+  "panel_input_support": {
+    "source": "jiyujia/enveda-075-vt0-coverage-window/1:vt0_window_ranges.json",
+    "source_sha256": "f68602bbfbb68cfffbe4d7bd00154660e3d7e9260478845f43536241b9e8fd9c",
+    "np60": {
+      "molecules": 60,
+      "raw_spectra": 98,
+      "adduct_supported_molecules": 47,
+      "adduct_supported_spectra": 48,
+      "rejected_negative_spectra": 50
+    },
+    "mb110": {
+      "molecules": 110,
+      "raw_spectra": 170,
+      "adduct_supported_molecules": 110,
+      "adduct_supported_spectra": 170
+    },
+    "support_definition": "MARLIN neutral_mass_from_precursor plus vendored MIST ion table; positive-only measured mass path; no claim of accuracy, training independence or availability of a predicted formula for every supported query.",
+    "source_code": [
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/predict.py",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/chem/mass_features.py",
+      "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/mist/utils/chem_utils.py"
+    ]
+  },
+  "kaggle_asset_stage": {
+    "status": "COMPLETE",
+    "target": "jiyujia/enveda-075-marlin-decoder-assets",
+    "first_response": "Maximum batch CPU session count of 5 reached",
+    "source_sha256": "6f772dc5fc2dd3192f176097a91c55c0b8af36062c27c2438b2d6a7b16d5f191",
+    "gpu_jobs": 0,
+    "competition_submissions": 0,
+    "version": 1,
+    "run": "jiyujia/enveda-075-marlin-decoder-assets/1",
+    "updated_utc": "2026-11-28T08:28:06+00:00",
+    "receipt": {
+      "status": "verified",
+      "source_commit": "4ebbdb462109c6779175a07b950f75bda62f3f1c",
+      "source_zip_sha256": "01ee608c0a10a81f669740e8e1bcea6f2f288b48ec5062d7e783c2890a63759e",
+      "model_license": "CC BY-NC 4.0",
+      "code_license": "Apache-2.0",
+      "zenodo_record": 23632849,
+      "archive_bytes": 1856304504,
+      "archive_md5": "91580dd7afa32517b92cd2f3e5a61057",
+      "decoder_sha256": "80aaf2856119cbb818fb5e4f367ebb0bba518a3b668b2421274247b81f461f9d",
+      "decoder_bytes": 1365881345,
+      "mist_ref": "kvswim/frigidckpts-casmi26/1",
+      "mist_sha256": "2ddefb5cdf05982bed94f2a449a15e82edb39caaf7c9161e7e624880dcf6c57b",
+      "tokenizer_revision": "3d5fa0988383e898d5ac5db7cd52bf715bc37061",
+      "tokenizer_files": {
+        "config.json": "ec272072a97e037b05d67d66b596e93f364be9b1e649e45f00696dd1fcd40e32",
+        "generation_config.json": "cc3602c46545ac0fabefd92f9da414eddc8d6ba0784cb8d01918a72a6692bc30",
+        "tokenizer.json": "0db5f4dbdc7e8ff759e98483759611a426e187ee7f3f0a91edc8800abe7bf140"
+      },
+      "seconds": 854.566626544
+    },
+    "receipt_sha256": "e77d37c16b9910420a21e715b610a9e25455f9027004d2e3bdfd931c1f155de2"
+  }
+}

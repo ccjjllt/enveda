@@ -1,0 +1,140 @@
+{
+  "status": "COMPLETE",
+  "account": "zhuating",
+  "compute": "private Kaggle CPU",
+  "competition_submission": false,
+  "ref": "zhuating/enveda-075-direct-reference-delta/4",
+  "scope": "公开独立采集库的结构及谱行增量。沿用比赛规范化身份，在现有参考库的同身份且实测母离子差不超过 0.02 Da 的谱中核对近复制。不读取验证集标签。",
+  "run_history": {
+    "1": "Kaggle 日志显示旧式 GNPS 导出缺少 SPECTRUM_ID 字段。",
+    "2": "旧式全谱导出的 SPECTRUM_ID 对应原始文件数字序号，不能与公开 GNPS 登记号逐字比较。",
+    "3": "GNPS 两库谱记录均已实际解析。近复制计数的 NumPy 整数在 JSON 序列化时失败，未产生逐谱结果。",
+    "4": "输出统一使用 Python 整数；同时将作者的 [M+NH3+H]+ 归一到等价的 [M+NH4]+，恢复 50 张谱。"
+  },
+  "direct_acquisitions": {
+    "ZENOTOF-STEROID-LIBRARY": {
+      "paper": "https://doi.org/10.1021/acs.analchem.6c01204",
+      "raw_accession": "MSV000100658",
+      "gnps": "https://library.gnps2.org/api/libraries/ZENOTOF-STEROID-LIBRARY/json",
+      "observed_json_sha256": "f3f8cadcde6b583d9e389bbf11fabb63e74c0ff2e9266544085149ae3c08c0ed",
+      "methods_from_original_records": {
+        "CID": 499,
+        "EAD": 450
+      },
+      "cohort_limit": "论文购入 45 个甾体标准，其中约三分之二为外源性；增量核对使用 CID。"
+    },
+    "3-HYDROXY-ACYL-AMIDES-LIBRARY": {
+      "paper": "https://doi.org/10.1128/msystems.00839-26",
+      "raw_accession": "MSV000095216",
+      "gnps": "https://library.gnps2.org/api/libraries/3-HYDROXY-ACYL-AMIDES-LIBRARY/json",
+      "observed_json_sha256": "a4f5147192d95bb2386b1fd11fc7b60ec8d41bee94171ed52ec9ea91f49ae491",
+      "public_count": 726,
+      "cohort_limit": "来自实测 HCD 反应混合物，经双工具及人工检查注释，作者未分离纯化或用 NMR 确认各库条目。可比较候选覆盖，不能作独立金标准。"
+    },
+    "license": "https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/#license"
+  },
+  "other_sources": {
+    "CIeaD": {
+      "paper": "https://doi.org/10.1021/jasms.5c00329",
+      "author_index": "https://www.moleculardetective.org/Links.html",
+      "archive": "https://www.moleculardetective.org/CIeaD_library.zip",
+      "archive_content_length": 5125150341,
+      "range_checked": "HTTP 206 成功读取 ZIP64 中央目录最后 65,536 字节。目录仅含五个嵌套压缩包，顶层没有许可文件。",
+      "mgf_member": {
+        "compressed_bytes": 149443161,
+        "uncompressed_bytes": 370724191,
+        "local_header_offset": 3242839786
+      },
+      "eligible": null,
+      "reason": "作者支持将下载的数据集用于研究库，仍需核对原始谱包许可。论文正文版权与谱文件许可独立。论文报告 2,305 个已测植物标准，并给出正负离子的 CID 和 EAD。"
+    },
+    "glucuronides_2026": {
+      "paper": "https://doi.org/10.1038/s41467-026-73398-1",
+      "scope": "134 购入标准，负离子 131、正离子 124 个有谱，另有表征不充分的疑似异构体。作者指向 GNPS2 总目录，仍需定位可追溯的确证标准谱级导出。"
+    },
+    "WUR": {
+      "dataset": "https://zenodo.org/records/20552933",
+      "eligible": false,
+      "reason": "Zenodo 附件为 Restricted。"
+    },
+    "existing_project_inputs": {
+      "MassBank_mFam": "现有 APEX 含直接来源 mFam，故不重复作为新增来源。",
+      "ELIXDB_LEAFBot_Masaryk": "已纳入或审计过 NP60 面板原始来源。",
+      "MultiMS2": "CC0。项目历史已有开发集，并发现部分身份进入训练目录。扩大到全库仍需逐谱证明净增量。",
+      "Utrecht_2026": "已有结构审计。99 个作者原始键中 5 个训练外，4 个正质子酰基肉碱。",
+      "Spectraverse": "竞赛训练已含此来源标签。可按作者数据表回溯单个独立源，整库无法视作新增采集。",
+      "Open_Mass_Spectrometry_reference_library": "只是 GNPS、MoNA、MassBank 与既有 MS-DIAL 图谱去重合集。"
+    }
+  },
+  "checked_utc": "2026-11-28T11:04:47+00:00",
+  "result": {
+    "status": "scored",
+    "sources": {
+      "ZENOTOF-STEROID-LIBRARY": {
+        "rows": 949,
+        "sha256": "f3f8cadcde6b583d9e389bbf11fabb63e74c0ff2e9266544085149ae3c08c0ed",
+        "slim_sha256": "8f9db51baf1071f850e096ba6a5e917e40070cfb540755ba1c9f80549e2f3ca9",
+        "archive": "https://library.gnps2.org/api/libraries/ZENOTOF-STEROID-LIBRARY/json",
+        "exclusions_and_methods": {
+          "method:EAD": 450,
+          "method:CID": 499,
+          "indexed_accession_with_native_row_number": 498,
+          "invalid_peaks": 1
+        },
+        "kept": 498,
+        "primary_paper": "https://doi.org/10.1021/acs.analchem.6c01204",
+        "by_adduct": {
+          "[M+H]+": 498
+        },
+        "found_source_tag": [],
+        "identities": 43,
+        "outside_train_index": 6,
+        "outside_main_index": 2,
+        "rows_without_same_identity_and_precursor": 129,
+        "rows_without_near_copy_in_external_refs": 485
+      },
+      "3-HYDROXY-ACYL-AMIDES-LIBRARY": {
+        "rows": 726,
+        "sha256": "a4f5147192d95bb2386b1fd11fc7b60ec8d41bee94171ed52ec9ea91f49ae491",
+        "slim_sha256": "bc26931d5b2d5a294cf3b89f3e6e244ac48616ea9122d4bf6f3ad874cfe1d84f",
+        "archive": "https://library.gnps2.org/api/libraries/3-HYDROXY-ACYL-AMIDES-LIBRARY/json",
+        "exclusions_and_methods": {
+          "method:": 726,
+          "indexed_accession_with_native_row_number": 0,
+          "ammonium_synonym": 50
+        },
+        "kept": 726,
+        "primary_paper": "https://doi.org/10.1128/msystems.00839-26",
+        "by_adduct": {
+          "[M+H]+": 394,
+          "[M-H2O+H]+": 120,
+          "[M+Na]+": 140,
+          "[M+K]+": 22,
+          "[M+NH4]+": 50
+        },
+        "found_source_tag": [],
+        "identities": 416,
+        "outside_train_index": 0,
+        "outside_main_index": 0,
+        "rows_without_same_identity_and_precursor": 692,
+        "rows_without_near_copy_in_external_refs": 726
+      }
+    },
+    "comparators": {
+      "A": {
+        "rows": 198581,
+        "sha256": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6"
+      },
+      "B": {
+        "rows": 139744,
+        "sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477"
+      }
+    },
+    "competition_submission": false,
+    "train_structure_index_sha256": "7c16c4968a15956e94eba58e3ff94d4a6c2f6899b10a2f2824047601a46bd6c8",
+    "main_structure_index_sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "spectra_license": "GNPS direct contributor reference entries CC0 by default",
+    "rows_sha256": "62b6a6600f27a42c5381da9f59c2dcc0f9035715de63d1f2e01cc603d1cae680",
+    "seconds": 415.31314359600015
+  }
+}

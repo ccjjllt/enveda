@@ -1,0 +1,72 @@
+{
+  "smoke": "jiyujia/enveda-0511-koushik-smoke/1",
+  "status": "COMPLETE",
+  "processed_queries": 12,
+  "visible_submission_rows": 400,
+  "same_vt_query_ids": true,
+  "stage_names": [
+    "prefusion",
+    "engine2",
+    "pubchem",
+    "base_tail",
+    "fusion_overflow"
+  ],
+  "stage_keys_per_query": [
+    "pc",
+    "pc_fz",
+    "pc_keys",
+    "fz_top",
+    "S",
+    "top_pop",
+    "promotion_evidence",
+    "best_pool_fz",
+    "target"
+  ],
+  "pc_lengths": {
+    "pc": [
+      25
+    ],
+    "pc_fz": [
+      25
+    ],
+    "pc_keys": [
+      25
+    ]
+  },
+  "raw_c34_order_different_from_c41": 0,
+  "vt_changed": 12,
+  "recorded_slots": {
+    "prefusion": 295,
+    "engine2": 471,
+    "pubchem": 300,
+    "base_tail": 672,
+    "fusion_overflow": 171
+  },
+  "verified_hashes": {
+    "e004_candidate_inputs.json": "442baab50c3021b8141214cd33604ae2fc4092025b7fa249a8f6eaa4c15dc406",
+    "e004_verification.json": "cd132b2d34f3243da0f5df40912b4029b935ad39dc62c4a29ef2d3e1418b41c9",
+    "execution_receipt.json": "aae1684fab915f12799aa8e85689f5ada7cf27625a5f916f01e0a947d7c0b41f",
+    "eng_lists.json": "8165da965bff1e6f611b938ffa787a5242a9dd47f39248840b1ccd1a70a33971",
+    "pc_lists.json": "e264d022a71056d90f7a634316a9b6c51e4bdf8bbdd0b88c3d57819ac6aaedb8",
+    "submission.csv": "7bf55a16975f9873e0edf68a29b421898907d579860d0f305a30590efe2fc76c",
+    "submission_before_vt.csv": "ea7d6fa81ad709444bb0a45aee2b024a015183f9660e19e4d27c470258f296a3",
+    "vt_lists.json": "3ecde4bc8cfce949c0f87dedf646cde69f3c67001eda2187b3b08fd637d5e2b8"
+  },
+  "plain_smoke_absent": [
+    "four_source_lists.json",
+    "koushik_stock.csv",
+    "final_top5_c41_provenance.json",
+    "source_candidates.parquet"
+  ],
+  "augmented_blind_fields": {
+    "stage": "C50 e004_candidate_inputs.json: post-physical PC and other sources; pc_fz[0] is raw preserved gate value",
+    "C54": "four_source_lists.json: main, prefusion, engine2, pubchem; physical PC25 equals current PC[mid][pc]",
+    "outer": "submission_before_vt.csv; koushik_stock.csv after VT; submission.csv after guarded native rerank; vt_lists.json; {cohort}_koushik_seal.json hashes three csv"
+  },
+  "gpu_sources": {
+    "np60": "jiyujia/enveda-075-0511-np60-native-top5/1 (QUEUED)",
+    "mb110": "ccjjllt/enveda-075-0511-mb110-native-top5/1 (RUNNING)",
+    "class1": "ccjjllt/enveda-075-0511-class1-native-top5 (not yet pushed, prior jobs queued)"
+  },
+  "scope": "Field/readability inspection only. Plain 12-query smoke has no separate native stage. No new jobs or rankings."
+}

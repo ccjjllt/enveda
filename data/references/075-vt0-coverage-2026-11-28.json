@@ -1,0 +1,456 @@
+{
+  "question": "Coverage and selection losses in the exact Koushik v1 VT0 mass window and its pre-neural FPNet+VTLP top 50.",
+  "upstream": "koushikrudra/lb-0-511-casmi-v80/1",
+  "index": "ishankarnick/casmi26-vt0/1",
+  "vtlp": "ishankarnick/casmi26-vtlp/2",
+  "frozen_queries": {
+    "np60": 60,
+    "mb110": 110
+  },
+  "baseline": "NP60 archived Pablo 0.506 panel and MassBank 068a panel; no predictions from hidden competition spectra.",
+  "scope": "Full mass windows, then the originally scored 50 non-pool unique structures. No final three-neural-model rerank, stratum gate or merge is evaluated.",
+  "formal_submissions": 0,
+  "device": "private offline Kaggle CPU",
+  "stages": {
+    "window": {
+      "status": "DONE",
+      "version": 1,
+      "run": "jiyujia/enveda-075-vt0-coverage-window/1",
+      "code_sha256": "1709289a911514cca05d210b17a3e80c4e6ba6969b8c062a76414f09965491c0",
+      "kernel_status": "COMPLETE",
+      "output_sha256": "59ab8ff406c4e2e440d709a37f3850e67699205e0773f29ca4114338f4a1deb4",
+      "report": {
+        "status": "sealed",
+        "panels": {
+          "np60": {
+            "molecules": 60,
+            "total_rows": 166856
+          },
+          "mb110": {
+            "molecules": 110,
+            "total_rows": 212985
+          }
+        },
+        "input_sha256": {
+          "np60": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+          "mb110": "74929665fcceed3eb50e38f1bba500f7d208e21f7874c397b94df9071b6e75d5"
+        },
+        "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "search_source": "Koushik v1 vt_core.window, native v3 chem.neutral_mass, median finite neutral masses",
+        "err_ppm": [
+          -3.0,
+          4.6
+        ],
+        "tier": "ishankarnick/casmi26-vt0/1",
+        "tier_rows": 47702392,
+        "files": {
+          "vt0_queries.parquet": "2e6f42c35dd2d0298aa6d2d83418cb25338167503be1a884e51a1cbe338ebfee",
+          "vt0_window.parquet": "becebafb67a65186f92df9fcbffac7557aa8f919069de694f5fbbf45c11b4d26",
+          "vt0_window_ranges.json": "f68602bbfbb68cfffbe4d7bd00154660e3d7e9260478845f43536241b9e8fd9c"
+        }
+      }
+    },
+    "rank": {
+      "code_sha256": "c9722df38ec3d1b1a68fc4214597b4cda2d45f41dea3c08e3dd7d183a02b3e6c",
+      "version": 1,
+      "run": "jiyujia/enveda-075-vt0-coverage-rank/1",
+      "kernel_status": "COMPLETE",
+      "output_sha256": "43ce52ad1cb387df46f5045aa57d8b033a0b79d2153f48ef02189a5210f68d87",
+      "report": {
+        "status": "sealed",
+        "window_ref": "enveda-075-vt0-coverage-window",
+        "window_sha256": "59ab8ff406c4e2e440d709a37f3850e67699205e0773f29ca4114338f4a1deb4",
+        "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "processed": 170,
+        "missing": [],
+        "predictions_sha256": "3c02e1b24c37e2684977f7ee3f045660db8aaf9ff5c3f607687c78d262091597",
+        "preselect_sha256": {
+          "np60:m_0caacbf876a7": "409c91827e9f3afb1bb6d1d23a3491f82684561de3378bf0265588ad1cbcafdc",
+          "np60:m_198eadd610fd": "32e596d4f736c52a94ecddd9508162a89c77e39f221c3181326ad633dfbb42f7",
+          "np60:m_0199671e9e96": "c902e67f72229a2e44977ca35325dec1a361dc5649975ba2cbe9f86d015c3193",
+          "np60:m_17c4ed1464aa": "86c05117bc216d3416eb0a10e719ab8b4e7d95d3ff1d10fcfc638b512959ac20",
+          "np60:m_1171d6646590": "2fe27f60a5df2485bc68552f975445558bbbf51994e7da70b89af3fdea4ef082",
+          "np60:m_1d0a21cd8f24": "23d9d03914fb539e08042a4d085f11894f8be14e1e0b8f0bc63f949682bf4c22",
+          "np60:m_263b18c70f43": "55525569e0b198094557c9c1708d43a68c7b8817f681d242d6f6b2c4a0289776",
+          "np60:m_2776589bbaaf": "575c34873d1afb949e85cc3bf698035566f2e874b556a66af1c8b99b86267f46",
+          "np60:m_2ce8f34509d5": "8ec97c99d216f5d12744098bdb2c22462e8a750c548842d022f12f031fb5b1e3",
+          "np60:m_2c88e89659ae": "6df7ee5e202af5a94e3195bdd73339318d6433409700293b343a2fd1d236d769",
+          "np60:m_271d6f38f4df": "696ce3149433e2b50e2487d1b030b26c331917ed75ee6289f77cdcc182fd3c93",
+          "np60:m_3f2117a063b6": "2c1166e712848d26eb45115225e99116eb1bba1396c9af17c831f16e2219307f",
+          "np60:m_325c6b4639a2": "32d4edac7578a6c7b4afc94f13e2a37196febaefedeec2ea47ae5453855f9a48",
+          "np60:m_3e5962f5e5fd": "ca89681578b349d60307c0a025f1f52160fdad57c24e88026133e9a7eff2dac4",
+          "np60:m_3e3ab464cb12": "1980d4339c93cb64fcc829d1ed9427105501745c2c1b8c76af1331f73c6e3557",
+          "np60:m_4bab16fbc5ff": "160c44a4bc4cd41194177b787ab2483e07991efb0ec613d1224f56203178d829",
+          "np60:m_46f4697ed06a": "309d069b2f4edc040c85317c9b12f3bc3d21e7458a716673131dc3830b2625f0",
+          "np60:m_41a996442bfb": "13d60dd916799d5b44b7e2f1666e3793bf6e541e97f6e0ad2d69748bd25961d3",
+          "np60:m_55918f78ea0b": "0b8ed4dfd89d96bb5cce5ad693806514e13175437c9220300806d482f2e31a45",
+          "np60:m_417cb1557f0c": "6b8680d4ff29c935e3ac53918cf06b0851b1bc607b76d21ed1959dd808bca14a",
+          "np60:m_701229840ebc": "72ffae3a751b727484201bb1de37903d32c27c167ce5139966e335d452e1db67",
+          "np60:m_5db188e44509": "f38bc8d8b2de3e13f6973be2b43401378bc2766e93ddfcc26d7ab8316be74416",
+          "np60:m_798b2c8d5a7d": "842ed5985273f4370d7cc36d6033129429774716eb00751030101612107015b3",
+          "np60:m_629bc25507b4": "2add136c74f31dfcc0d44e6560f8d04b8554fed12155d0653bebc71a7a7e7141",
+          "np60:m_60249642d700": "c85c5068d626d92b9c3bbf005ba540260bf39d0b4ac0d022e9abf68bdb42c106",
+          "np60:m_70a62ae7bf3b": "f9a024fed6d2294f8e20c35a862585fc0b9c0fe2d8fac0d2445ca7f89fca95af",
+          "np60:m_81711a0e1efe": "4327ca8fec9c181453cd96f1f16c2b48f236378adfe63ab594fbd9eb6dca8912",
+          "np60:m_8bed1ae34ab6": "187d91357a9509711d54430cbc77e3b7606842c83305d01dc8e446372152673d",
+          "np60:m_7e5f8addaac7": "e2d880614ad216d4c7923254ab049085d789b506e17519a13afc8fe00628d0c7",
+          "np60:m_91b084360271": "5fe3f77102f29b1b3ed6a25dc6ba760b00ca8ced020566d6c81f3b58cb333a94",
+          "np60:m_7ba5edc4bd87": "902462f7d0574ef6432fc237c652f4f380f762e50c22e9a77fe38dba09cac33b",
+          "np60:m_93777c077c32": "cd66d8927f74ad099d6f425c42fd21b2d7d2b3b8f7873543bad768b0235cb922",
+          "np60:m_8c3c351b566f": "175371b517fef099090200db9a990435150d4d6264f585cd770669c55fecefab",
+          "np60:m_8e116660413b": "788e0a649e95dfc25741bdcc75a7c2d2ba6547b86cda721047194296bcf9d056",
+          "np60:m_9f225112099d": "8be8ea558d2a3047e3b798d5f4705a53958f1dcbc54e66408e3c3cfb1683112e",
+          "np60:m_9a0bfa4c9250": "3e79437419ca4f24f7caea67ce74f245c8fec13cc4e8a9b46538aa70f98ee46e",
+          "np60:m_a7eccce6c3ab": "ee44160fcea1b7e714bf8e62f5b67d4bb7b93ca85dc543b82be1c5c2e4c7db4c",
+          "np60:m_a8b55716916c": "c368a8e071b4abee90d925bfd59f020a8ef4da8577bb45ed83f9c855d868604a",
+          "np60:m_984e13c199f5": "9ca7458733ef15f99c6e1811a0f7593a8bd54eddd84ffb3802eb770554d05950",
+          "np60:m_b1b6cb3b37ca": "ede728715f74eee0e68ca7b2818ae92e58a971cff25a41f4b54f04ff90cf4d23",
+          "np60:m_b48250cfa30e": "3d6c34933cac2847658e6e2876de25d46fc29bbde9e9cefe7451221a64f3a041",
+          "np60:m_b68e840e9062": "2cf594ae35fc134a58179755d59b6df4f46fb6378092fc9fe573f60460a93abe",
+          "np60:m_bb3228296dcd": "07395cecda92781dbf833abe42c94e039e54efbdefb78171d71064ac1428816c",
+          "np60:m_b668271d2144": "9371f226e784c190681e8b2ba6c38ffc481bbe87d56b5a9753c0d2bf511bc2fa",
+          "np60:m_cb63eb5b511e": "c5bc61334e6a9da1faa3455f09858c4f0a6b2c054e9f36dcf53cc5cf9c4eacc4",
+          "np60:m_cdbd9e94ad11": "0178a849ef144c78b045acbd0da0643034fba9513fabefee8ffba7469310defe",
+          "np60:m_cb1246977acb": "1a8b7da1e8c86525d1238af007a7dda23a7705fc63512e5738b475014a7ae1e1",
+          "np60:m_bf8d2a33f04f": "e1b3148a4cf6a7f3995f0b834568daf88397b46b77517eb7a228b3b87b65cc7b",
+          "np60:m_e35bfe3078f3": "ec1b14ef36ba4aa11411cd7d33d741c39896f2a7ce33bb4ceaa2b2b2680b19bc",
+          "np60:m_ae07d08d1663": "858118471c703c532c832cfc896456bf52180a945da8e78caeae6634d5eebff0",
+          "np60:m_ea26de384593": "90e9b72f9d782278aba55e67a57157b2dddf635ede131c3f50cbe5ce26a07725",
+          "np60:m_eca11db69ee0": "a3de172db13118694c944923d47162b655d75173db152d5bd5ebbccfac0830b1",
+          "np60:m_e03d62a97bf7": "bd73850869c94958a1755f186e7970fa1cb7d89c8a2531931e95c71b2dc262f0",
+          "np60:m_cea905799cbf": "8a767c7a8661d309a8361fff5be383051807c42fdae17070112b2adc924f51a2",
+          "np60:m_edad43d8a6c8": "d5ead0377c1e16b35ac3945f41efe46a29a2791986882bb89e69d2799439a409",
+          "np60:m_f97129a1f6c5": "966fe6fdda71d7302c9c115fc9ff118233a4b9368b5acac889a9f9c5061e8814",
+          "np60:m_e5eff070aa8a": "e5b350a12c139b503cf6b5e101ab2aca75c92fa0776a6e53e7ddbe0bf0793f01",
+          "mb110:U001": "e8cb450433d54417ee1b0d2c3c595476a57ca06bc9b4be44535d748f195d3873",
+          "mb110:U002": "e3ea9d4a1b2bd1295612a895557620a6160c00dea72ef1fb60c36d5a8daa8817",
+          "mb110:U003": "6882a24c4ac7b9ef5884a2c1a4d4f93710239c7630c2f5b6aa7d73fdfdf18353",
+          "np60:m_ffd4bba01fb3": "dd7852a7dbd1fd41751f0c4fec2d710d3509bc464dace116f39f163a38a00dfa",
+          "mb110:U005": "2a00e0dfa07497e7bd97b5d4939e78b0e1446135529aea59e11c82b902c6da6f",
+          "mb110:U007": "4c7866b833e1e34613b6aa3bd54eb24a01c4e03527069a173b0192123f1bb304",
+          "np60:m_f7b102f14304": "95ba50f707be12cf673f32da240c337781a99b243bd92a2dbff2b3a2bad3093c",
+          "mb110:U006": "602cbe0b3a45ce0e81ed59a34338bd0723aa1a3cffabbf22567200b42c37b764",
+          "mb110:U008": "039f53947da39efd83841b4f3c90f297c35274ef234a73562a9875c07184295d",
+          "mb110:U009": "5c2587a46a7fd27ddbe25d3b6ff6d893e4b57967cc49891e31922c20ce454e72",
+          "mb110:U010": "fa455cf9c6abe04138828c7b2398c21309939d7fc40b65fbc01e98fd79f5b852",
+          "mb110:U013": "c4c94a24e3a8b7683b9bd97d60f352be0981ecfab503b0cf2fcb005bbbc18075",
+          "mb110:U012": "18725048e068a20b632818b8e539ff5a7984c37d7c25a992df5ff9d49ffc1cfd",
+          "mb110:U014": "b4928610d3bbc0daccf1941ead76b0e155edbfad0d1cd9303ce98324eba12278",
+          "mb110:U004": "91dfeb2694c93db70c3cb0ab35ade35216d39c6a177c3374517867c82daae3c3",
+          "mb110:U015": "fc1dca1528ca08e508c8bdc2af03e52e91b3f8bd074e9ef8a333326289d77d82",
+          "mb110:U017": "03bfdfbde137d2d8cbfb8a156fc61470078c60be32d3aaee54139e47ed7bbc48",
+          "mb110:U011": "87bec875872f4da2246bc18a5e7d8eeada7a26026b8b8069df192c367745dfaf",
+          "mb110:U018": "9b923ca562ad028e770f046d4e0db43b561465d0871f305f97a254d156f20012",
+          "mb110:U019": "6d34c1aa0b993d785ae6440c54fd3c2e523d0af16a21fe54da95dbe466e1d05e",
+          "mb110:U020": "f300441e7bcfe1da4ac94a746ccb9d49ae88243c24928b4f11dae6cb1a757258",
+          "mb110:U022": "99f77292e7ee5529d9141cd4035a110bec7e38d07b70912b00c8954360080666",
+          "mb110:U021": "805c39445b4052c617a3ce2c814bfe3357bfdbd576eb7d6c44a797577a52d380",
+          "mb110:U024": "5146cada4ed3de5b5af392eaa0f92a1226545985f2a33353a42bcadd0e82a6af",
+          "mb110:U025": "6232aec8cdfde0b7b42afcc1ba6e4f2a68e62cc96ebcb4dd36ca31dc617908f6",
+          "mb110:U023": "6dda8efa2f232e2f519d8e8885f1769c3908dd49a382f613dcf991f05bd79abe",
+          "mb110:U028": "ffb12e6e1ba917a5e44ca15272132849458d586ae7108101140f01cc36ee7deb",
+          "mb110:U026": "715871592f3a77d68bb0d2f2846d83bbe49479dd544db3776c7d19b7fd8567a8",
+          "mb110:U016": "e558bedb2267cb1893c769b3a5e6fef2a9ba6d2de9ae330fea52ae050b575479",
+          "mb110:U030": "71094572a0ca2f149a3e7ba5262d756fc1ebde38ae6bd33dc0bd7b13d9fa80cc",
+          "mb110:U029": "d564da24a1de0ae84fdad23d0b6ba7c8601d774e216b6a02cb4613221e77e29d",
+          "mb110:U031": "8f6e82ea729703d8dfc1f617a849ccd9778a1228b785bf183c6761aa1874f7da",
+          "mb110:U034": "622ce0048eb22fd7b471a310be5b81e9c5bf98118da874fa13c86c1939a32177",
+          "mb110:U033": "fe3fc1fd826b4c1cf67c5a783eb49722b5086a0e788603615e910d3d196f406c",
+          "mb110:U036": "9dbed89dece107f68f64359e099a4ef774d55531275967a52bc62cb76c01185b",
+          "mb110:U027": "cde298eb8c4271c20c7f8851e56c90a3c0c582bd4c7a2d7033403a955f752489",
+          "mb110:U037": "9af2a49515b1e5ba27f32afe9c541ad885d0b39343f803c5e71ed63f5fd92908",
+          "mb110:U032": "2e52222a3b5aa4ba84d0d45d992c5977597bda45f82ccb5a5a87f365530d695b",
+          "mb110:U035": "1c70fc2146d58f2bde0f153b050730750ab0ae3732fa6885ee8082047347ba8c",
+          "mb110:U040": "c42ef0586a4497ccd4c9bf50853a766809d8b116274ad14c8990307b7369a8fc",
+          "mb110:U041": "04d5ae88c1622d5c7209d7e797603ecab00df301aa14dd14dabd21151944ba2c",
+          "mb110:U038": "df42aadf9916f308a0c53931e9ba1806525b49156664c501e6b6992bf3143e54",
+          "mb110:U042": "7d0b24de994bdee825ee06d1fdef3ae8fffb26d3ce27d75adce81721d739e8ad",
+          "mb110:U044": "0b87fe02d492b2e7de29df15fbfe0b9be9ce696153d487aa2351650f24fc1f70",
+          "mb110:U045": "ae0916ec2e8cdba155a967fa879da98ba196633607196f2fa6e11a196270c28a",
+          "mb110:U047": "60f33985e6bddfd729e3452212beb61d1797e36abae1ac1303d319d2d91a20fa",
+          "mb110:U043": "cc35051e82acc9c61d7433b3441f3cc20062548a9388f0750d01e5d673c48486",
+          "mb110:U049": "c7b87b6dde4cd8890ebb4f89a152c7f94fd03de540a5d56b754f7cb89015a0a1",
+          "mb110:U039": "56959c23c619c9835a6337a6732a13c7fd9eb80b561f00187ce1220ee3c7347c",
+          "mb110:U050": "13fa4e92906536d2a5643e7c3a7add83d48d1a0416ea61150e571ad3564d2418",
+          "mb110:U048": "fc68213af822d46fc49f3268e6f6a07b30951c7cbefa03f52cd70838c1c30653",
+          "mb110:U053": "6b08dfc395fe0d8f295267e79bfb49e917a3683afb73ea4f9fdad620a4c30223",
+          "mb110:U051": "58faa0d8dc2751e5e25b015f5cb7885b7ea037bd600a5f7809b2d6a0692d6a00",
+          "mb110:U054": "1e4bbb43360e0f367d7300ba94d25bdb686f5500afc0b5e29fe875425fb48a30",
+          "mb110:U055": "1154cf6c36914adc3d55883403ae658105c8c0ba04ece3a992f3c82b72513b50",
+          "mb110:U052": "d7449ae880cfad2dad3ab5b17cb2ee3c4c83511417d0b334252d58c356d3fe9a",
+          "mb110:U056": "771ca7e8052db0125694093a704e299abb33204a1293ff4969cdbdb227a7596d",
+          "mb110:U046": "7969ee3e744f8cb2c3936cedd0d7613f9c2daec5dd88f6e10cb7999def411446",
+          "mb110:U059": "a6954fc980550ebb5f81a541d721ece38482d236749aa16303b11102a5233062",
+          "mb110:U058": "3cf30e745b0c081741ed47dae5e4b5902dddee9be44bba7f53c60d8876a72ee9",
+          "mb110:U060": "0873c9aa110bfff8ff89482a8f22dd9bfff5b36beef8def2f4df445038461aad",
+          "mb110:U063": "ff84272a7f52aab211c1b2df78e517dcac608335e26800e3515201feb959209e",
+          "mb110:U057": "9f2990c6086bb995b60b6ec8439560f4f24c53241e19e735f3ac3c937efe7a1e",
+          "mb110:U062": "70a4a1578d94e2ab7049ef863d0a03f25d05e281bf39acb633e8fc12cf3cd29f",
+          "mb110:U065": "d781eeacf1b4d302e6699ef16950c5a21fc6b35d90a8d6629bb26777a4554389",
+          "mb110:U061": "83206a5b81d5300239131c1e05dbf0e7e12491e7bbcb14523440c701115087d4",
+          "mb110:U067": "3ac5cf1d217e983289b100d6716b83714b4fbcb81fbac45cfe0a7a13fd28b278",
+          "mb110:U068": "daf8ab763eae3cde568c749001245d015e7f20fd39934db58f0387a079fc1e43",
+          "mb110:U066": "76368b0389093cf8bf9f8d5f6dd2072af000c5587c095569bc72c918908796a8",
+          "mb110:U070": "5953a07e749b3a1fe88ff9c8faa69fc7e87335155200e603bee9c54c47a560a3",
+          "mb110:U064": "50e1c0b18e3fe61994a4462706f2738b441e015c21c7cbfa58b062d39f3fc3af",
+          "mb110:U069": "1d40e690666beec258be0db32eae2d80eabc2d89495173be5437f15d76ecbbe6",
+          "mb110:U074": "68a600daef318bb93159686669ca4765c69f46d227a37ab43ff336768ed6f5e1",
+          "mb110:U071": "2bd9aa7bb6bb85b6641b1633cdc7b7d4d1c63b9801bef22f3f14e0c6c9fcbc74",
+          "mb110:U076": "ce4c04bc35c7b8940e1f623d1a78dd05f223be3db3a8d53b9f56acf91c19e56a",
+          "mb110:U077": "89cd80652c4bbe7bf7ba48e0163058393b9d6e9d2ebda01555467edb7d8bf4a2",
+          "mb110:U072": "b1aed8d749a0871b435df65a016d56eed7307d7c71f1c76dc4c5b4b55eadbb60",
+          "mb110:U079": "8ecb1582aef5f4f5be630cb5ac33b1124415cd85515925341b491a33d3994ba7",
+          "mb110:U080": "9c9e8e66b8954ad7e1f56df34b0cb4f85c87c9cea1320ac9667ac5d97c8994ce",
+          "mb110:U081": "36636d454d72863b1c4799cae4e1ad963c1477128906ba3d042e08983f8d6a55",
+          "mb110:U082": "96e33d58cbb669c335bcd0d945389833377c59acc0d6d38e5aa45710eaab3402",
+          "mb110:U078": "f934337fe51c294d552190f758468e28bc7f7566958666feabf34bee4cde7d05",
+          "mb110:U083": "44a17ae6e09cc2a4144899e52119a447460154bcc575e768da0ac0a5d8e77c92",
+          "mb110:U073": "010fe40e3df9f365f3564850f8af3593fbdec37477a5572f90ec00bde9d98184",
+          "mb110:U084": "70f51f91bd1f75a3c978634db282d5211a7595d673d147253fb00894ce5bdf0b",
+          "mb110:U086": "d7f01fe3cb5494d721fefe28dffa1e1b7122a0fbaa4c7be7f45b5a35469123e9",
+          "mb110:U085": "7e17a8264944d0b6f90bdd732ac83c0ef4b341d35404144cfe847450e0a7354c",
+          "mb110:U088": "5217d7a31653022c6717c22072454440de7fc576d93086ab72d382f5edbcd0f8",
+          "mb110:U087": "4915868a0f152175cc720b51ff110a7a7b58ae39047daa9f746fbf2acf2c2f05",
+          "mb110:U092": "20737e9ccf1db958ceea3717b7e239254f9fde4caae7676159559a8d948a2bf1",
+          "mb110:U090": "3179dc432d5a63682a3df853720d44e0e39bec47443f13153c657de0e8750951",
+          "mb110:U094": "191cf2375f3b8dff1b3876be0baa0a68b80f2914e3b954ad0113239c05a217a0",
+          "mb110:U089": "f0fde3f44c56a165c365a71096a8c8be4253d7e515f646c142999f406b1117ba",
+          "mb110:U075": "b406d94ad7b58895d1a64cdd2b4d4faa5c63477f54a9cb6ccae837c959757d0a",
+          "mb110:U097": "09f999088f38557906298e1437f1a0394685d168a38b1ab07e1c60d1d5a315be",
+          "mb110:U096": "434a72192b0fc7043209876ff570fa4812b9b6c4982e030797c311930b330485",
+          "mb110:U095": "8e550b1026b001715bc1b9223f1d041566b1eb22b1bde83b49c8f2363eaade2f",
+          "mb110:U099": "9ceb44d87f6ead127a894d73c0c9dd5a419842f4af62e743fa5fcd9f8006d2e6",
+          "mb110:U101": "d87ffd3b84399f008c5be626c7ec382c5925abefeec4011162f848486bb95276",
+          "mb110:U098": "b971e49709fd5dc3c3545d77c134fd30f255e810cf952c54f05c6dd732d7a681",
+          "mb110:U103": "35e7b792c81fe90bfe204d91161cbf0ffdc94fc9817af6ff3aef19d531650866",
+          "mb110:U102": "f0c23b1b6e4a6bf2ef060fc688be8bec5eebc845f67dd24d71ce2803e6a1cfb1",
+          "mb110:U104": "09710586fb071282a5bc864476bbcdb32282a9f56e79c9ffdccbd4a1287c4d0f",
+          "mb110:U093": "2a992de92b09851a4632280df1180bb27f4ef5ce5705c41d709f174ca40a47d9",
+          "mb110:U105": "1d69a44fff29f9fc5f6e6d0e7816965c2c524788926a34a5082bb5c75bc620be",
+          "mb110:U100": "6e53b908b3750ca794e6d8063259af1df32c73c425b5cfa014a48e7b87b5a642",
+          "mb110:U109": "f54789cbdba40055bd6424c1e56540fde37c30e702c5e562e222acdc6df39fb0",
+          "mb110:U107": "43e919f9e6e245601fd366fd3cb322a3edf02fefe2b7b5ace95e276c14705497",
+          "mb110:U108": "188689f9cf0d4cf3931e42f726d71589c4c4bcbe5a981a454e5ed0a7769b7f7a",
+          "mb110:U110": "efee31e34b1c89d4bfd0d94a2720200c590068500555e6cc9ecc6af5466d21e6",
+          "mb110:U106": "0f71d0fc9a6ab7c7a71bc74c7bc3c12d6b25ba4575e021a9e91aefedcfb10507"
+        },
+        "preselect_semantics": "Raw native fingerprint dot product and combined VTLP score for every row, recorded before sorting, pool exclusion and de-duplication.",
+        "tier": "ishankarnick/casmi26-vt0/1",
+        "prior": "ishankarnick/casmi26-vtlp/2",
+        "scope": "Unmodified VT runner FPNet ensemble plus VTLP top 50 before neural reranking and merge",
+        "workers": 4
+      },
+      "status": "DONE"
+    },
+    "raw-score": {
+      "code_sha256": "38c35aac10411a4d1f0e9a52d81f3e2e79d0eda0356c0d75cac39249ca370dea",
+      "version": 1,
+      "run": "jiyujia/enveda-075-vt0-coverage-raw-score/1",
+      "kernel_status": "COMPLETE",
+      "output_sha256": "23f99caef6109678f6a6dc571af1b8ab0bce4e559a594255dd87cc9685989732",
+      "report": {
+        "status": "scored",
+        "window_ref": "enveda-075-vt0-coverage-window",
+        "window_sha256": "59ab8ff406c4e2e440d709a37f3850e67699205e0773f29ca4114338f4a1deb4",
+        "labels_sha256": {
+          "np60": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+          "mb110": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419"
+        },
+        "workers": 4,
+        "panels": {
+          "np60": {
+            "all": {
+              "n": 60,
+              "raw_hits": 6,
+              "raw_hit_ids": [
+                "np60:m_0199671e9e96",
+                "np60:m_17c4ed1464aa",
+                "np60:m_271d6f38f4df",
+                "np60:m_81711a0e1efe",
+                "np60:m_93777c077c32",
+                "np60:m_ffd4bba01fb3"
+              ],
+              "no_hit_with_unresolved_structures": []
+            },
+            "final25_miss": {
+              "n": 12,
+              "raw_hits": 2,
+              "raw_hit_ids": [
+                "np60:m_271d6f38f4df",
+                "np60:m_81711a0e1efe"
+              ],
+              "no_hit_with_unresolved_structures": []
+            },
+            "all_source_miss": {
+              "n": 10,
+              "raw_hits": 1,
+              "raw_hit_ids": [
+                "np60:m_271d6f38f4df"
+              ],
+              "no_hit_with_unresolved_structures": []
+            }
+          },
+          "mb110": {
+            "all": {
+              "n": 110,
+              "raw_hits": 6,
+              "raw_hit_ids": [
+                "mb110:U038",
+                "mb110:U080",
+                "mb110:U082",
+                "mb110:U085",
+                "mb110:U092",
+                "mb110:U104"
+              ],
+              "no_hit_with_unresolved_structures": []
+            },
+            "final25_miss": {
+              "n": 52,
+              "raw_hits": 0,
+              "raw_hit_ids": [],
+              "no_hit_with_unresolved_structures": []
+            },
+            "all_source_miss": {
+              "n": 45,
+              "raw_hits": 0,
+              "raw_hit_ids": [],
+              "no_hit_with_unresolved_structures": []
+            }
+          }
+        },
+        "per_query_sha256": "26c583147a746a1eea57711f3458650f3fea4f4cb32a53607d42e6d239d96934"
+      },
+      "per_query": "075-vt0-raw-per-query-2026-11-28.json",
+      "status": "DONE"
+    },
+    "rank-score": {
+      "code_sha256": "aaf0ef96d1f7b41683e758e5db4f9958b637fc6744fe1810f68bb9ffe3c71191",
+      "version": 1,
+      "run": "jiyujia/enveda-075-vt0-coverage-rank-score/1",
+      "kernel_status": "COMPLETE",
+      "output_sha256": "2d6357dbdb1af990babb4982a21f391905e9226352253d2131c2df443a530916",
+      "report": {
+        "status": "scored",
+        "window_sha256": "59ab8ff406c4e2e440d709a37f3850e67699205e0773f29ca4114338f4a1deb4",
+        "raw_score_sha256": "23f99caef6109678f6a6dc571af1b8ab0bce4e559a594255dd87cc9685989732",
+        "rank_seal_sha256": "43ce52ad1cb387df46f5045aa57d8b033a0b79d2153f48ef02189a5210f68d87",
+        "scope": "Unmodified VT runner FPNet ensemble plus VTLP top 50 before neural reranking and merge",
+        "panels": {
+          "np60": {
+            "all": {
+              "n": 60,
+              "raw_hits": 6,
+              "raw_hit_ids": [
+                "np60:m_0199671e9e96",
+                "np60:m_17c4ed1464aa",
+                "np60:m_271d6f38f4df",
+                "np60:m_81711a0e1efe",
+                "np60:m_93777c077c32",
+                "np60:m_ffd4bba01fb3"
+              ],
+              "no_hit_with_unresolved_structures": [],
+              "pre_neural_scored": 60,
+              "pre_neural_top50_hits": 1,
+              "raw_hits_with_finite_native_score": 6,
+              "raw_fingerprint_top50": 1,
+              "raw_combined_top50": 1,
+              "lost_during_pre_neural_selection": [
+                "np60:m_0199671e9e96",
+                "np60:m_17c4ed1464aa",
+                "np60:m_81711a0e1efe",
+                "np60:m_93777c077c32",
+                "np60:m_ffd4bba01fb3"
+              ],
+              "ranking_missing": []
+            },
+            "final25_miss": {
+              "n": 12,
+              "raw_hits": 2,
+              "raw_hit_ids": [
+                "np60:m_271d6f38f4df",
+                "np60:m_81711a0e1efe"
+              ],
+              "no_hit_with_unresolved_structures": [],
+              "pre_neural_scored": 12,
+              "pre_neural_top50_hits": 1,
+              "raw_hits_with_finite_native_score": 2,
+              "raw_fingerprint_top50": 0,
+              "raw_combined_top50": 1,
+              "lost_during_pre_neural_selection": [
+                "np60:m_81711a0e1efe"
+              ],
+              "ranking_missing": []
+            },
+            "all_source_miss": {
+              "n": 10,
+              "raw_hits": 1,
+              "raw_hit_ids": [
+                "np60:m_271d6f38f4df"
+              ],
+              "no_hit_with_unresolved_structures": [],
+              "pre_neural_scored": 10,
+              "pre_neural_top50_hits": 1,
+              "raw_hits_with_finite_native_score": 1,
+              "raw_fingerprint_top50": 0,
+              "raw_combined_top50": 1,
+              "lost_during_pre_neural_selection": [],
+              "ranking_missing": []
+            }
+          },
+          "mb110": {
+            "all": {
+              "n": 110,
+              "raw_hits": 6,
+              "raw_hit_ids": [
+                "mb110:U038",
+                "mb110:U080",
+                "mb110:U082",
+                "mb110:U085",
+                "mb110:U092",
+                "mb110:U104"
+              ],
+              "no_hit_with_unresolved_structures": [],
+              "pre_neural_scored": 110,
+              "pre_neural_top50_hits": 6,
+              "raw_hits_with_finite_native_score": 6,
+              "raw_fingerprint_top50": 5,
+              "raw_combined_top50": 6,
+              "lost_during_pre_neural_selection": [],
+              "ranking_missing": []
+            },
+            "final25_miss": {
+              "n": 52,
+              "raw_hits": 0,
+              "raw_hit_ids": [],
+              "no_hit_with_unresolved_structures": [],
+              "pre_neural_scored": 52,
+              "pre_neural_top50_hits": 0,
+              "raw_hits_with_finite_native_score": 0,
+              "raw_fingerprint_top50": 0,
+              "raw_combined_top50": 0,
+              "lost_during_pre_neural_selection": [],
+              "ranking_missing": []
+            },
+            "all_source_miss": {
+              "n": 45,
+              "raw_hits": 0,
+              "raw_hit_ids": [],
+              "no_hit_with_unresolved_structures": [],
+              "pre_neural_scored": 45,
+              "pre_neural_top50_hits": 0,
+              "raw_hits_with_finite_native_score": 0,
+              "raw_fingerprint_top50": 0,
+              "raw_combined_top50": 0,
+              "lost_during_pre_neural_selection": [],
+              "ranking_missing": []
+            }
+          }
+        },
+        "per_query_sha256": "4ada46bf80486a6e3679ee6ad6a32b6847419270e68c1675feb16fb1c235b0fb"
+      },
+      "per_query": "075-vt0-recall-per-query-2026-11-28.json",
+      "status": "DONE"
+    }
+  },
+  "updated_utc": "2026-11-28T09:00:47+00:00"
+}

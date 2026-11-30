@@ -1,0 +1,607 @@
+{
+  "status": "SCORED",
+  "account": "zhuating",
+  "prior": "zhuating/enveda-whuf-four-marlin-t4/1",
+  "source_sha256": "897af07e973ecf43b86d547ffd40a4b1ea2a908fbb60752de93b6c0285de2aab",
+  "driver_sha256": "3f24a401f802d5203979c2724bf4988abd77fc4f80077ce18fce98d58f1b7988",
+  "prior_structure_sha256": "5bbdc020ee1a37a25260d7292c476f391410e661078302f485cea80a55508909",
+  "initial_sealed_information": {
+    "draws": 256,
+    "accepted": 3,
+    "unique_accepted": 3,
+    "duplicates_after_acceptance": 0,
+    "top25_truncation": 0,
+    "unaccepted": 253,
+    "validity_vs_mass_failure_in_first_receipt": "unresolved: per-draw SAFE, SMILES, mass error and deadend were not archived in that first run"
+  },
+  "author_code": {
+    "version": "4ebbdb462109c6779175a07b950f75bda62f3f1c",
+    "native_sampler": "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/sampler.py#L87-L103",
+    "acceptance": "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/sampler.py#L298-L325",
+    "warm_start": "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/warm_start.py#L24-L36",
+    "hard_remaining_atom_budget": false,
+    "real_native_indirect_formula_path": "MIST subformula assignment -> predicted fingerprint -> MARLIN sampling; precursor mass and weights fixed. Token-level mass shell uses total heavy mass, valence/hydrogen bound, branch grammar and EOS. Native isotope option is a probabilistic conditioning vector, not a per-element constraint; not used in either arm."
+  },
+  "design": "Four previously selected and scored identities only; same 4 x 16 draws per arm/query. First arm uses fixed rank 1 in all batches, second ranks 1,2,3,4. Restore paired baseline RNG at each batch. Hold the rank-1 fingerprint for both final rankings, keep all candidates and all per-draw SAFE/SMILES and acceptance diagnostics. No access to scoring labels in the kernel. This is an exploratory same-cohort diagnostic.",
+  "scorer_sha256": "adba975d845b61e1aa4307b2ef8ba3757fbca364440c99c27c8d2a23145ad09d",
+  "version": 1,
+  "ref": "zhuating/enveda-whuf-four-marlin-paired/1",
+  "updated_utc": "2026-11-28T10:27:46+00:00",
+  "kernel_status": "COMPLETE",
+  "receipt": {
+    "status": "independently_scored",
+    "baseline_top25_byte_match": true,
+    "baseline_top25_value_match": true,
+    "baseline_top25_replayed_sha256": "5bbdc020ee1a37a25260d7292c476f391410e661078302f485cea80a55508909",
+    "original_top25_sha256": "5bbdc020ee1a37a25260d7292c476f391410e661078302f485cea80a55508909",
+    "coupled_rank1_first_16_all_fields_identical": {
+      "q_7678c2669e3701c932793370": true,
+      "q_7679605232a8f83b722113e5": true,
+      "q_c4dce12fe9ada192f9310038": true,
+      "q_e8401d0d9264c9b7650d807a": true
+    },
+    "aggregates": {
+      "baseline": {
+        "draws": 256,
+        "per_reason": {
+          "valid_structure_outside_10ppm": 211,
+          "no_smiles_after_safe_decode": 42,
+          "accepted": 3
+        },
+        "accepted": 3,
+        "unique_accepted": 3,
+        "duplicate_accepted": 0,
+        "truncated_at_25": 0,
+        "deadend": 0,
+        "rejection_deadend": 0,
+        "rejected_eos": 232,
+        "rejected_no_eos_at_cap": 21,
+        "sampling_seconds": 129.00998596300002,
+        "hit_at_1": 0,
+        "hit_at_5": 0,
+        "hit_at_25": 0,
+        "mrr_at_25": 0.0
+      },
+      "mixture": {
+        "draws": 256,
+        "per_reason": {
+          "valid_structure_outside_10ppm": 220,
+          "no_smiles_after_safe_decode": 35,
+          "accepted": 1
+        },
+        "accepted": 1,
+        "unique_accepted": 1,
+        "duplicate_accepted": 0,
+        "truncated_at_25": 0,
+        "deadend": 0,
+        "rejection_deadend": 0,
+        "rejected_eos": 237,
+        "rejected_no_eos_at_cap": 18,
+        "sampling_seconds": 122.27646473600004,
+        "hit_at_1": 0,
+        "hit_at_5": 0,
+        "hit_at_25": 0,
+        "mrr_at_25": 0.0
+      }
+    },
+    "per_query": [
+      {
+        "arm": "baseline",
+        "query_id": "q_7678c2669e3701c932793370",
+        "source_scan": "96",
+        "author_sample": "RFU-1",
+        "rank": null,
+        "acceptance": 0,
+        "unique_accepted": 0,
+        "reasons": {
+          "valid_structure_outside_10ppm": 50,
+          "no_smiles_after_safe_decode": 14
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 52423.32012733219,
+        "max_rank": 0,
+        "sampling_seconds": 28.292001862999996
+      },
+      {
+        "arm": "baseline",
+        "query_id": "q_7679605232a8f83b722113e5",
+        "source_scan": "49",
+        "author_sample": "FA-10",
+        "rank": null,
+        "acceptance": 0,
+        "unique_accepted": 0,
+        "reasons": {
+          "valid_structure_outside_10ppm": 51,
+          "no_smiles_after_safe_decode": 13
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 7247.890577825518,
+        "max_rank": 0,
+        "sampling_seconds": 34.18126637499995
+      },
+      {
+        "arm": "baseline",
+        "query_id": "q_c4dce12fe9ada192f9310038",
+        "source_scan": "32",
+        "author_sample": "FH-29",
+        "rank": null,
+        "acceptance": 3,
+        "unique_accepted": 3,
+        "reasons": {
+          "valid_structure_outside_10ppm": 53,
+          "accepted": 3,
+          "no_smiles_after_safe_decode": 8
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 54629.10742766351,
+        "max_rank": 3,
+        "sampling_seconds": 31.91363980600005
+      },
+      {
+        "arm": "baseline",
+        "query_id": "q_e8401d0d9264c9b7650d807a",
+        "source_scan": "61",
+        "author_sample": "FE-19",
+        "rank": null,
+        "acceptance": 0,
+        "unique_accepted": 0,
+        "reasons": {
+          "valid_structure_outside_10ppm": 57,
+          "no_smiles_after_safe_decode": 7
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 247584.99429592752,
+        "max_rank": 0,
+        "sampling_seconds": 34.623077919000025
+      },
+      {
+        "arm": "mixture",
+        "query_id": "q_7678c2669e3701c932793370",
+        "source_scan": "96",
+        "author_sample": "RFU-1",
+        "rank": null,
+        "acceptance": 0,
+        "unique_accepted": 0,
+        "reasons": {
+          "valid_structure_outside_10ppm": 61,
+          "no_smiles_after_safe_decode": 3
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 330875.3291924079,
+        "max_rank": 0,
+        "sampling_seconds": 27.19555263699999
+      },
+      {
+        "arm": "mixture",
+        "query_id": "q_7679605232a8f83b722113e5",
+        "source_scan": "49",
+        "author_sample": "FA-10",
+        "rank": null,
+        "acceptance": 0,
+        "unique_accepted": 0,
+        "reasons": {
+          "valid_structure_outside_10ppm": 52,
+          "no_smiles_after_safe_decode": 12
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 54233.38691623877,
+        "max_rank": 0,
+        "sampling_seconds": 27.608070526000006
+      },
+      {
+        "arm": "mixture",
+        "query_id": "q_c4dce12fe9ada192f9310038",
+        "source_scan": "32",
+        "author_sample": "FH-29",
+        "rank": null,
+        "acceptance": 1,
+        "unique_accepted": 1,
+        "reasons": {
+          "valid_structure_outside_10ppm": 53,
+          "accepted": 1,
+          "no_smiles_after_safe_decode": 10
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 65295.034941545,
+        "max_rank": 1,
+        "sampling_seconds": 31.827704977000053
+      },
+      {
+        "arm": "mixture",
+        "query_id": "q_e8401d0d9264c9b7650d807a",
+        "source_scan": "61",
+        "author_sample": "FE-19",
+        "rank": null,
+        "acceptance": 0,
+        "unique_accepted": 0,
+        "reasons": {
+          "valid_structure_outside_10ppm": 54,
+          "no_smiles_after_safe_decode": 10
+        },
+        "deadend": 0,
+        "median_valid_rejected_mass_error_ppm": 57404.49283206754,
+        "max_rank": 0,
+        "sampling_seconds": 35.645136595999986
+      }
+    ],
+    "labels_sha256": "231c41f225a92d7b48ffdd214e97e043f7210c7059b308fe59aaf66cd79bad14",
+    "seal_sha256": "a06bf64d2159fdc1d19bba3ff46946508b7d17af2d7d5f0cfaa0407d8bb37e53",
+    "draws_sha256": "6ac7c2a7ed15651fa137c5f3bec4a16f1d94a29abc3ebb158387efceb0342b96",
+    "full_ranked_sha256": "098bbdddaa08c51d724861a0122d34b90a618567a45bc79af35153bbc973b0dc",
+    "allocation": "64 draws per anonymous identity per arm; same measured mass, native sampling and rank-1 comparison fingerprint.",
+    "caveat": "The author deadend flag overlaps both final rejection categories and accepted draws; it is an intermediate lower-mass/remaining-token diagnostic. EOS presence or a block-length limit is observable on replay. Whether a particular EOS was forced or sampled is not individually archived."
+  },
+  "native_seal": {
+    "status": "sealed",
+    "inputs_sha256": "e35f07323544e2432fb9ca3af69ff060d3b820a862f813d881a8c3196818bf30",
+    "formula_ranks_sha256": "e468042df75bb9567dbdcc3006309ba7e2cc6838aa7990c4142aebf56cca85e2",
+    "driver_sha256": "3f24a401f802d5203979c2724bf4988abd77fc4f80077ce18fce98d58f1b7988",
+    "writes": {
+      "paired_full_ranks.json": "098bbdddaa08c51d724861a0122d34b90a618567a45bc79af35153bbc973b0dc",
+      "paired_draws.json": "6ac7c2a7ed15651fa137c5f3bec4a16f1d94a29abc3ebb158387efceb0342b96"
+    },
+    "device": "Tesla T4",
+    "decoder_sha256": "80aaf2856119cbb818fb5e4f367ebb0bba518a3b668b2421274247b81f461f9d",
+    "mist_sha256": "2ddefb5cdf05982bed94f2a449a15e82edb39caaf7c9161e7e624880dcf6c57b",
+    "cold_seconds": 26.379147297999992,
+    "peak_allocated_bytes": 2465548288,
+    "peak_reserved_bytes": 2984247296,
+    "max_blocks": 31,
+    "details": {
+      "q_7678c2669e3701c932793370": {
+        "seed": 2717067725,
+        "measured_neutral_mass": 314.080923548,
+        "feature_seconds": {
+          "1": 0.24462441699998294,
+          "2": 0.1568974949999813,
+          "3": 0.14885357500000396,
+          "4": 0.16474173700001415
+        },
+        "formulas": {
+          "1": {
+            "blind_formula": "C7H18N6O4S2",
+            "assigned_subformulae": 46,
+            "on_bits": 30,
+            "fallback_to_rank1": false
+          },
+          "2": {
+            "blind_formula": "C2H10F4N10O4",
+            "assigned_subformulae": 49,
+            "on_bits": 36,
+            "fallback_to_rank1": false
+          },
+          "3": {
+            "blind_formula": "C7H10N10O5",
+            "assigned_subformulae": 47,
+            "on_bits": 30,
+            "fallback_to_rank1": false
+          },
+          "4": {
+            "blind_formula": "C3H14F3N8O4P",
+            "assigned_subformulae": 49,
+            "on_bits": 30,
+            "fallback_to_rank1": false
+          }
+        },
+        "arms": {
+          "baseline": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 50,
+              "no_smiles_after_safe_decode": 14
+            },
+            "accepted": 0,
+            "unique_accepted": 0,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 58,
+            "rejected_eos": 58,
+            "rejected_no_eos_at_cap": 6,
+            "sampling_seconds": [
+              5.9194957459999955,
+              7.548838305999993,
+              7.421193560000006,
+              7.402474251000001
+            ]
+          },
+          "mixture": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 61,
+              "no_smiles_after_safe_decode": 3
+            },
+            "accepted": 0,
+            "unique_accepted": 0,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 63,
+            "rejected_eos": 63,
+            "rejected_no_eos_at_cap": 1,
+            "sampling_seconds": [
+              5.471861194999974,
+              6.446747436999999,
+              7.776616992000015,
+              7.500327013000003
+            ]
+          }
+        }
+      },
+      "q_7679605232a8f83b722113e5": {
+        "seed": 3603906852,
+        "measured_neutral_mass": 276.100123548,
+        "feature_seconds": {
+          "1": 0.13107734499999424,
+          "2": 0.12846175999999332,
+          "3": 0.1172916369999939,
+          "4": 0.12572724800003243
+        },
+        "formulas": {
+          "1": {
+            "blind_formula": "C6H13ClN10O",
+            "assigned_subformulae": 47,
+            "on_bits": 39,
+            "fallback_to_rank1": false
+          },
+          "2": {
+            "blind_formula": "C5H13N10O2P",
+            "assigned_subformulae": 47,
+            "on_bits": 33,
+            "fallback_to_rank1": false
+          },
+          "3": {
+            "blind_formula": "C10H17ClN4O3",
+            "assigned_subformulae": 44,
+            "on_bits": 29,
+            "fallback_to_rank1": false
+          },
+          "4": {
+            "blind_formula": "C2H17N10O2PS",
+            "assigned_subformulae": 46,
+            "on_bits": 29,
+            "fallback_to_rank1": false
+          }
+        },
+        "arms": {
+          "baseline": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 51,
+              "no_smiles_after_safe_decode": 13
+            },
+            "accepted": 0,
+            "unique_accepted": 0,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 61,
+            "rejected_eos": 61,
+            "rejected_no_eos_at_cap": 3,
+            "sampling_seconds": [
+              9.034052422000002,
+              6.702888563999977,
+              9.215342649999968,
+              9.228982739000003
+            ]
+          },
+          "mixture": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 52,
+              "no_smiles_after_safe_decode": 12
+            },
+            "accepted": 0,
+            "unique_accepted": 0,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 62,
+            "rejected_eos": 62,
+            "rejected_no_eos_at_cap": 2,
+            "sampling_seconds": [
+              9.748168756999974,
+              7.9862223910000125,
+              8.648302290000004,
+              1.225377088000016
+            ]
+          }
+        }
+      },
+      "q_c4dce12fe9ada192f9310038": {
+        "seed": 3819652346,
+        "measured_neutral_mass": 292.131423548,
+        "feature_seconds": {
+          "1": 0.16730843100003767,
+          "2": 0.19458810399999038,
+          "3": 0.19463398299996015,
+          "4": 0.16932457199999362
+        },
+        "formulas": {
+          "1": {
+            "blind_formula": "C16H20O5",
+            "assigned_subformulae": 49,
+            "on_bits": 39,
+            "fallback_to_rank1": false
+          },
+          "2": {
+            "blind_formula": "C11H21ClN4O3",
+            "assigned_subformulae": 50,
+            "on_bits": 33,
+            "fallback_to_rank1": false
+          },
+          "3": {
+            "blind_formula": "C9H20N6O3S",
+            "assigned_subformulae": 50,
+            "on_bits": 47,
+            "fallback_to_rank1": false
+          },
+          "4": {
+            "blind_formula": "C13H21FO6",
+            "assigned_subformulae": 50,
+            "on_bits": 28,
+            "fallback_to_rank1": false
+          }
+        },
+        "arms": {
+          "baseline": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 53,
+              "accepted": 3,
+              "no_smiles_after_safe_decode": 8
+            },
+            "accepted": 3,
+            "unique_accepted": 3,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 58,
+            "rejected_eos": 56,
+            "rejected_no_eos_at_cap": 5,
+            "sampling_seconds": [
+              9.925090355999998,
+              2.919278496000004,
+              9.618392817000029,
+              9.450878137000018
+            ]
+          },
+          "mixture": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 53,
+              "accepted": 1,
+              "no_smiles_after_safe_decode": 10
+            },
+            "accepted": 1,
+            "unique_accepted": 1,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 55,
+            "rejected_eos": 55,
+            "rejected_no_eos_at_cap": 8,
+            "sampling_seconds": [
+              9.246248201000014,
+              5.177489488000049,
+              8.674845151999989,
+              8.729122136
+            ]
+          }
+        }
+      },
+      "q_e8401d0d9264c9b7650d807a": {
+        "seed": 1024911130,
+        "measured_neutral_mass": 400.263423548,
+        "feature_seconds": {
+          "1": 0.18162800999999718,
+          "2": 0.14900491299999885,
+          "3": 0.094347163000009,
+          "4": 0.17700150400003167
+        },
+        "formulas": {
+          "1": {
+            "blind_formula": "C21H38FN2O2P",
+            "assigned_subformulae": 46,
+            "on_bits": 26,
+            "fallback_to_rank1": false
+          },
+          "2": {
+            "blind_formula": "C15H32N10O3",
+            "assigned_subformulae": 41,
+            "on_bits": 54,
+            "fallback_to_rank1": false
+          },
+          "3": {
+            "blind_formula": "C26H37FS",
+            "assigned_subformulae": 20,
+            "on_bits": 39,
+            "fallback_to_rank1": false
+          },
+          "4": {
+            "blind_formula": "C20H34F2N4O2",
+            "assigned_subformulae": 46,
+            "on_bits": 37,
+            "fallback_to_rank1": false
+          }
+        },
+        "arms": {
+          "baseline": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 57,
+              "no_smiles_after_safe_decode": 7
+            },
+            "accepted": 0,
+            "unique_accepted": 0,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 57,
+            "rejected_eos": 57,
+            "rejected_no_eos_at_cap": 7,
+            "sampling_seconds": [
+              8.06091706899997,
+              9.525278025000034,
+              8.73108756900001,
+              8.30579525600001
+            ]
+          },
+          "mixture": {
+            "draws": 64,
+            "reasons": {
+              "valid_structure_outside_10ppm": 54,
+              "no_smiles_after_safe_decode": 10
+            },
+            "accepted": 0,
+            "unique_accepted": 0,
+            "duplicate_accepted": 0,
+            "truncated_at_25": 0,
+            "deadend": 0,
+            "rejection_deadend": 0,
+            "eos": 57,
+            "rejected_eos": 57,
+            "rejected_no_eos_at_cap": 7,
+            "sampling_seconds": [
+              8.179486276999967,
+              10.531461631000013,
+              9.15684419400003,
+              7.777344493999976
+            ]
+          }
+        }
+      }
+    },
+    "ranking": "Both arms use the same rank-1 predicted fingerprint to rank their complete accepted union with the author sampler.",
+    "pairing": "The baseline uses the original seed and code. The challenger restores the exact CPU/CUDA RNG state present at the start of each corresponding baseline batch. Sampling proceeds autonomously within each 16-draw batch."
+  },
+  "valid_rejected_mass_diagnostics": {
+    "baseline": {
+      "n": 211,
+      "below_target": 141,
+      "above_target": 70,
+      "median_absolute_error_ppm": 48100.56238845915,
+      "minimum_absolute_error_ppm": 48.89317096861091,
+      "additional_rejections_within_20_ppm": 0,
+      "additional_rejections_within_50_ppm": 1,
+      "additional_rejections_within_100_ppm": 4
+    },
+    "mixture": {
+      "n": 220,
+      "below_target": 171,
+      "above_target": 49,
+      "median_absolute_error_ppm": 79621.48592995142,
+      "minimum_absolute_error_ppm": 48.795503841573804,
+      "additional_rejections_within_20_ppm": 0,
+      "additional_rejections_within_50_ppm": 2,
+      "additional_rejections_within_100_ppm": 6
+    }
+  }
+}

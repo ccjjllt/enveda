@@ -1,0 +1,84 @@
+{
+  "purpose": "Prospective confirmation of a previously fixed method on separately frozen same-instrument non-protonated compounds. No GPU or outcome evaluation in this phase.",
+  "study_arms": [
+    "Koushik v1 reference-masked stock including its VT0 overlay",
+    "Identical in-run stock plus the fixed same-formula native top-five reranking. Freeze both candidate lists before opening labels."
+  ],
+  "upstream_notebook_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+  "parent_artifacts": {
+    "anonymous_only": "jiyujia/enveda-075-e180-nonprotonated-blind; test.parquet + sample_submission.csv; use the completed version and exact pair of SHA-256 values in 075-e180-prospective-2026-11-28.json",
+    "private_truth": "jiyujia/enveda-075-e180-nonprotonated-select; selection_private/labels.parquet",
+    "intermediate_private": "jiyujia/enveda-075-e180-nonprotonated-ce; private per-scan release bindings and accession titles. Never attach to an inference notebook.",
+    "private_truth_version": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+    "private_truth_sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+    "selected_roster_manifest_sha256": "03722001881c6c6c275f7823a3e98b43af09d8b9a041bb533a40c4948e2369a4",
+    "anonymous_release_version": "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "anonymous_file_sha256": {
+      "test.parquet": "1bf6570d2684bd6f6c831daa08598503d892d75b3bc8dd6be4347e9c63370235",
+      "sample_submission.csv": "4acbbb578328eb67538a3630f7533b941d75f604c604d3ea7460fda05d84bfed"
+    },
+    "anonymous_manifest_sha256": "6e186305b998e7a6fba5b71204730487cfdc9c57919574fc76d8694d1c14f950"
+  },
+  "mask_before_inference": {
+    "scope": "Freeze a separate sanitized spectral-reference artifact using curator-only input. Neither arm receives raw E180, roster, blocked ID/skeleton lists, raw source files, per-candidate membership or curator code containing these values. Static unsalted hashes of the small public universe would also be enumerable.",
+    "filters": [
+      "Remove Enveda-180 spectra, original and mirrored releases, E180 compact/extended lookup tables, all ingest_lib=enveda-180 reference records, and query-ID lookups from both arms.",
+      "For remaining labeled and newly fitted spectral/structure training records in the stock pipeline, remove whole normalized key and typed or generic held-out Murcko scaffold groups. Drop records whose provenance/SMILES cannot be verified, or omit the affected search component identically in both arms; report yield and removed counts.",
+      "Compare measured query peak signatures under both polarities including compact electron convention and peak-normalization. Suppress exact or documented 1%-projection copies even when a library changes their name/structure/source.",
+      "Replace every stock file lookup with an explicit sanitized path, including Engine-1 and external extension caches, cell 14 NNET, 15 APEX ext_meta/ext_mass and MassBank, 19 APRIOR, 20 UNIQ, 21 NPX, 22 E180X. Disable the public E180X membership lookup in both arms. APRIOR must be marked unavailable if source removal empties its on-the-fly E180 fit. Cached/library_max and prototype references derived from rejected rows require rebuilding or disabling.",
+      "Unlabeled independent structure catalogs such as PubChem/COCONUT/VT0 remain candidate suppliers when they contain no reference-spectrum/observed-adduct/query linkage. Do not remove a structure from the candidate universe simply because it is a correct answer. Generic structure database coverage and upstream spectral/virtual-model training exposure are distinct reports. Unknown pretrained exposure remains unknown."
+    ],
+    "deliverable": "A clean-only CPU kernel output, input/source hashes, kept/dropped counts by exclusion reason and source, and a statement of each component with original or indeterminate upstream pretraining. Reference sanitization is a future step; not implemented/claimed by panel freeze.",
+    "known_mirrors": {
+      "MoNA": "https://mona.fiehnlab.ucdavis.edu/spectra/display/Enveda018119",
+      "MassIVE_GNPS_accession": "MSV000102122",
+      "instrument_statement": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743569",
+      "source_releases": [
+        "https://zenodo.org/records/20436851",
+        "https://zenodo.org/records/21346580"
+      ]
+    }
+  },
+  "paired_scoring": {
+    "prediction_files": {
+      "koushik_stock.csv": [
+        "molecule_id",
+        "smiles"
+      ],
+      "submission.csv": [
+        "molecule_id",
+        "smiles"
+      ]
+    },
+    "freeze_before_opening_truth": "Write output file SHA-256 hashes, prediction-only blind manifest SHA, sanitized reference manifest SHA, exact input/kernel version, scorer runtime and stage enablement. Reject duplicate/missing molecule IDs and lists outside 1..25.",
+    "score_labels_expected": [
+      "molecule_id",
+      "truth_smiles",
+      "truth_key",
+      "heavy",
+      "murcko",
+      "generic_murcko",
+      "primary_adduct",
+      "nearest_train_tanimoto"
+    ],
+    "metric": "RDKit 2026.03.3, ignore stereochemistry, canonical tautomer, heavy-element count and first 14 characters of InChIKey, reciprocal rank through 25, all selected molecules retained.",
+    "report": [
+      "Per molecule paired ranks, new/lost top1/top5/top25, overall MRR@25 and paired delta with scaffold-group bootstrap.",
+      "By preselected primary_adduct: mutually exclusive; by each observed adduct: overlapping descriptive groups, with denominators. Multiple scans are one molecule, missing CE does not exclude it.",
+      "Report distance to indexed training and overlap/unknown status of each upstream pretrained branch separately. This is an E180 compound validation enriched for non-protonated ions, not an estimate of the competition distribution."
+    ]
+  },
+  "cohort_cardinality": {
+    "queries": 57,
+    "spectra": 201,
+    "nonempty_heldout_generic_scaffolds": 57,
+    "observed_adducts": {
+      "[M-H2O+H]+": 91,
+      "[M+NH4]+": 53,
+      "[M-2H2O+H]+": 31,
+      "[M-H2O-H]-": 17,
+      "[M+Na]+": 8,
+      "[M+K]+": 1
+    }
+  }
+}

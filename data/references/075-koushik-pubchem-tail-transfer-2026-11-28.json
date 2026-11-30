@@ -1,0 +1,67 @@
+{
+  "status": "PROTOCOL_FROZEN",
+  "competition_submission": false,
+  "history": "jiyujia/enveda-075-pubchem-protected-tail/1",
+  "history_rows_sha256": "e806bc38b887383efd35ba7be99b32cbdd9b1c93ef59d114c52a9e45f1d7e10f",
+  "arms": [
+    "stock",
+    "stock with last five new C41",
+    "native top5",
+    "native top5 with last five new C41"
+  ],
+  "minimum_protected_ranks": 20,
+  "maximum_new_candidates": 5,
+  "actual_source": "e004_candidate_inputs.json -> pubchem[mid].pc in original post-C41 order",
+  "outcomes": "Same GPU stock inputs; CPU saves prediction hash before reading score labels, then computes within-panel paired losses, gains, and scaffold bootstrap. NP60 and MB110 are existing development sets; 48 known-identity Class1 with independent spectral references.",
+  "panels": {
+    "np60": {
+      "parent": "jiyujia/enveda-075-0511-np60-native-top5/1",
+      "scorer": "jiyujia/enveda-075-0511-np60-top5-score",
+      "code_sha256": "5e5638dd81947b889ee5187b85a27ce96cb085d7e0d684dfefb627e68f1266e1",
+      "status_at_freeze": "awaiting_initial_0.511_predictions"
+    },
+    "mb110": {
+      "parent": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "scorer": "ccjjllt/enveda-075-0511-mb110-top5-score",
+      "code_sha256": "73cf68d3fb08f2230d86391a8e3d31805d57b30665a95b92d57a5255b01fb649",
+      "status_at_freeze": "awaiting_initial_0.511_predictions"
+    },
+    "class1": {
+      "parent": "ccjjllt/enveda-075-0511-class1-native-top5/1",
+      "scorer": "ccjjllt/enveda-075-0511-class1-top5-score",
+      "code_sha256": "79b5316e00de69da097467c67fc5c72ada12280578e8e0890ba4df12cb1b1a64",
+      "status_at_freeze": "awaiting_initial_0.511_predictions"
+    }
+  },
+  "freeze_recorded_utc": "2026-11-28T09:26:31+00:00",
+  "actual_smoke": {
+    "ref": "jiyujia/enveda-075-0511-pubchem-tail-replay/1",
+    "status": "COMPLETE",
+    "source_sha256": "a016b65e4b8c967cc68820f80ca18c4556dcac3e0ac215d72abc0f1770fe8c65",
+    "updated_utc": "2026-11-28T09:27:21+00:00",
+    "result": {
+      "status": "sealed",
+      "source_sha256": "442baab50c3021b8141214cd33604ae2fc4092025b7fa249a8f6eaa4c15dc406",
+      "prediction_sha256": "b155a2fae2e82a9c5e6aa84dd9434afa4427f2e3b0f866eae448b919118dd627",
+      "unchanged_invalid": [],
+      "changed_queries": 12,
+      "queries": 12,
+      "parent_version": "jiyujia/enveda-0511-koushik-smoke/1",
+      "changed_by_count": {
+        "m_005e53": 5,
+        "m_006153": 5,
+        "m_00b5aa": 5,
+        "m_01e922": 5,
+        "m_0259d4": 5,
+        "m_02d188": 5,
+        "m_0318b5": 5,
+        "m_043e86": 5,
+        "m_050bf1": 5,
+        "m_05b52e": 5,
+        "m_068354": 5,
+        "m_06e13d": 5
+      },
+      "score_labels": false
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "date_utc": "2026-11-28",
+  "scope": "公开代码、检查点来源与一条 WHUF 匿名谱的 CPU 烟测",
+  "ms2forge": {
+    "paper": "https://doi.org/10.1021/jacsau.6c01423",
+    "code": "https://github.com/huaqiyao/MS2forge/tree/e244a511cb23bb453fbcb033679e8b41026b93cd",
+    "author_weights": "https://drive.google.com/drive/folders/1i60al-sxjCqLjn0YOObrS7amT1Lm7yM3?usp=sharing",
+    "anonymous_access": {
+      "standard": "重定向到 Google Drive: Sign-in",
+      "embedded_folder": "HTTP 401",
+      "docs_folderview": "HTTP 200，页面为 Google Drive: Sign-in",
+      "github_releases": "无发行包",
+      "kaggle_dataset_search": "MS2Forge、MS2Mol 无匹配",
+      "audited_weight_sha256": null
+    },
+    "parent_data": {
+      "documented_encoder_pretraining_input": "shared/data/FragHub_filtered.parquet",
+      "configured_parquet_sha256": "3d2d42af2548da619e5c2e473e69042015f64a98e4dfb0491a23de2e5445108e",
+      "preprocessing_code": "dataclean/encoder/fraghub_common.py",
+      "integration_reference": "https://doi.org/10.1021/acs.analchem.4c02219",
+      "integration_paper_source_table": [
+        "MoNA 2024.01",
+        "MS-DIAL-VS17 2022.08",
+        "GNPS 2024.01",
+        "MassBank 2023.11"
+      ],
+      "downstream_supervised": [
+        "NPLIB1/CANOPUS",
+        "MassSpecGym"
+      ],
+      "qualification": "FragHub 可接入其他谱库。集成论文的默认示例无法证明作者过滤后谱表逐条来源或发布检查点的训练血缘。"
+    },
+    "inference_artifacts": [
+      "同一数据配置的谱编码器与 MS2Mol 检查点",
+      "由该谱编码器生成且 SHA 匹配的 512 维 zms 缓存",
+      "冻结预测分子式与输入谱",
+      "若复现重排则另需 EvidenceRank、Stage A、SSR 模型包"
+    ]
+  },
+  "msflow": {
+    "paper": "https://arxiv.org/html/2602.19912v1",
+    "code": "https://github.com/ghaith-mq/MSFlow/tree/457eb641975fee31ec6982a25306fdfcfbefc8e9",
+    "preprocessing_code": "https://github.com/coleygroup/DiffMS/tree/6d62bbe8a72469e55f923a34f20c1370ddc56fcc",
+    "anonymous_author_directory": "https://docs.google.com/folderview?id=18YovWipLFmO8-ziM4EyzWI5QmrMHzW1A",
+    "anonymous_author_encoder_subdirectory": "https://docs.google.com/folderview?id=15bemRk7xXeJ3XSWylFzgl3JiJvHWjcj4",
+    "anonymous_author_decoder_subdirectory": "https://docs.google.com/folderview?id=1dqgFua62MoUHAuosj7mNArfF1o1AKW1K",
+    "weights": {
+      "encoder_canpous_cddd.pt": {
+        "file_id": "1z3CZKFPRKJ028FAt6P7n2oLPIaOh8dTz",
+        "anonymous_download_endpoint": "https://drive.usercontent.google.com/download",
+        "bytes": 9650427,
+        "sha256": "4defc0d292f2e000485b22f84484967b66e925b6d6f5458ff160e63dd29e6d95",
+        "public_listing_modified_date": "2025-12-23"
+      },
+      "MSFlow_cddds.ckpt": {
+        "file_id": "1EPnoE-GsNJRHhXGWmbE0lJLjpa7YqRyO",
+        "anonymous_download_endpoint": "https://drive.usercontent.google.com/download",
+        "bytes": 666677795,
+        "sha256": "d3d26afa946ae5d2155317dba0a6f28caa9428398b3c28669b77f51f0cd34bb4",
+        "public_listing_modified_date": "2025-11-24"
+      },
+      "encoder_msg_cddd.pt": {
+        "file_id": "12VbdRgqqax4E6vourmEhYTcGbb1XQTDy",
+        "sha256": null,
+        "scope": "公开列出，未用于本次烟测"
+      }
+    },
+    "training_lineage": {
+      "spectrum_encoder": [
+        "NPLIB1/CANOPUS 或 MassSpecGym，按论文规定的基准分折监督训练"
+      ],
+      "nplib1_public_archive": "https://zenodo.org/records/8316682",
+      "nplib1_archive_published": "2023-09-07",
+      "nplib1_gnps_reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12570388/",
+      "msg_sources_reference": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c6c31413d5c53b7d1c343c1498734b0f-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "decoder_structure_sources": [
+        "DSSTox",
+        "HMDB",
+        "COCONUT",
+        "MOSES",
+        "NPLIB1 训练分折",
+        "MassSpecGym 训练分折"
+      ],
+      "cddd_target_structure_sources": [
+        "ZINC15",
+        "PubChem"
+      ],
+      "cddd_training_reference": "https://doi.org/10.1039/C8SC04175J",
+      "blindness_scope": "单条 WHUF 仪器实测谱及预先封存的首选分子式进入推理。MSFlow 声明排除 NPLIB1 和 MSG 验证及测试的结构，WHUF 不在该排除声明内。编码器可见旧谱库中同一化学身份的历史谱，解码器和 CDDD 可见同一结构或近邻。无逐项训练结构清单，未判定 WHUF 化学身份曝光。论文训练数据说明与匿名二进制哈希为两个独立证据，精确的初始化权重及语料快照仍未核实。"
+    }
+  },
+  "blind_control": {
+    "source": "MSV000096272",
+    "public_deposition": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=2d7601057c30471e9375a20e89eda336",
+    "deposition_license": "CC0-1.0",
+    "spectra_path": "artifacts/075-frontier/whuf-four/blind/anonymous_spectra.json",
+    "spectra_sha256": "e35f07323544e2432fb9ca3af69ff060d3b820a862f813d881a8c3196818bf30",
+    "formula_ranks_path": "artifacts/075-frontier/whuf-four/blind/formula_ranks.json",
+    "formula_ranks_sha256": "e468042df75bb9567dbdcc3006309ba7e2cc6838aa7990c4142aebf56cca85e2",
+    "formula_seal_sha256": "c322aa7d7852c81669b9102e2e802244113071e67f1833289294f828b4ebf29e",
+    "selection": "四条封存匿名谱中峰数最少，以 query_id 打破平手，使用 rank 1 分子式",
+    "query_id": "q_7679605232a8f83b722113e5",
+    "formula_rank": 1,
+    "input_peaks": 989,
+    "labels_loaded_for_inference": false,
+    "submission": null
+  },
+  "cpu_runs": [
+    {
+      "kernel": "zhuating/enveda-075-msflow-whuf-cpu/1",
+      "status": "ERROR",
+      "run_source_sha256": "843fcece414006eb65f31779f11966dea1b6624b8926f60ff6e23a77b0f20783",
+      "verified_weights": true,
+      "readiness_stdout_sha256": "e3860e31a5f6c6617cf0b3fe91606690f357fd0c6457b3a02240bf01316ff8d2",
+      "failure": "Kaggle 基础镜像缺少 RDKit，匿名权重已下载且验证 PyTorch ZIP 索引，编码器尚未计算。"
+    },
+    {
+      "kernel": "zhuating/enveda-075-msflow-whuf-cpu/2",
+      "status": "ERROR",
+      "run_source_sha256": "3b6ce40aebe8e1bb7547193e0798e866a297c4fd1ef57003a7e43e930e9fd2ef",
+      "bundle_sha256": "534b0b8cca400ded1d3c0236a2de655b4ce02f6c67794452b1303f71ffcf9761",
+      "changes": "添加作者同版 RDKit，验证 v1 已固定的检查点 SHA，在解码采样前重设 RNG。",
+      "verified_weights": true,
+      "selected_peaks": 50,
+      "assigned_subformula_peaks": 44,
+      "encoder_output_dimensions": 512,
+      "embedding_stdout_sha256": "94eeac8a80ab58f5d22e718e0d27bdee7698d960fa45a34b966bd167ba5f291b",
+      "readiness_stdout_sha256": "a48f13227987386f212260d1959b46dce624cae648f93b320a277d4fbb645959",
+      "failure": "Kaggle 基础镜像的 Transformers 缺少 SAFE 所需的 GPT2 _CONFIG_FOR_DOC。谱编码已实际运行成功。"
+    },
+    {
+      "kernel": "zhuating/enveda-075-msflow-whuf-cpu/3",
+      "status": "ERROR",
+      "run_source_sha256": "1bf8c2237294f152d649f9c858ab7d3a8a948684ad4e704bf9d912c6ae84f8f1",
+      "bundle_sha256": "41bcfe55cd01d1959667b3eb65e0238e9e85bf6289c5d86bf90b6ced243e7569",
+      "changes": "固定作者所用的 Transformers 4.51.3 与 tokenizers 0.21.1。",
+      "verified_weights": true,
+      "selected_peaks": 50,
+      "assigned_subformula_peaks": 44,
+      "encoder_output_dimensions": 512,
+      "embedding_stdout_sha256": "04aa0db7efe346e28edb64846c1a0d92dd84e79b6fb1cf4fb61833bda8300bc6",
+      "readiness_stdout_sha256": "56ebd938d8d463cdc39ce3b526e8cab519a71f452db3e834553591fb1cb1d2ac",
+      "failure": "编码阶段已导入预装 Transformers，运行中降级后进程混用旧模块与新文件。v2 和 v3 的嵌入 JSON 哈希不同，未测量数值差异。"
+    },
+    {
+      "kernel": "zhuating/enveda-075-msflow-whuf-cpu/4",
+      "status": "COMPLETE",
+      "run_source": "rounds/075-frontier/msflow/run_whuf_cpu.py",
+      "run_source_sha256": "a9f6f30fc46d024c3b6e85273823e3ba64d3f698120e2e10db98468a17f71742",
+      "bundle_sha256": "7bb3e96f0b8cab1a74f2119a673cc18ebf9beab8c3b5d4bb9e080e9eb977baf9",
+      "changes": "所有依赖在导入编码器前安装。校验进程实际的 Transformers 版本，继续使用作者公开权重与相同匿名输入。",
+      "verified_weights": true,
+      "device": "cpu",
+      "seconds": 277.941,
+      "torch_version": "2.11.0+cpu",
+      "numpy_version": "2.1.3",
+      "transformers_version": "4.51.3",
+      "selected_peaks": 50,
+      "assigned_subformula_peaks": 44,
+      "encoder_output_dimensions": 512,
+      "decoder_draws": 8,
+      "decoder_steps": 32,
+      "decoder_seed": 85104,
+      "unique_valid_candidates": 4,
+      "scored": false,
+      "artifacts": {
+        "readiness.json": {
+          "path": "artifacts/075-frontier/msflow-whuf-cpu/v4/readiness.json",
+          "sha256": "bfafc16d4c7060c9861b084d4ea0c0e7fb8acf78028a3e15210dbfb3f2ecdda6"
+        },
+        "blind_input.json": {
+          "path": "artifacts/075-frontier/msflow-whuf-cpu/v4/blind_input.json",
+          "sha256": "f74d7e4e845b494a341eff13aef274d811d211b0f9644fcca44e21c35a3eb922"
+        },
+        "embedding.json": {
+          "path": "artifacts/075-frontier/msflow-whuf-cpu/v4/embedding.json",
+          "sha256": "04aa0db7efe346e28edb64846c1a0d92dd84e79b6fb1cf4fb61833bda8300bc6"
+        },
+        "blind_predictions.json": {
+          "path": "artifacts/075-frontier/msflow-whuf-cpu/v4/blind_predictions.json",
+          "sha256": "3eb8231c71f1d71d1a8219e996ea261f378b9d0fc1c8220f03137fa55eab3745"
+        }
+      },
+      "temporary_watch_script_removed": true
+    }
+  ]
+}

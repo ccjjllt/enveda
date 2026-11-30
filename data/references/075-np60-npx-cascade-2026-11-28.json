@@ -1,0 +1,163 @@
+{
+  "status": "SCORED",
+  "prediction": "jiyujia/enveda-075-np60-npx-cascade/1",
+  "prediction_source_sha256": "3b178c0eea8f23b022e8cd7ee52ddd810a08c6b765b93a0f36bbeb19bee12b4f",
+  "prediction_algorithm_sha256": "602627d6e93bb553d6898bc698b3ee1a120d177d38cad378749aa4d3cbb7a82d",
+  "builder_sha256": "b8414e03a7b41818e466dc31dfad758cb2259db1ddf3e983977637c0ff677929",
+  "experiment": "Fixed NPX stage guard carried forward through the original E180X and VT; an NPX-off arm is diagnostic. Stock E180X and final VT must reproduce all original archived rows.",
+  "historical_exposure": "Protocol and cascade implementation pinned before this authentic 0.511 evaluation; no held-out labels enter the predictor.",
+  "history": [
+    {
+      "checked_utc": "2026-11-28T16:57:59.082459+00:00",
+      "status": "OBSERVATION_ENDED",
+      "error": "Upstream NPX seal not yet available within this observation window"
+    }
+  ],
+  "checked_utc": "2026-11-28T17:31:07.847568+00:00",
+  "prediction_status": "COMPLETE",
+  "blind": {
+    "status": "sealed",
+    "cohort": "np60",
+    "rows": 60,
+    "prediction_sha256": "9ff2f77105d89664c6cab954921f99bc2916def4b5c0b81d03e7185f1ba98c28",
+    "npx_seal_sha256": "fa6490caa2912c99615b73dcca45df3850d386df6e6c40b5818b01a3e7ea51ab",
+    "npf_seal_sha256": null,
+    "parent_gpu_sha256": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+    "input_sha256": {
+      "submission_before_vt.csv": "97a6a005dd379cfdd1ea1633d940c31341e86a9be5c78af1d0b41ae8b3e210dc",
+      "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "e180x_audit.json": "2d8e35f2423bf26a49369eba2eaf4006dac91836b824d8596731ee2b1c6a5f73",
+      "vt_lists.json": "2e707fb3e008e5629c20353455289b78429f3c0509a0bb031d18e82d043ab5fb",
+      "submission_pre_apex_extlib.csv": "d67d39462c3acb09965dc8c51208a5606f42e495260a7db5c16f617d7d8b0c71",
+      "submission_pre_uniq.csv": "7b4bf951822f830ac3ba2a188a33f5169c29a1c56fdf51a419390e156963df3a",
+      "frozen_candidate_evidence.parquet": "1980376090633dadfc067f09cea212e941903f58584fdfcd97dfec612bfea063"
+    },
+    "query_sha256": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+    "e180x_tiers": {
+      "training_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "tables": {
+        "pool_meta": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+        "natural_products": "6ccb833e47d88715fca1d614b05cae92fa333fa388ae1d64226f2695a62081aa"
+      },
+      "counts": {
+        "e180": 182941,
+        "other": 95157,
+        "natural": 483364,
+        "tier_a": 182895,
+        "tier_b": 66525,
+        "tables": [
+          "pool_meta",
+          "natural_products"
+        ],
+        "sets_s": 2.0
+      }
+    },
+    "stock_rows_exact_e180x": 60,
+    "stock_rows_exact_vt": 60
+  },
+  "seal_sha256": "f932c4a801fe08946785dc2868fe73e72818833fe00c8b61d559d11c7a58f5bc",
+  "scorer": "jiyujia/enveda-075-np60-npx-cascade-score/1",
+  "scorer_status": "COMPLETE",
+  "scorer_source_sha256": "e1e8ab942b415034ce6485b3e66cf022a8b2b3a8670e18e9cfae7ad5fbdb3caf",
+  "result_sha256": "d445999d5636fce372e7ca53fd9807bbad933fad5fa66f0657367f89663e74b8",
+  "result": {
+    "status": "scored",
+    "cohort": "np60",
+    "seal_sha256": "f932c4a801fe08946785dc2868fe73e72818833fe00c8b61d559d11c7a58f5bc",
+    "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+    "metrics": {
+      "stock": {
+        "queries": 60,
+        "mrr25": 0.43156433843933845,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 18,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 36,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "protected_npx": {
+        "queries": 60,
+        "mrr25": 0.43156433843933845,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 18,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 36,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "without_npx": {
+        "queries": 60,
+        "mrr25": 0.43145750083250084,
+        "delta_mrr25": -0.00010683760683760669,
+        "paired_scaffold_ci95": [
+          -0.00034340659340659295,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 18,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 36,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "per_query_sha256": "fb3d8aa1c067aa379e8d18732506211227fe4b574834e028be0b69476cdb782f",
+    "changed": {
+      "protected_npx": {
+        "e180x_head_changed": 0,
+        "final_head_changed": 0,
+        "final_list_changed": 0
+      },
+      "without_npx": {
+        "e180x_head_changed": 0,
+        "final_head_changed": 0,
+        "final_list_changed": 21
+      }
+    },
+    "differences": {}
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "status": "MEASURED",
+  "account": "jiyujia",
+  "device": "CPU",
+  "competition_submission": false,
+  "source_sha256": "4c62b63df9f2c7df226fbf7ac5c437f2866ce8e1271e3620f259f3047eccf40e",
+  "runtime_sha256": "305c10024e737c4dcbe7ab7aca0a3f4a17d87f181b01e93700ee681073d93edd",
+  "checked_utc": "2026-11-28T14:15:57+00:00",
+  "job": "jiyujia/enveda-075-los-morgan-parser-benchmark/1",
+  "job_status": "COMPLETE",
+  "result": {
+    "status": "measured",
+    "device": "CPU",
+    "source": {
+      "ref": "jiyujia/enveda-075-los-prefix-formula-candidates/1",
+      "member": "los_prefix_formula_candidates.tsv.gz",
+      "sha256": "928ef6749c4bb22c3ad0dc8483b89ced8cbceba34aad2e12d1c5fbdcc4e6dc90",
+      "rows": 75295
+    },
+    "rdkit": "2026.03.3",
+    "batch_size": 2048,
+    "morgan": {
+      "radius": 2,
+      "bits": 4096,
+      "chirality": false
+    },
+    "available_cpus": 4,
+    "serial_fingerprint_threads": 3,
+    "parallel_processes": 3,
+    "parallel_fingerprint_threads_per_process": 1,
+    "parallel_max_in_flight_batches": 4,
+    "serial": {
+      "rows": 75295,
+      "accepted": 75295,
+      "rejected_invalid_charged_or_disconnected": 0,
+      "rejected_formula_disagreement": 0,
+      "rejected_explicit_isotope": 0,
+      "fingerprints_computed": 75295,
+      "decision_sha256": "55b764e1d028293f20346523bab0fb3c7f7a8f7b3c5c63b1455dfd031802760c",
+      "ordered_fingerprint_sha256": "c751a32e89c36ebf1983da207aaa702d0bb79b4f5dbae8ac659c26d8382f7c6d",
+      "seconds": 22.66376098500001,
+      "rows_per_second": 3322.264122439075,
+      "phase_worker_seconds": {
+        "parse_seconds": 16.142112006000048,
+        "fingerprint_seconds": 2.3521123659999716,
+        "pack_seconds": 1.695935154999944,
+        "batch_cpu_seconds": 23.836372279000003
+      },
+      "parent_cpu_seconds": 26.306164068,
+      "mean_cpu_cores": 1.160714855994586,
+      "parent_peak_rss_kib": 126596,
+      "worker_peak_rss_kib": [],
+      "combined_rss_upper_bound_kib": 126596,
+      "batches": 37
+    },
+    "parallel": {
+      "rows": 75295,
+      "accepted": 75295,
+      "rejected_invalid_charged_or_disconnected": 0,
+      "rejected_formula_disagreement": 0,
+      "rejected_explicit_isotope": 0,
+      "fingerprints_computed": 75295,
+      "decision_sha256": "55b764e1d028293f20346523bab0fb3c7f7a8f7b3c5c63b1455dfd031802760c",
+      "ordered_fingerprint_sha256": "c751a32e89c36ebf1983da207aaa702d0bb79b4f5dbae8ac659c26d8382f7c6d",
+      "seconds": 12.308621267999996,
+      "rows_per_second": 6117.257031520845,
+      "phase_worker_seconds": {
+        "parse_seconds": 24.80598878799998,
+        "fingerprint_seconds": 5.1712928899999895,
+        "pack_seconds": 2.3953091419999453,
+        "batch_cpu_seconds": 32.794864488
+      },
+      "parent_cpu_seconds": 1.2934444569999997,
+      "mean_cpu_cores": 2.7694660679521377,
+      "parent_peak_rss_kib": 131424,
+      "worker_peak_rss_kib": [
+        126596,
+        126596,
+        126596
+      ],
+      "combined_rss_upper_bound_kib": 511212,
+      "batches": 37
+    },
+    "same_acceptance": true,
+    "same_ordered_fingerprints": true,
+    "different_batches": 0,
+    "first_different_batch_start": null,
+    "speedup": 1.8412916029776096,
+    "protocol": "Both paths stream the identical sealed gzip TSV and include gzip parsing, validation, fingerprint encoding, and ordered SHA-256 in wall time. The process arm includes child startup and transfers raw 512-byte fingerprints. Baseline uses one Python parser and the original three RDKit fingerprint threads. Worker phase times are sums, not wall time. CPU cores exclude process initialization outside tasks. Combined RSS adds per-process high water marks, which may occur at different times. Only timing and parity summaries are produced. No labels or model are read."
+  },
+  "result_sha256": "a60509aed68f8996b19974bcd9a74b3262858cdb632342d5bfd520975b8736e0"
+}

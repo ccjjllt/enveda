@@ -1,0 +1,241 @@
+{
+  "question": "Compare C34 and FR nomination when replacing only rank five using new native forward predictions.",
+  "plan": "jiyujia/enveda-075-mb110-fr-rank5-plan/1",
+  "plan_sha256": "89f48d0515272c7ce9f975eeb3303204c8c010b691b917a889cdba1ee647d5db",
+  "plan_status": "COMPLETE",
+  "historical_scoring_base": "jiyujia/enveda-075b-massbank-pipeline/1",
+  "molecules": 110,
+  "original_candidates_per_query": 25,
+  "nomination_routes": {
+    "paired": 76,
+    "no_c34_outsider": 34
+  },
+  "blind_arms": {
+    "c34": {
+      "active_queries": 76,
+      "challenger_query_candidates": 287,
+      "incumbent_query_candidates": 76,
+      "challenger_candidate_spectra": 527,
+      "incumbent_candidate_spectra": 136,
+      "total_candidate_spectra": 663
+    },
+    "fr": {
+      "active_queries": 76,
+      "challenger_query_candidates": 287,
+      "incumbent_query_candidates": 76,
+      "challenger_candidate_spectra": 527,
+      "incumbent_candidate_spectra": 136,
+      "total_candidate_spectra": 663
+    }
+  },
+  "runner": "jiyujia/enveda-075-mb110-fr-rank5-run/1",
+  "runner_code_sha256": "273bf298cb61c27ee2c35e064b9a3998e9344fbab2444de7a26eac7cb3283cfa",
+  "device": "Kaggle CPU",
+  "internet": false,
+  "status": "SCORED",
+  "formal_submission": null,
+  "runner_status": "COMPLETE",
+  "updated_utc": "2026-11-28T08:16:01+00:00",
+  "forward": {
+    "status": "sealed",
+    "plan_sha256": "89f48d0515272c7ce9f975eeb3303204c8c010b691b917a889cdba1ee647d5db",
+    "candidate_budget": 25,
+    "molecules": 110,
+    "actual_slots": 2750,
+    "slot": 5,
+    "files": {
+      "historical_final.json": "8568ed5abecb88ef43243b122fa726959c85893ff7ae32db22f07d72de0fa44d",
+      "c34_final.json": "6d07184b2eafa401554937fa7a5f041be3eaac5c4580e281643190f54707d877",
+      "fr_final.json": "a581f9e7f29c25817dcc3362f65a19989450bd7036529a73d6ef9fc1ae8ccf47",
+      "mb110_fr_rank5_actions.json": "f8c398d6deadf307d37209e907831ef45c6b7bbffb47baf8961ec11f8f09042b"
+    },
+    "paired_queries": 76,
+    "logical_requests_per_arm_and_model": {
+      "c34": 663,
+      "fr": 663
+    },
+    "shared_actual_requests_per_model": 1190,
+    "native_device": "cpu",
+    "predictors": {
+      "ice": {
+        "status": "ok",
+        "device": "cpu",
+        "seconds": 1627.81,
+        "n_cands": 650,
+        "n_scored": 650,
+        "rdkit": "2025.03.6",
+        "torch": "2.10.0+cu128"
+      },
+      "gl": {
+        "status": "ok",
+        "device": "cpu",
+        "seconds": 257.03,
+        "n_cands": 650,
+        "n_scored": 650,
+        "rdkit": "2025.03.6",
+        "torch": "2.10.0+cu128"
+      }
+    },
+    "swaps": {
+      "c34": 43,
+      "fr": 51
+    }
+  },
+  "forward_receipt_sha256": "042f4fad3f8caa8aac071521a4c8d0e70189b60200be0e218c4180a5834acb40",
+  "scorer": "jiyujia/enveda-075-mb110-fr-rank5-score/1",
+  "scorer_code_sha256": "99431fd4e3bf8b495bfafe12a546de14e9247a3810631a958eca844dac6e3d2c",
+  "scorer_status": "COMPLETE",
+  "score_summary": {
+    "status": "scored",
+    "run": "jiyujia/enveda-075-mb110-fr-rank5-run/1",
+    "run_receipt_sha256": "042f4fad3f8caa8aac071521a4c8d0e70189b60200be0e218c4180a5834acb40",
+    "labels_sha256": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+    "historical_final_sha256": "8568ed5abecb88ef43243b122fa726959c85893ff7ae32db22f07d72de0fa44d",
+    "original_source_counts": {
+      "engine1": 4002,
+      "engine2": 3624,
+      "pubchem": 2750,
+      "prefusion": 2750,
+      "fusion_overflow": 1353
+    },
+    "molecules": 110,
+    "candidate_slots": 2750,
+    "original_source_misses": 45,
+    "paired_queries": 76,
+    "swaps": {
+      "c34": 43,
+      "fr": 51
+    },
+    "logical_requests_per_arm_and_model": {
+      "c34": 663,
+      "fr": 663
+    },
+    "shared_actual_requests_per_model": 1190,
+    "plan": "jiyujia/enveda-075-mb110-fr-rank5-plan/1",
+    "plan_sha256": "89f48d0515272c7ce9f975eeb3303204c8c010b691b917a889cdba1ee647d5db",
+    "nomination_opportunity": {
+      "c34": {
+        "all_source_misses_nominated": [
+          "U046",
+          "U062",
+          "U072"
+        ],
+        "nominated_but_not_recovered": [
+          "U046",
+          "U072"
+        ],
+        "oracle_delta_mrr25_if_correct_only_at_5": 0.005454545454545455
+      },
+      "fr": {
+        "all_source_misses_nominated": [
+          "U019",
+          "U095"
+        ],
+        "nominated_but_not_recovered": [],
+        "oracle_delta_mrr25_if_correct_only_at_5": 0.0036363636363636364
+      }
+    },
+    "arms": {
+      "historical": {
+        "top1": 33,
+        "top5": 41,
+        "top25": 58,
+        "mrr25": 0.3368516738288762
+      },
+      "c34": {
+        "top1": 33,
+        "top5": 42,
+        "top25": 59,
+        "mrr25": 0.33866985564705804
+      },
+      "fr": {
+        "top1": 33,
+        "top5": 43,
+        "top25": 60,
+        "mrr25": 0.3404880374652398
+      }
+    },
+    "comparisons": {
+      "c34_vs_historical": {
+        "delta_mrr25": 0.0018181818181818182,
+        "improved": [
+          "U062"
+        ],
+        "worsened": [],
+        "tied": 109,
+        "newly_recalled_all_source_misses": [
+          "U062"
+        ],
+        "new_top1": [],
+        "lost_top1": [],
+        "new_top5": [
+          "U062"
+        ],
+        "lost_top5": [],
+        "new_top25": [
+          "U062"
+        ],
+        "lost_top25": []
+      },
+      "fr_vs_historical": {
+        "delta_mrr25": 0.0036363636363636364,
+        "improved": [
+          "U019",
+          "U095"
+        ],
+        "worsened": [],
+        "tied": 108,
+        "newly_recalled_all_source_misses": [
+          "U019",
+          "U095"
+        ],
+        "new_top1": [],
+        "lost_top1": [],
+        "new_top5": [
+          "U019",
+          "U095"
+        ],
+        "lost_top5": [],
+        "new_top25": [
+          "U019",
+          "U095"
+        ],
+        "lost_top25": []
+      },
+      "fr_vs_c34": {
+        "delta_mrr25": 0.0018181818181818182,
+        "improved": [
+          "U019",
+          "U095"
+        ],
+        "worsened": [
+          "U062"
+        ],
+        "tied": 107,
+        "newly_recalled_all_source_misses": [
+          "U019",
+          "U095"
+        ],
+        "new_top1": [],
+        "lost_top1": [],
+        "new_top5": [
+          "U019",
+          "U095"
+        ],
+        "lost_top5": [
+          "U062"
+        ],
+        "new_top25": [
+          "U019",
+          "U095"
+        ],
+        "lost_top25": [
+          "U062"
+        ]
+      }
+    },
+    "per_query_sha256": "f17f51c50179d0403bb81eb980704cea72c1b92fe412d4a629f9ae3db0b40d73"
+  },
+  "per_query_file": "075-mb110-fr-rank5-per-query-2026-11-28.csv",
+  "score_summary_sha256": "aaf49350466307392954c76f304b42d7735f4edc5580b0adcfa8335bceb6f2c6"
+}

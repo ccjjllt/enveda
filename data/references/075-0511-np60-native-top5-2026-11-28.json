@@ -1,0 +1,1567 @@
+{
+  "competition_submission": false,
+  "author_version": "koushikrudra/lb-0-511-casmi-v80/1",
+  "gpu_notebook": "jiyujia/enveda-075-0511-np60-native-top5/1",
+  "gpu": "NvidiaTeslaT4",
+  "candidate_budget": 25,
+  "scope": "固定开发面板，60 个外部身份、98 张实测谱、48 个骨架组；公开预训练模型及 VTLP 的训练曝光未排除。",
+  "gpu_notebook_sha256": "0ed9f23c03e5721dd914628b00e8c6ba588e523f4b92701494d346a249e7183c",
+  "input_sha256": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+  "gpu_status": "COMPLETE",
+  "checked_utc": "2026-11-28T12:51:24+00:00",
+  "gpu_receipt": {
+    "status": "sealed",
+    "hashes": {
+      "submission_before_vt.csv": "97a6a005dd379cfdd1ea1633d940c31341e86a9be5c78af1d0b41ae8b3e210dc",
+      "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "submission.csv": "bb6c874a237b28d2ecf20f74e15706fb0a389c909f83a655edd9edb1b975abe9"
+    },
+    "queries_sha256": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+    "queries": 60,
+    "device": "Tesla T4\nTesla T4",
+    "virtual": {
+      "queries": 60,
+      "changes": 15,
+      "failures": 0,
+      "kmax": 1,
+      "neural_weights": [
+        0.125,
+        0.375,
+        0.15
+      ],
+      "prior": 0.25
+    },
+    "native": {
+      "status": "applied_final_native_top5",
+      "input_sha256": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+      "rows": 60,
+      "new_predictor_requests": 0,
+      "candidates_changed": 0,
+      "threshold": 0.9,
+      "native_lane_status": {
+        "ice": "ok",
+        "gl": "ok"
+      },
+      "counts": {
+        "weak_library": 60,
+        "same_native_spectra": 47,
+        "comparable_pairs": 304,
+        "reranked_rows": 27,
+        "rank1_changed": 10
+      },
+      "provenance_sha256": "106d2f4316cdae413fb655b3f4b0059eb483bfc3d630ff20dec0d237decb266f",
+      "output_sha256": "bb6c874a237b28d2ecf20f74e15706fb0a389c909f83a655edd9edb1b975abe9"
+    },
+    "reference": {
+      "unmapped": 0,
+      "heldout_group": 98337,
+      "source": 414992,
+      "total": 2539608,
+      "retained": 2060307,
+      "spectral_copy": 3,
+      "excluded_raw_keys": 8697
+    },
+    "external_reference": {
+      "path": null,
+      "added": 0,
+      "keys": 0,
+      "base_rows": 2060307,
+      "validation_removed": 751,
+      "error": null
+    },
+    "query_sources": {
+      "MycoMSBase": 43,
+      "MassBank_Eawag": 13,
+      "GNPS_TUEBINGEN": 4
+    }
+  },
+  "status": "SCORED",
+  "previous_score_dispatch_error": "Score push: Kernel push error: Maximum batch CPU session count of 5 reached.\n ",
+  "cpu_source_sha256": "2da6bc595366d18f02719626216e5b5f59e9f2670fb3e59fb1efccc3f9449757",
+  "recovery": "Reuse the completed frozen GPU archive and original unchanged independent scorer. Retry only unavailable CPU capacity or transient transport and reconcile the exact source first.",
+  "gpu_seal_sha256": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+  "cpu_notebook": "jiyujia/enveda-075-0511-np60-top5-score/1",
+  "cpu_status": "COMPLETE",
+  "result": {
+    "vt_guard_blind": {
+      "counts": {
+        "questions": 60
+      },
+      "cases": {},
+      "complete": true
+    },
+    "pubchem_tail_blind": {
+      "status": "sealed",
+      "source_sha256": "ea00cf3fa475b00026f75f1db2568f8ccbb546610dbcb4003f7380b4267c1f5f",
+      "prediction_sha256": "d2207ee651b56175286f2958708eb0a4ccfcdaa989bd32ba38d109ac9cce65ce",
+      "unchanged_invalid": [],
+      "changed_queries": 59
+    },
+    "c41_consensus_blind": {
+      "status": "sealed",
+      "source_sha256": "ea00cf3fa475b00026f75f1db2568f8ccbb546610dbcb4003f7380b4267c1f5f",
+      "prediction_sha256": "eaf59822ccc761495074547b436fe3b883591d342d03b834133b32f02fbfaadf",
+      "changed_queries": {
+        "c41_on_stock": 44,
+        "c41_on_native": 44
+      },
+      "history": "jiyujia/enveda-075-c41-fixed-slots-rrf/1"
+    },
+    "stage_status": {
+      "merge_report.json": {
+        "status": "applied"
+      },
+      "v8_report.json": {},
+      "n035net_audit.json": {
+        "status": "applied",
+        "molecules": 60
+      },
+      "p5tail_audit.json": {
+        "status": "applied",
+        "molecules": 60
+      },
+      "fr3to25_audit.json": {
+        "status": "applied"
+      },
+      "aprior_audit.json": {
+        "status": "applied",
+        "engine": "lightgbm",
+        "molecules": 60
+      },
+      "uniq_audit.json": {
+        "status": "applied",
+        "molecules": 60
+      },
+      "npx_audit.json": {
+        "status": "applied",
+        "molecules": 60,
+        "gate_ok": true
+      },
+      "e180x_audit.json": {
+        "status": "applied",
+        "molecules": 60
+      }
+    },
+    "scope": "Fixed development panel. Group/source masks apply to references and newly fitted components. Exposure of upstream pretrained models and the virtual prior is unresolved.",
+    "sealed_gpu": {
+      "status": "sealed",
+      "hashes": {
+        "submission_before_vt.csv": "97a6a005dd379cfdd1ea1633d940c31341e86a9be5c78af1d0b41ae8b3e210dc",
+        "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+        "submission.csv": "bb6c874a237b28d2ecf20f74e15706fb0a389c909f83a655edd9edb1b975abe9"
+      },
+      "queries_sha256": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+      "queries": 60,
+      "device": "Tesla T4\nTesla T4",
+      "virtual": {
+        "queries": 60,
+        "changes": 15,
+        "failures": 0,
+        "kmax": 1,
+        "neural_weights": [
+          0.125,
+          0.375,
+          0.15
+        ],
+        "prior": 0.25
+      },
+      "native": {
+        "status": "applied_final_native_top5",
+        "input_sha256": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+        "rows": 60,
+        "new_predictor_requests": 0,
+        "candidates_changed": 0,
+        "threshold": 0.9,
+        "native_lane_status": {
+          "ice": "ok",
+          "gl": "ok"
+        },
+        "counts": {
+          "weak_library": 60,
+          "same_native_spectra": 47,
+          "comparable_pairs": 304,
+          "reranked_rows": 27,
+          "rank1_changed": 10
+        },
+        "provenance_sha256": "106d2f4316cdae413fb655b3f4b0059eb483bfc3d630ff20dec0d237decb266f",
+        "output_sha256": "bb6c874a237b28d2ecf20f74e15706fb0a389c909f83a655edd9edb1b975abe9"
+      },
+      "reference": {
+        "unmapped": 0,
+        "heldout_group": 98337,
+        "source": 414992,
+        "total": 2539608,
+        "retained": 2060307,
+        "spectral_copy": 3,
+        "excluded_raw_keys": 8697
+      },
+      "external_reference": {
+        "path": null,
+        "added": 0,
+        "keys": 0,
+        "base_rows": 2060307,
+        "validation_removed": 751,
+        "error": null
+      },
+      "query_sources": {
+        "MycoMSBase": 43,
+        "MassBank_Eawag": 13,
+        "GNPS_TUEBINGEN": 4
+      }
+    },
+    "seal_sha256": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+    "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+    "overall": {
+      "mrr25": {
+        "before_vt": 0.4368745837495837,
+        "stock": 0.43156433843933845,
+        "rerank": 0.4460087828837829,
+        "guard": 0.43156433843933845,
+        "tail_stock": 0.43156433843933845,
+        "tail_native": 0.4460087828837829,
+        "c41_on_stock": 0.43156433843933845,
+        "c41_on_native": 0.4460087828837829
+      },
+      "stock_top1": 18,
+      "stock_top5": 36,
+      "stock_top25": 48,
+      "stock_any_top5_oracle_gain": 0.18694444444444444,
+      "vt": {
+        "queries": 60,
+        "delta_mrr25": -0.005310245310245309,
+        "new_top1": 0,
+        "lost_top1": 0,
+        "new_top5": 0,
+        "lost_top5": 1,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            -0.014420552125470157,
+            0.0
+          ]
+        }
+      },
+      "native_top5": {
+        "queries": 60,
+        "delta_mrr25": 0.014444444444444447,
+        "new_top1": 2,
+        "lost_top1": 1,
+        "new_top5": 0,
+        "lost_top5": 0,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            -0.020833333333333332,
+            0.05238095238095238
+          ]
+        }
+      },
+      "vt_guard": {
+        "queries": 60,
+        "delta_mrr25": 0.0,
+        "new_top1": 0,
+        "lost_top1": 0,
+        "new_top5": 0,
+        "lost_top5": 0,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "pubchem_tail": {
+        "queries": 60,
+        "delta_mrr25": 0.0,
+        "new_top1": 0,
+        "lost_top1": 0,
+        "new_top5": 0,
+        "lost_top5": 0,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "pubchem_tail_after_native": {
+        "queries": 60,
+        "delta_mrr25": 0.0,
+        "new_top1": 0,
+        "lost_top1": 0,
+        "new_top5": 0,
+        "lost_top5": 0,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "c41_consensus": {
+        "queries": 60,
+        "delta_mrr25": 0.0,
+        "new_top1": 0,
+        "lost_top1": 0,
+        "new_top5": 0,
+        "lost_top5": 0,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "c41_consensus_after_native": {
+        "queries": 60,
+        "delta_mrr25": 0.0,
+        "new_top1": 0,
+        "lost_top1": 0,
+        "new_top5": 0,
+        "lost_top5": 0,
+        "corrected_top25": 0,
+        "lost_top25": 0,
+        "interval": {
+          "groups": 48,
+          "draws": 4000,
+          "percentile_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "by_source": {
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+        "mrr25": {
+          "before_vt": 0.6428571428571429,
+          "stock": 0.6428571428571429,
+          "rerank": 0.6428571428571429,
+          "guard": 0.6428571428571429,
+          "tail_stock": 0.6428571428571429,
+          "tail_native": 0.6428571428571429,
+          "c41_on_stock": 0.6428571428571429,
+          "c41_on_native": 0.6428571428571429
+        },
+        "stock_top1": 2,
+        "stock_top5": 3,
+        "stock_top25": 4,
+        "stock_any_top5_oracle_gain": 0.125,
+        "vt": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "native_top5": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vt_guard": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pubchem_tail": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pubchem_tail_after_native": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "c41_consensus": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "c41_consensus_after_native": {
+          "queries": 4,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 3,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "MassBank_Eawag": {
+        "mrr25": {
+          "before_vt": 0.7289377289377289,
+          "stock": 0.7044289044289045,
+          "rerank": 0.7044289044289045,
+          "guard": 0.7044289044289045,
+          "tail_stock": 0.7044289044289045,
+          "tail_native": 0.7044289044289045,
+          "c41_on_stock": 0.7044289044289045,
+          "c41_on_native": 0.7044289044289045
+        },
+        "stock_top1": 8,
+        "stock_top5": 10,
+        "stock_top25": 12,
+        "stock_any_top5_oracle_gain": 0.07692307692307693,
+        "vt": {
+          "queries": 13,
+          "delta_mrr25": -0.024508824508824505,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 1,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              -0.061804861804861805,
+              0.0
+            ]
+          }
+        },
+        "native_top5": {
+          "queries": 13,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "vt_guard": {
+          "queries": 13,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pubchem_tail": {
+          "queries": 13,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pubchem_tail_after_native": {
+          "queries": 13,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "c41_consensus": {
+          "queries": 13,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "c41_consensus_after_native": {
+          "queries": 13,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 9,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "MycoMSBase": {
+        "mrr25": {
+          "before_vt": 0.3294152552873483,
+          "stock": 0.3294152552873483,
+          "rerank": 0.3495702940470382,
+          "guard": 0.3294152552873483,
+          "tail_stock": 0.3294152552873483,
+          "tail_native": 0.3495702940470382,
+          "c41_on_stock": 0.3294152552873483,
+          "c41_on_native": 0.3495702940470382
+        },
+        "stock_top1": 8,
+        "stock_top5": 23,
+        "stock_top25": 32,
+        "stock_any_top5_oracle_gain": 0.22596899224806202,
+        "vt": {
+          "queries": 43,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "native_top5": {
+          "queries": 43,
+          "delta_mrr25": 0.020155038759689926,
+          "new_top1": 2,
+          "lost_top1": 1,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              -0.026250000000000002,
+              0.07517730496453902
+            ]
+          }
+        },
+        "vt_guard": {
+          "queries": 43,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pubchem_tail": {
+          "queries": 43,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pubchem_tail_after_native": {
+          "queries": 43,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "c41_consensus": {
+          "queries": 43,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "c41_consensus_after_native": {
+          "queries": 43,
+          "delta_mrr25": 0.0,
+          "new_top1": 0,
+          "lost_top1": 0,
+          "new_top5": 0,
+          "lost_top5": 0,
+          "corrected_top25": 0,
+          "lost_top25": 0,
+          "interval": {
+            "groups": 36,
+            "draws": 4000,
+            "percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "per_query": [
+      {
+        "molecule_id": "m_0199671e9e96",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC2C3CCC(C)C4CCCC(C43)C2C2CCCCC12",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 1,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 1,
+        "c41_on_stock": 3,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_0caacbf876a7",
+        "source": "MycoMSBase",
+        "scaffold": "CC1C(CCC2CCCCC2)CC2CCCCC21",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 2,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 2,
+        "c41_on_stock": 2,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_1171d6646590",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCC2C(C1)CCC1C3CCCC3CCC21",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 3,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 3,
+        "c41_on_stock": 3,
+        "c41_on_native": 3
+      },
+      {
+        "molecule_id": "m_17c4ed1464aa",
+        "source": "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION",
+        "scaffold": "CC1CCCC2CCC3C(C)C4CCCCC4C(C)C3C12",
+        "before_vt": 14,
+        "stock": 14,
+        "rerank": 14,
+        "guard": 14,
+        "tail_stock": 14,
+        "tail_native": 14,
+        "c41_on_stock": 14,
+        "c41_on_native": 14
+      },
+      {
+        "molecule_id": "m_198eadd610fd",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CCCCCCCC(C)CC2CCCC(CCC1)C2",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_1d0a21cd8f24",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC2C(C)CC3CC(C4CCCCC4C)CCC3C2C1",
+        "before_vt": 6,
+        "stock": 6,
+        "rerank": 6,
+        "guard": 6,
+        "tail_stock": 6,
+        "tail_native": 6,
+        "c41_on_stock": 6,
+        "c41_on_native": 6
+      },
+      {
+        "molecule_id": "m_263b18c70f43",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCC2C(C1)CC1CCCC3C4CCCC2C13CC4",
+        "before_vt": 11,
+        "stock": 11,
+        "rerank": 11,
+        "guard": 11,
+        "tail_stock": 11,
+        "tail_native": 11,
+        "c41_on_stock": 11,
+        "c41_on_native": 11
+      },
+      {
+        "molecule_id": "m_271d6f38f4df",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2C(C)CC(C)C(CCCC3CCC4C(C3)CC(C)C(CC(C)C3CCCCC3)C4C)C2C1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_2776589bbaaf",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2CC3CCC(C2C1)C31CC1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_2c88e89659ae",
+        "source": "MycoMSBase",
+        "scaffold": "CC(CC1C(C)CC2CCCCC2C1C)C1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_2ce8f34509d5",
+        "source": "MassBank_Eawag",
+        "scaffold": "C(CCCC1CCCCC1)CCCC1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_325c6b4639a2",
+        "source": "MycoMSBase",
+        "scaffold": "CC(CC1C(C)CC2CCCCC2C1C)C1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_3e3ab464cb12",
+        "source": "MycoMSBase",
+        "scaffold": "CC(CC1CC(C)C2CCC(CCCC3C(C)C(CC(C)C4CCCCC4)C(C)C4CCCCC43)CC2C1)C1CCCCC1",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 2,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 2,
+        "c41_on_stock": 3,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_3e5962f5e5fd",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC(CCC2CCCCC2)CCC1C1CCCC2CCCCC21",
+        "before_vt": 5,
+        "stock": 5,
+        "rerank": 5,
+        "guard": 5,
+        "tail_stock": 5,
+        "tail_native": 5,
+        "c41_on_stock": 5,
+        "c41_on_native": 5
+      },
+      {
+        "molecule_id": "m_3f2117a063b6",
+        "source": "MycoMSBase",
+        "scaffold": "C1CC2CCC3C4CCCC4CCC3C3CCC(C1)C23",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 2,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 2,
+        "c41_on_stock": 2,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_417cb1557f0c",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCC(C2CCC(C3CCCCC3)CC2)CC1",
+        "before_vt": 7,
+        "stock": 7,
+        "rerank": 7,
+        "guard": 7,
+        "tail_stock": 7,
+        "tail_native": 7,
+        "c41_on_stock": 7,
+        "c41_on_native": 7
+      },
+      {
+        "molecule_id": "m_41a996442bfb",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC(CCC2CCCCC2)CCC1C1CCCC2CCCCC21",
+        "before_vt": 4,
+        "stock": 4,
+        "rerank": 5,
+        "guard": 4,
+        "tail_stock": 4,
+        "tail_native": 5,
+        "c41_on_stock": 4,
+        "c41_on_native": 5
+      },
+      {
+        "molecule_id": "m_46f4697ed06a",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CCCC(C)CCC(C)C2CCC(CCC(C)C3CCC(CC1)C3)C2",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_4bab16fbc5ff",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCC(C2CCCC2)C1",
+        "before_vt": 8,
+        "stock": 8,
+        "rerank": 8,
+        "guard": 8,
+        "tail_stock": 8,
+        "tail_native": 8,
+        "c41_on_stock": 8,
+        "c41_on_native": 8
+      },
+      {
+        "molecule_id": "m_55918f78ea0b",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCCC1",
+        "before_vt": 16,
+        "stock": 16,
+        "rerank": 16,
+        "guard": 16,
+        "tail_stock": 16,
+        "tail_native": 16,
+        "c41_on_stock": 16,
+        "c41_on_native": 16
+      },
+      {
+        "molecule_id": "m_5db188e44509",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2CCCCC2C1",
+        "before_vt": 20,
+        "stock": 20,
+        "rerank": 20,
+        "guard": 20,
+        "tail_stock": 20,
+        "tail_native": 20,
+        "c41_on_stock": 20,
+        "c41_on_native": 20
+      },
+      {
+        "molecule_id": "m_60249642d700",
+        "source": "MycoMSBase",
+        "scaffold": "CC(CC1CC(C)C2CCCCC2C1)C1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_629bc25507b4",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC(C)C2CCCCC2C1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_701229840ebc",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC2C(CC3CCCCC3)CC(C)C23CCC2CCCCC4CC1C3C24",
+        "before_vt": 12,
+        "stock": 12,
+        "rerank": 12,
+        "guard": 12,
+        "tail_stock": 12,
+        "tail_native": 12,
+        "c41_on_stock": 12,
+        "c41_on_native": 12
+      },
+      {
+        "molecule_id": "m_70a62ae7bf3b",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCCCC1C1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 2,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 2,
+        "c41_on_stock": 1,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_798b2c8d5a7d",
+        "source": "MassBank_Eawag",
+        "scaffold": "C(CCCC1CCCCC1)CCCC1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_7ba5edc4bd87",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC(C)C2CCC(C3CCCCC3C)CC2C1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_7e5f8addaac7",
+        "source": "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION",
+        "scaffold": "CC(CC1CCC(CC2CCC(CC3CCC(C)C4C(C)C5CC6CCCCC6C(C)C5CC34)CC2)CC1)C1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_7ed1a27fd1a6",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CCC(C)CCC(C)CC(CCC2CCCCC2)C(C)C2CCCC2C(C)CC(CCCCCC2CCCCC2)CC(C)CCC(C)CCC(C)C2CCCC2C(C)C2CCCC2C(C)CCC(C)CC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_81711a0e1efe",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCCCCCCC2CCCC3C(CC4CCCCC4)CC(C)C23CC(C)CC1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_8bed1ae34ab6",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCCC(C)CC(CC2CCCCC2)C(C)CCC(C)CC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_8c3c351b566f",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CCC(C)CCC(C)C2CCC(CCC(C)C3CCC(CC1)C3)C2",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 2,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 2,
+        "c41_on_stock": 2,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_8e116660413b",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC2C(C)CC3CC(C4CCCCC4)CCC3C2C1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_91b084360271",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CC(C)C2C3C4CCCCC4CC3C3CC4CCCCC4C3C12",
+        "before_vt": 3,
+        "stock": 11,
+        "rerank": 11,
+        "guard": 11,
+        "tail_stock": 11,
+        "tail_native": 11,
+        "c41_on_stock": 11,
+        "c41_on_native": 11
+      },
+      {
+        "molecule_id": "m_93777c077c32",
+        "source": "MycoMSBase",
+        "scaffold": "CC1C2CCCCC2C2(CC3CCCC4CCCC(C2)C43)C2CC12",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 3,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 3,
+        "c41_on_stock": 3,
+        "c41_on_native": 3
+      },
+      {
+        "molecule_id": "m_984e13c199f5",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC2C(C)CC3CC(C4CCCCC4C)CCC3C2C1",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 1,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 1,
+        "c41_on_stock": 3,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_9a0bfa4c9250",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCCCCCCCCCC2CCCC3C(CC4CCCCC4)CC(C)C123",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_9f225112099d",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CC(C)C2C3C4CCCCC4CC3C3CC4CCCCC4C3C12",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 2,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 2,
+        "c41_on_stock": 2,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_a7eccce6c3ab",
+        "source": "MycoMSBase",
+        "scaffold": "C1CC2CCCC3CC4(CCC5CCCC54)CC(C1)C23",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 3,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 3,
+        "c41_on_stock": 3,
+        "c41_on_native": 3
+      },
+      {
+        "molecule_id": "m_a8b55716916c",
+        "source": "MassBank_Eawag",
+        "scaffold": "C1CCCC2CCC(CCCCCCCC3CCC(CCC1)CC3)CC2",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_ae07d08d1663",
+        "source": "MassBank_Eawag",
+        "scaffold": "CC1CCCC(C)CCC(C)CC(CCCCCCCC2CCCCC2)CC(C)CCCCC(C)CC(C)C(C)CCC(C)CC1",
+        "before_vt": 7,
+        "stock": 15,
+        "rerank": 15,
+        "guard": 15,
+        "tail_stock": 15,
+        "tail_native": 15,
+        "c41_on_stock": 15,
+        "c41_on_native": 15
+      },
+      {
+        "molecule_id": "m_b1b6cb3b37ca",
+        "source": "MycoMSBase",
+        "scaffold": "CC(C1CCCC1)C1CCCC2CCCCC21",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_b48250cfa30e",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCCCC1C",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_b668271d2144",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CC(C)C2CCC(C3CCCCC3)CC2C1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_b68e840e9062",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCC2CCCC2C1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_bb3228296dcd",
+        "source": "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION",
+        "scaffold": "CC1CCCCCCCCCCCC(C)C2CCCC3C(C)C(CC(C)CCCCCCCCC1)CC(C)C23",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 2,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 2,
+        "c41_on_stock": 2,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_bf8d2a33f04f",
+        "source": "MycoMSBase",
+        "scaffold": "CC1C2CC23CCCCC3C23CC2CC2CCCC2C13",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 2,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 2,
+        "c41_on_stock": 2,
+        "c41_on_native": 2
+      },
+      {
+        "molecule_id": "m_cb1246977acb",
+        "source": "MassBank_Eawag",
+        "scaffold": "C1CCCC2CCC(CCCCCCCC3CCC(CCC1)CC3)CC2",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_cb63eb5b511e",
+        "source": "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION",
+        "scaffold": "CC1CCCCCCCCCCCC(C)C2CCCC3C(C)C(CC(C)CCCCCCCCC1)CC(C)C23",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_cdbd9e94ad11",
+        "source": "MassBank_Eawag",
+        "scaffold": "C1CCC2C(C1)CC1C2CCC2C3CCCCC3CC21",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_cea905799cbf",
+        "source": "MassBank_Eawag",
+        "scaffold": "C1CCCC2CCC(CCCCCCCC3CCC(CCC1)CC3)CC2",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_e03d62a97bf7",
+        "source": "MycoMSBase",
+        "scaffold": "CC(CC1C(C)CC2CCCCC2C1C)C1CCCCC1",
+        "before_vt": 1,
+        "stock": 1,
+        "rerank": 1,
+        "guard": 1,
+        "tail_stock": 1,
+        "tail_native": 1,
+        "c41_on_stock": 1,
+        "c41_on_native": 1
+      },
+      {
+        "molecule_id": "m_e35bfe3078f3",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2CCC3CCCC1C32",
+        "before_vt": 4,
+        "stock": 4,
+        "rerank": 3,
+        "guard": 4,
+        "tail_stock": 4,
+        "tail_native": 3,
+        "c41_on_stock": 4,
+        "c41_on_native": 3
+      },
+      {
+        "molecule_id": "m_e5eff070aa8a",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2CC3C(CCC(C)C3C)CC2C1",
+        "before_vt": 13,
+        "stock": 13,
+        "rerank": 13,
+        "guard": 13,
+        "tail_stock": 13,
+        "tail_native": 13,
+        "c41_on_stock": 13,
+        "c41_on_native": 13
+      },
+      {
+        "molecule_id": "m_ea26de384593",
+        "source": "MycoMSBase",
+        "scaffold": "CC1C(CCC2CCCCC2)CC2CCCCC21",
+        "before_vt": 3,
+        "stock": 3,
+        "rerank": 3,
+        "guard": 3,
+        "tail_stock": 3,
+        "tail_native": 3,
+        "c41_on_stock": 3,
+        "c41_on_native": 3
+      },
+      {
+        "molecule_id": "m_eca11db69ee0",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCCCC1C1CC1",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_edad43d8a6c8",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2CCC3CCCC1C32",
+        "before_vt": 0,
+        "stock": 0,
+        "rerank": 0,
+        "guard": 0,
+        "tail_stock": 0,
+        "tail_native": 0,
+        "c41_on_stock": 0,
+        "c41_on_native": 0
+      },
+      {
+        "molecule_id": "m_f7b102f14304",
+        "source": "MycoMSBase",
+        "scaffold": "C1CCC2C(C1)CCC1C3CCCC3CCC21",
+        "before_vt": 4,
+        "stock": 4,
+        "rerank": 3,
+        "guard": 4,
+        "tail_stock": 4,
+        "tail_native": 3,
+        "c41_on_stock": 4,
+        "c41_on_native": 3
+      },
+      {
+        "molecule_id": "m_f97129a1f6c5",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2(CC3CCCC4CCCC(C2)C43)C2(CCCC2C)C1",
+        "before_vt": 2,
+        "stock": 2,
+        "rerank": 4,
+        "guard": 2,
+        "tail_stock": 2,
+        "tail_native": 4,
+        "c41_on_stock": 2,
+        "c41_on_native": 4
+      },
+      {
+        "molecule_id": "m_ffd4bba01fb3",
+        "source": "MycoMSBase",
+        "scaffold": "CC1CCC2CC3CCCC3CCCC12",
+        "before_vt": 12,
+        "stock": 12,
+        "rerank": 12,
+        "guard": 12,
+        "tail_stock": 12,
+        "tail_native": 12,
+        "c41_on_stock": 12,
+        "c41_on_native": 12
+      }
+    ]
+  }
+}

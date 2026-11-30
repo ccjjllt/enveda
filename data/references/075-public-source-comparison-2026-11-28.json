@@ -1,0 +1,109 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "checked_utc": "2026-11-28T10:52:51Z",
+  "source_order": {
+    "method": "Official Kaggle search_notebooks, Everyone, ScoreDescending. The response ranks notebooks but does not report numerical scores or bind ranked scores to the current version.",
+    "top_six_unchanged_from_0930": [
+      "koushikrudra/lb-0-511-casmi-v80",
+      "jiyuhao1213/casmi26-v167-kmax1",
+      "jiyuhao1213/casmi26-v168-kmax1-npf",
+      "lucifer19/ionwraith-v11-evidence-guided-molecule-id",
+      "ozertuu/casmi26-from-peaks-to-structures",
+      "kozykappa/casmi26-from-0-501-to-0-511-npx-e180x-vt"
+    ]
+  },
+  "baseline": {
+    "notebook": "koushikrudra/lb-0-511-casmi-v80/1",
+    "author": "Koushik Rudra",
+    "source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+    "executable_cells": 24
+  },
+  "comparisons": [
+    {
+      "notebook": "jiyuhao1213/casmi26-v168-kmax1-npf/1",
+      "author": "jiyuhao1213",
+      "source_sha256": "fdc8b56f50cd5d29691e3ad2e529d9f3350574a68b581fdd15bf034f488ddfc6",
+      "control": "jiyuhao1213/casmi26-v167-kmax1/1",
+      "control_source_sha256": "b5c39bac85b05b8ebd8f5eeadc4ae8b17f7a04689396361f55e9a253e69c23fd",
+      "diff": "The full sequences differ by exactly one inserted cell at zero-based index 39. All 53 original cells of v167 match byte for byte. This comparison concerns notebook source cells.",
+      "new_cell_sha256": "04786b945bef317ceb18076bb776c62700ff1532c5bdff73e41b69a472ac61dc",
+      "mechanism": "Natural-product biosynthetic family prior. Estimates the ratio of enveda-np-examples family frequencies to the LOTUS/NPAtlas table, with 20 pseudo-counts. Uses the recorded family or a 30k-structure LightGBM multiclass classifier. Sorts positions 2–25 using -1.5 log(rank) plus 0.35 times a clipped log-ratio. Preserves rank 1 and member multiplicities.",
+      "source_dependencies": [
+        "Kaggle competition train.parquet for enveda-np-examples identities",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table/10 for np_pathway"
+      ],
+      "prior_overlap_limit": "The Class1 panel comes from the same enveda-np-examples source used by the prior. The author's random family fit holdout is a fit diagnostic and cannot establish spectral generalization.",
+      "blind_replay": "075-mb110-v168-npf-2026-11-28.json"
+    },
+    {
+      "notebook": "ozertuu/casmi26-from-peaks-to-structures/144",
+      "author": "Ertuğrul Özer",
+      "source_sha256": "ccb7bdf91f56d10f6b34c9d927d3ff109ddebb3a55a642906acc8a93e3d99522",
+      "exact_executable_cells_from_koushik": 22,
+      "executable_cells": 25,
+      "differing_cells": [
+        "The inserted NPF executable cell is byte-identical to v168 cell 39.",
+        "Seven of eight pinned modules match Koushik. runner.py adds a fallback when nvidia-smi errors.",
+        "The VT cell differs and continues to use vt_lp_e1.npy."
+      ]
+    },
+    {
+      "notebook": "kozykappa/casmi26-from-0-501-to-0-511-npx-e180x-vt/9",
+      "author": "Kydyrbek Kozykorpesh",
+      "source_sha256": "1ce6058f70fdc660c0b4f7e8a21883954f11c5fe4af60c0db7842dc6b27d1205",
+      "exact_executable_cells_from_koushik": 23,
+      "executable_cells": 24,
+      "difference": "Only the terminal VT executable cell differs. The title is not evidence of the exact version's numerical score."
+    },
+    {
+      "notebook": "lucifer19/ionwraith-v11-evidence-guided-molecule-id/23",
+      "author": "Adaptive Agent Systems",
+      "source_sha256": "9010eb2d52d712a5a5728c5f075b0f4e4565c9470b36a0aebfdcee6d9e28d9c1",
+      "mechanism": "Reuses byte-identical public network, P5, FR, APRIOR, UNIQ, NPX and E180X code. v22 external library overlay explicitly binds source files. v23 restores the same third v80 checkpoint and 0.15 weight used by Koushik, with a deadline and fallback to the two-scorer v22 path.",
+      "inputs": "Mounts an extra Takumu Hata library. Its route filters explicit NIST tags. This source audit does not verify that the extra library and derivatives satisfy provenance."
+    },
+    {
+      "notebook": "govindupadhyay1307/casmi26-v5-0-512-vt-margin125-npf/1",
+      "author": "Govind Upadhyay",
+      "source_sha256": "c01a4ed46542be6e2964dc058870c917606e2f5ab899b209a9bf8ea9d7d53d61",
+      "numerical_title_binding_verified": false,
+      "mechanism": "Contains the byte-identical NPF cell and an independent six-element LightGBM rank-2 hedge trained on enveda-180. The terminal formula cell cites FIDDLE and ZODIAC and reports equal MRR on its own panel. It implements regressors on binned spectra. It does not invoke author FIDDLE weights."
+    }
+  ],
+  "additional_public_variants": [
+    {
+      "notebooks": [
+        "easonyanyan/casmi26-v64-kmax1/1",
+        "jiuci111/casmi26-k511-kmax1/1",
+        "kchuang/casmi26-e305-vt-kmax0/1",
+        "jiuci111/casmi26-k511-fill16/1"
+      ],
+      "executable_comparison": "All 24 executable cells match between easonyanyan v64 and jiuci111 kmax1. The kchuang kmax0 and jiuci111 fill16 branches differ only in executable cell 23, which changes the virtual-tier merge configuration. All four use the same two neural virtual scorers and VTLP."
+    },
+    {
+      "notebook": "ozertuu/0-509-casmi26-gold-baseline-analog-ranker/11",
+      "executable_comparison": "26 of its 30 executable cells match Govind v5 byte for byte. The same analog N-1c, D-L1 train anchors and protected dual-mode neutral-mass stages already appear in the v167/v168 line."
+    }
+  ],
+  "family_data_provenance": {
+    "lotus": "https://zenodo.org/records/19360665",
+    "npatlas": "https://www.npatlas.org/download",
+    "npclassifier": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8631337/",
+    "knowledge_table": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "compilation_terms": "The source card lists CC BY 4.0 for LOTUS, CC BY-NC 4.0 for NPAtlas, and attribution/non-commercial use for the compilation.",
+    "organizer_reproducibility": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/760376#3557917",
+    "organizer_summary": "Marie Killian's host comment says non-commercial public datasets may be used when they meet the other rules. Reproducibility extends to intermediate artifacts and their code and permitted data.",
+    "open_intermediate_asset_question": {
+      "topic": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/762314",
+      "official_api_comment_count": 0,
+      "scope": "Public per-file eligibility question naming VT0 and VTLP. The topic itself is written by a competitor."
+    }
+  },
+  "official_leaderboard_snapshot": {
+    "leading_team_id": 16896989,
+    "leading_team": "pjmathematician",
+    "score": "0.562",
+    "last_leading_score_utc": "2026-11-28T01:23:02.826666700Z",
+    "page": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard"
+  }
+}

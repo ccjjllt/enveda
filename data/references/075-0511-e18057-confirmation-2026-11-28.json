@@ -1,0 +1,892 @@
+{
+  "status": "SCORED",
+  "competition_submission": false,
+  "author": "koushikrudra/lb-0-511-casmi-v80/1",
+  "experiments": [
+    "same-run reference-masked Koushik stock",
+    "same stock and fixed post-fusion same-formula physical rerank among ranks 1-5"
+  ],
+  "frozen_queries": "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+  "blind_manifest_sha256": "6e186305b998e7a6fba5b71204730487cfdc9c57919574fc76d8694d1c14f950",
+  "source_files": {
+    "test.parquet": "1bf6570d2684bd6f6c831daa08598503d892d75b3bc8dd6be4347e9c63370235",
+    "sample_submission.csv": "4acbbb578328eb67538a3630f7533b941d75f604c604d3ea7460fda05d84bfed"
+  },
+  "molecules": 57,
+  "spectra": 201,
+  "exact_collision_energy": 201,
+  "selection": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+  "labels_sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+  "curated_refs": "jiyujia/enveda-075-e180-curated-refs/1",
+  "curation_scope": "Both arms share the curated reference data. E180X, NPX and APRIOR are disabled because they use E180 membership or fit on E180. Exact upstream exposure of frozen models remains unknown.",
+  "gpu_builder": "rounds/075-frontier/e180_holdout/build_confirm.py",
+  "score_builder": "rounds/075-frontier/e180_holdout/confirm_score.py",
+  "updated_utc": "2026-11-28T11:24:55+00:00",
+  "dependencies": {
+    "enveda-075-e180-curated-refs": {
+      "version": 1,
+      "status": "COMPLETE"
+    },
+    "enveda-075-e180-c32-public-fit": {
+      "version": 2,
+      "status": "COMPLETE"
+    }
+  },
+  "curated_ref_version": 1,
+  "curated_ref_sha256": "6b78f5efb1693415f9db7f6e45bd026dff5114873f7850ce053cce4bc273dad0",
+  "public_ranker_version": 2,
+  "public_ranker_sha256": "f354b6063ad8496aa829f217dab1d0bb24065980c81db257903f01d61d13db09",
+  "gpu": {
+    "version": 1,
+    "ref": "jiyujia/enveda-075-0511-e18057-confirmation/1",
+    "source_sha256": "f5f6910a6fee804aaa77c94e8ff62192337f4a94932e54f2f9ec7e4968b4da83",
+    "status": "COMPLETE",
+    "last_dispatch": {
+      "utc": "2026-11-28T10:46:43+00:00",
+      "exit_code": 0,
+      "kaggle_reason": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-0511-e18057-confirmation"
+    },
+    "seal_sha256": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26"
+  },
+  "score": {
+    "version": 1,
+    "ref": "jiyujia/enveda-075-0511-e18057-score/1",
+    "source_sha256": "529f8e584ed44c142de92806efc06965aa3e801f6fe7f4a5c8393b7d7b805bb5",
+    "status": "COMPLETE",
+    "last_dispatch": {
+      "utc": "2026-11-28T11:21:05+00:00",
+      "exit_code": 0,
+      "kaggle_reason": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-0511-e18057-score"
+    }
+  },
+  "result": {
+    "status": "scored",
+    "cases": 57,
+    "pretrained_exposure": "Shipped FPNet, incumbent rankers, ICEBERG, GLACIER and VT models have known published inputs where documented; complete upstream identity exposure is unverified.",
+    "arms": {
+      "before_vt": "submission_before_vt.csv",
+      "stock": "koushik_stock.csv",
+      "top5": "submission.csv"
+    },
+    "source": "prospective E180 structures with no recorded protonated spectrum; joint reference-masked comparison",
+    "labels_sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+    "per_query_sha256": "5fd88c8fb135f37c5c66da7874ebcafc6b00fa5ea091dcdca9bf5eeae674ee67",
+    "inference_seal_sha256": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+    "reference_manifest_sha256": "6b78f5efb1693415f9db7f6e45bd026dff5114873f7850ce053cce4bc273dad0",
+    "groups": {
+      "all": {
+        "top5_vs_stock": {
+          "queries": 57,
+          "base_mrr25": 0.0043859649122807015,
+          "mrr25": 0.0043859649122807015,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 57,
+          "base_mrr25": 0.0043859649122807015,
+          "mrr25": 0.0043859649122807015,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "primary/[M+K]+": {
+        "top5_vs_stock": {
+          "queries": 1,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 1,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "primary/[M+NH4]+": {
+        "top5_vs_stock": {
+          "queries": 15,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 15,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "primary/[M+Na]+": {
+        "top5_vs_stock": {
+          "queries": 3,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 3,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "primary/[M-2H2O+H]+": {
+        "top5_vs_stock": {
+          "queries": 9,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 9,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "primary/[M-H2O+H]+": {
+        "top5_vs_stock": {
+          "queries": 21,
+          "base_mrr25": 0.011904761904761904,
+          "mrr25": 0.011904761904761904,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 21,
+          "base_mrr25": 0.011904761904761904,
+          "mrr25": 0.011904761904761904,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "primary/[M-H2O-H]-": {
+        "top5_vs_stock": {
+          "queries": 8,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 8,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "observed/[M+K]+": {
+        "top5_vs_stock": {
+          "queries": 1,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 1,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "observed/[M+NH4]+": {
+        "top5_vs_stock": {
+          "queries": 15,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 15,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "observed/[M+Na]+": {
+        "top5_vs_stock": {
+          "queries": 3,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 3,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "observed/[M-2H2O+H]+": {
+        "top5_vs_stock": {
+          "queries": 9,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 9,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "observed/[M-H2O+H]+": {
+        "top5_vs_stock": {
+          "queries": 27,
+          "base_mrr25": 0.009259259259259259,
+          "mrr25": 0.009259259259259259,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 27,
+          "base_mrr25": 0.009259259259259259,
+          "mrr25": 0.009259259259259259,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "observed/[M-H2O-H]-": {
+        "top5_vs_stock": {
+          "queries": 9,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 9,
+          "base_mrr25": 0.0,
+          "mrr25": 0.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      "nearest_train_below_0.8": {
+        "top5_vs_stock": {
+          "queries": 51,
+          "base_mrr25": 0.004901960784313725,
+          "mrr25": 0.004901960784313725,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "stock_vs_before_vt": {
+          "queries": 51,
+          "base_mrr25": 0.004901960784313725,
+          "mrr25": 0.004901960784313725,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": {
+            "before": 0,
+            "after": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "top5": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "top25": {
+            "before": 1,
+            "after": 1,
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    }
+  },
+  "per_query": "075-0511-e18057-confirmation-2026-11-28.csv"
+}

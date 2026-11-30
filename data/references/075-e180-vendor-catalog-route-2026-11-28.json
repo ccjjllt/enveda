@@ -1,0 +1,439 @@
+{
+  "date": "2026-11-28",
+  "scope": "为 E18057 排查独立公开候选来源。仅浏览 E180 作者的出处说明。下载样本使用预设独立来源和人工固定质量窗，无 E180 谱、身份、查询、真值网络查找或竞赛测试数据。未测命中率、重排或公榜。",
+  "author_provenance": {
+    "repository": "https://github.com/enveda/enveda-180",
+    "paper": "https://doi.org/10.26434/chemrxiv.15004319/v1",
+    "release_record": "https://datasetcatalog.nlm.nih.gov/dataset?q=0003094125",
+    "finding": "作者说明来源为 Enamine REAL。未确认具体 REAL 快照或完整的上游供应池。E180 发布本身含回顾性验证身份，未用于此次供给。"
+  },
+  "catalogs": {
+    "nci_savi_2020": {
+      "source": "https://cactus.nci.nih.gov/download/savi_download/",
+      "snapshot_doi": "https://doi.org/10.35115/37N9-5738",
+      "methods": "https://doi.org/10.1038/s41597-020-00727-4",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "2020-04 固定枚举，来源为 Enamine 2019Q4 building blocks。NCI 用 53 个规则生成的单步产品，与 E180 作者光谱和身份独立。它与 Enamine REAL 的交集未知。",
+      "whole_release_reactions": 1748464003,
+      "catalog_full_bytes_measured": {
+        "diversity_3m_sdf": 7450486016,
+        "druglike_diversity_16m_part_1_sdf": 12626960908
+      },
+      "published_subsets": {
+        "diversity_3m_sdf": [
+          "https://cactus.nci.nih.gov/download/savi_download/savi_diversity/savi3mil2.sdf"
+        ],
+        "druglike_diversity_16m_sdf": [
+          "https://cactus.nci.nih.gov/download/savi_download/savi_diversity/saviDiv5mil1.sdf",
+          "https://cactus.nci.nih.gov/download/savi_download/savi_diversity/saviDiv5mil2.sdf",
+          "https://cactus.nci.nih.gov/download/savi_download/savi_diversity/saviDiv5mil3.sdf"
+        ]
+      },
+      "partitioning": "共有 3M 和 16M 多样性整包。完整库按评分/结构集或模板公布，未见精确质量分片。以固定 SDF 文件在 CPU 流式抽取单分子，经标准化后建立整数化中性精确质量索引，可不触碰 17.5 亿反应的整库。HTTP 206 支持字节取样。首单建议限定 3M 包的 7.45 GB 远端流式输入预算，只持久化紧凑结构索引；查询时无需外网。保留 NCI 署名和 DOI。",
+      "diversity_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11098933/",
+      "diversity_3m_author_count": 2955416,
+      "format_audit": "NCI 原始整库页有 TSV SMILES/WEIGHT/FORMULA。3M 精确匹配的多样性子集链接只提供 SDF，论文把下载指回该目录。已查未见同版本紧凑 SMILES 或质量清单。",
+      "property_prefix_probe": {
+        "http": 206,
+        "bytes": 65536,
+        "complete_records": 27,
+        "observed_fields": [
+          "E_HASHISY",
+          "E_SAVI_REACTION_HASHCODE"
+        ],
+        "finding": "3M SDF 前缀结构记录无分子式、分子量或 SMILES 属性，只含结构块及两个哈希属性。需从分子图重算公式和单同位素质量。"
+      }
+    },
+    "enamine_real": {
+      "catalog": "https://enamine.net/compound-collections/real-compounds/real-database-subsets",
+      "real_samples_16_1m": "https://enamine.net/component/download/?f=5024&view=file",
+      "strict_fragments_1_96m": "https://enamine.net/component/download/?f=1118&view=file",
+      "terms": "https://enamine.net/public/policy/Enamine_Terms-of-Use_v9.pdf",
+      "authorized_api": "https://real.enamine.net/api/static/API_usage.html",
+      "historical_2023_diverse_43_8m_primary_reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13417884/",
+      "visible_subsets": "官方当前列出 CXSMILES 16.1M/161M/1.6B 的 REAL Samples，筛选 MW≤500、SlogP≤5、HBA≤10、HBD≤5、RotBonds≤10、TPSA≤140。Strict Fragments 1.96M 局限于 MW 140–230。文献使用过 2023-02 REAL Diverse 43.8M，该特定快照未确认可直接公开下载。",
+      "access": "两个具体样本原始链接实测跳登录。v9 §15 允许注册人以及受托服务处理结构及 Enamine ID 字段；整目录或大量公开再发布、目录竞争用途及商用数据分发有限制。§16 禁止脚本访问下载站和绕过注册。官方注册 API 的 MW 条件随结构/反应空间查询而用，产品在线枚举，无现成的离线全覆盖质量索引。此次未取 Enamine 官网文件，正式竞赛授权需另行核实。"
+    },
+    "zinc20": {
+      "index": "https://cache.docking.org/2D/",
+      "specification": "https://wiki.docking.org/index.php/Physical_property_space",
+      "example_catalogs": [
+        "https://cache.docking.org/2D/DA/",
+        "https://cache.docking.org/2D/DC/"
+      ],
+      "mass_partition": "首字母为粗分子量档，C 250–300、D 300–325、E 325–350、F 350–375、G 375–400 Da；后续是 xlogP、反应性与可购性。每块下载后重算中性单同位素质量，边界应同时考虑相邻块。示例只看按需合成的小反应性桶，不能外推广泛桶的体量或覆盖。",
+      "large_archive_examples_at_audit": {
+        "DAAD_smi_display": "56M",
+        "DCAD_smi_display": "782M"
+      },
+      "terms": "允许分享检索或筛选结果，主要目录数据再分发需书面许可。竞赛所需开源许可未核实。"
+    },
+    "zinc22": {
+      "paper": "https://doi.org/10.1021/acs.jcim.2c01253",
+      "catalog_and_terms": "https://cartblanche22.docking.org/",
+      "example_directory": "https://cache.docking.org/zinc22/2d/H20/",
+      "partitioning": "2D 公共目录按照重原子数和 cLogP 切分。H20 单桶既有 45 KB 尾部，也有数百 MB 桶，单 HAC 可跨 126 Da。相同质量必须扫描多个 HAC/logP 桶，不能把 HAC 作为 ppm 质量等价条件。",
+      "terms": "目录主要部分再分发需书面许可。竞赛所需开源许可未核实。"
+    },
+    "ucsf_ep4": {
+      "index": "https://ep4.docking.org/",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10700596/",
+      "snapshot": "2023-10-13 独立发表的 Enamine REAL 2019 筛选快照，39.4M 个能产生阴离子的结构，约 61% 是羧酸。2D 文件列为 SMILES、ZINC ID、Enamine ID。前缀样本原始 SMILES 电荷均为零。",
+      "catalog_full_bytes": 444953306,
+      "partitioning": "250–400 Da 总结构包。站点 250–300/300–400 目录放的是 3D 文件。2D 单 gzip 实测可请求固定字节前缀，没有同位素质量分片或能随机解压到指定质量位置的官方索引。建立全包索引仍须流式读完全文件。",
+      "terms": "公开可取的 ZINC22 摘录。目录和论文证明可访问，竞赛所需开源许可未核实。"
+    }
+  },
+  "pilot": {
+    "kaggle_kernel_numeric_id": 148072042,
+    "execution": "qingyu1232 私有 CPU，项目输入仅使用公共 RDKit wheel。目录结构互联网验证完成后只记录聚合计数、来源散列和 HTTP 元数据。",
+    "dependency": "metric/rdkit-2026-3-3-wheel/1",
+    "rdkit_version": "2026.03.3",
+    "identity_handling": "RDKit 单片段解析和 Uncharger，丢掉非中性、去立体后 canonical SMILES 去重。没有使用竞赛互变异构匹配器。按 CalcExactMolWt 得到中性单同位素质量。报告仅为样本能力验证。",
+    "v1": {
+      "status": "ERROR",
+      "reason": "CPU 运行镜像缺少 rdkit。v2/v3 使用固定公开 wheel 解决。"
+    },
+    "v2": {
+      "url": "https://www.kaggle.com/code/qingyu1232/enveda-075-vendor-catalog-probe",
+      "version": 2,
+      "status": "COMPLETE",
+      "validated_source_sha256": "56171c7a05c804072ba99db092bf0bda7714ab2d1ffc9eeab68939130584aa1e",
+      "output_recovery": "Kaggle 版本级标准输出里的聚合记录。",
+      "bytes_read": 1036338,
+      "recovered_from_version_stdout": true,
+      "sources": {
+        "zinc20_dabd": {
+          "url": "https://cache.docking.org/2D/DA/DABD.smi",
+          "size_cap_bytes": 262144,
+          "prefix": false,
+          "response": {
+            "http": 200,
+            "content_length": "114634",
+            "content_range": null,
+            "last_modified": "Mon, 17 Feb 2025 21:14:34 GMT",
+            "etag": "\"1bfca-62e5d02d67408\""
+          },
+          "fetch_s": 0.494,
+          "bytes_read": 114634,
+          "sha256": "12ae828b33e62ae92b2d32b58378a939ce1571cba4b9367b6d58d5aa91a855ce",
+          "complete_rows_in_body": 1780,
+          "rows_examined": 1780,
+          "parsed": {
+            "ncols_2": 1780,
+            "header": 1,
+            "rdkit_valid": 1779
+          },
+          "raw_charge_counts": {
+            "0": 1779
+          },
+          "unique_neutral_structures": 1455,
+          "neutral_exact_mass_percentiles_da": {
+            "0": 300.070599,
+            "0.1": 304.095374,
+            "0.5": 312.154603,
+            "0.9": 323.145435,
+            "1": 324.154603
+          },
+          "neutral_unique_formulas": 192,
+          "fixed_label_free_windows_5ppm": {
+            "257.126": 0,
+            "270.12": 0,
+            "285.14": 0,
+            "301.13": 0,
+            "305.12": 0,
+            "310.15": 0,
+            "315.17": 0,
+            "320.18": 0,
+            "350.2": 0
+          },
+          "assay_s": 1.0983,
+          "neutral_exact_mass_in_nominal_300_to_325": 1455
+        },
+        "zinc20_dccd": {
+          "url": "https://cache.docking.org/2D/DC/DCCD.smi",
+          "size_cap_bytes": 1048576,
+          "prefix": false,
+          "response": {
+            "http": 200,
+            "content_length": "744714",
+            "content_range": null,
+            "last_modified": "Wed, 19 Feb 2025 07:27:04 GMT",
+            "etag": "\"b5d0a-62e79af20796f\""
+          },
+          "fetch_s": 0.6428,
+          "bytes_read": 744714,
+          "sha256": "24fff94560a263663bae599a8e326a5455be12fd80c317c7edc73fc2f9e19e52",
+          "complete_rows_in_body": 13968,
+          "rows_examined": 5000,
+          "parsed": {
+            "ncols_2": 5000,
+            "header": 1,
+            "rdkit_valid": 4999
+          },
+          "raw_charge_counts": {
+            "0": 4999
+          },
+          "unique_neutral_structures": 4282,
+          "neutral_exact_mass_percentiles_da": {
+            "0": 300.010954,
+            "0.1": 303.121906,
+            "0.5": 314.093643,
+            "0.9": 321.998675,
+            "1": 324.204907
+          },
+          "neutral_unique_formulas": 627,
+          "fixed_label_free_windows_5ppm": {
+            "257.126": 0,
+            "270.12": 0,
+            "285.14": 0,
+            "301.13": 0,
+            "305.12": 2,
+            "310.15": 0,
+            "315.17": 36,
+            "320.18": 0,
+            "350.2": 0
+          },
+          "assay_s": 2.2846,
+          "neutral_exact_mass_in_nominal_300_to_325": 4282
+        },
+        "zinc22_h20m400": {
+          "url": "https://cache.docking.org/zinc22/2d/H20/H20M400.smi.gz",
+          "size_cap_bytes": 98304,
+          "prefix": false,
+          "response": {
+            "http": 200,
+            "content_length": "45918",
+            "content_range": null,
+            "last_modified": "Tue, 04 Nov 2025 23:05:26 GMT",
+            "etag": "\"b35e-642ccde12dd30\""
+          },
+          "fetch_s": 0.3983,
+          "bytes_read": 45918,
+          "sha256": "e2b3d55c9c3680cefefd9a7f55bc48c6b403de2ccc08baf14177ac93a15e9cf6",
+          "complete_rows_in_body": 3944,
+          "rows_examined": 3944,
+          "parsed": {
+            "ncols_2": 3944,
+            "rdkit_valid": 3944,
+            "not_neutralizable_drop": 28
+          },
+          "raw_charge_counts": {
+            "0": 3916,
+            "1": 28
+          },
+          "unique_neutral_structures": 1798,
+          "neutral_exact_mass_percentiles_da": {
+            "0": 207.100777,
+            "0.1": 285.118552,
+            "0.5": 291.10665,
+            "0.9": 311.089954,
+            "1": 333.066442
+          },
+          "neutral_unique_formulas": 153,
+          "fixed_label_free_windows_5ppm": {
+            "257.126": 0,
+            "270.12": 0,
+            "285.14": 0,
+            "301.13": 0,
+            "305.12": 0,
+            "310.15": 0,
+            "315.17": 0,
+            "320.18": 0,
+            "350.2": 0
+          },
+          "assay_s": 1.3644
+        },
+        "ep4_2019_real_anions": {
+          "url": "https://ep4.docking.org/MWT-250-400_database_sID.smi.gz",
+          "size_cap_bytes": 131072,
+          "prefix": true,
+          "response": {
+            "http": 206,
+            "content_length": "131072",
+            "content_range": "bytes 0-131071/444953306",
+            "last_modified": "Fri, 13 Oct 2023 19:01:06 GMT",
+            "etag": "\"1a8572da-6079dadc1f813\""
+          },
+          "fetch_s": 0.428,
+          "bytes_read": 131072,
+          "sha256": "3291245f122a894fde3584caeab9ebf0ce1d6af46c6bdf3e81df76d41e114e22",
+          "complete_rows_in_body": 11750,
+          "rows_examined": 5000,
+          "parsed": {
+            "ncols_3": 5000,
+            "rdkit_valid": 5000,
+            "multi_component_drop": 42
+          },
+          "raw_charge_counts": {
+            "0": 5000
+          },
+          "unique_neutral_structures": 4924,
+          "neutral_exact_mass_percentiles_da": {
+            "0": 250.025753,
+            "0.1": 260.09094,
+            "0.5": 282.136828,
+            "0.9": 297.086189,
+            "1": 299.184506
+          },
+          "neutral_unique_formulas": 809,
+          "fixed_label_free_windows_5ppm": {
+            "257.126": 0,
+            "270.12": 0,
+            "285.14": 0,
+            "301.13": 0,
+            "305.12": 0,
+            "310.15": 0,
+            "315.17": 0,
+            "320.18": 0,
+            "350.2": 0
+          },
+          "assay_s": 1.9629
+        }
+      }
+    },
+    "v3": {
+      "version": 3,
+      "status": "COMPLETE",
+      "validated_source_sha256": "fcaa93dc8271536d076d35ea57c443145ba5249ffe0a4d1946abaa1792c7e92f",
+      "output_recovery": "Kaggle 版本级标准输出里的聚合记录。",
+      "bytes_read": 1048576,
+      "sources": {
+        "savi_2020_diversity_3m": {
+          "url": "https://cactus.nci.nih.gov/download/savi_download/savi_diversity/savi3mil2.sdf",
+          "size_cap_bytes": 524288,
+          "prefix": true,
+          "response": {
+            "http": 206,
+            "content_length": "524288",
+            "content_range": "bytes 0-524287/7450486016",
+            "last_modified": "Wed, 12 Jan 2022 16:58:07 GMT",
+            "etag": "\"1bc156500-5d5657953a290\""
+          },
+          "bytes_read": 524288,
+          "sha256": "e1e6896c5c0f38271e0ee75259d2bc54421dd6022826b4e2fc07774c1c80f8c7",
+          "complete_rows_in_body": 217,
+          "counts": {
+            "rdkit_valid": 217
+          },
+          "raw_charge_counts": {
+            "0": 217
+          },
+          "unique_neutral_structures": 217,
+          "neutral_unique_formulas": 188,
+          "neutral_exact_mass_percentiles_da": {
+            "0": 239.152144,
+            "0.1": 279.121906,
+            "0.5": 329.162708,
+            "0.9": 388.178693,
+            "1": 497.066027
+          },
+          "fixed_label_free_windows_5ppm": {
+            "257.126": 0,
+            "270.12": 0,
+            "285.14": 0,
+            "301.13": 0,
+            "305.12": 0,
+            "310.15": 0,
+            "315.17": 0,
+            "320.18": 0,
+            "350.2": 0
+          },
+          "assay_s": 1.07
+        },
+        "savi_2020_diversity_16m_part1": {
+          "url": "https://cactus.nci.nih.gov/download/savi_download/savi_diversity/saviDiv5mil1.sdf",
+          "size_cap_bytes": 524288,
+          "prefix": true,
+          "response": {
+            "http": 206,
+            "content_length": "524288",
+            "content_range": "bytes 0-524287/12626960908",
+            "last_modified": "Wed, 12 Jan 2022 17:01:02 GMT",
+            "etag": "\"2f0a0220c-5d56583c14c3d\""
+          },
+          "bytes_read": 524288,
+          "sha256": "0f06bc1491f9d1cc5ff057e2adf4b1e4a259c68932e7b96e7f98986da2d8bf4a",
+          "complete_rows_in_body": 202,
+          "counts": {
+            "rdkit_valid": 202
+          },
+          "raw_charge_counts": {
+            "0": 202
+          },
+          "unique_neutral_structures": 202,
+          "neutral_unique_formulas": 197,
+          "neutral_exact_mass_percentiles_da": {
+            "0": 206.153147,
+            "0.1": 269.152812,
+            "0.5": 330.184447,
+            "0.9": 395.220892,
+            "1": 499.283492
+          },
+          "fixed_label_free_windows_5ppm": {
+            "257.126": 0,
+            "270.12": 0,
+            "285.14": 0,
+            "301.13": 0,
+            "305.12": 0,
+            "310.15": 0,
+            "315.17": 0,
+            "320.18": 0,
+            "350.2": 0
+          },
+          "assay_s": 0.905
+        }
+      }
+    }
+  },
+  "interpretation": "NCI SAVI-2020 3M 是已查来源中许可明确且已完成全量流式筛选的固定子集。在 E18057 冻结原窗及扩窗的独立断网评分均为 0/57，stock top25 为 1/57。结论限于此次 3M 子集和测量质量窗。研究用途的 ZINC20 提供直接按分子量粗筛，EP4 能限制整包体量但偏酸。",
+  "blind_savi_3m_stream": {
+    "ref": "jiyujia/enveda-075-e18057-savi-windows/1",
+    "kernel_numeric_id": 148073468,
+    "code_sha256": "0594d861f32e6ed1b5bd1e1f12e0e83221cd3920f8a732784e5a6b333a5cb0b8",
+    "anonymous_kernel": "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "machine": "CPU",
+    "timeout_seconds": 2700,
+    "status": "COMPLETE",
+    "source_stats": {
+      "source_bytes_read": 7450486016,
+      "sdf_records": 2955416,
+      "parsed": 2955416,
+      "neutral_mass_computed": 2952300,
+      "non_neutralizable": 3116
+    },
+    "source_sha256": "4df0069d6df38a2cb8b1b523f5989553bbfaa414861d545d20e1e45816bd1ca6",
+    "sampled_property_names": [
+      "E_HASHISY",
+      "E_SAVI_REACTION_HASHCODE"
+    ],
+    "candidate_pairs": 19085,
+    "candidates_sha256": "08af4578be196649199774fbc1483e6bb4ac69d6882d86dc114c5d7699c80cec",
+    "seal_sha256": "89faa9316e4ea0667863507c1dbb9e1955e3aea22956fb353342940dae956c3c",
+    "seconds": 428.05,
+    "outputs": [
+      "e18057_savi_candidates.csv.gz",
+      "e18057_savi_seal.json"
+    ],
+    "median_native": {
+      "queries_with_candidates": 57,
+      "candidate_pairs": 19079,
+      "min": 11,
+      "max": 936
+    },
+    "scan_union_3ppm": {
+      "queries_with_candidates": 56,
+      "candidate_pairs": 17531,
+      "min": 0,
+      "max": 934
+    },
+    "union": {
+      "queries_with_candidates": 57,
+      "candidate_pairs": 19085,
+      "min": 11,
+      "max": 936
+    },
+    "score_record": "075-e18057-savi-score-2026-11-28.json"
+  }
+}

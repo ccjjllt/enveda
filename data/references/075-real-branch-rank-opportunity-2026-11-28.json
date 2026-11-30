@@ -1,0 +1,752 @@
+{
+  "status": "AUDITED",
+  "competition_submission": false,
+  "public_score": 0.511,
+  "observed_leader_score": 0.562,
+  "displayed_gap": 0.051,
+  "scope": [
+    "仅聚合源自同一版本归档的官方身份真值名次。第 0 名表示未进该榜单的前 25，未知更深质量窗是否有候选。",
+    "已观察最优名次按题选本题的最佳已有原始阶段或来源，依赖真值。候选改动的净收益须在独立实测谱上另行计分。",
+    "原始阶段包括该运行保存的中间快照及实际使用的并行来源。历史名单、派生 native/top5 和 C41 分配变体不参与计算。",
+    "原 C34 与物理 C41 的 PubChem 头共享同一候选线，分别计数并记录交集。",
+    "三个回放面板都没有同一次运行留下的强库信号或独立核实的 APEX 提升。MB110 的 9 次旧路由信号来自宽泛的前后首位改变条件。Class1 是另外的有参比检验。",
+    "E18057 的独立库遮蔽回放关闭了 E180X、NPX、APRIOR，缺少独立的 main 榜单列，其余可用原版阶段已经计入。三个面板的权重和训练曝光均未知。"
+  ],
+  "outcome_scale_per_100_queries": {
+    "new_hits_required_by_rank": {
+      "1": 6,
+      "2": 11,
+      "3": 16,
+      "5": 26,
+      "25": 128
+    },
+    "promotions_to_first_required_by_original_rank": {
+      "2": 11,
+      "3": 8,
+      "5": 7
+    },
+    "assumption": "按每 100 题同一 MRR@25 差值换算，假设没有其他名次损失。第 25 名需要达到的 128 个新增命中超过 100 题容量。"
+  },
+  "panels": {
+    "np60": {
+      "scoring_ref": "jiyujia/enveda-075-np60-real-stage-replay/1",
+      "rank_table": "data/references/075-np60-real-stage-replay-2026-11-28.csv",
+      "rank_table_sha256": "e5225622f9328ab4dd62b2681aae0829aace30198cc45c578b08cfdad66106ad",
+      "parent_gpu_seal_sha256": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+      "label_free_apex_prediction_sha256": "7bed3bada73c275cb79170085f03819a45705cf9c87815fd4b6f6a6c425a1071",
+      "label_free_apex_seal_sha256": "e6a8ae19dba7b16330dc24bf071eb8083d61308e986b65c4457982ecd3861cc2",
+      "original_archived_stages": [
+        "c45",
+        "c48",
+        "c49",
+        "c52",
+        "c53",
+        "outer_v2",
+        "outer_custom",
+        "pre_mass",
+        "pre_rr8",
+        "pre_n1c",
+        "pre_apex",
+        "pre_aprior",
+        "pre_uniq",
+        "pre_npx",
+        "pre_e180x",
+        "pre_vt",
+        "stock",
+        "raw_pc",
+        "pc",
+        "prefusion",
+        "engine2",
+        "main"
+      ],
+      "standalone_branches": [
+        "main",
+        "raw_pc",
+        "pc",
+        "engine2"
+      ],
+      "unavailable_standalone_branches": [],
+      "metrics": {
+        "cases": 60,
+        "stock_mrr25": 0.431564338,
+        "top_stock": {
+          "1": 18,
+          "5": 36,
+          "25": 48
+        },
+        "top_best_observed_stage": {
+          "1": 22,
+          "5": 43,
+          "25": 50
+        },
+        "top_best_standalone_branch": {
+          "1": 22,
+          "5": 38,
+          "25": 50
+        },
+        "stock_hit_better_observed_stage": 22,
+        "stock_nonfirst_hit_no_better_observed_stage": 8,
+        "stock_miss_with_truth_in_archived_top25": 2,
+        "absent_from_every_original_archive_top25": 10,
+        "any_branch_top5_truth_stock_not_first": 20,
+        "observed_best_mrr25": 0.509840389,
+        "observed_best_delta_mrr25": 0.078276051,
+        "observed_best_delta_from_existing_stock_truth": 0.076418466,
+        "observed_best_delta_from_earlier_stock_misses": 0.001857585,
+        "observed_best_delta_leaving_first_slot_fixed": 0.044942718,
+        "observed_best_branch_delta_mrr25": 0.068613954,
+        "stock_misses_if_all_slotted_at_n": {
+          "1": 0.033333333,
+          "5": 0.006666667,
+          "25": 0.001333333
+        },
+        "true_standalone_head_disputes": {
+          "cases": 4,
+          "stock_rank_2_to_5": 4,
+          "outside_stock_top5": 0,
+          "conditional_all_to_head_delta": 0.036111111,
+          "conditional_stock_2_to_5_delta": 0.036111111,
+          "conditional_outside_stock_top5_delta": 0.0,
+          "counted_by_available_branch_head": {
+            "engine2": 1,
+            "main": 3
+          },
+          "raw_and_physical_pc_head": 0,
+          "raw_and_physical_pc_head_delta": 0.0,
+          "raw_and_physical_pc_head_in_stock_2_to_5": 0
+        },
+        "observable_reference_conditions": {
+          "strong_library_max_gte_0_825": 0,
+          "reconstructed_apex": 0,
+          "original_apex_proxy": 0
+        }
+      },
+      "by_source": {
+        "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+          "cases": 4,
+          "stock_mrr25": 0.642857143,
+          "top_stock": {
+            "1": 2,
+            "5": 3,
+            "25": 4
+          },
+          "top_best_observed_stage": {
+            "1": 2,
+            "5": 3,
+            "25": 4
+          },
+          "top_best_standalone_branch": {
+            "1": 2,
+            "5": 3,
+            "25": 4
+          },
+          "stock_hit_better_observed_stage": 1,
+          "stock_nonfirst_hit_no_better_observed_stage": 1,
+          "stock_miss_with_truth_in_archived_top25": 0,
+          "absent_from_every_original_archive_top25": 0,
+          "any_branch_top5_truth_stock_not_first": 1,
+          "observed_best_mrr25": 0.645833333,
+          "observed_best_delta_mrr25": 0.00297619,
+          "observed_best_delta_from_existing_stock_truth": 0.00297619,
+          "observed_best_delta_from_earlier_stock_misses": 0.0,
+          "observed_best_delta_leaving_first_slot_fixed": 0.00297619,
+          "observed_best_branch_delta_mrr25": 0.00297619,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.0,
+            "5": 0.0,
+            "25": 0.0
+          },
+          "true_standalone_head_disputes": {
+            "cases": 0,
+            "stock_rank_2_to_5": 0,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.0,
+            "conditional_stock_2_to_5_delta": 0.0,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {},
+            "raw_and_physical_pc_head": 0,
+            "raw_and_physical_pc_head_delta": 0.0,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 0
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        },
+        "MassBank_Eawag": {
+          "cases": 13,
+          "stock_mrr25": 0.704428904,
+          "top_stock": {
+            "1": 8,
+            "5": 10,
+            "25": 12
+          },
+          "top_best_observed_stage": {
+            "1": 9,
+            "5": 12,
+            "25": 12
+          },
+          "top_best_standalone_branch": {
+            "1": 9,
+            "5": 12,
+            "25": 12
+          },
+          "stock_hit_better_observed_stage": 3,
+          "stock_nonfirst_hit_no_better_observed_stage": 1,
+          "stock_miss_with_truth_in_archived_top25": 0,
+          "absent_from_every_original_archive_top25": 1,
+          "any_branch_top5_truth_stock_not_first": 4,
+          "observed_best_mrr25": 0.771794872,
+          "observed_best_delta_mrr25": 0.067365967,
+          "observed_best_delta_from_existing_stock_truth": 0.067365967,
+          "observed_best_delta_from_earlier_stock_misses": 0.0,
+          "observed_best_delta_leaving_first_slot_fixed": 0.028904429,
+          "observed_best_branch_delta_mrr25": 0.067365967,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.0,
+            "5": 0.0,
+            "25": 0.0
+          },
+          "true_standalone_head_disputes": {
+            "cases": 1,
+            "stock_rank_2_to_5": 1,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.038461538,
+            "conditional_stock_2_to_5_delta": 0.038461538,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {
+              "main": 1
+            },
+            "raw_and_physical_pc_head": 0,
+            "raw_and_physical_pc_head_delta": 0.0,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 0
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        },
+        "MycoMSBase": {
+          "cases": 43,
+          "stock_mrr25": 0.329415255,
+          "top_stock": {
+            "1": 8,
+            "5": 23,
+            "25": 32
+          },
+          "top_best_observed_stage": {
+            "1": 11,
+            "5": 28,
+            "25": 34
+          },
+          "top_best_standalone_branch": {
+            "1": 11,
+            "5": 23,
+            "25": 34
+          },
+          "stock_hit_better_observed_stage": 18,
+          "stock_nonfirst_hit_no_better_observed_stage": 6,
+          "stock_miss_with_truth_in_archived_top25": 2,
+          "absent_from_every_original_archive_top25": 9,
+          "any_branch_top5_truth_stock_not_first": 15,
+          "observed_best_mrr25": 0.417994342,
+          "observed_best_delta_mrr25": 0.088579086,
+          "observed_best_delta_from_existing_stock_truth": 0.085987107,
+          "observed_best_delta_from_earlier_stock_misses": 0.002591979,
+          "observed_best_delta_leaving_first_slot_fixed": 0.053695366,
+          "observed_best_branch_delta_mrr25": 0.07509709,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.046511628,
+            "5": 0.009302326,
+            "25": 0.001860465
+          },
+          "true_standalone_head_disputes": {
+            "cases": 3,
+            "stock_rank_2_to_5": 3,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.03875969,
+            "conditional_stock_2_to_5_delta": 0.03875969,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {
+              "engine2": 1,
+              "main": 2
+            },
+            "raw_and_physical_pc_head": 0,
+            "raw_and_physical_pc_head_delta": 0.0,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 0
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        }
+      }
+    },
+    "mb110": {
+      "scoring_ref": "ccjjllt/enveda-075-mb110-real-stage-replay/1",
+      "rank_table": "data/references/075-mb110-real-stage-replay-2026-11-28.csv",
+      "rank_table_sha256": "068605eb432bd0c5a9e762357cd4a1c0c5635772dc7323fbc2bb6f975f517e7e",
+      "parent_gpu_seal_sha256": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+      "label_free_apex_prediction_sha256": "c3bc52080b8184f5b1669f3dd6188a3c322bd6b5e383ed406ea4542614044618",
+      "label_free_apex_seal_sha256": "ce37f2afc8c57fd2c3aa355e710fae80e392a7f0a355b61c22260a7fa47eb5e0",
+      "original_archived_stages": [
+        "c45",
+        "c48",
+        "c49",
+        "c52",
+        "c53",
+        "outer_v2",
+        "outer_custom",
+        "pre_mass",
+        "pre_rr8",
+        "pre_n1c",
+        "pre_apex",
+        "pre_aprior",
+        "pre_npx",
+        "pre_e180x",
+        "pre_vt",
+        "stock",
+        "main",
+        "raw_pc",
+        "pc",
+        "prefusion",
+        "engine2"
+      ],
+      "standalone_branches": [
+        "main",
+        "raw_pc",
+        "pc",
+        "engine2"
+      ],
+      "unavailable_standalone_branches": [],
+      "metrics": {
+        "cases": 110,
+        "stock_mrr25": 0.30633412,
+        "top_stock": {
+          "1": 29,
+          "5": 41,
+          "25": 53
+        },
+        "top_best_observed_stage": {
+          "1": 40,
+          "5": 57,
+          "25": 65
+        },
+        "top_best_standalone_branch": {
+          "1": 39,
+          "5": 56,
+          "25": 65
+        },
+        "stock_hit_better_observed_stage": 24,
+        "stock_nonfirst_hit_no_better_observed_stage": 0,
+        "stock_miss_with_truth_in_archived_top25": 12,
+        "absent_from_every_original_archive_top25": 45,
+        "any_branch_top5_truth_stock_not_first": 27,
+        "observed_best_mrr25": 0.434752553,
+        "observed_best_delta_mrr25": 0.128418432,
+        "observed_best_delta_from_existing_stock_truth": 0.086429227,
+        "observed_best_delta_from_earlier_stock_misses": 0.041989205,
+        "observed_best_delta_leaving_first_slot_fixed": 0.078418432,
+        "observed_best_branch_delta_mrr25": 0.125655085,
+        "stock_misses_if_all_slotted_at_n": {
+          "1": 0.109090909,
+          "5": 0.021818182,
+          "25": 0.004363636
+        },
+        "true_standalone_head_disputes": {
+          "cases": 11,
+          "stock_rank_2_to_5": 7,
+          "outside_stock_top5": 4,
+          "conditional_all_to_head_delta": 0.078870523,
+          "conditional_stock_2_to_5_delta": 0.043333333,
+          "conditional_outside_stock_top5_delta": 0.03553719,
+          "counted_by_available_branch_head": {
+            "engine2": 1,
+            "pc": 9,
+            "raw_pc": 9
+          },
+          "raw_and_physical_pc_head": 7,
+          "raw_and_physical_pc_head_delta": 0.046597796,
+          "raw_and_physical_pc_head_in_stock_2_to_5": 5
+        },
+        "observable_reference_conditions": {
+          "strong_library_max_gte_0_825": 0,
+          "reconstructed_apex": 0,
+          "original_apex_proxy": 9
+        }
+      },
+      "by_source": {
+        "BAFG": {
+          "cases": 2,
+          "stock_mrr25": 1.0,
+          "top_stock": {
+            "1": 2,
+            "5": 2,
+            "25": 2
+          },
+          "top_best_observed_stage": {
+            "1": 2,
+            "5": 2,
+            "25": 2
+          },
+          "top_best_standalone_branch": {
+            "1": 2,
+            "5": 2,
+            "25": 2
+          },
+          "stock_hit_better_observed_stage": 0,
+          "stock_nonfirst_hit_no_better_observed_stage": 0,
+          "stock_miss_with_truth_in_archived_top25": 0,
+          "absent_from_every_original_archive_top25": 0,
+          "any_branch_top5_truth_stock_not_first": 0,
+          "observed_best_mrr25": 1.0,
+          "observed_best_delta_mrr25": 0.0,
+          "observed_best_delta_from_existing_stock_truth": 0.0,
+          "observed_best_delta_from_earlier_stock_misses": 0.0,
+          "observed_best_delta_leaving_first_slot_fixed": 0.0,
+          "observed_best_branch_delta_mrr25": 0.0,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.0,
+            "5": 0.0,
+            "25": 0.0
+          },
+          "true_standalone_head_disputes": {
+            "cases": 0,
+            "stock_rank_2_to_5": 0,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.0,
+            "conditional_stock_2_to_5_delta": 0.0,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {},
+            "raw_and_physical_pc_head": 0,
+            "raw_and_physical_pc_head_delta": 0.0,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 0
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        },
+        "Eawag": {
+          "cases": 87,
+          "stock_mrr25": 0.187124944,
+          "top_stock": {
+            "1": 12,
+            "5": 23,
+            "25": 32
+          },
+          "top_best_observed_stage": {
+            "1": 23,
+            "5": 36,
+            "25": 42
+          },
+          "top_best_standalone_branch": {
+            "1": 22,
+            "5": 35,
+            "25": 42
+          },
+          "stock_hit_better_observed_stage": 20,
+          "stock_nonfirst_hit_no_better_observed_stage": 0,
+          "stock_miss_with_truth_in_archived_top25": 10,
+          "absent_from_every_original_archive_top25": 45,
+          "any_branch_top5_truth_stock_not_first": 23,
+          "observed_best_mrr25": 0.33385061,
+          "observed_best_delta_mrr25": 0.146725666,
+          "observed_best_delta_from_existing_stock_truth": 0.098425138,
+          "observed_best_delta_from_earlier_stock_misses": 0.048300528,
+          "observed_best_delta_leaving_first_slot_fixed": 0.083507275,
+          "observed_best_branch_delta_mrr25": 0.144317346,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.114942529,
+            "5": 0.022988506,
+            "25": 0.004597701
+          },
+          "true_standalone_head_disputes": {
+            "cases": 11,
+            "stock_rank_2_to_5": 7,
+            "outside_stock_top5": 4,
+            "conditional_all_to_head_delta": 0.099721351,
+            "conditional_stock_2_to_5_delta": 0.054789272,
+            "conditional_outside_stock_top5_delta": 0.044932079,
+            "counted_by_available_branch_head": {
+              "engine2": 1,
+              "pc": 9,
+              "raw_pc": 9
+            },
+            "raw_and_physical_pc_head": 7,
+            "raw_and_physical_pc_head_delta": 0.058916754,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 5
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 9
+          }
+        },
+        "MSSJ": {
+          "cases": 1,
+          "stock_mrr25": 1.0,
+          "top_stock": {
+            "1": 1,
+            "5": 1,
+            "25": 1
+          },
+          "top_best_observed_stage": {
+            "1": 1,
+            "5": 1,
+            "25": 1
+          },
+          "top_best_standalone_branch": {
+            "1": 1,
+            "5": 1,
+            "25": 1
+          },
+          "stock_hit_better_observed_stage": 0,
+          "stock_nonfirst_hit_no_better_observed_stage": 0,
+          "stock_miss_with_truth_in_archived_top25": 0,
+          "absent_from_every_original_archive_top25": 0,
+          "any_branch_top5_truth_stock_not_first": 0,
+          "observed_best_mrr25": 1.0,
+          "observed_best_delta_mrr25": 0.0,
+          "observed_best_delta_from_existing_stock_truth": 0.0,
+          "observed_best_delta_from_earlier_stock_misses": 0.0,
+          "observed_best_delta_leaving_first_slot_fixed": 0.0,
+          "observed_best_branch_delta_mrr25": 0.0,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.0,
+            "5": 0.0,
+            "25": 0.0
+          },
+          "true_standalone_head_disputes": {
+            "cases": 0,
+            "stock_rank_2_to_5": 0,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.0,
+            "conditional_stock_2_to_5_delta": 0.0,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {},
+            "raw_and_physical_pc_head": 0,
+            "raw_and_physical_pc_head_delta": 0.0,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 0
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        },
+        "MUI": {
+          "cases": 20,
+          "stock_mrr25": 0.720844156,
+          "top_stock": {
+            "1": 14,
+            "5": 15,
+            "25": 18
+          },
+          "top_best_observed_stage": {
+            "1": 14,
+            "5": 18,
+            "25": 20
+          },
+          "top_best_standalone_branch": {
+            "1": 14,
+            "5": 18,
+            "25": 20
+          },
+          "stock_hit_better_observed_stage": 4,
+          "stock_nonfirst_hit_no_better_observed_stage": 0,
+          "stock_miss_with_truth_in_archived_top25": 2,
+          "absent_from_every_original_archive_top25": 0,
+          "any_branch_top5_truth_stock_not_first": 4,
+          "observed_best_mrr25": 0.788888889,
+          "observed_best_delta_mrr25": 0.068044733,
+          "observed_best_delta_from_existing_stock_truth": 0.0472114,
+          "observed_best_delta_from_earlier_stock_misses": 0.020833333,
+          "observed_best_delta_leaving_first_slot_fixed": 0.068044733,
+          "observed_best_branch_delta_mrr25": 0.063322511,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.1,
+            "5": 0.02,
+            "25": 0.004
+          },
+          "true_standalone_head_disputes": {
+            "cases": 0,
+            "stock_rank_2_to_5": 0,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.0,
+            "conditional_stock_2_to_5_delta": 0.0,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {},
+            "raw_and_physical_pc_head": 0,
+            "raw_and_physical_pc_head_delta": 0.0,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 0
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        }
+      }
+    },
+    "e18057": {
+      "scoring_ref": "jiyujia/enveda-075-e18057-real-stage-replay/1",
+      "rank_table": "data/references/075-e18057-real-stage-replay-2026-11-28.csv",
+      "rank_table_sha256": "26d2ef2b809760babc5b5d157266429c6ef49bbcaa42082998a9c730660291bd",
+      "parent_gpu_seal_sha256": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "label_free_apex_prediction_sha256": "87255dc5235de97c171db86146e417fe16300e8661bb264e87106dc3d6dc01ee",
+      "label_free_apex_seal_sha256": "f3e5ac1407d5d052918edcbaee7e1f5820a0f536a163bf1af51c4d5bb0b54036",
+      "original_archived_stages": [
+        "c45",
+        "c48",
+        "c49",
+        "c52",
+        "c53",
+        "outer_v2",
+        "outer_custom",
+        "pre_mass",
+        "pre_rr8",
+        "pre_apex",
+        "pre_vt",
+        "stock",
+        "raw_pc",
+        "pc",
+        "prefusion",
+        "engine2"
+      ],
+      "standalone_branches": [
+        "raw_pc",
+        "pc",
+        "engine2"
+      ],
+      "unavailable_standalone_branches": [
+        "main"
+      ],
+      "metrics": {
+        "cases": 57,
+        "stock_mrr25": 0.004385965,
+        "top_stock": {
+          "1": 0,
+          "5": 1,
+          "25": 1
+        },
+        "top_best_observed_stage": {
+          "1": 1,
+          "5": 1,
+          "25": 1
+        },
+        "top_best_standalone_branch": {
+          "1": 1,
+          "5": 1,
+          "25": 1
+        },
+        "stock_hit_better_observed_stage": 1,
+        "stock_nonfirst_hit_no_better_observed_stage": 0,
+        "stock_miss_with_truth_in_archived_top25": 0,
+        "absent_from_every_original_archive_top25": 56,
+        "any_branch_top5_truth_stock_not_first": 1,
+        "observed_best_mrr25": 0.01754386,
+        "observed_best_delta_mrr25": 0.013157895,
+        "observed_best_delta_from_existing_stock_truth": 0.013157895,
+        "observed_best_delta_from_earlier_stock_misses": 0.0,
+        "observed_best_delta_leaving_first_slot_fixed": 0.004385965,
+        "observed_best_branch_delta_mrr25": 0.013157895,
+        "stock_misses_if_all_slotted_at_n": {
+          "1": 0.0,
+          "5": 0.0,
+          "25": 0.0
+        },
+        "true_standalone_head_disputes": {
+          "cases": 1,
+          "stock_rank_2_to_5": 1,
+          "outside_stock_top5": 0,
+          "conditional_all_to_head_delta": 0.013157895,
+          "conditional_stock_2_to_5_delta": 0.013157895,
+          "conditional_outside_stock_top5_delta": 0.0,
+          "counted_by_available_branch_head": {
+            "pc": 1,
+            "raw_pc": 1
+          },
+          "raw_and_physical_pc_head": 1,
+          "raw_and_physical_pc_head_delta": 0.013157895,
+          "raw_and_physical_pc_head_in_stock_2_to_5": 1
+        },
+        "observable_reference_conditions": {
+          "strong_library_max_gte_0_825": 0,
+          "reconstructed_apex": 0,
+          "original_apex_proxy": 0
+        }
+      },
+      "by_source": {
+        "E180": {
+          "cases": 57,
+          "stock_mrr25": 0.004385965,
+          "top_stock": {
+            "1": 0,
+            "5": 1,
+            "25": 1
+          },
+          "top_best_observed_stage": {
+            "1": 1,
+            "5": 1,
+            "25": 1
+          },
+          "top_best_standalone_branch": {
+            "1": 1,
+            "5": 1,
+            "25": 1
+          },
+          "stock_hit_better_observed_stage": 1,
+          "stock_nonfirst_hit_no_better_observed_stage": 0,
+          "stock_miss_with_truth_in_archived_top25": 0,
+          "absent_from_every_original_archive_top25": 56,
+          "any_branch_top5_truth_stock_not_first": 1,
+          "observed_best_mrr25": 0.01754386,
+          "observed_best_delta_mrr25": 0.013157895,
+          "observed_best_delta_from_existing_stock_truth": 0.013157895,
+          "observed_best_delta_from_earlier_stock_misses": 0.0,
+          "observed_best_delta_leaving_first_slot_fixed": 0.004385965,
+          "observed_best_branch_delta_mrr25": 0.013157895,
+          "stock_misses_if_all_slotted_at_n": {
+            "1": 0.0,
+            "5": 0.0,
+            "25": 0.0
+          },
+          "true_standalone_head_disputes": {
+            "cases": 1,
+            "stock_rank_2_to_5": 1,
+            "outside_stock_top5": 0,
+            "conditional_all_to_head_delta": 0.013157895,
+            "conditional_stock_2_to_5_delta": 0.013157895,
+            "conditional_outside_stock_top5_delta": 0.0,
+            "counted_by_available_branch_head": {
+              "pc": 1,
+              "raw_pc": 1
+            },
+            "raw_and_physical_pc_head": 1,
+            "raw_and_physical_pc_head_delta": 0.013157895,
+            "raw_and_physical_pc_head_in_stock_2_to_5": 1
+          },
+          "observable_reference_conditions": {
+            "strong_library_max_gte_0_825": 0,
+            "reconstructed_apex": 0,
+            "original_apex_proxy": 0
+          }
+        }
+      }
+    }
+  },
+  "next_experiment": {
+    "status": "PROPOSED",
+    "device": "Kaggle CPU",
+    "fresh_gpu_predictions_required": false,
+    "inputs": "使用同版本冻结 real_stage_predictions.json 与可核验的 APEX 独立回执。Class1 在现有已排队归档完成后作为单独的独立迁移集，保留强库与 APEX 分层。",
+    "prediction": "冻结原终榜。主库、Engine2 和物理 PubChem 各提名一个去重后的官方身份首位，原始 PubChem 提供同源首位是否一致的指示。先试原第 2 至 5 位，再单独试第 6 至 25 位。对每个候选减原首位，使用三个候选来源的倒数名次差，外加原始和物理 PubChem 同首指示，共四个特征。用训练集中真值在该两席的样本拟合无类别重权、C=1 的 L2 配对逻辑回归；其余两席均非真值的观测仍进入预测和独立计分。只在无强库和独立 APEX 提升的题上，以预测概率至少 0.75 的唯一最高候选交换两个位置。其余名次和全榜成员保持原样。记纯分支顺序对照为物理 PubChem、主库、Engine2，三者各自独立提名，规则无参数。",
+    "holdouts": "Kaggle 上用 NP60 完全留出并排除其归属同源、同官方身份、同通用骨架的训练项，MB110 留出时对调。MassBank_Eawag 和 Eawag 归并为一个来源。Class1 在同身份参比完好的独立组计分，继续锁已核查的库谱首位。各面板预测先冻结，待评标签不参与拟合和选择。",
+    "scoring": "分别报告两组提名覆盖、触发、首位得失、MRR@25 与按骨架配对区间。Class1 加报保留同身份参比与弱参比分层。末榜漏候选的插入量另立实验，E18057 优先检验新的真结构供给。"
+  }
+}

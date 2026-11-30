@@ -1,0 +1,121 @@
+{
+  "status": "AUDITED",
+  "checked_utc": "2026-11-28T15:03:21+00:00",
+  "competition_submission": false,
+  "analysis": "Read immutable Kaggle outputs and count repeated first-place keys without mounting truth labels. Keep the author's actual stage audit, historical library retrieval lists, and PubChem or formula ranking lists distinct.",
+  "original_0511_stage": {
+    "MB110": {
+      "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "file": "uniq_audit.json",
+      "sha256": "2f6e184bc9bf575ac04b7075c345884d3458d46a08f5e607bc897e553aeefc73",
+      "stage_status": "applied",
+      "queries": 110,
+      "with_spectra": 109,
+      "distinct_leaders": 110,
+      "leaders_with_references": 14,
+      "duplicate_groups": 0,
+      "fingerprint_decisions": 0,
+      "sunk": 0,
+      "changed_lists": 0
+    },
+    "E18057": {
+      "ref": "jiyujia/enveda-075-0511-e18057-confirmation/1",
+      "file": "uniq_audit.json",
+      "sha256": "e0ac241f6fabbb1cdd0ffc6a6214955924ae4a5050f3ee62c3a92bcfdd535f57",
+      "stage_status": "applied",
+      "queries": 57,
+      "with_spectra": 57,
+      "distinct_leaders": 57,
+      "leaders_with_references": 0,
+      "duplicate_groups": 0,
+      "fingerprint_decisions": 0,
+      "sunk": 0,
+      "changed_lists": 0
+    },
+    "Class1": {
+      "ref": "jiyujia/enveda-075-0511-class1-native-top5/1",
+      "session_status": "QUEUED",
+      "observed_utc": "2026-11-28T15:03:21+00:00"
+    }
+  },
+  "cross_source_library_lists": {
+    "RIKEN619": {
+      "ref": "jiyujia/enveda-075-riken-cross-source-library/1",
+      "file": "riken_replication_blind.json",
+      "sha256": "2d02a5629af2149b89bff947e4e65b1513aaa6d7f317aa8907ecf6959e6c7484",
+      "queries": 619,
+      "with_first_rank": 400,
+      "distinct_first_rank_keys": 395,
+      "duplicate_groups": 5,
+      "claimants": 10,
+      "claimants_with_second_rank": 10,
+      "groups_passing_owner_and_gap_with_archived_cosine": 4,
+      "reference_mask": "Excluded the same RIKEN source, Enveda sources, the query analyzer family, unknown provenance and precursor-matched near-copy spectra. Identity and generic scaffold overlap with the NP examples cohort was excluded when constructing the RIKEN queries."
+    },
+    "NP234": {
+      "ref": "jiyujia/enveda-075-np-cross-source-library/1",
+      "file": "cross_source_library_blind.json",
+      "sha256": "d3318bc388da21cf01da6683cffaf0bd7d483a65a14c83498c900ccc720bece8",
+      "queries": 234,
+      "with_first_rank": 234,
+      "distinct_first_rank_keys": 232,
+      "duplicate_groups": 2,
+      "claimants": 4,
+      "claimants_with_second_rank": 4,
+      "groups_passing_owner_and_gap_with_archived_cosine": 2,
+      "reference_mask": "Excluded Enveda sources, timsTOF reference instruments, unknown provenance and precursor-matched near-copy spectra."
+    },
+    "scope": "Every claimant already ranks the shared structure first by a positive APEX-like reference cosine. The diagnostic compares archived cosine with max >= 0.60 and max - min >= 0.05. This is a cohort inventory and does not reproduce UNIQ's binned same-adduct evidence, exact zero-margin FPNet decisions or downstream stages."
+  },
+  "non_library_rankings": {
+    "E180121": {
+      "ref": "jiyujia/enveda-075-first-formula-baseline-e180/2",
+      "queries": 121,
+      "key_field": "pc_keys",
+      "C34": {
+        "file": "pc_lists.json",
+        "sha256": "f9404c9276c1208e82c4dda93329f3fffd8096c8cedf98338feb76776765422f",
+        "distinct_first_rank_keys": 121,
+        "duplicate_groups": 0
+      },
+      "C41": {
+        "file": "e004_candidate_inputs.json",
+        "sha256": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7",
+        "distinct_first_rank_keys": 121,
+        "duplicate_groups": 0
+      }
+    },
+    "NP234_protonated_198": {
+      "ref": "jiyujia/enveda-075-np234-formula-forward/1",
+      "file": "np234_formula_forward_predictions.json",
+      "sha256": "509145eea64288d9a7f6d4dbb90495b2adec9692c6f1a13d91270220aabf557e",
+      "pool_file": "np234_catalog_pool.json",
+      "pool_sha256": "085b36820457dc26050f2c912291fe7a69cf163891d63941e6af7afb01807557",
+      "queries": 198,
+      "key_field": "Frozen (metric key, heavy composition) after resolving pool ordinals in original formula order",
+      "first_mist": {
+        "distinct_first_rank_keys": 196,
+        "duplicate_groups": 2,
+        "claimants": 4
+      },
+      "multi_mist": {
+        "distinct_first_rank_keys": 196,
+        "duplicate_groups": 2,
+        "claimants": 4
+      },
+      "multi_mist_forward": {
+        "distinct_first_rank_keys": 197,
+        "duplicate_groups": 1,
+        "claimants": 2
+      },
+      "scope": "Candidate-only MIST/forward ranks after the separately blinded NP234 protonated selection. No archived pre/post UNIQ stages or FPNet fallback evidence; do not count alternatives as independent cohorts."
+    }
+  },
+  "public_validation_artifact_check": {
+    "discussion": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748524",
+    "version_checked": "aryanawasthiteykik/casmi26-gpu-fingerprint-fragmentation-ranker/1",
+    "listed_outputs": ["fps.npy", "structures.parquet", "submission.csv"],
+    "scope": "The public discussion describes a larger held-out evaluation. The linked version's three listed files do not identify a separate aligned external query, candidate and UNIQ-stage evidence archive."
+  },
+  "conclusion": "The two original 0.511 archives have no conflicts. The alternative rankings contain only seven library-selected groups and at most two structure-ranking groups in a single alternative arm. These files do not support an independently scored estimate of published UNIQ fingerprint fallback owner accuracy or downstream MRR. No new GPU or Kaggle job was launched for this inventory."
+}

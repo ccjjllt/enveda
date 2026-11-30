@@ -1,0 +1,117 @@
+{
+  "status": "SCORED",
+  "ref": "qingyu1232/anon-ms2-formula-1128/1",
+  "stage": "formula_only",
+  "inference": {
+    "input_sha256": "04a3a5c726d5094e2e5e7f4e3afec05f4ff655c7b64b0ac8ce8da98e4d4aad14",
+    "gzip_sha256": "5fac50acc4a3a35ac3a6aff9fce5299bf50186f57c1131035d8c13864dc5a4f5",
+    "source_algorithm_sha256": "7f36ad47342f78de2a37de7221bb5e267c1b7a658992264fcc2b96f4b163aefe",
+    "standalone_predictor_sha256": "f0e250d31fce22986a13cb0f0c64e2ececea1db99014855eb5f95fcfc0bce4ee",
+    "queries": 2,
+    "scans": 3,
+    "inference_mounts": [],
+    "network_enabled": false,
+    "rank_definition": "Predeclared local-null-corrected fragment coverage; raw fragment and mass-only controls.",
+    "stage": "formula_only"
+  },
+  "full_package": "artifacts/075-frontier/pure-isolates-2026/blind/blind_spectra.json.gz",
+  "labels_saved_separately": true,
+  "scorer_sha256": "f8c7ec97c2c104df22839629fcfd312f6619ab8184f7bc42200cfb9b3ecf4bc3",
+  "device": "CPU only",
+  "scoring": "Local two-row label comparison after verifying rank list hash, standalone predictor hash and blind input hash.",
+  "prospective_structure_rule": "If running the MARLIN(MIST) extension, use primary rank-1 formula irrespective of correctness, positive [M+H]+ only, observed Q-ToF mapped to the author Q-ToF (LCMS) type, no collision energy imputation. Never pass the negative extraction to that encoder. The extension is a distinct structure-generation result.",
+  "kernel_status": "COMPLETE",
+  "updated_utc": "2026-11-28T09:38:38+00:00",
+  "independent_scoring": {
+    "stage": "independent_formula_scoring",
+    "n_structures": 2,
+    "n_spectra": 3,
+    "input_sha256": "04a3a5c726d5094e2e5e7f4e3afec05f4ff655c7b64b0ac8ce8da98e4d4aad14",
+    "output_sha256": "2c63507a042cc258ef22dc2d0dcb8469e6e91f2c29e628dbf6501189ecf01771",
+    "prediction_seal_sha256": "957ddec743b7c2a42e71429f601f07a39183319d57e7e05886c4b0e73beab391",
+    "label_sha256": "9b7e1d90bae2c30dd0c77381b5ff31d62098b4a835218827259333c9fc8abc97",
+    "source_binding_seal_sha256": "a480386c730a7d33d744b76cd897d2dc70661da821badf718664b65536f3f8a4",
+    "rows": [
+      {
+        "query_id": "q_f5a46e55f8c21561a1aa4dcf",
+        "scans": 2,
+        "compound": "anthracaurisin A",
+        "formula": "C32H42O8",
+        "blind_formula_top1": "C32H43ClN2O4",
+        "rank": 7,
+        "raw_fragment_rank": 315,
+        "mass_only_rank": 66,
+        "candidate_count": 559,
+        "reference_in_window": true
+      },
+      {
+        "query_id": "q_fc2ba33d02cd58999b3ac092",
+        "scans": 1,
+        "compound": "Paecilamide",
+        "formula": "C18H27N3O4",
+        "blind_formula_top1": "C18H27N3O4",
+        "rank": 1,
+        "raw_fragment_rank": 2,
+        "mass_only_rank": 4,
+        "candidate_count": 57,
+        "reference_in_window": true
+      }
+    ],
+    "metrics": {
+      "rank": {
+        "hit_at_1": 1,
+        "hit_at_5": 1,
+        "hit_at_25": 2,
+        "MRR_at_25": 0.5714285714285714
+      },
+      "raw_fragment_rank": {
+        "hit_at_1": 0,
+        "hit_at_5": 1,
+        "hit_at_25": 1,
+        "MRR_at_25": 0.25
+      },
+      "mass_only_rank": {
+        "hit_at_1": 0,
+        "hit_at_5": 1,
+        "hit_at_25": 1,
+        "MRR_at_25": 0.125
+      }
+    },
+    "interpretation": "Two chemical identities. Formula accuracy alone does not establish structure identity. This is an input-blinded feasibility audit; the source-curation investigator had previously seen the published identities."
+  },
+  "prediction_seal": {
+    "input_sha256": "04a3a5c726d5094e2e5e7f4e3afec05f4ff655c7b64b0ac8ce8da98e4d4aad14",
+    "ranks_sha256": "2c63507a042cc258ef22dc2d0dcb8469e6e91f2c29e628dbf6501189ecf01771",
+    "blind_logic_sha256": "f0e250d31fce22986a13cb0f0c64e2ececea1db99014855eb5f95fcfc0bce4ee",
+    "ranked_counts": {
+      "q_f5a46e55f8c21561a1aa4dcf": 559,
+      "q_fc2ba33d02cd58999b3ac092": 57
+    },
+    "scan_counts": {
+      "q_f5a46e55f8c21561a1aa4dcf": [
+        {
+          "scan_id": "s_a274b5be9d054e80d71eb79e",
+          "raw_peaks": 184,
+          "used_peaks": 48
+        },
+        {
+          "scan_id": "s_e75d70bda6c06c527ca4ccea",
+          "raw_peaks": 78,
+          "used_peaks": 47
+        }
+      ],
+      "q_fc2ba33d02cd58999b3ac092": [
+        {
+          "scan_id": "s_b8d31f90cf52b258e05dd034",
+          "raw_peaks": 6000,
+          "used_peaks": 48
+        }
+      ]
+    },
+    "primary": "fragment_coverage minus local-null mean, ties by precursor mass error then Hill string",
+    "priors": "Bounded CHNOPS,F,Cl,Br closed-shell formulas, equal query-spectrum weights, no empirical prior or trained weights.",
+    "peak_filter": "Top 48 sqrt-intensity normalized distinct peaks (0.04 Da), m/z >=20 and <= observed precursor minus 1.5.",
+    "mass_tolerances": "neutral precursor max(5 mDa, 10 ppm), fragments max(3 mDa, 20 ppm); negative and positive handled by signed proton offset",
+    "control": "raw uncorrected fragment score and precursor mass error only; offset controls -0.036, -0.018, +0.018, +0.036 Da"
+  }
+}

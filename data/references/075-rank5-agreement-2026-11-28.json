@@ -1,0 +1,219 @@
+{
+  "frozen_utc": "2026-11-28T07:36:22+00:00",
+  "rule": "Require both native model scores improve. Among all qualifying same-formula challengers maximize their worst within-query midrank percentile, then mean percentile, then keep the earliest nomination. Compare with first qualifying challenger at fixed rank 5. No new predictor requests.",
+  "prior_exposure": "Earlier MassBank depth50 trace identified two missed dual winners; MassBank is development evidence. New MB110 paired forward score and NP60 alternate choice score not yet read. NP60 historical first-rule scores were known.",
+  "panels": {
+    "np60": {
+      "control": "frozen 60-query baseline/outsider with existing native T4 requests and weak-library gate",
+      "blind_source_sha256": "25df3dbee289baf9ecf13fb2f68a8c9a19d8fc14048e46ed93174b4cdfa1a398",
+      "blind_version": 1,
+      "blind_ref": "jiyujia/enveda-075-np60-rank5-agreement-blind/1",
+      "blind_status": "COMPLETE",
+      "seal": {
+        "panel": "np60",
+        "status": "sealed",
+        "candidates_sha256": "ce644e88d0a25572d30ef9fcdf0d2554017defb57108a56f14e330667ea37510",
+        "rule": "Among finite same-formula candidates that strictly beat the incumbent on both models, maximize the lower of the two within-query midrank percentiles, then their sum, then preserve nomination order. The percentile reference is all comparable nominees plus the incumbent; no thresholds are fitted.",
+        "fresh_predictions": 0,
+        "arms": {
+          "unseen": {
+            "molecules": 60,
+            "first_equals_archive": 60,
+            "changed_winner": 8,
+            "nominees": 670
+          }
+        }
+      },
+      "seal_sha256": "4997f63a2e6650c0a5437efe6fe47dd8c008563ee8bcd3d06a68ce7b989d1996",
+      "score_source_sha256": "abed287576791916a51c8fc9d59fae226f5e068e8d86d33fec9096c0a813091d",
+      "score_version": 1,
+      "score_ref": "jiyujia/enveda-075-np60-rank5-agreement-score/1",
+      "score_status": "COMPLETE",
+      "status": "SCORED",
+      "metrics": {
+        "status": "scored",
+        "panel": "np60",
+        "blind_run": "jiyujia/enveda-075-np60-rank5-agreement-blind/1",
+        "blind_seal_sha256": "4997f63a2e6650c0a5437efe6fe47dd8c008563ee8bcd3d06a68ce7b989d1996",
+        "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+        "choices_sha256": "ce644e88d0a25572d30ef9fcdf0d2554017defb57108a56f14e330667ea37510",
+        "per_query_sha256": "3b06a6aae50a1bb4ee32ad6243ea0d433857b7e59263e3c666c572dfe8f63a92",
+        "fresh_predictions": 0,
+        "arms": {
+          "unseen": {
+            "molecules": 60,
+            "winner_changes": 8,
+            "policies": {
+              "base": {
+                "top1": 20,
+                "top5": 37,
+                "top25": 48,
+                "mrr25": 0.4596523615273615
+              },
+              "first": {
+                "top1": 20,
+                "top5": 38,
+                "top25": 49,
+                "mrr25": 0.46298569486069485
+              },
+              "worst_percentile": {
+                "top1": 20,
+                "top5": 37,
+                "top25": 48,
+                "mrr25": 0.4596523615273615
+              }
+            },
+            "comparisons": {
+              "vs_first": {
+                "delta_mrr25": -0.0033333333333333335,
+                "improved": [],
+                "worsened": [
+                  "m_b668271d2144"
+                ]
+              },
+              "vs_base": {
+                "delta_mrr25": 0.0,
+                "improved": [],
+                "worsened": []
+              }
+            }
+          }
+        }
+      },
+      "per_query_file": "075-np60-rank5-agreement-per-query-2026-11-28.csv"
+    },
+    "mb110": {
+      "control": "fresh sealed 76-of-110 matched FR and C34 request plan, 663 logical requests per arm and model",
+      "blind_source_sha256": "e130e7460a840d3132a55504cc2d5eb8fe8857885a15c446dbf96f136bdbc9fa",
+      "blind_version": 1,
+      "blind_ref": "jiyujia/enveda-075-mb110-rank5-agreement-blind/1",
+      "blind_status": "COMPLETE",
+      "seal": {
+        "panel": "mb110",
+        "status": "sealed",
+        "candidates_sha256": "fc172046fed45d194f77c8dd830fc6602171cfa0fd085588cf5773a084d0aca8",
+        "rule": "Among finite same-formula candidates that strictly beat the incumbent on both models, maximize the lower of the two within-query midrank percentiles, then their sum, then preserve nomination order. The percentile reference is all comparable nominees plus the incumbent; no thresholds are fitted.",
+        "fresh_predictions": 0,
+        "arms": {
+          "c34": {
+            "molecules": 110,
+            "first_equals_archive": 110,
+            "changed_winner": 16,
+            "nominees": 287
+          },
+          "fr": {
+            "molecules": 110,
+            "first_equals_archive": 110,
+            "changed_winner": 28,
+            "nominees": 287
+          }
+        }
+      },
+      "seal_sha256": "a2a2d3ba37600b7f5166d1f0548c2f9d97ec706ccd1af93be6b7f5ff7073a007",
+      "score_source_sha256": "2ecaca8d40642ccd36f32b59037e256695d5bcb5beecdc188eb42e5f1f4ab787",
+      "score_version": 1,
+      "score_ref": "jiyujia/enveda-075-mb110-rank5-agreement-score/1",
+      "score_status": "COMPLETE",
+      "status": "SCORED",
+      "metrics": {
+        "status": "scored",
+        "panel": "mb110",
+        "blind_run": "jiyujia/enveda-075-mb110-rank5-agreement-blind/1",
+        "blind_seal_sha256": "a2a2d3ba37600b7f5166d1f0548c2f9d97ec706ccd1af93be6b7f5ff7073a007",
+        "labels_sha256": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+        "choices_sha256": "fc172046fed45d194f77c8dd830fc6602171cfa0fd085588cf5773a084d0aca8",
+        "per_query_sha256": "d92ac905113927d0b2207d084424db73f77ac77548fe4f1c23d5af1e52893058",
+        "fresh_predictions": 0,
+        "arms": {
+          "c34": {
+            "molecules": 110,
+            "winner_changes": 16,
+            "policies": {
+              "base": {
+                "top1": 33,
+                "top5": 41,
+                "top25": 58,
+                "mrr25": 0.3368516738288762
+              },
+              "first": {
+                "top1": 33,
+                "top5": 42,
+                "top25": 59,
+                "mrr25": 0.33866985564705804
+              },
+              "worst_percentile": {
+                "top1": 33,
+                "top5": 44,
+                "top25": 61,
+                "mrr25": 0.34230621928342164
+              }
+            },
+            "comparisons": {
+              "vs_first": {
+                "delta_mrr25": 0.0036363636363636364,
+                "improved": [
+                  "U046",
+                  "U072"
+                ],
+                "worsened": []
+              },
+              "vs_base": {
+                "delta_mrr25": 0.005454545454545455,
+                "improved": [
+                  "U046",
+                  "U062",
+                  "U072"
+                ],
+                "worsened": []
+              }
+            }
+          },
+          "fr": {
+            "molecules": 110,
+            "winner_changes": 28,
+            "policies": {
+              "base": {
+                "top1": 33,
+                "top5": 41,
+                "top25": 58,
+                "mrr25": 0.3368516738288762
+              },
+              "first": {
+                "top1": 33,
+                "top5": 43,
+                "top25": 60,
+                "mrr25": 0.3404880374652398
+              },
+              "worst_percentile": {
+                "top1": 33,
+                "top5": 42,
+                "top25": 59,
+                "mrr25": 0.33866985564705804
+              }
+            },
+            "comparisons": {
+              "vs_first": {
+                "delta_mrr25": -0.0018181818181818182,
+                "improved": [],
+                "worsened": [
+                  "U095"
+                ]
+              },
+              "vs_base": {
+                "delta_mrr25": 0.0018181818181818182,
+                "improved": [
+                  "U019"
+                ],
+                "worsened": []
+              }
+            }
+          }
+        }
+      },
+      "per_query_file": "075-mb110-rank5-agreement-per-query-2026-11-28.csv"
+    }
+  },
+  "rule_file_sha256": "d87e97f8f1d79242b0a0f2895cbadecb5caeadcd2d0a7911d145bf0471c8125f",
+  "model_selection": "No performance tuning. Report arms and cohorts separately, including both improvements and losses.",
+  "updated_utc": "2026-11-28T08:09:36+00:00"
+}

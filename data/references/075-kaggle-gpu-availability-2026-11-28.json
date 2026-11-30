@@ -1,0 +1,116 @@
+{
+  "checked_utc": "2026-11-28T09:13:14+00:00",
+  "accounts": {
+    "jiyujia": {
+      "allowed_s": 108000.0,
+      "used_s": 2203.843,
+      "reserved_s": 0.0,
+      "minimum_guaranteed_s": 108000.0,
+      "quota_refresh_time": "2026-12-05T00:00:00"
+    },
+    "ccjjllt": {
+      "allowed_s": 108000.0,
+      "used_s": 4834.893618,
+      "reserved_s": 0.0,
+      "minimum_guaranteed_s": 108000.0,
+      "quota_refresh_time": "2026-12-05T00:00:00"
+    },
+    "qingyu1232": {
+      "allowed_s": 108000.0,
+      "used_s": 0.0,
+      "reserved_s": 0.0,
+      "minimum_guaranteed_s": 108000.0,
+      "quota_refresh_time": "2026-12-05T00:00:00"
+    },
+    "zhuating": {
+      "allowed_s": 108000.0,
+      "used_s": 0.0,
+      "reserved_s": 0.0,
+      "minimum_guaranteed_s": 108000.0,
+      "quota_refresh_time": "2026-12-05T00:00:00"
+    }
+  },
+  "source": "Official Kaggle accelerator quota statistics for each separately authenticated identity, seconds as returned. A nonzero remaining quota does not show that NVIDIA T4 capacity is available.",
+  "duration_conversion": "Read timedelta.total_seconds() from the official response. The installed SDK serializes timedelta.seconds (whole days discarded), so to_dict() represents a 30-hour quota as 21600s.",
+  "e18057_curated_input_access": {
+    "checked_utc": "2026-11-28T09:29:02+00:00",
+    "private_source": "jiyujia/enveda-075-e180-curated-refs/1",
+    "accounts": {
+      "qingyu1232": {
+        "result": "not_available",
+        "http_status": 403
+      },
+      "zhuating": {
+        "result": "not_available",
+        "http_status": 403
+      }
+    }
+  },
+  "jiyujia_batch_limit_verified": {
+    "first_observed_utc": "2026-11-28T10:43:48Z",
+    "save_response": "Kernel push error: Maximum batch GPU session count of 2 reached.",
+    "cli_exit_code": 0,
+    "active_before": {
+      "jiyujia/enveda-075-0511-np60-native-top5/1": "RUNNING",
+      "jiyujia/enveda-075-marlin-mist-pilot/1": "QUEUED"
+    },
+    "reallocated_utc": "2026-11-28T10:46:54Z",
+    "active_after": {
+      "jiyujia/enveda-075-0511-np60-native-top5/1": "RUNNING",
+      "jiyujia/enveda-075-0511-e18057-confirmation/1": "RUNNING"
+    },
+    "marlin_deferred": {
+      "ref": "jiyujia/enveda-075-marlin-mist-pilot/1",
+      "session_id": 375201299,
+      "status": "CANCEL_ACKNOWLEDGED",
+      "frozen_source_kept": true
+    },
+    "gpu_quota_after_reallocation_s": {
+      "allowed": 108000.0,
+      "used": 4111.152278,
+      "reserved": 43191.02686,
+      "remaining": 60697.820862
+    }
+  },
+  "gpu_routing_update": {
+    "utc": "2026-11-28T10:26:42+00:00",
+    "paused_gpu_accounts": [
+      "ccjjllt"
+    ],
+    "permitted_gpu_accounts": [
+      "jiyujia",
+      "qingyu1232",
+      "zhuating"
+    ],
+    "reason": "User reserved the ccjjllt GPU quota and cancelled a queued T4 allocation. Do not launch or retry GPU work on this account until instructed otherwise. Read access and CPU evaluation of completed artifacts are still available.",
+    "ccjjllt_project_gpu_status": {
+      "ccjjllt/enveda-075-0511-native-top5/1": "CANCEL_ACKNOWLEDGED",
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1": "COMPLETE",
+      "ccjjllt/enveda-075-0511-class1-native-top5/1": {
+        "session_id": 375236801,
+        "status": "CANCEL_ACKNOWLEDGED",
+        "checked_utc": "2026-11-28T10:31:43Z"
+      }
+    },
+    "class1_migration": {
+      "input_version": "jiyujia/enveda-075-class1-query-only/1",
+      "input_status": "COMPLETE",
+      "target_gpu_version": "jiyujia/enveda-075-0511-class1-native-top5/1",
+      "target_gpu_status": "Waiting locally for jiyujia capacity, not yet queued on Kaggle."
+    }
+  },
+  "latest_v4_preflight": {
+    "checked_utc": "2026-11-28T20:04:58Z",
+    "account": "jiyujia",
+    "allowed_s": 108000.0,
+    "used_s": 23460.6,
+    "reserved_s": 0.0,
+    "remaining_s": 84539.4,
+    "seconds_precision": 0.1,
+    "jobs": {
+      "jiyujia/enveda-075-v80-guarded-npx-v4/1": "QUEUED",
+      "jiyujia/enveda-075-v80-nofill-c41-candidate/1": "QUEUED"
+    },
+    "scope": "Official quota and exact-version status reads. Remaining quota and resource assignment are distinct."
+  }
+}

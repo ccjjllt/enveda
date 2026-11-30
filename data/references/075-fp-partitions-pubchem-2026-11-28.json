@@ -1,0 +1,337 @@
+{
+  "purpose": "Externally measured PubChem roster check conditioned on C34 already selecting 100 candidates. Formula strata fixed, same original FPNet A as earlier main-pool studies, four genuinely new nominations, control stock 25. No additional neural forwards.",
+  "source": "jiyujia/enveda-075b-massbank-pubchem-depth/2",
+  "stages": {
+    "blind": {
+      "ref": "jiyujia/enveda-075-pc-partitions-mb110/1",
+      "source_sha256": "4c35499eceeb99b139d38685d2db251f8b1ec4fe6133a57db888c73758079efe",
+      "status": "COMPLETE",
+      "seal": {
+        "output_sha256": "2f06c82c3df90583cdced1ba11e96dfc6051eb426665b8b3f101fd487e45fee1",
+        "inputs": {
+          "n_bits": 10226,
+          "query_sha256": "74929665fcceed3eb50e38f1bba500f7d208e21f7874c397b94df9071b6e75d5",
+          "native_helper_sha256": "e3d6474361cb1082f64dcc0d64de90cddd7a23ba9458b118e0edd0c6f540e8b6",
+          "bits_sha256": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+          "model_sha256": "edccf479a2a2e53461a06bc5e1aee4341b22abb32302c4f6d2c45281000d742a"
+        },
+        "scope": "PubChem C34 previously committed top 100, frozen formula slots. Primary comparison half vs native A, and both against published C34 first 25. Historical final top-five only allows one within-formula reversal. Four extra nominations are outside all original sources.",
+        "parent_sha256": "342971d3abdb3b7b9fc54e944d992d9218b13ca066ce2f1dccbae5b1e7543376",
+        "depth_sha256": "ca1042629166b8935e1f08f726586246c763ee31f64de02865c41a19d5363f24",
+        "queries": 110,
+        "cached_model_outputs": "133bab5cd338904efd7fc2fb942900c519777c1dccf7b95468ee8dbfe9a86187",
+        "additional_model_calls": 0
+      }
+    },
+    "score": {
+      "ref": "jiyujia/enveda-075-pc-partitions-score/1",
+      "source_sha256": "ed2f21fe618bd56a1027a41b777df5c34aae5917a6ef01784212c700647ea0f7",
+      "status": "COMPLETE"
+    }
+  },
+  "updated_utc": "2026-11-28T08:44:48+00:00",
+  "status": "SCORED",
+  "result": {
+    "queries": 110,
+    "scaffolds": 94,
+    "panels": {
+      "branch": {
+        "released_c34": {
+          "mrr": 0.2473683047299648,
+          "delta_vs_native": 0.11724567273940738,
+          "scaffold_ci95": [
+            0.06757251052931058,
+            0.1678497374578108
+          ],
+          "top1": 19,
+          "top5": 36,
+          "hits": 59,
+          "gained_first": 11,
+          "lost_first": 1,
+          "combined_swaps": 0,
+          "delta_vs_released_c34": 0.0,
+          "ci95_vs_released_c34": [
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "mrr": 0.13012263199055743,
+          "delta_vs_native": 0.0,
+          "scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 9,
+          "top5": 18,
+          "hits": 38,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 0,
+          "delta_vs_released_c34": -0.11724567273940738,
+          "ci95_vs_released_c34": [
+            -0.1678497374578108,
+            -0.06757251052931058
+          ]
+        },
+        "half": {
+          "mrr": 0.09174325313489401,
+          "delta_vs_native": -0.038379378855663435,
+          "scaffold_ci95": [
+            -0.07646977705602102,
+            -0.004455669050467139
+          ],
+          "top1": 5,
+          "top5": 14,
+          "hits": 39,
+          "gained_first": 0,
+          "lost_first": 4,
+          "combined_swaps": 7,
+          "delta_vs_released_c34": -0.15562505159507084,
+          "ci95_vs_released_c34": [
+            -0.22092710774322044,
+            -0.09285074326728729
+          ]
+        },
+        "mean": {
+          "mrr": 0.08996915549082425,
+          "delta_vs_native": -0.04015347649973317,
+          "scaffold_ci95": [
+            -0.09019343541373533,
+            0.010718412003079603
+          ],
+          "top1": 6,
+          "top5": 13,
+          "hits": 37,
+          "gained_first": 2,
+          "lost_first": 5,
+          "combined_swaps": 8,
+          "delta_vs_released_c34": -0.15739914923914056,
+          "ci95_vs_released_c34": [
+            -0.23255545557556917,
+            -0.08706658413517569
+          ]
+        },
+        "shuffled_half": {
+          "mrr": 0.12946795679584566,
+          "delta_vs_native": -0.0006546751947117846,
+          "scaffold_ci95": [
+            -0.02882466645618996,
+            0.027311473143580078
+          ],
+          "top1": 9,
+          "top5": 20,
+          "hits": 38,
+          "gained_first": 2,
+          "lost_first": 2,
+          "combined_swaps": 5,
+          "delta_vs_released_c34": -0.11790034793411915,
+          "ci95_vs_released_c34": [
+            -0.17454997152040747,
+            -0.0654535578434551
+          ]
+        }
+      },
+      "outside": {
+        "released_c34": {
+          "mrr": 0.0030303030303030303,
+          "delta_vs_native": 0.0,
+          "scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 0,
+          "top5": 1,
+          "hits": 1,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 0,
+          "delta_vs_released_c34": 0.0,
+          "ci95_vs_released_c34": [
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "mrr": 0.0030303030303030303,
+          "delta_vs_native": 0.0,
+          "scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 0,
+          "top5": 1,
+          "hits": 1,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 0,
+          "delta_vs_released_c34": 0.0,
+          "ci95_vs_released_c34": [
+            0.0,
+            0.0
+          ]
+        },
+        "half": {
+          "mrr": 0.0,
+          "delta_vs_native": -0.0030303030303030303,
+          "scaffold_ci95": [
+            -0.009708737864077669,
+            0.0
+          ],
+          "top1": 0,
+          "top5": 0,
+          "hits": 0,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 7,
+          "delta_vs_released_c34": -0.0030303030303030303,
+          "ci95_vs_released_c34": [
+            -0.009708737864077669,
+            0.0
+          ]
+        },
+        "mean": {
+          "mrr": 0.0,
+          "delta_vs_native": -0.0030303030303030303,
+          "scaffold_ci95": [
+            -0.009708737864077669,
+            0.0
+          ],
+          "top1": 0,
+          "top5": 0,
+          "hits": 0,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 8,
+          "delta_vs_released_c34": -0.0030303030303030303,
+          "ci95_vs_released_c34": [
+            -0.009708737864077669,
+            0.0
+          ]
+        },
+        "shuffled_half": {
+          "mrr": 0.0022727272727272726,
+          "delta_vs_native": -0.0007575757575757574,
+          "scaffold_ci95": [
+            -0.002427184466019417,
+            0.0
+          ],
+          "top1": 0,
+          "top5": 1,
+          "hits": 1,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 5,
+          "delta_vs_released_c34": -0.0007575757575757574,
+          "ci95_vs_released_c34": [
+            -0.002427184466019417,
+            0.0
+          ]
+        }
+      },
+      "combined": {
+        "released_c34": {
+          "mrr": 0.3368516738288762,
+          "delta_vs_native": 0.0,
+          "scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 33,
+          "top5": 41,
+          "hits": 58,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 0,
+          "delta_vs_released_c34": 0.0,
+          "ci95_vs_released_c34": [
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "mrr": 0.3368516738288762,
+          "delta_vs_native": 0.0,
+          "scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "top1": 33,
+          "top5": 41,
+          "hits": 58,
+          "gained_first": 0,
+          "lost_first": 0,
+          "combined_swaps": 0,
+          "delta_vs_released_c34": 0.0,
+          "ci95_vs_released_c34": [
+            0.0,
+            0.0
+          ]
+        },
+        "half": {
+          "mrr": 0.33079106776827016,
+          "delta_vs_native": -0.0060606060606060615,
+          "scaffold_ci95": [
+            -0.01904761904761905,
+            0.0
+          ],
+          "top1": 32,
+          "top5": 41,
+          "hits": 58,
+          "gained_first": 0,
+          "lost_first": 1,
+          "combined_swaps": 7,
+          "delta_vs_released_c34": -0.0060606060606060615,
+          "ci95_vs_released_c34": [
+            -0.01904761904761905,
+            0.0
+          ]
+        },
+        "mean": {
+          "mrr": 0.33079106776827016,
+          "delta_vs_native": -0.0060606060606060615,
+          "scaffold_ci95": [
+            -0.01904761904761905,
+            0.0
+          ],
+          "top1": 32,
+          "top5": 41,
+          "hits": 58,
+          "gained_first": 0,
+          "lost_first": 1,
+          "combined_swaps": 8,
+          "delta_vs_released_c34": -0.0060606060606060615,
+          "ci95_vs_released_c34": [
+            -0.01904761904761905,
+            0.0
+          ]
+        },
+        "shuffled_half": {
+          "mrr": 0.3277607647379671,
+          "delta_vs_native": -0.00909090909090909,
+          "scaffold_ci95": [
+            -0.02631578947368421,
+            0.0
+          ],
+          "top1": 31,
+          "top5": 41,
+          "hits": 58,
+          "gained_first": 0,
+          "lost_first": 2,
+          "combined_swaps": 5,
+          "delta_vs_released_c34": -0.00909090909090909,
+          "ci95_vs_released_c34": [
+            -0.02631578947368421,
+            0.0
+          ]
+        }
+      }
+    },
+    "status": "SCORED",
+    "blind_sha256": "2f06c82c3df90583cdced1ba11e96dfc6051eb426665b8b3f101fd487e45fee1",
+    "per_query_sha256": "0f1ffa02bf7f0b6ada32dc1c3ed35b9aac6e37c0956f4db3675ffb86008b2ca8",
+    "primary": "PubChem C34 previously committed top 100, frozen formula slots. Primary comparison half vs native A, and both against published C34 first 25. Historical final top-five only allows one within-formula reversal. Four extra nominations are outside all original sources.",
+    "full_pool_true_identities": 75
+  },
+  "per_query": "075-fp-partitions-pubchem-2026-11-28.csv"
+}

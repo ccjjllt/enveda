@@ -1,0 +1,27 @@
+{
+  "status": "ERROR",
+  "gpu": "zhuating/enveda-whuf-four-msgpt-v2/2",
+  "scoring": "zhuating/enveda-whuf-four-msgpt-v2-score/1",
+  "public_asset_ref": "flyfish666/casmi26-ms-gpt-20261031-public-assets/1",
+  "source_revision": "ec032f87dcaa54c6380176c2f959e11335440ae5",
+  "source_check": "All 32 Python modules plus model configuration and calibration match original source after normalizing line endings.",
+  "protocol_zh": "复用 MARLIN 的四个公开匿名 [M+H]+ 实测谱和盲排首分子式。NPLIB1 官方模型搭配作者 LoRA，固定每题每臂64次，16个概率阈值各4次，单阈值64次。按作者频次与修复排序，提交候选须满足实测中性质量10 ppm。封存后独立 CPU 计分。",
+  "scope_zh": "这四题曾用于 MARLIN，因此用于模型迁移诊断。采用项目闭壳层子式分解与 20 ppm，而作者论文主要对照使用已知分子式和作者基准注释。冻结原始分子式预测，仅比较本次两个 MS-GPT 臂。",
+  "provenance_zh": "Kaggle 权重镜像与公开发布清单固定。MIST 镜像文件在公开作者版本中的文件名与 Zenodo 直发版本相异，未核对两个包装文件的张量是否逐项一致。",
+  "driver_sha256": "df9a81a056d7db626bcbf9349af72cc7814ad87cb05e3ec9330743323439cd08",
+  "scorer_sha256": "7deee16b495e1d6e5fa1831f5b9315a9ef2ff0b0add9fb2f77f49c4c99286bfd",
+  "packaged_sha256": "0495066108cbd5c7a3e439e0e016ffc287e40548d53b4c2d0547783e861e79db",
+  "marlin_control": "075-whuf-marlin-four-pilot-2026-11-28.json",
+  "checked_utc": "2026-11-28T16:50:02.118962+00:00",
+  "gpu_status": "ERROR",
+  "attempts": [
+    {
+      "gpu": "zhuating/enveda-whuf-four-msgpt-v2/1",
+      "status": "ERROR",
+      "cause": "RDKit was imported before the mounted wheel was installed.",
+      "packaged_sha256": "fcbe5d76738ebaee1cd06c9bff840058a626c8edb5e94efcb4829118c1ec0f3d"
+    }
+  ],
+  "recovery": "Install the exact offline RDKit wheel before importing the experiment modules.",
+  "error": "enveda-whuf-four-msgpt-v2/2: ERROR"
+}

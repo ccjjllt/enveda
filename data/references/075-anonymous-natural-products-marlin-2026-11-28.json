@@ -1,0 +1,83 @@
+{
+  "status": "SCORED",
+  "version": 1,
+  "ref": "jiyujia/enveda-075-anon-marlin-positive/1",
+  "scorer_sha256": "94c190691449d430953a759b4a8685ec6b5965560ea3208de4a837c12389d3a4",
+  "frozen": {
+    "kernel": "jiyujia/enveda-075-anon-marlin-positive",
+    "source_sha256": "d1e15562b4012d6aad2a0464afea93be1a00597499e2d3c277adcd9d0b507182",
+    "driver_sha256": "b6393cda60c4143c76f8b0fe5ff097ce8e67a434624919c185f1170229f3bfe7",
+    "anonymous_spectra_sha256": "04a3a5c726d5094e2e5e7f4e3afec05f4ff655c7b64b0ac8ce8da98e4d4aad14",
+    "source_formula_ranks_sha256": "2c63507a042cc258ef22dc2d0dcb8469e6e91f2c29e628dbf6501189ecf01771",
+    "source_formula_seal_sha256": "957ddec743b7c2a42e71429f601f07a39183319d57e7e05886c4b0e73beab391",
+    "draws": 64,
+    "competition_submission": false,
+    "scope": "One anonymous [M+H]+ Q-ToF scan, blind first formula. Negative scans excluded prior to MIST. Only approved model weights, tokenizer and the wheel subdirectory of pre-existing CPU preparation are read from mounts."
+  },
+  "training_and_weights": "data/references/075-marlin-readiness-2026-11-28.json",
+  "upstream_instrument_mapping": "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/mist/utils/chem_utils.py#L139-L149",
+  "upstream_positive_benchmark": "https://github.com/du-lab-data-science/MARLIN/blob/4ebbdb462109c6779175a07b950f75bda62f3f1c/src/marlin/configs/infer_nplib1_mist.yaml",
+  "selection_rule": "Positive [M+H]+, blind first formula regardless of correctness; fixed before comparing the primary formula with author labels. No output reranking with literature information.",
+  "kernel_status": "COMPLETE",
+  "updated_utc": "2026-11-28T09:55:08+00:00",
+  "independent_scoring": {
+    "status": "scored",
+    "n_eligible_queries": 1,
+    "n_unsupported_queries": 1,
+    "model": "MARLIN(MIST) with blind first formula",
+    "ranked_sha256": "321f1d0dda27cca6e3ec99851db897868ee9e96649f0d6c5f512ae32112562e7",
+    "output_seal_sha256": "8f8a1c7927e3551ebeed2bbbe994ca5b0739ca6508dbf79a1d9cc7b1807b5794",
+    "labels_sha256": "9b7e1d90bae2c30dd0c77381b5ff31d62098b4a835218827259333c9fc8abc97",
+    "source_binding_seal_sha256": "a480386c730a7d33d744b76cd897d2dc70661da821badf718664b65536f3f8a4",
+    "results": [
+      {
+        "query_id": "q_f5a46e55f8c21561a1aa4dcf",
+        "compound": "anthracaurisin A",
+        "status": "unsupported_negative_mode",
+        "candidates": 0
+      },
+      {
+        "query_id": "q_fc2ba33d02cd58999b3ac092",
+        "compound": "Paecilamide",
+        "status": "scored",
+        "candidate_count": 1,
+        "rank": null,
+        "hit_at_1": false,
+        "hit_at_5": false,
+        "hit_at_25": false,
+        "mrr_at_25": 0.0
+      }
+    ]
+  },
+  "prediction_seal": {
+    "status": "sealed",
+    "device": "cpu",
+    "accepted": 1,
+    "distinct_decoder_ranked": 1,
+    "draws": 64,
+    "top25": 1,
+    "sampling_seconds": [
+      191.42149777400004,
+      177.29416314000002,
+      182.575386675,
+      179.73471460700011
+    ],
+    "cold_seconds": 33.18518527399999,
+    "query_id": "q_fc2ba33d02cd58999b3ac092",
+    "scan_id": "s_b8d31f90cf52b258e05dd034",
+    "raw_peaks": 6000,
+    "assigned_subformulae": 46,
+    "on_bits": 38,
+    "formula_condition": "C18H27N3O4",
+    "formula_rank": 1,
+    "inputs_sha256": "04a3a5c726d5094e2e5e7f4e3afec05f4ff655c7b64b0ac8ce8da98e4d4aad14",
+    "formula_ranks_sha256": "2c63507a042cc258ef22dc2d0dcb8469e6e91f2c29e628dbf6501189ecf01771",
+    "input_formula_seal_sha256": "957ddec743b7c2a42e71429f601f07a39183319d57e7e05886c4b0e73beab391",
+    "measured_neutral_mass": 349.20072354800004,
+    "source_checkpoint_sha256": "80aaf2856119cbb818fb5e4f367ebb0bba518a3b668b2421274247b81f461f9d",
+    "encoder_sha256": "2ddefb5cdf05982bed94f2a449a15e82edb39caaf7c9161e7e624880dcf6c57b",
+    "ranked_sha256": "321f1d0dda27cca6e3ec99851db897868ee9e96649f0d6c5f512ae32112562e7",
+    "driver_sha256": "b6393cda60c4143c76f8b0fe5ff097ce8e67a434624919c185f1170229f3bfe7",
+    "scorer_keys": "Official 2026.03.3 normalized key and heavy atom composition."
+  }
+}

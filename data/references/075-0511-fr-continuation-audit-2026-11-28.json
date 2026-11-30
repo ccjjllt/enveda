@@ -1,0 +1,47 @@
+{
+  "status_checked_utc": "2026-11-28T11:09:52.713887+00:00",
+  "metadata_checked_utc": "2026-11-28T11:11:40.001970+00:00",
+  "competition_submission": false,
+  "running_parents": {
+    "mb110": {
+      "ref": "ccjjllt/enveda-075-0511-mb110-fr-plan-r2/1",
+      "status": "RUNNING",
+      "enable_gpu": false,
+      "enable_internet": false,
+      "source_sha256": "c56ab8ee8910e26769af41475719f13433084379c119fa7bb21b1034a002572c",
+      "source_matches_staged_script": true,
+      "next": "ccjjllt/enveda-075-0511-mb110-fr-physical/1",
+      "next_exact_version_http": 403
+    },
+    "np60": {
+      "ref": "jiyujia/enveda-075-0511-np60-native-top5/1",
+      "status": "RUNNING",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine_shape": "NvidiaTeslaT4",
+      "next": "jiyujia/enveda-075-0511-np60-fr-plan/1",
+      "next_exact_version_http": 403
+    }
+  },
+  "observation_limits": "The ordinary authenticated output endpoint returned zero log rows or files for both running versions. The live log endpoint by exact ref returned HTTP 404. A RUNNING state gives no read on stage completion or throughput.",
+  "continuations": {
+    "mb110": "Existing mb110-fr-cpuonly-1128 worker held its exclusive lock. On plan completion it reads the sealed nominations before proceeding to the CPU physical stage.",
+    "np60": "Existing envedaFR0511NP worker held its exclusive lock. It waits for the exact native GPU result seal before dispatching the CPU plan.",
+    "physical_package_check": "Both rebuilt from the pinned runner in isolated temporary directories. CPU and internet settings are explicit and each mounts its own exact planner version. Neither package has a label payload."
+  },
+  "mb110_blind_cache_interface_audit": {
+    "new_source_seal_sha256": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+    "old_transfer_cache_sha256": "224944df2491634e18eeb3d056912da6dff8bbdefd226b68af3e534118c8f565",
+    "queries": 110,
+    "same_ice_and_gl_spectra_in_0511": 110,
+    "exact_old_accepted_spectra": 76,
+    "same_literal_rank5_incumbent": 11,
+    "exact_old_spectra_and_same_literal_incumbent": 7,
+    "exact_old_spectra_and_incumbent_score_present": 7,
+    "literal_incumbent_and_spectra_cases": ["U003", "U008", "U011", "U057", "U062", "U081", "U098"],
+    "cached_c34_nominees_on_those_cases": 25,
+    "cached_c34_nominees_with_exact_cpu_scores": 25,
+    "cached_c34_nominees_already_present_by_literal_in_0511_sources": 0,
+    "scope": "Sealed inputs and prediction evidence only. The literal check leaves normalized-identity novelty, rank-five formula, eligibility, and score effects to the existing transfer plan and held-out scorer. C34 is a replay of comparable archived nominations and CPU scores. FR is a fresh nomination followed by physical prediction on the same two archived native spectrum streams."
+  }
+}

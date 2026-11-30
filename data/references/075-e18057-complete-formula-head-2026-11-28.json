@@ -1,0 +1,428 @@
+{
+  "status": "SCORED",
+  "account": "jiyujia",
+  "device": "CPU",
+  "competition_submission": false,
+  "code_sha256": "00b0b1fb284ccbc4e58b36f411a733e8aec777cdc8b6e9532e52ce388a579bec",
+  "scope": "Complete bounded neutral formula ranking; E180 scaffold and identity exclusion; CPU only.",
+  "checked_utc": "2026-11-28T15:53:50+00:00",
+  "predict_build": {
+    "runtime_sha256": "227f6526dd6eb4eaf33ff9913c42af81d9b6bdd646be2ec3086fb1c77d231398",
+    "mounts": [
+      "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+      "jiyujia/enveda-075-e18057-native-query-features/1",
+      "jiyujia/enveda-075-e18057-catalog-formula/1",
+      "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "jiyujia/enveda-075-formula-catalog-prior/1"
+    ],
+    "inputs": {
+      "training": "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+      "training_pin": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+      "external": "jiyujia/enveda-075-e18057-native-query-features/1",
+      "external_pin": "3b9732932847018f9212151f943ff74b01ecb08504de5914424afb2b76c05d79",
+      "formula": "jiyujia/enveda-075-e18057-catalog-formula/1",
+      "formula_pin": "316b9c2f6c7af3c47d71afef31bfee9586f9cda2dcb92f1434a37224374ee18e",
+      "proposal": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal_pin": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "query_manifest": "6e186305b998e7a6fba5b71204730487cfdc9c57919574fc76d8694d1c14f950",
+      "blind": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    }
+  },
+  "prediction": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+  "prediction_status": "COMPLETE",
+  "prediction_seal": {
+    "status": "sealed",
+    "inputs": {
+      "training": "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+      "training_pin": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+      "external": "jiyujia/enveda-075-e18057-native-query-features/1",
+      "external_pin": "3b9732932847018f9212151f943ff74b01ecb08504de5914424afb2b76c05d79",
+      "formula": "jiyujia/enveda-075-e18057-catalog-formula/1",
+      "formula_pin": "316b9c2f6c7af3c47d71afef31bfee9586f9cda2dcb92f1434a37224374ee18e",
+      "proposal": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal_pin": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "query_manifest": "6e186305b998e7a6fba5b71204730487cfdc9c57919574fc76d8694d1c14f950",
+      "blind": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    },
+    "cases": 57,
+    "candidates": 5580,
+    "paired": 31,
+    "rankings_sha256": "81a263f67241349716b20bb22c1ae9112e4921dbab4d08c3b4e721a1ac010371",
+    "weights_sha256": "afc941c25f2bf569a7044992b537f2da0b001bca15907a7f4cf848fd24c975b3",
+    "training": {
+      "identities": 654,
+      "feasible_truth": 654,
+      "eligible": 654,
+      "eligible_scaffolds": 439,
+      "candidates": 73365,
+      "max_candidates": 977,
+      "formula_fit": {
+        "iterations": 24,
+        "objective": 1.5084064354932885
+      },
+      "spectral_fit": {
+        "iterations": 35,
+        "objective": 1.2018019394205584
+      }
+    },
+    "validation": {
+      "identities": 181,
+      "feasible_truth": 181,
+      "scaffold_components": 115,
+      "arms": {
+        "formula": {
+          "top1": 131,
+          "top5": 162
+        },
+        "spectral": {
+          "top1": 136,
+          "top5": 160
+        }
+      }
+    },
+    "policy": "All formulas in the frozen bounded measured-mass roster receive a score. Use only train components to fit the formula baseline and its 12-dimensional spectrum interactions. Blind donor uses the same ion and encoded scan count within 10 Da."
+  },
+  "prediction_seal_sha256": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+  "grade_build": {
+    "runtime_sha256": "02d77184f516531b83c55d89689266695a69729947d5a3f2e9cb355c65cbd444",
+    "mounts": [
+      "jiyujia/enveda-075-e18057-complete-formula-head/1",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-los-formula-reachability/1"
+    ],
+    "inputs": {
+      "prediction": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+      "prediction_pin": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+      "labels": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "labels_pin": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+      "reachability": "jiyujia/enveda-075-los-formula-reachability/1",
+      "reachability_pin": "e3eb7aff876120efe71821d2ddb6f3659da847c339cee98a379d929c6ad1b04d"
+    }
+  },
+  "grade": "jiyujia/enveda-075-e18057-complete-formula-head-score/2",
+  "grade_status": "COMPLETE",
+  "prior_grade_error": "RuntimeError: enveda-075-e18057-complete-formula-head-score/1 ERROR: \nTraceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 5, in <module>\n    version = subprocess.run([sys.executable, '-c', 'from rdkit import rdBase; print(rdBase.rdkitVersion)'],\n              ^^^^^^^^^^\nNameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'?\n/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n[NbConvertApp] Converting notebook __script__.ipynb to html\n[NbConvertApp] Writing 340001 bytes to __results__.html\n",
+  "grade_code_sha256": "bcf00ac9a2e60b79f414a12072a709e254ffd2ed3055d99e4663cae64bcc439c",
+  "result": {
+    "status": "scored",
+    "inputs": {
+      "prediction": "jiyujia/enveda-075-e18057-complete-formula-head/1",
+      "prediction_pin": "9719787771acde3a2960f3dc2c5b91ddbff1bae07ebd577712d3bc2917f87a83",
+      "labels": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "labels_pin": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+      "reachability": "jiyujia/enveda-075-los-formula-reachability/1",
+      "reachability_pin": "e3eb7aff876120efe71821d2ddb6f3659da847c339cee98a379d929c6ad1b04d"
+    },
+    "cases": 57,
+    "training": {
+      "identities": 654,
+      "feasible_truth": 654,
+      "eligible": 654,
+      "eligible_scaffolds": 439,
+      "candidates": 73365,
+      "max_candidates": 977,
+      "formula_fit": {
+        "iterations": 24,
+        "objective": 1.5084064354932885
+      },
+      "spectral_fit": {
+        "iterations": 35,
+        "objective": 1.2018019394205584
+      }
+    },
+    "validation": {
+      "identities": 181,
+      "feasible_truth": 181,
+      "scaffold_components": 115,
+      "arms": {
+        "formula": {
+          "top1": 131,
+          "top5": 162
+        },
+        "spectral": {
+          "top1": 136,
+          "top5": 160
+        }
+      }
+    },
+    "feasible_truth": 57,
+    "total_candidates": 5580,
+    "metrics": {
+      "mass": {
+        "top1": 4,
+        "top2": 11,
+        "top5": 25
+      },
+      "catalog": {
+        "top1": 37,
+        "top2": 48,
+        "top5": 53
+      },
+      "fiddle": {
+        "top1": 40,
+        "top2": 50,
+        "top5": 54
+      },
+      "c34": {
+        "top1": 34,
+        "top2": 49,
+        "top5": 54
+      },
+      "formula": {
+        "top1": 44,
+        "top2": 50,
+        "top5": 54
+      },
+      "spectral": {
+        "top1": 45,
+        "top2": 51,
+        "top5": 54
+      }
+    },
+    "paired": {
+      "spectral_vs_formula": {
+        "top1": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 1,
+          "gains": 1,
+          "losses": 0,
+          "delta": 0.017543859649122806,
+          "ci95": [
+            0.0,
+            0.05263157894736842
+          ]
+        },
+        "top5": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spectral_vs_catalog": {
+        "top1": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 8,
+          "gains": 9,
+          "losses": 1,
+          "delta": 0.14035087719298245,
+          "ci95": [
+            0.05263157894736842,
+            0.24561403508771928
+          ]
+        },
+        "top5": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 1,
+          "gains": 2,
+          "losses": 1,
+          "delta": 0.017543859649122806,
+          "ci95": [
+            -0.03508771929824561,
+            0.07017543859649122
+          ]
+        }
+      },
+      "spectral_vs_fiddle": {
+        "top1": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 5,
+          "gains": 8,
+          "losses": 3,
+          "delta": 0.08771929824561403,
+          "ci95": [
+            -0.017543859649122806,
+            0.21052631578947367
+          ]
+        },
+        "top5": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 0,
+          "gains": 1,
+          "losses": 1,
+          "delta": 0.0,
+          "ci95": [
+            -0.05263157894736842,
+            0.05263157894736842
+          ]
+        }
+      },
+      "spectral_vs_c34": {
+        "top1": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 11,
+          "gains": 14,
+          "losses": 3,
+          "delta": 0.19298245614035087,
+          "ci95": [
+            0.05263157894736842,
+            0.3333333333333333
+          ]
+        },
+        "top5": {
+          "cases": 57,
+          "scaffold_groups": 57,
+          "net": 0,
+          "gains": 2,
+          "losses": 2,
+          "delta": 0.0,
+          "ci95": [
+            -0.07017543859649122,
+            0.07017543859649122
+          ]
+        }
+      }
+    },
+    "matched_wrong": {
+      "cases": 31,
+      "metrics": {
+        "spectral": {
+          "top1": 25,
+          "top2": 28,
+          "top5": 29
+        },
+        "wrong_spectrum": {
+          "top1": 24,
+          "top2": 27,
+          "top5": 29
+        }
+      },
+      "paired": {
+        "top1": {
+          "cases": 31,
+          "scaffold_groups": 31,
+          "net": 1,
+          "gains": 1,
+          "losses": 0,
+          "delta": 0.03225806451612903,
+          "ci95": [
+            0.0,
+            0.0967741935483871
+          ]
+        },
+        "top5": {
+          "cases": 31,
+          "scaffold_groups": 31,
+          "net": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "witnessed_stock_misses": {
+      "cases": 42,
+      "metrics": {
+        "mass": {
+          "top1": 3,
+          "top2": 7,
+          "top5": 17
+        },
+        "catalog": {
+          "top1": 29,
+          "top2": 36,
+          "top5": 39
+        },
+        "fiddle": {
+          "top1": 30,
+          "top2": 37,
+          "top5": 40
+        },
+        "c34": {
+          "top1": 25,
+          "top2": 36,
+          "top5": 40
+        },
+        "formula": {
+          "top1": 34,
+          "top2": 37,
+          "top5": 39
+        },
+        "spectral": {
+          "top1": 35,
+          "top2": 38,
+          "top5": 39
+        }
+      },
+      "original_union": {
+        "top2": 40,
+        "top5": 41
+      },
+      "spectral_vs_fiddle": {
+        "top2": {
+          "cases": 42,
+          "scaffold_groups": 42,
+          "net": 1,
+          "gains": 1,
+          "losses": 0,
+          "delta": 0.023809523809523808,
+          "ci95": [
+            0.0,
+            0.07142857142857142
+          ]
+        },
+        "top5": {
+          "cases": 42,
+          "scaffold_groups": 42,
+          "net": -1,
+          "gains": 0,
+          "losses": 1,
+          "delta": -0.023809523809523808,
+          "ci95": [
+            -0.07142857142857142,
+            0.0
+          ]
+        }
+      },
+      "spectral_vs_original_union": {
+        "top2": {
+          "cases": 42,
+          "scaffold_groups": 42,
+          "net": -2,
+          "gains": 0,
+          "losses": 2,
+          "delta": -0.047619047619047616,
+          "ci95": [
+            -0.11904761904761904,
+            0.0
+          ]
+        },
+        "top5": {
+          "cases": 42,
+          "scaffold_groups": 42,
+          "net": -2,
+          "gains": 0,
+          "losses": 2,
+          "delta": -0.047619047619047616,
+          "ci95": [
+            -0.11904761904761904,
+            0.0
+          ]
+        }
+      },
+      "added_beyond_original_union": {
+        "top2": 0,
+        "top5": 0
+      }
+    },
+    "rows_sha256": "c70e75063deaac8364bb687875aca4e86327428731cf45d36a5b3ebb81b6d4cc",
+    "scope": "Non-protonated E18057 shares the source with training but frozen identities and generic scaffolds are excluded. Formula access of a raw LOTS literal is not structure ranking or Kaggle leaderboard evidence."
+  },
+  "result_sha256": "cf8591cebdb148de977b6050012827bda5d967b07e283ca84ff55e9e17e3de91"
+}

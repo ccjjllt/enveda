@@ -1,0 +1,531 @@
+{
+  "account": "jiyujia",
+  "device": "CPU",
+  "competition_submission": false,
+  "three_ion_fit": "jiyujia/enveda-075-e180-native-adduct-listwise-probe/1",
+  "three_ion_result_sha256": "613dea0b9aea380522dd62da02f0d7128589b29d24b3e5ad59223f11aaeb7064",
+  "status": "SCORED",
+  "ready": {
+    "train": {
+      "identities": 111,
+      "per_adduct": {
+        "[M+NH4]+": 29,
+        "[M-2H2O+H]+": 28,
+        "[M-H2O+H]+": 29,
+        "[M-H2O-H]-": 28
+      }
+    },
+    "validation": {
+      "identities": 55,
+      "per_adduct": {
+        "[M+NH4]+": 15,
+        "[M-2H2O+H]+": 15,
+        "[M-H2O+H]+": 13,
+        "[M-H2O-H]-": 15
+      }
+    }
+  },
+  "runtime_sha256": "26e6eb69f7f513cccc7e2c7a9f9fcbfd95e53c56e409b001dec27372a98c8e89",
+  "source_sha256": "551fec441452560315fac5baff8a7f568ddad04d458d4d140b173cd53b9c750e",
+  "input_pins": {
+    "features": "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+    "feature_seal": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+    "candidates": "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1",
+    "candidate_seal": "0330e2510e559961a0960f1da2ea85669b4f39c30e786c41bc7937cc48d425dc"
+  },
+  "checked_utc": "2026-11-28T15:15:48+00:00",
+  "fit": "jiyujia/enveda-075-e180-native-ammonium-probe/1",
+  "fit_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "feature_ref": "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+    "feature_pin": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+    "candidate_ref": "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1",
+    "candidate_pin": "0330e2510e559961a0960f1da2ea85669b4f39c30e786c41bc7937cc48d425dc",
+    "census": {
+      "train": {
+        "identities": 111,
+        "per_adduct": {
+          "[M-H2O+H]+": 29,
+          "[M-2H2O+H]+": 28,
+          "[M-H2O-H]-": 28,
+          "[M+NH4]+": 29
+        },
+        "components": 97
+      },
+      "validation": {
+        "identities": 55,
+        "per_adduct": {
+          "[M-H2O+H]+": 13,
+          "[M-2H2O+H]+": 15,
+          "[M-H2O-H]-": 15,
+          "[M+NH4]+": 15
+        },
+        "components": 50
+      }
+    },
+    "negative_budget": 16,
+    "spectral_projection_dimensions": 8,
+    "fitted_bit_columns": 256,
+    "ridge": 0.05,
+    "optimization": {
+      "adduct_prior": {
+        "iterations": 26,
+        "training_objective": 1.5177633775936203
+      },
+      "spectral_residual": {
+        "iterations": 32,
+        "training_objective": 0.35868721438726703
+      }
+    },
+    "validation": {
+      "c34": {
+        "identities": 55,
+        "groups": 58,
+        "scaffold_components": 50,
+        "mrr": 0.26163908284229137,
+        "top": {
+          "1": 7,
+          "5": 23,
+          "10": 43
+        },
+        "delta_mrr": 0.0,
+        "scaffold_paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_top1": {
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "adduct_prior": {
+        "identities": 55,
+        "groups": 58,
+        "scaffold_components": 50,
+        "mrr": 0.3052997255269982,
+        "top": {
+          "1": 7,
+          "5": 30,
+          "10": 46
+        },
+        "delta_mrr": 0.04366064268470686,
+        "scaffold_paired_ci95": [
+          -0.04851508080382196,
+          0.1372505162322713
+        ],
+        "paired_top1": {
+          "gains": 6,
+          "losses": 6
+        }
+      },
+      "spectral_residual": {
+        "identities": 55,
+        "groups": 58,
+        "scaffold_components": 50,
+        "mrr": 0.3330973772217088,
+        "top": {
+          "1": 8,
+          "5": 31,
+          "10": 43
+        },
+        "delta_mrr": 0.07145829437941738,
+        "scaffold_paired_ci95": [
+          -0.028252222331832954,
+          0.1709480365385836
+        ],
+        "paired_top1": {
+          "gains": 7,
+          "losses": 6
+        }
+      },
+      "spectral_vs_prior": {
+        "identities": 55,
+        "groups": 58,
+        "scaffold_components": 50,
+        "mrr": 0.3330973772217088,
+        "top": {
+          "1": 8,
+          "5": 31,
+          "10": 43
+        },
+        "delta_mrr": 0.02779765169471052,
+        "scaffold_paired_ci95": [
+          -0.03681974345498576,
+          0.09734914117935235
+        ],
+        "paired_top1": {
+          "gains": 4,
+          "losses": 3
+        }
+      }
+    },
+    "validation_by_adduct": {
+      "[M-H2O+H]+": {
+        "c34": {
+          "identities": 13,
+          "groups": 13,
+          "scaffold_components": 12,
+          "mrr": 0.400487502693385,
+          "top": {
+            "1": 4,
+            "5": 6,
+            "10": 9
+          },
+          "delta_mrr": 0.0,
+          "scaffold_paired_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "adduct_prior": {
+          "identities": 13,
+          "groups": 13,
+          "scaffold_components": 12,
+          "mrr": 0.20821123321123322,
+          "top": {
+            "1": 0,
+            "5": 7,
+            "10": 11
+          },
+          "delta_mrr": -0.19227626948215185,
+          "scaffold_paired_ci95": [
+            -0.39581512118736395,
+            -0.013197751322751392
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 4
+          }
+        },
+        "spectral_residual": {
+          "identities": 13,
+          "groups": 13,
+          "scaffold_components": 12,
+          "mrr": 0.23338776608007378,
+          "top": {
+            "1": 0,
+            "5": 6,
+            "10": 8
+          },
+          "delta_mrr": -0.1670997366133113,
+          "scaffold_paired_ci95": [
+            -0.36826620224138606,
+            -0.002289404129053534
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 4
+          }
+        }
+      },
+      "[M-2H2O+H]+": {
+        "c34": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 15,
+          "mrr": 0.19735042735042735,
+          "top": {
+            "1": 1,
+            "5": 4,
+            "10": 9
+          },
+          "delta_mrr": 0.0,
+          "scaffold_paired_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "adduct_prior": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 15,
+          "mrr": 0.2594475894475894,
+          "top": {
+            "1": 2,
+            "5": 4,
+            "10": 8
+          },
+          "delta_mrr": 0.062097162097162095,
+          "scaffold_paired_ci95": [
+            -0.11170284345284348,
+            0.2409649887149885
+          ],
+          "paired_top1": {
+            "gains": 2,
+            "losses": 1
+          }
+        },
+        "spectral_residual": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 15,
+          "mrr": 0.21200216450216453,
+          "top": {
+            "1": 0,
+            "5": 6,
+            "10": 9
+          },
+          "delta_mrr": 0.014651737151737147,
+          "scaffold_paired_ci95": [
+            -0.10311792374292375,
+            0.11297172272172246
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 1
+          }
+        }
+      },
+      "[M-H2O-H]-": {
+        "c34": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 13,
+          "mrr": 0.3132193732193732,
+          "top": {
+            "1": 2,
+            "5": 9,
+            "10": 12
+          },
+          "delta_mrr": 0.0,
+          "scaffold_paired_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "adduct_prior": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 13,
+          "mrr": 0.4866096866096866,
+          "top": {
+            "1": 5,
+            "5": 10,
+            "10": 13
+          },
+          "delta_mrr": 0.17339031339031344,
+          "scaffold_paired_ci95": [
+            -0.07483333333333331,
+            0.4157316849816849
+          ],
+          "paired_top1": {
+            "gains": 4,
+            "losses": 1
+          }
+        },
+        "spectral_residual": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 13,
+          "mrr": 0.47538982259570495,
+          "top": {
+            "1": 5,
+            "5": 9,
+            "10": 13
+          },
+          "delta_mrr": 0.16217044937633174,
+          "scaffold_paired_ci95": [
+            -0.09661709996498598,
+            0.42663850957049476
+          ],
+          "paired_top1": {
+            "gains": 4,
+            "losses": 1
+          }
+        }
+      },
+      "[M+NH4]+": {
+        "c34": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 15,
+          "mrr": 0.17567700817700818,
+          "top": {
+            "1": 0,
+            "5": 4,
+            "10": 13
+          },
+          "delta_mrr": 0.0,
+          "scaffold_paired_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "adduct_prior": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 15,
+          "mrr": 0.22650793650793652,
+          "top": {
+            "1": 0,
+            "5": 9,
+            "10": 14
+          },
+          "delta_mrr": 0.050830928330928324,
+          "scaffold_paired_ci95": [
+            -0.03074537037037037,
+            0.12528261784511785
+          ],
+          "paired_top1": {
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "spectral_residual": {
+          "identities": 15,
+          "groups": 15,
+          "scaffold_components": 15,
+          "mrr": 0.364532967032967,
+          "top": {
+            "1": 3,
+            "5": 10,
+            "10": 13
+          },
+          "delta_mrr": 0.18885595885595885,
+          "scaffold_paired_ci95": [
+            0.02112767094017095,
+            0.3817740500240499
+          ],
+          "paired_top1": {
+            "gains": 3,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "paired_wrong_spectrum": {
+      "c34": {
+        "identities": 53,
+        "groups": 54,
+        "scaffold_components": 48,
+        "mrr": 0.27127323903128564,
+        "top": {
+          "1": 7,
+          "5": 23,
+          "10": 40
+        },
+        "delta_mrr": 0.0,
+        "scaffold_paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "paired_top1": {
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "adduct_prior": {
+        "identities": 53,
+        "groups": 54,
+        "scaffold_components": 48,
+        "mrr": 0.3069490781754932,
+        "top": {
+          "1": 7,
+          "5": 28,
+          "10": 43
+        },
+        "delta_mrr": 0.03567583914420761,
+        "scaffold_paired_ci95": [
+          -0.0685119674763845,
+          0.13220054874566908
+        ],
+        "paired_top1": {
+          "gains": 6,
+          "losses": 6
+        }
+      },
+      "spectral_residual": {
+        "identities": 53,
+        "groups": 54,
+        "scaffold_components": 48,
+        "mrr": 0.32599356341032265,
+        "top": {
+          "1": 7,
+          "5": 30,
+          "10": 42
+        },
+        "delta_mrr": 0.054720324379036914,
+        "scaffold_paired_ci95": [
+          -0.04381253699998766,
+          0.15362299984976172
+        ],
+        "paired_top1": {
+          "gains": 6,
+          "losses": 6
+        }
+      },
+      "wrong_spectrum_residual": {
+        "identities": 53,
+        "groups": 54,
+        "scaffold_components": 48,
+        "mrr": 0.3111071133823631,
+        "top": {
+          "1": 7,
+          "5": 22,
+          "10": 47
+        },
+        "delta_mrr": 0.03983387435107746,
+        "scaffold_paired_ci95": [
+          -0.07741566617190923,
+          0.1611885044537799
+        ],
+        "paired_top1": {
+          "gains": 7,
+          "losses": 7
+        }
+      },
+      "actual_vs_wrong": {
+        "identities": 53,
+        "groups": 54,
+        "scaffold_components": 48,
+        "mrr": 0.32599356341032265,
+        "top": {
+          "1": 7,
+          "5": 30,
+          "10": 42
+        },
+        "delta_mrr": 0.014886450027959467,
+        "scaffold_paired_ci95": [
+          -0.08441562488437489,
+          0.10983529616512025
+        ],
+        "paired_top1": {
+          "gains": 5,
+          "losses": 5
+        }
+      }
+    },
+    "wrong_spectrum_pairing": {
+      "covered_groups": 54,
+      "total_validation_groups": 58,
+      "distinct_donors": 48,
+      "max_allowed_distance_da": 10.0,
+      "median_distance_da": 1.9786000000000286,
+      "maximum_distance_da": 9.984500000000025
+    },
+    "seconds": 4.240752794999992,
+    "hashes": {
+      "native_adduct_listwise_weights.npz": "66fe7eaa30f726074e2a73a3afc0bec565cfa70f0be4552e567edef51a95de87",
+      "native_adduct_listwise_validation.csv": "a7215591d3217d2870bcafc1c57d9ff78531460542db96569c1f17501c1e254c"
+    },
+    "scope": "Fixed same-formula measured-window isomer ranking within E180. Features/pool are isolated from external panels; conditional true-formula/positive-present candidate evaluation. Correct-spectrum and wrong-spectrum controls preserve the C34 base and candidate set. Ties use frozen candidate ID order."
+  },
+  "result_sha256": "8c10d9a60000b4a78163a5e2d17f01f5cf30329f40861aedbd0b149d28e72db7"
+}

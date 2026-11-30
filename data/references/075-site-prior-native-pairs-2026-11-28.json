@@ -1,0 +1,144 @@
+{
+  "endpoint": "Incremental paired MRR vs native open top five on exact same 60/121/101 archived rosters",
+  "frozen_rule": "Compare leader with first same-formula, same nonempty generic scaffold, Tanimoto >= .70 rival in ranks 2-5, only on identical spectra, weak library < .90 and strict disagreement of ICEBERG/GLACIER. Promote only if trained sibling site score favors the rival.",
+  "weights_sha256": "c6247b3fd3c5bf70a45f9c288922a08bd67dfc23f3ce10541d7a7ad1a7951bfb",
+  "stages": {
+    "blind": {
+      "version": "jiyujia/enveda-075-site-prior-native-pairs/1",
+      "source_sha256": "8a21112056150723286f86ed6131ce397f8e403dbd9eea61ec51efa738dba150",
+      "status": "COMPLETE",
+      "seal": {
+        "status": "sealed",
+        "model_sha256": "c6247b3fd3c5bf70a45f9c288922a08bd67dfc23f3ce10541d7a7ad1a7951bfb",
+        "output_sha256": "8c94a549662851408ddc9d1ad8f367a24686529b4b8a176856535910439247e1",
+        "eligible": {
+          "NP60": 2,
+          "E180": 7,
+          "MB101": 7
+        },
+        "scope": "First close nonempty-scaffold isomer opposing the leader on the two native scores within the physical final five; top1 swap only."
+      }
+    },
+    "score": {
+      "version": "jiyujia/enveda-075-site-prior-pair-score/1",
+      "source_sha256": "45ccdc2880ff2499f6c5fba27ff9ab2e7432efe9a18fd46beb19952633394ec0",
+      "status": "COMPLETE"
+    }
+  },
+  "updated_utc": "2026-11-28T08:30:45+00:00",
+  "status": "SCORED",
+  "result": {
+    "status": "scored",
+    "panels": {
+      "NP60": {
+        "queries": 60,
+        "eligible": 2,
+        "clean_eligible": 1,
+        "metrics": {
+          "control": {
+            "mrr25": 0.4596523615273615,
+            "delta_mrr25": 0.0,
+            "gained_top1": 0,
+            "lost_top1": 0,
+            "clean_gate_only_delta_on_full_panel": 0.0
+          },
+          "site": {
+            "mrr25": 0.4596523615273615,
+            "delta_mrr25": 0.0,
+            "gained_top1": 0,
+            "lost_top1": 0,
+            "clean_gate_only_delta_on_full_panel": 0.0
+          },
+          "null": {
+            "mrr25": 0.4707634726384727,
+            "delta_mrr25": 0.011111111111111112,
+            "gained_top1": 1,
+            "lost_top1": 0,
+            "clean_gate_only_delta_on_full_panel": 0.0
+          },
+          "reverse": {
+            "mrr25": 0.479096805971806,
+            "delta_mrr25": 0.019444444444444445,
+            "gained_top1": 2,
+            "lost_top1": 0,
+            "clean_gate_only_delta_on_full_panel": 0.008333333333333333
+          }
+        }
+      },
+      "E180": {
+        "queries": 121,
+        "eligible": 7,
+        "clean_eligible": 7,
+        "metrics": {
+          "control": {
+            "mrr25": 0.6342409265233767,
+            "delta_mrr25": 0.0,
+            "gained_top1": 0,
+            "lost_top1": 0,
+            "clean_gate_only_delta_on_full_panel": 0.0
+          },
+          "site": {
+            "mrr25": 0.6259764637134593,
+            "delta_mrr25": -0.008264462809917356,
+            "gained_top1": 0,
+            "lost_top1": 2,
+            "clean_gate_only_delta_on_full_panel": -0.008264462809917356
+          },
+          "null": {
+            "mrr25": 0.6245990532451399,
+            "delta_mrr25": -0.009641873278236915,
+            "gained_top1": 0,
+            "lost_top1": 2,
+            "clean_gate_only_delta_on_full_panel": -0.009641873278236915
+          },
+          "reverse": {
+            "mrr25": 0.6122023590302638,
+            "delta_mrr25": -0.022038567493112952,
+            "gained_top1": 0,
+            "lost_top1": 5,
+            "clean_gate_only_delta_on_full_panel": -0.022038567493112952
+          }
+        }
+      },
+      "MB101": {
+        "queries": 101,
+        "eligible": 7,
+        "clean_eligible": 7,
+        "metrics": {
+          "control": {
+            "mrr25": 0.8237623762376238,
+            "delta_mrr25": 0.0,
+            "gained_top1": 0,
+            "lost_top1": 0,
+            "clean_gate_only_delta_on_full_panel": 0.0
+          },
+          "site": {
+            "mrr25": 0.8163366336633664,
+            "delta_mrr25": -0.007425742574257425,
+            "gained_top1": 1,
+            "lost_top1": 2,
+            "clean_gate_only_delta_on_full_panel": -0.007425742574257425
+          },
+          "null": {
+            "mrr25": 0.8287128712871288,
+            "delta_mrr25": 0.0049504950495049506,
+            "gained_top1": 2,
+            "lost_top1": 1,
+            "clean_gate_only_delta_on_full_panel": 0.0049504950495049506
+          },
+          "reverse": {
+            "mrr25": 0.8212871287128714,
+            "delta_mrr25": -0.0024752475247524753,
+            "gained_top1": 3,
+            "lost_top1": 3,
+            "clean_gate_only_delta_on_full_panel": -0.0024752475247524753
+          }
+        }
+      }
+    },
+    "blind_sha256": "8c94a549662851408ddc9d1ad8f367a24686529b4b8a176856535910439247e1",
+    "per_query_sha256": "6dc0c2d652a4041224535ed35543d6bfd39d724be7333787bf611c90b86c3d89",
+    "note": "Three archived development cohorts. Candidate-set coverage is fixed. No new empirical identities or competition score."
+  },
+  "per_query_file": "075-site-prior-native-pairs-2026-11-28.csv"
+}

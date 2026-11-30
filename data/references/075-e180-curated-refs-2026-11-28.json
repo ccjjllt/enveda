@@ -1,0 +1,272 @@
+{
+  "competition_submission": false,
+  "private": true,
+  "internet": false,
+  "accelerator": "Kaggle CPU",
+  "jobs": {
+    "references": {
+      "kernel": "jiyujia/enveda-075-e180-curated-refs/1",
+      "script_sha256": "67e93f5310296f102f0cdcb55a2f3f6b810192bf8f7f94df3c011cb90f771c83",
+      "status": "COMPLETE",
+      "completed": true,
+      "manifest": {
+        "status": "sealed",
+        "queries": 57,
+        "spectra": 201,
+        "rdkit": "2026.03.3",
+        "selection_version": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+        "training": {
+          "by_source": {
+            "drug_plus": {
+              "insufficient_acquisition_provenance": 2545
+            },
+            "enveda-180": {
+              "source_exclusion": 1153785
+            },
+            "gnps": {
+              "insufficient_acquisition_provenance": 220849
+            },
+            "masaryk": {
+              "retained": 652
+            },
+            "massbank": {
+              "insufficient_acquisition_provenance": 101727
+            },
+            "mona": {
+              "insufficient_acquisition_provenance": 92416
+            },
+            "msdial": {
+              "insufficient_acquisition_provenance": 40765
+            },
+            "pluskal_ms2": {
+              "retained": 527581
+            },
+            "riken": {
+              "retained": 347171
+            },
+            "spectraverse": {
+              "insufficient_acquisition_provenance": 50933
+            },
+            "enveda-np-examples": {
+              "source_exclusion": 1184
+            }
+          },
+          "input_rows": 2539608,
+          "pure_structure_pairs": 277566
+        },
+        "external": {
+          "gnps": {
+            "outside_all_query_precursor_windows": 192442,
+            "retained": 5170,
+            "insufficient_acquisition_provenance": 852,
+            "source_exclusion": 117
+          },
+          "massbank": {
+            "outside_all_query_precursor_windows": 135861,
+            "retained": 3235,
+            "source_exclusion": 648
+          }
+        },
+        "source_sha256": {
+          "train": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+          "a_meta": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+          "a_mz": "ff0e5fd070320793721b3c2457e9f4e76ad42115f5d53730195021671b7be481",
+          "a_it": "a47fe1d8f270d73eae9ca2d3e59eb618d55a8c1a3801ea1b7abd797c2caa61eb",
+          "a_build": "22e293ba1ec9e553860b45f476887f45f2b0b559df68ad0ae183a73f9faff9bc",
+          "b_spectra": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477"
+        },
+        "files": {
+          "gnps/ext_in.npy": "1f4265c8ba2c204e251cbf9ca2ef445fdf8f05bd4fde5801a615fc511e149838",
+          "gnps/ext_meta.parquet": "d8c8fc4c54646c11ca7fb0a8c8146174f00ed32e76c7c1d2bcb390555c629d53",
+          "gnps/ext_mz.npy": "7be23920049334e0240e5fda86f214f365f0641f4656e8321d8aacadb33c38a8",
+          "massbank/spectra.parquet": "993d02d973741a8df18ec8df80dc0bb02872cf038c75e204e35db979c8a50c48",
+          "structure_candidates.parquet": "0744d0ca1dd246bd5840130cc0b1b1227cc6c8a47295b3ab6cf00c0230767638",
+          "train.parquet": "83d2d8bf2782e75d87787100f946e9b87e234d77ca6dbd688572d87ca8f75272"
+        },
+        "train_scope": "Original parquet schema, only named RIKEN, Masaryk and Pluskal acquisition collections. Aggregate/mixed/unverifiable and Enveda collections excluded.",
+        "external_scope": "Original A/B schemas and row order. B measured and stock exact-mass+/-H, A measured windows use max(0.02 Da,30 ppm), wider than stock for these precursor masses. Positive and negative comparisons ignore polarity in all copy checks.",
+        "structural_supply": "All distinct original [inchikey14,normalized_smiles] pairs in first-occurrence order. No source, label, candidate membership flag, adduct, frequency or spectrum.",
+        "restrictions": "APRIOR, NPX, E180X, and external_delta spectral append disabled symmetrically. Pretrained spectral models retain indeterminate exposure. No E180-derived table in inference.",
+        "seconds": 1981.7485191670003
+      },
+      "manifest_sha256": "6b78f5efb1693415f9db7f6e45bd026dff5114873f7850ce053cce4bc273dad0"
+    },
+    "c32_pretrained": {
+      "kernel": "jiyujia/enveda-075-e180-c32-public-fit/2",
+      "script_sha256": "d608c68b18db8709e66251dc208800b80bf8ee907234b8b281f2c4c82c26f13b",
+      "status": "COMPLETE",
+      "completed": true,
+      "manifest": {
+        "status": "sealed_external_pretraining",
+        "sim_query_sets": {
+          "np": {
+            "candidate_rows": 43864,
+            "groups": 500
+          },
+          "gnps": {
+            "candidate_rows": 75264,
+            "groups": 800
+          },
+          "riken": {
+            "candidate_rows": 50696,
+            "groups": 600
+          },
+          "mona": {
+            "candidate_rows": 64716,
+            "groups": 600
+          },
+          "msdial": {
+            "candidate_rows": 51388,
+            "groups": 600
+          },
+          "massbank": {
+            "candidate_rows": 49718,
+            "groups": 600
+          },
+          "pluskal_ms2": {
+            "candidate_rows": 64144,
+            "groups": 800
+          }
+        },
+        "inputs_sha256": {
+          "sim": "c19ae76f69c7a3f23e67d2e27441830213eee941aa5658b47b1798872a61a7e9",
+          "pv": "41ccec87fba5f8ab255aaf5a723567f25bd766064265c5cc2b83ba2cf15f57f8"
+        },
+        "layout": {
+          "sim": {
+            "X": {
+              "shape": [
+                399790,
+                51
+              ],
+              "dtype": "float32"
+            },
+            "Y": {
+              "shape": [
+                399790
+              ],
+              "dtype": "int8"
+            },
+            "S": {
+              "shape": [
+                399790
+              ],
+              "dtype": "int8"
+            },
+            "G": {
+              "shape": [
+                399790
+              ],
+              "dtype": "int32"
+            },
+            "Q": {
+              "shape": [
+                399790
+              ],
+              "dtype": "int8"
+            },
+            "blocks": {
+              "shape": [
+                4
+              ],
+              "dtype": "<U6"
+            },
+            "sets": {
+              "shape": [
+                7
+              ],
+              "dtype": "<U11"
+            }
+          },
+          "pv": {
+            "X": {
+              "shape": [
+                142762,
+                31
+              ],
+              "dtype": "float32"
+            },
+            "Y": {
+              "shape": [
+                142762
+              ],
+              "dtype": "float64"
+            },
+            "M": {
+              "shape": [
+                142762
+              ],
+              "dtype": "float64"
+            },
+            "G": {
+              "shape": [
+                142762
+              ],
+              "dtype": "int64"
+            }
+          }
+        },
+        "pv_sidecar": {
+          "sha256": "6072ee4638fa635399a193e61585092f3c6582037c06e4a26af7fffdc15deb7e",
+          "rows": 142762,
+          "fields": {
+            "feature_00": "float",
+            "feature_01": "float",
+            "feature_02": "float",
+            "feature_03": "float",
+            "feature_04": "float",
+            "feature_05": "float",
+            "feature_06": "float",
+            "feature_07": "float",
+            "feature_08": "float",
+            "feature_09": "float",
+            "feature_10": "float",
+            "feature_11": "float",
+            "feature_12": "float",
+            "feature_13": "float",
+            "feature_14": "float",
+            "feature_15": "float",
+            "feature_16": "float",
+            "feature_17": "float",
+            "feature_18": "float",
+            "feature_19": "float",
+            "feature_20": "float",
+            "feature_21": "float",
+            "feature_22": "float",
+            "feature_23": "float",
+            "feature_24": "float",
+            "feature_25": "float",
+            "feature_26": "float",
+            "feature_27": "float",
+            "feature_28": "float",
+            "feature_29": "float",
+            "feature_30": "float",
+            "Y": "double",
+            "M": "double",
+            "G": "int64"
+          }
+        },
+        "public_inputs": {
+          "attributed": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+          "sim": "megayak/casmi26-simulated-ranker-rows/4",
+          "pv": "prvsiyan/casmi26-ranker-features/7"
+        },
+        "runtime": {
+          "sklearn": "1.6.1",
+          "numpy": "2.1.3",
+          "joblib": "1.6.0"
+        },
+        "exposure": "No private E180 inputs. This reproduces the published serving fit over precomputed rows with unresolved source/identity exposure. Raw training arrays and query grouping maps are not released.",
+        "files": {
+          "pretrained/c32_sim.joblib": "e6ed35047f84b8e10e997dfead0aceb9c007621fff54b9a548714d7e82867582",
+          "pretrained/c32_pv.joblib": "e15caa1f8626c8dd41e134edb9e05fc37b3b517022aad587397a13b0eca830f6"
+        },
+        "seconds": 389.84129822600005,
+        "interface": "joblib.load(pretrained/c32_sim.joblib) -> (12 estimators, ordered blocks); joblib.load(pretrained/c32_pv.joblib) -> (8 estimators, feature count).",
+        "classification": "Public labeled candidate rows, shared external pretraining for the two arms. Megayak identifies seven competition training collections as its query sources. Original per-molecule structures and historical spectral references are unbound. Prvsiyan NP250 and hard569 indexes do not identify every historical record. Not claimed heldout-clean."
+      },
+      "manifest_sha256": "f354b6063ad8496aa829f217dab1d0bb24065980c81db257903f01d61d13db09"
+    }
+  },
+  "checked_utc": "2026-11-28T09:17:15+00:00"
+}

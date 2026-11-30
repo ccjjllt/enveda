@@ -1,0 +1,281 @@
+{
+  "title": "Two independently compound-confirmed spectra from purified reference sources",
+  "bindings_sha256": "ab50f4b340cdd16b70df42f87ca9465207e07040fdaf3759df601b83e94c3053",
+  "examples": [
+    {
+      "name": "Neoechinulin A",
+      "source_sample": "FH-10, v1-FH-10.mzML, unique nonzero signal in quantification row 2",
+      "spectrum": "MSV000096272/other/std.mgf SCANS=2",
+      "spectrum_sha256": "1492a12c7cd11907cd7ce6f84ea9a5dbd0b14131be48d85a60c1ff6f11625625",
+      "num_peaks": 6001,
+      "measured_precursor": 324.1702,
+      "structure_reference": "https://pubchem.ncbi.nlm.nih.gov/compound/9996305",
+      "full_inchikey": "MYRPIYZIAHOECW-SAIXKJTDSA-N",
+      "established_in": "Wei et al. 2025 original supporting information (https://ars.els-cdn.com/content/image/1-s2.0-S0960852425001841-mmc1.docx), compound 16 was isolated from Aspergillus WHUF0304 and confirmed against earlier HRESIMS and proton/carbon NMR. Yu et al. 2026 acquired fresh positive MS2 on pure isolates; their S1 FH-10 connectivity and full (stereo) key agree with CID 9996305.",
+      "spectral_license": "MassIVE CC0 1.0",
+      "association_audit": "https://ars.els-cdn.com/content/image/1-s2.0-S2451945625003940-mmc2.xlsx"
+    },
+    {
+      "name": "Anhydrocyanobacterin",
+      "source_sample": "CyanoMetDB 2520, S4 grade 1 and material reference, Tolypothrix sp. PCC9009",
+      "spectrum": "MSBNK-MLU-ED252009",
+      "spectrum_sha256": "386d0ccc1776fb31710f68017cdf4c79ab1583e4b606a29a44737ca85e25f6c0",
+      "massbank_tag": "2026.03",
+      "official_directory": "Eawag",
+      "spectrum_url": "https://github.com/MassBank/MassBank-data/blob/2026.03/Eawag/MSBNK-MLU-ED252009.txt",
+      "num_peaks": 80,
+      "measured_precursor": 413.115,
+      "collision_energy": "80 % (nominal)",
+      "instrument": "QExactive Plus",
+      "spectral_license": "CC BY-SA",
+      "author_table_license": "CC BY-NC 4.0",
+      "author_table": "https://doi.org/10.1021/acs.jnatprod.6c00107.s002",
+      "isolation_paper": "https://doi.org/10.1021/acs.jnatprod.5c00591",
+      "full_inchikey": "GNRHIDBFAWGJDI-UHFFFAOYSA-N",
+      "scope": "NMR-confirmed known structure (original compound 1). Isolated E/Z interconversion is immaterial to the competition connectivity metric, and this record makes no claim of resolved E/Z geometry."
+    }
+  ],
+  "status": "AUDITED",
+  "original_checks": {
+    "whuf_supplement_original_sha256": "61cdb112ace8c8207611ccd33cae331e22d240361ce74ceade9573c0329c1427",
+    "whuf_named_new_compounds_in42": 0,
+    "massbank_s4_total_level1_reference_materials": 22,
+    "massbank_s4_level1_but_crude_materials": 17
+  },
+  "rejected_or_held": [
+    {
+      "source": "https://github.com/MejriY/MS2DECIDE_article_data/tree/cb7c58b7c7ae5037737d27038fea7c2b9abf911b/Manufactured%20case",
+      "reason": "Six allegedly unpublished structures have individual MGF records; all corresponding six InChI cells are empty in the author Compounds.tsv. A chemistry-family label cannot identify the molecule."
+    },
+    {
+      "source": "https://doi.org/10.1016/j.chembiol.2025.12.001",
+      "reason": "Six genuinely new isolated NMR-confirmed kutznaposides have structure records. In MSV000096272 the released KutzOsmac MGF is the mixed metabolome, whereas the std MGF belongs to another organism. They are not interchangeable."
+    },
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/40224407/",
+      "reason": "Seven newly reported Acosmium compounds were isolated and NMR elucidated, but the mass-fragmentation patterns located are PDF supplements; no machine-readable pure-isolate scan-to-structure record established."
+    },
+    {
+      "source": "https://doi.org/10.1186/s13321-025-01009-0",
+      "reason": "MIADB was already listed among previously considered GNPS panel sources."
+    },
+    {
+      "source": "https://doi.org/10.1021/acs.analchem.6c02912",
+      "data": "https://zenodo.org/records/20700190",
+      "evidence": "Seven Pilea isolates were structurally studied. Two share a newly reported bicyclic skeleton. The CC BY 4.0 full Zenodo inventory has 59 entries: one plant extract raw file/mzML/feature MGF and derived matrices. The 70 validation compounds in Table S7 have machine-readable SMILES, but are a separate set; supporting spreadsheet 2 supplies database annotations and DFT NMR/assignment tables. Only a separately indicated older compound (node 146) was explicitly matched against an authentic standard in this section. No individually mapped pure MS2-and-structure pair for new compounds 1/2 was established."
+    },
+    {
+      "source": "https://doi.org/10.1021/acs.jnatprod.5c00591",
+      "evidence": "The corresponding 2025 natural-product study includes newly isolated congeners 2/3/5 examined by NMR, with MS/MS in PDF supporting figures; only the previously described compound 1 is explicitly linked in the curated 2026 S4 reference-material spectrum set. E/Z interconversion was discussed by the authors."
+    }
+  ],
+  "coverage": {
+    "code_sha256": "af27f682da85b85500d00489e71783980a5039ae68ae236ad4f098acaf416507",
+    "first_attempt": "CLI transient TLS error, retry verifies existing slug before re-pushing.",
+    "version": 1,
+    "ref": "jiyujia/enveda-075-nmr-confirmed-pair-coverage/1",
+    "status": "COMPLETE",
+    "summary": {
+      "status": "audited",
+      "source_seal_sha256": "27da354a9fdd989b7c86cc458283eb941a80f70c179b7e643bea6e6eab9ae727",
+      "files": {
+        "per_query": "66db02cde6bd17b860ed2ddc8df0a8095bc63bf037c23ab834f2a7b495e7f373",
+        "training_index": "7c16c4968a15956e94eba58e3ff94d4a6c2f6899b10a2f2824047601a46bd6c8",
+        "main_pool": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+        "massspecgym": "0c9cc50450def3f0d4fe2dc09dea1105fc15e635db8c6656bc3e3be37a3bcd95"
+      },
+      "pure_scans": 2,
+      "unique": {
+        "normalized_structures": 2,
+        "in_training": 1,
+        "in_main_pool": 2,
+        "in_pubchem_tiers": 2,
+        "in_vt_raw_theory_or_measured_window": 0,
+        "in_native_measured_vt_window": 0,
+        "in_old_panels": 1,
+        "in_msg_train_or_val": 1,
+        "absent_all_tested": 0,
+        "absent_all_and_old": 0
+      },
+      "vt_rows": 47702392,
+      "candidate_outside_all_and_old": [],
+      "scope": "Raw/scorer keys in published competition train index, frozen v2 main pool, three PubChem stores in +/-max(2ppm,0.0003 Da) about the neutral true mass, 47.7M VT0 in union of that theoretical window and the stock measured precursor window. Absence does not prove no public identity, no pretraining exposure, or a newly discovered compound; confirmation in the source paper is separate."
+    },
+    "rows": [
+      {
+        "molecule_id": "WHUF0304_FH10",
+        "mass": 323.163376912,
+        "measured_mass": 323.162923533379,
+        "precursor_error_ppm": -1.4029393594079844,
+        "vt": {
+          "scanned": 4809,
+          "matches": [],
+          "unresolved": 0,
+          "observed_window_hits": []
+        },
+        "pubchem": {
+          "pc": {
+            "scanned": 15869,
+            "matches": [
+              {
+                "row": 43431175,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43431282,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43434008,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43435950,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43437261,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43443325,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43444324,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43444325,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43444326,
+                "mass": 323.16337692
+              },
+              {
+                "row": 43444334,
+                "mass": 323.16337692
+              }
+            ],
+            "unresolved": 0
+          },
+          "delta_pc": {
+            "scanned": 0,
+            "matches": [],
+            "unresolved": 0
+          },
+          "growth_pc": {
+            "scanned": 1,
+            "matches": [],
+            "unresolved": 0
+          }
+        },
+        "raw_inchikey": "MYRPIYZIAHOECW-SAIXKJTDSA-N",
+        "key": "QOVZKYWGWRHLIT",
+        "heavy": [
+          [
+            "C",
+            19
+          ],
+          [
+            "N",
+            3
+          ],
+          [
+            "O",
+            2
+          ]
+        ],
+        "formula": "C19H21N3O2",
+        "train_seen": true,
+        "generic_scaffold_seen_in_train": true,
+        "massspecgym_folds": [
+          "train"
+        ],
+        "in_old_panel": false,
+        "scaffold": "C1CCC(CC2CCC3CCCCC32)CC1",
+        "scan": "2",
+        "injection": "v1-FH-10.mzML",
+        "raw_peak_count": 6001,
+        "main_matching_rows": [
+          213714
+        ],
+        "has_pc": true,
+        "unresolved_window_structures": 0,
+        "outside_tested_current_tiers": false
+      },
+      {
+        "molecule_id": "MLU_ED252009",
+        "mass": 412.10775145199995,
+        "measured_mass": 412.107723533379,
+        "precursor_error_ppm": -0.06774592533099011,
+        "vt": {
+          "scanned": 978,
+          "matches": [],
+          "unresolved": 0,
+          "observed_window_hits": []
+        },
+        "pubchem": {
+          "pc": {
+            "scanned": 559,
+            "matches": [
+              {
+                "row": 71696700,
+                "mass": 412.1077515
+              },
+              {
+                "row": 71696701,
+                "mass": 412.1077515
+              }
+            ],
+            "unresolved": 0
+          },
+          "delta_pc": {
+            "scanned": 0,
+            "matches": [],
+            "unresolved": 0
+          },
+          "growth_pc": {
+            "scanned": 0,
+            "matches": [],
+            "unresolved": 0
+          }
+        },
+        "raw_inchikey": "GNRHIDBFAWGJDI-UHFFFAOYSA-N",
+        "key": "GNRHIDBFAWGJDI",
+        "heavy": [
+          [
+            "C",
+            23
+          ],
+          [
+            "Cl",
+            1
+          ],
+          [
+            "O",
+            5
+          ]
+        ],
+        "formula": "C23H21ClO5",
+        "train_seen": false,
+        "generic_scaffold_seen_in_train": true,
+        "massspecgym_folds": [],
+        "in_old_panel": true,
+        "scaffold": "C1CCC(CC2CCC(CC3CCC4CCCC4C3)C2)CC1",
+        "scan": "9",
+        "injection": "MSBNK-MLU-ED252009",
+        "raw_peak_count": 80,
+        "main_matching_rows": [
+          446085
+        ],
+        "has_pc": true,
+        "unresolved_window_structures": 0,
+        "outside_tested_current_tiers": false
+      }
+    ],
+    "summary_sha256": "bad7279b2b104221256ce6b0b4c2cb273b4f0386718f44b70d2b7ba8564b35fb"
+  },
+  "updated_utc": "2026-11-28T09:20:45+00:00"
+}

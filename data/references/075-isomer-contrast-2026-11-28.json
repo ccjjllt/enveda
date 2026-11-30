@@ -1,0 +1,1129 @@
+{
+  "experiment": "Matched-acquisition Enveda isomer differences -> source-isolated MassBank 110 frozen candidate lists",
+  "primary": "observed rank2 vs frozen historical MRR@25 and near-mass wrong-spectrum control",
+  "blind_kernel": "jiyujia/enveda-075-isomer-diff-mb110/1",
+  "blind_status": "COMPLETE",
+  "updated_utc": "2026-11-28T07:39:47+00:00",
+  "blind_summary": {
+    "status": "sealed_blind_predictions",
+    "source": "enveda-180",
+    "external": "MassBank November 2026",
+    "exclusion": {
+      "distinct_before_filter": 13450,
+      "retained": 10543,
+      "excluded": 2907,
+      "panel_candidate_smiles": 550
+    },
+    "folds": 5,
+    "conditions": [
+      "[M+H]+",
+      "timsTOF",
+      "40 eV"
+    ],
+    "oof": {
+      "oof_single_spectrum_pair_accuracy": 0.8259508678744191,
+      "oof_paired_assignment_accuracy": 0.91966233519871,
+      "hard_pairs": 1730,
+      "oof_hard_assignment_accuracy": 0.7046242774566474,
+      "out_of_fold_null90_threshold": 0.09427919611334801
+    },
+    "trained_pairs": 10543,
+    "supported_queries": 110,
+    "query_spectra": 170,
+    "candidate_slots": 2750,
+    "changed": {
+      "observed_rank2": 13,
+      "observed_top5": 34,
+      "wrong_spectrum_rank2": 15,
+      "wrong_spectrum_top5": 41
+    },
+    "inputs": {
+      "dual_energy_training_pairs.jsonl": "4c4de6596c9a1e7becfd8071112e527028b50b16eb5ef560b2ac0638f1a2ed2f",
+      "submission.csv": "a2277d569ccf838c11cc2b8fd36cf6bcb1b6565ffbe3c4312017480eaac7c5a1",
+      "pipeline_queries.parquet": "74929665fcceed3eb50e38f1bba500f7d208e21f7874c397b94df9071b6e75d5"
+    },
+    "median_control_delta_mz": 1.068000000000012,
+    "predictions_sha256": "58044509a17b80f560bfdc9911ac55f5604ba9198f4980eb55f7e3cf01b4bcbc"
+  },
+  "score_push_requested": true,
+  "score_version": 1,
+  "score_kernel": "jiyujia/enveda-075-isomer-diff-mb110-score/1",
+  "score_status": "COMPLETE",
+  "metrics": {
+    "observed_rank2": {
+      "mrr25": 0.31412440110160345,
+      "top1": 28,
+      "top5": 41,
+      "top25": 58,
+      "new_top1": 0,
+      "lost_top1": 5,
+      "gains": 0,
+      "losses": 5,
+      "delta_mrr25": -0.022727272727272728,
+      "scaffold_clusters": 95,
+      "paired_group_bootstrap_95": [
+        -0.043689320388349516,
+        -0.004672897196261682
+      ],
+      "delta_vs_wrong_mrr25": 0.004545454545454545
+    },
+    "observed_top5": {
+      "mrr25": 0.2530637950409974,
+      "top1": 20,
+      "top5": 41,
+      "top25": 58,
+      "new_top1": 0,
+      "lost_top1": 13,
+      "gains": 0,
+      "losses": 13,
+      "delta_mrr25": -0.0837878787878788,
+      "scaffold_clusters": 95,
+      "paired_group_bootstrap_95": [
+        -0.12810239992058176,
+        -0.041895632400219554
+      ],
+      "delta_vs_wrong_mrr25": 0.023333333333333334
+    },
+    "wrong_spectrum_rank2": {
+      "mrr25": 0.3095789465561489,
+      "top1": 27,
+      "top5": 41,
+      "top25": 58,
+      "new_top1": 0,
+      "lost_top1": 6,
+      "gains": 0,
+      "losses": 6,
+      "delta_mrr25": -0.02727272727272727,
+      "scaffold_clusters": 95,
+      "paired_group_bootstrap_95": [
+        -0.05092592592592592,
+        -0.008847616829684825
+      ]
+    },
+    "wrong_spectrum_top5": {
+      "mrr25": 0.22973046170766406,
+      "top1": 17,
+      "top5": 41,
+      "top25": 58,
+      "new_top1": 0,
+      "lost_top1": 16,
+      "gains": 0,
+      "losses": 16,
+      "delta_mrr25": -0.10712121212121212,
+      "scaffold_clusters": 95,
+      "paired_group_bootstrap_95": [
+        -0.1584887766554433,
+        -0.061676388888888864
+      ]
+    },
+    "baseline": {
+      "mrr25": 0.3368516738288762,
+      "top1": 33,
+      "top5": 41,
+      "top25": 58,
+      "new_top1": 0,
+      "lost_top1": 0,
+      "gains": 0,
+      "losses": 0,
+      "delta_mrr25": 0.0,
+      "scaffold_clusters": 95,
+      "paired_group_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "per_query": [
+    {
+      "molecule_id": "U001",
+      "scaffold": "CC(C1CC1)C1CC(CC2CCCCC2)C2CCCCC21",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 4,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U002",
+      "scaffold": "CC(CC1CCCC2CCCCC21)C1CC(CC2CCCCC2)C2CCCCC12",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U003",
+      "scaffold": "C1CCC(CC2C3CC(C4CCCCC4)CCC3CC2C2CCC3CCCC3C2)CC1",
+      "observed_rank2": 7,
+      "observed_top5": 7,
+      "wrong_spectrum_rank2": 7,
+      "wrong_spectrum_top5": 7,
+      "baseline": 7
+    },
+    {
+      "molecule_id": "U004",
+      "scaffold": "C1CCC(C2CCC3CCC(C4CC5CC(C6CCC7CCCC7C6)CC5C(C5CC6CCC5C6)C4)C3C2)CC1",
+      "observed_rank2": 4,
+      "observed_top5": 4,
+      "wrong_spectrum_rank2": 4,
+      "wrong_spectrum_top5": 4,
+      "baseline": 4
+    },
+    {
+      "molecule_id": "U005",
+      "scaffold": "CC(C)(CC1CCCC(CCCCCCC2CCC3CCCCC23)C1)C1CCCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U006",
+      "scaffold": "CC1C2CCC(C3CCCC3)CC2CC1C1CCCC(C2CCCC2)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U007",
+      "scaffold": "CC(CCCC1CCC(C2CCC3CCCC3C2)CC1)C1CC2CCC1C2",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U008",
+      "scaffold": "C1CCC(C2CCCC3C(CC4CCC5CCCC5C4)CCC23)CC1",
+      "observed_rank2": 3,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 3,
+      "wrong_spectrum_top5": 3,
+      "baseline": 3
+    },
+    {
+      "molecule_id": "U009",
+      "scaffold": "CC1CCC2CCC(CC(C)C(CC3CCCCC3)CC(C)C3CC4CCC3C4)CC2C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U010",
+      "scaffold": "C1CCC(C2CCC(C3(C4CCC(C5CCCC5)C4)CC3)CC2)CC1",
+      "observed_rank2": 19,
+      "observed_top5": 19,
+      "wrong_spectrum_rank2": 19,
+      "wrong_spectrum_top5": 19,
+      "baseline": 19
+    },
+    {
+      "molecule_id": "U011",
+      "scaffold": "C1CCC(C2CC3(CCCCC3)C3C4CCCCC4CCC23)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U012",
+      "scaffold": "CC(CCC(C)CC1(CC(C)C2CCC(C(C3CCCCC3)C3CCCCC3)CC2)CCCC1)CCC1CCCCC1",
+      "observed_rank2": 3,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 3,
+      "wrong_spectrum_top5": 3,
+      "baseline": 3
+    },
+    {
+      "molecule_id": "U013",
+      "scaffold": "C1CCC(C2C3CCCCC3CC2C2CC3CCCC3C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U014",
+      "scaffold": "CC(CCCCCC(C)(C)C1CCCCC1)CC1CCCC(C2CCCCC2)C1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U015",
+      "scaffold": "CC(CC1CC2CCC(C3CCC(C4CCCC4)CC3)CC2C1)C1CCC2CCCCC21",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U016",
+      "scaffold": "CC(C1CCCC1)C1CCC2CC3(CCCC2C1)CC3",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U017",
+      "scaffold": "CC(CCCC(C)(C)C1CCCCC1)CC1CCC(C2CCC3CCCC3C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U018",
+      "scaffold": "CC1CCC(C2CCC(C3(C4CCCCC4)CC3)CC2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U019",
+      "scaffold": "CC(CC1(C2CC3CCCCC3C2)CCC1)C1CCC(CCC2CCCCC2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U020",
+      "scaffold": "C1CCC(C2CCC(C(C3CC3)C3CCC(C4CCCC4)C3)CC2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U021",
+      "scaffold": "CC1CC2CCCCC2C(C2CCCCC2)C(C)C1C1CCCC(C2CCCC2)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U022",
+      "scaffold": "CC(CC1C(C)C(C(C)CCC2CCCCC2)CC2C3CCCC3CCC12)C1CCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U023",
+      "scaffold": "C1CCC(CC2CCCC3C(CC4CCCC4)CCCC23)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U024",
+      "scaffold": "CC1CC2CCCCC2C(C2CCCCC2)C(C)C1C1CCCCC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U025",
+      "scaffold": "C1CCC(C2CC(C3CCCCC3)CC(C3CCC(C4CCCC5CCCC54)C3)C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U026",
+      "scaffold": "CC(C1CCCCC1)C(C1CCCCC1)C1CCC(CC2CCC(CC3CCCC3)CC2)CC1",
+      "observed_rank2": 5,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 5,
+      "wrong_spectrum_top5": 5,
+      "baseline": 5
+    },
+    {
+      "molecule_id": "U027",
+      "scaffold": "CC(C1CCC(CCC2CCCCC2)C1)C1CCC2CC3(CCCC2C1)CC3",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U028",
+      "scaffold": "CC(CC1CCC(C2CCCCC2)C2CCCC12)C1CC1C1CCCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U029",
+      "scaffold": "CC(CC1CCC(C2CCC(C3CCCCC3)C2)CC1)C1CCC(C2CCCCC2)CC1",
+      "observed_rank2": 14,
+      "observed_top5": 14,
+      "wrong_spectrum_rank2": 14,
+      "wrong_spectrum_top5": 14,
+      "baseline": 14
+    },
+    {
+      "molecule_id": "U030",
+      "scaffold": "C1CCC2CC(C3CCC(CC4CCC(CCC5CCC6CCCCC65)C4)CC3)CC2C1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 4,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U031",
+      "scaffold": "C1CCC2CC(C3CCC(CC4CCC(CCC5CCC6CCCCC65)C4)CC3)CC2C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U032",
+      "scaffold": "C1CCC(C2CCC3CCC(C4CC5CC(C6CCCCC6)CC5C(C5CC6CCC5C6)C4)C3C2)CC1",
+      "observed_rank2": 9,
+      "observed_top5": 9,
+      "wrong_spectrum_rank2": 9,
+      "wrong_spectrum_top5": 9,
+      "baseline": 9
+    },
+    {
+      "molecule_id": "U033",
+      "scaffold": "CC(CC1CCCC1)CC1CCCCCCCC2CC2CC(C)C2CC(CC3CCCCC3)CC2C1C",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U034",
+      "scaffold": "C1CCC(C2(CC3CCCC4CCCCC43)CC2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U035",
+      "scaffold": "C1CCC(CC(C2CCC3CCCC3C2)C2CCC3CCCCC32)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U036",
+      "scaffold": "CC(C1CCCCC1)C(CCC1CCCC1)CC(C)(C)C1CCCC2CCCC21",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U037",
+      "scaffold": "CC(C1CCCC1)C1CC(C2C3CCCCCC3CC3CCCC32)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U038",
+      "scaffold": "C1CCC(CCC2CCCC(CCC3CCC(CC4CCC(CC5CCCCC5)CC4)CC3)C2)CC1",
+      "observed_rank2": 2,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U039",
+      "scaffold": "C1CCC(C2C3CCCCC3CC2C2CCC3CCCC3C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U040",
+      "scaffold": "CC(CC1CCCC1)C1CCC2CCCC2C1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U041",
+      "scaffold": "CC(CCCC1CCCCC1)C1CCCCC1",
+      "observed_rank2": 8,
+      "observed_top5": 8,
+      "wrong_spectrum_rank2": 8,
+      "wrong_spectrum_top5": 8,
+      "baseline": 8
+    },
+    {
+      "molecule_id": "U042",
+      "scaffold": "C1CCC(CCCCC2CCC3CCCC3C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U043",
+      "scaffold": "CC(C1CCCC1)C(C1CCCCC1)C1CCCCC1",
+      "observed_rank2": 1,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U044",
+      "scaffold": "CC1C(CC2CCCCC2)CCC2CC3CCCCC3C21",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U045",
+      "scaffold": "CC1CCCC2CCCCC12",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U046",
+      "scaffold": "C1CCC(CC(C2CCCCC2)C2CCC3CCCCC32)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U047",
+      "scaffold": "C1CCC(C2CCCC2C2CCCC2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U048",
+      "scaffold": "CC1CC(C2CCCCC2)C2C(C)CCC2C1C1CCCCC1",
+      "observed_rank2": 2,
+      "observed_top5": 2,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 2,
+      "baseline": 2
+    },
+    {
+      "molecule_id": "U049",
+      "scaffold": "CC1CC2CCCCC2CC2CCCCC12",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U050",
+      "scaffold": "C1CCC(CC2CCCC3C(C4CCCCC4)CC(C4CCCCC4)CC23)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U051",
+      "scaffold": "CC(CCCCC1CCCCC1)C1CCCCC1C1CCCCC1",
+      "observed_rank2": 17,
+      "observed_top5": 17,
+      "wrong_spectrum_rank2": 17,
+      "wrong_spectrum_top5": 17,
+      "baseline": 17
+    },
+    {
+      "molecule_id": "U052",
+      "scaffold": "CC(CCCCC1CCCCC1)C1CCCCC1C1CCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U053",
+      "scaffold": "C1CCC(CC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U054",
+      "scaffold": "C1CCC(C2CCC3CCCC3C2)CC1",
+      "observed_rank2": 12,
+      "observed_top5": 12,
+      "wrong_spectrum_rank2": 12,
+      "wrong_spectrum_top5": 12,
+      "baseline": 12
+    },
+    {
+      "molecule_id": "U055",
+      "scaffold": "CC(CCC(C)C1CCCCC1)CC1CCCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U056",
+      "scaffold": "C1CCC(CCC2CCCC2C2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U057",
+      "scaffold": "CC(CCC1CCCCC1)C1CCC(C2CCC3CCCC3C2)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U058",
+      "scaffold": "C1CCC(CC2CCCC(C3CCCC3)C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U059",
+      "scaffold": "CC1CCC(CC2CCC(C3CCCCC3)C2)C(C)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U060",
+      "scaffold": "CC(CC1CCC(CC2CCC(CC3CCCC3)CC2)CC1)C1CCCCC1",
+      "observed_rank2": 8,
+      "observed_top5": 8,
+      "wrong_spectrum_rank2": 8,
+      "wrong_spectrum_top5": 8,
+      "baseline": 8
+    },
+    {
+      "molecule_id": "U061",
+      "scaffold": "CC1CC(C)C(CC2CCC3CCCCC32)C2CCCCC12",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U062",
+      "scaffold": "CC1CCC(CCC2CC(C3CCCCC3)CC3CCCCC32)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U063",
+      "scaffold": "CC(C1CCCCC1)C1CCC(CC2CCCC(CC3CCCC3)C2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U064",
+      "scaffold": "C1CCC(C2CCC(C3CCC4CCCCC43)CC2)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U065",
+      "scaffold": "CC(CCC1C2CC(C(C)CCC3CCCCC3)CC12)C1CCC2CCCC2C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U066",
+      "scaffold": "CC(CCC1CCCC(CC2CCCCC2)C1)C1(C2CCCCC2)CC1",
+      "observed_rank2": 2,
+      "observed_top5": 2,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U067",
+      "scaffold": "CC1CC2CCCC(C)C2C1",
+      "observed_rank2": 11,
+      "observed_top5": 11,
+      "wrong_spectrum_rank2": 11,
+      "wrong_spectrum_top5": 11,
+      "baseline": 11
+    },
+    {
+      "molecule_id": "U068",
+      "scaffold": "CC(CCCCCC1CCCCC1)C1CCCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U069",
+      "scaffold": "CC(CC1CCCCC1)C1CCCC(C2CCC(C3CCCC3)C2)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U070",
+      "scaffold": "CC(CC1CCCC2CCCC21)C1CC1C1CCCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U071",
+      "scaffold": "CC(CC1CCCC1)C1CCC(C2CCCCC2)CC1",
+      "observed_rank2": 2,
+      "observed_top5": 2,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U072",
+      "scaffold": "CC1CC(C)C(CC2CCC3CCCCC32)C2CCCCC12",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U073",
+      "scaffold": "CC(CC1CCCCC1)C1CCCC(C2CCC(C3CCCC3)C2)C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U074",
+      "scaffold": "CC1CCC(C2CCC(C(C)C3CCCCC3)CC2)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U075",
+      "scaffold": "CC1C(CC2CCCCC2)CC2CC(C3CCCC3)CCC21",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U076",
+      "scaffold": "C1CCC(CC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U077",
+      "scaffold": "C1CCC(CCCCC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U078",
+      "scaffold": "C1CCC(CCC2CCC(CC3CCCCC3)CC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U079",
+      "scaffold": "C1CCC(CC2CCC(CCC3CCCC3)CC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 4,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U080",
+      "scaffold": "CC(CC1CCCC1)C1CCCCC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U081",
+      "scaffold": "C1CCCCC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 3,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U082",
+      "scaffold": "C1CCC2CCCC2C1",
+      "observed_rank2": 24,
+      "observed_top5": 24,
+      "wrong_spectrum_rank2": 24,
+      "wrong_spectrum_top5": 24,
+      "baseline": 24
+    },
+    {
+      "molecule_id": "U083",
+      "scaffold": "C1CCC2CCCC2C1",
+      "observed_rank2": 11,
+      "observed_top5": 11,
+      "wrong_spectrum_rank2": 11,
+      "wrong_spectrum_top5": 11,
+      "baseline": 11
+    },
+    {
+      "molecule_id": "U084",
+      "scaffold": "C1CCC2CCCC2C1",
+      "observed_rank2": 1,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U085",
+      "scaffold": "CC(C1CCCC2CCCCC21)C1CCC2CCCCC21",
+      "observed_rank2": 2,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U086",
+      "scaffold": "C1CCC2CCCC2C1",
+      "observed_rank2": 17,
+      "observed_top5": 17,
+      "wrong_spectrum_rank2": 17,
+      "wrong_spectrum_top5": 17,
+      "baseline": 17
+    },
+    {
+      "molecule_id": "U087",
+      "scaffold": "C1CCC(CC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U088",
+      "scaffold": "C1CCC2CCCC2C1",
+      "observed_rank2": 3,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 3,
+      "wrong_spectrum_top5": 3,
+      "baseline": 3
+    },
+    {
+      "molecule_id": "U089",
+      "scaffold": "CC(CCC1CCCCC1)C1CCCC2C(C3CCCCC3)CCC12",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U090",
+      "scaffold": "CC1CC(C)C2CCCC2C1",
+      "observed_rank2": 4,
+      "observed_top5": 4,
+      "wrong_spectrum_rank2": 4,
+      "wrong_spectrum_top5": 4,
+      "baseline": 4
+    },
+    {
+      "molecule_id": "U091",
+      "scaffold": "CC1CCCCC1",
+      "observed_rank2": 8,
+      "observed_top5": 8,
+      "wrong_spectrum_rank2": 8,
+      "wrong_spectrum_top5": 8,
+      "baseline": 8
+    },
+    {
+      "molecule_id": "U092",
+      "scaffold": "C1CCC(CC2CCCC(C3CC3)C2)CC1",
+      "observed_rank2": 10,
+      "observed_top5": 10,
+      "wrong_spectrum_rank2": 10,
+      "wrong_spectrum_top5": 10,
+      "baseline": 10
+    },
+    {
+      "molecule_id": "U093",
+      "scaffold": "CC1CC(CC2CCCCC2)CC2C1CCC2C1CCCCC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U094",
+      "scaffold": "C1CCC(CCCCC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 4,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U095",
+      "scaffold": "CC(CC1CCCCC1)CCC1CCC2CCCCC2C1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U096",
+      "scaffold": "C1CCC2C(C1)CC1CCCC2C1",
+      "observed_rank2": 7,
+      "observed_top5": 7,
+      "wrong_spectrum_rank2": 7,
+      "wrong_spectrum_top5": 7,
+      "baseline": 7
+    },
+    {
+      "molecule_id": "U097",
+      "scaffold": "C1CCC(CC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U098",
+      "scaffold": "CC1CCC(C2CCCCC2)C2CCCCC12",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U099",
+      "scaffold": "C1CCC(CC2CCCCC2)CC1",
+      "observed_rank2": 12,
+      "observed_top5": 12,
+      "wrong_spectrum_rank2": 12,
+      "wrong_spectrum_top5": 12,
+      "baseline": 12
+    },
+    {
+      "molecule_id": "U100",
+      "scaffold": "C1CCC(CCC2CCCC(CCC3CCC(CC4CCCCC4)CC3)C2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U101",
+      "scaffold": "C1CCCCC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 5,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U102",
+      "scaffold": "C1CCC(C2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 2,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U103",
+      "scaffold": "C1CCC(CCCCC2CC3CCCCC3C2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U104",
+      "scaffold": "C1CCC(CC2CCCCC2)CC1",
+      "observed_rank2": 1,
+      "observed_top5": 1,
+      "wrong_spectrum_rank2": 1,
+      "wrong_spectrum_top5": 1,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U105",
+      "scaffold": "C1CCC(C2CCC3CCCCC32)CC1",
+      "observed_rank2": 10,
+      "observed_top5": 10,
+      "wrong_spectrum_rank2": 10,
+      "wrong_spectrum_top5": 10,
+      "baseline": 10
+    },
+    {
+      "molecule_id": "U106",
+      "scaffold": "C1CCC(CC(C2CCCCC2)C2CCC3CCCCC32)CC1",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    },
+    {
+      "molecule_id": "U107",
+      "scaffold": "C1CCC2CCCCC2C1",
+      "observed_rank2": 2,
+      "observed_top5": 3,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 3,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U108",
+      "scaffold": "CC(CCC1CCCCC1)CCC(C)C(C1CCCCC1)C1CCCCC1",
+      "observed_rank2": 4,
+      "observed_top5": 4,
+      "wrong_spectrum_rank2": 4,
+      "wrong_spectrum_top5": 4,
+      "baseline": 4
+    },
+    {
+      "molecule_id": "U109",
+      "scaffold": "CC(C1CCCCC1)C1CCCCC1",
+      "observed_rank2": 1,
+      "observed_top5": 5,
+      "wrong_spectrum_rank2": 2,
+      "wrong_spectrum_top5": 2,
+      "baseline": 1
+    },
+    {
+      "molecule_id": "U110",
+      "scaffold": "acyclic",
+      "observed_rank2": 0,
+      "observed_top5": 0,
+      "wrong_spectrum_rank2": 0,
+      "wrong_spectrum_top5": 0,
+      "baseline": 0
+    }
+  ],
+  "status": "COMPLETE"
+}

@@ -1,0 +1,550 @@
+{
+  "status": "CLASS1_MERGED_IN_PUBLIC_VARIANTS",
+  "upstream": "koushikrudra/lb-0-511-casmi-v80/1",
+  "frozen_before_labeled_panel_replay": true,
+  "device": "CPU only; no competition submissions or new neural predictions",
+  "policy": "Only vary fill: stock [3,8], no fill, or [6,8]. Native score-stage kmax=1, thresholds, cmp1 and notrestpos unchanged. Positions apply after score insertion; protect original first two.",
+  "source_audit": [
+    {
+      "ref": "koushikrudra/lb-0-511-casmi-v80",
+      "version": 1,
+      "sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+      "evidence": [
+        "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 1, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}   # ours (N27 p6-kmax-1): one score insert per molecule, the rest go to the fill block",
+        "VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], ['casmi-scorer-x1full/**/final_model.pt', 0.375], [os.path.join(str(globals().get('OURS_BUNDLE', '/missing_ours_bundle')), 'final_model.pt'), 0.15]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}"
+      ]
+    },
+    {
+      "ref": "koushikrudra/lb-0-51-casmi2-kmax-1",
+      "version": 1,
+      "sha256": "22ca01fc133aff7cf6e3fb95949402c3d900ec14cef7d3e90f7247558f8606df",
+      "evidence": [
+        "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 1, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}   # ours (N27 p6-kmax-1): one score insert per molecule, the rest go to the fill block",
+        "VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], ['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}"
+      ]
+    },
+    {
+      "ref": "koushikrudra/casmi26-with-180x",
+      "version": 1,
+      "sha256": "e3a3968668a8aba75ce88b350ad4a63d1fbb7adc01bfdf4d2321231bb7a1839d",
+      "evidence": []
+    },
+    {
+      "ref": "ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products",
+      "version": 3,
+      "sha256": "5f2557c2ddd8a134f272ae06f52bc32b9751dfbc4510ebf708950e9cd9814f0e",
+      "evidence": [
+        "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}",
+        "VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], ['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}"
+      ]
+    },
+    {
+      "ref": "ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products",
+      "version": 1,
+      "sha256": "fda55a37d565cfe7ea623a1b7ae053ac3a9ad0397cf953685610f334e9519355",
+      "evidence": [
+        "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}",
+        "VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], ['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}"
+      ]
+    },
+    {
+      "ref": "ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products",
+      "version": 2,
+      "sha256": "5f2557c2ddd8a134f272ae06f52bc32b9751dfbc4510ebf708950e9cd9814f0e",
+      "evidence": [
+        "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}",
+        "VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], ['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}"
+      ]
+    }
+  ],
+  "author_control_finding": "All checked VT-enabled public versions kept [3,8]; 0.510 vs 0.511 also changes neural ensemble weights; none supplies the requested matched fill control.",
+  "frozen_source_sha256": {
+    "replay.py": "3b0762f6c943c9dea422b0b8eed96aa9d54a7f41a2ed2e8c70dd4285a54ffe93",
+    "build.py": "5cf82c690e5b85280b3ac0ec9b7b3d89b79d0f691083eb8e667b2a8901dd5ed2",
+    "score.py": "d3cb7b830589e689c46301c8738a879107752e0d4c0cbae14124351d58bce632"
+  },
+  "cohorts": {
+    "smoke": {
+      "original_neural_weights": [
+        0.125,
+        0.375,
+        0.15
+      ],
+      "original_neural_rerank": 12,
+      "original_candidates_scored": 12,
+      "original_notrestpos": 130,
+      "original_total": 400,
+      "replay": {
+        "version": 1,
+        "ref": "jiyujia/enveda-075-vt-fill-smoke/1",
+        "source_sha256": "cbacfddf24ec92dd7ced8a8569656bb980cc83b96f6fc0bfa8efc95fdc59f122",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "d92c126ce5c9b5ea6c177192a5afa164c824d11cc8818c07ccca274a8699b147",
+        "receipt": {
+          "status": "sealed",
+          "cohort": "smoke",
+          "source": "jiyujia/enveda-0511-koushik-smoke/1",
+          "smoke_parent_seal_sha256": null,
+          "controls": {
+            "stock": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "fill": [
+                3,
+                8
+              ],
+              "cmp1": true
+            },
+            "no_fill": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "cmp1": true
+            },
+            "fill6": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "fill": [
+                6,
+                8
+              ],
+              "cmp1": true
+            }
+          },
+          "query_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+          "counts": {
+            "stock_exact": 400,
+            "vt_scored": 12,
+            "native_neural_sn": 12,
+            "vt_enabled": 12,
+            "stock_changed_vs_pre": 12,
+            "no_fill_changed": 12,
+            "fill6_changed": 12
+          },
+          "input_sha256": {
+            "vt_lists.json": "3ecde4bc8cfce949c0f87dedf646cde69f3c67001eda2187b3b08fd637d5e2b8",
+            "submission_before_vt.csv": "ea7d6fa81ad709444bb0a45aee2b024a015183f9660e19e4d27c470258f296a3",
+            "submission.csv": "7bf55a16975f9873e0edf68a29b421898907d579860d0f305a30590efe2fc76c",
+            "frozen_candidate_evidence.parquet": "bbf8388d7850954f5ee33f862b9527586a0fc81dc701caddc202373f047a4aa3",
+            "submission_pre_apex_extlib.csv": "da2989fc7e57b7c325fc249ac57532f1b22eeee13643933c0a4ecf3123d976da"
+          },
+          "ranks_sha256": "0594f604435e1d36c0ba9aabf8fe75cc4329cdd32afc850593d0f37d70c91120",
+          "stratum_groups": {
+            "notrestpos": 12
+          },
+          "scope": "Actual native VT lists with original ordering/weights; no scorer inference. Out-of-stratum rows retain the unmodified base."
+        }
+      }
+    },
+    "np60": {
+      "source_status": "COMPLETE",
+      "source_version": 1,
+      "source_ready": true,
+      "source_log": [
+        "[vt] scorers [['/kaggle/input/datasets/bgunshui/casmi26-scorer-v2-model/final_model.pt', 0.125], ['/kaggle/input/datasets/ishankarnick/casmi-scorer-x1full/final_model.pt', 0.375], ['/kaggle/working/ours_bundle/final_model.pt', 0.15]]",
+        "[vt] neural rerank 59/60 molecules, top-1 changed 34, 3 scorers, 2s on cpu"
+      ],
+      "replay": {
+        "version": 1,
+        "ref": "jiyujia/enveda-075-vt-fill-np60/1",
+        "source_sha256": "42d636fdda4bf2e2c952751c99cca84abaa96db7bea5fd5e3a77b3140ab2325b",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "fb22a48207abe778847cfc0f4bf2d8319dfaffda8630929b86e691d9117c5170",
+        "receipt": {
+          "status": "sealed",
+          "cohort": "np60",
+          "source": "jiyujia/enveda-075-0511-np60-native-top5/1",
+          "smoke_parent_seal_sha256": "d92c126ce5c9b5ea6c177192a5afa164c824d11cc8818c07ccca274a8699b147",
+          "controls": {
+            "stock": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "fill": [
+                3,
+                8
+              ],
+              "cmp1": true
+            },
+            "no_fill": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "cmp1": true
+            },
+            "fill6": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "fill": [
+                6,
+                8
+              ],
+              "cmp1": true
+            }
+          },
+          "query_sha256": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+          "counts": {
+            "stock_exact": 60,
+            "vt_scored": 60,
+            "native_neural_sn": 59,
+            "vt_enabled": 16,
+            "stock_changed_vs_pre": 15,
+            "no_fill_changed": 15,
+            "fill6_changed": 15
+          },
+          "input_sha256": {
+            "vt_lists.json": "2e707fb3e008e5629c20353455289b78429f3c0509a0bb031d18e82d043ab5fb",
+            "submission_before_vt.csv": "97a6a005dd379cfdd1ea1633d940c31341e86a9be5c78af1d0b41ae8b3e210dc",
+            "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+            "frozen_candidate_evidence.parquet": "1980376090633dadfc067f09cea212e941903f58584fdfcd97dfec612bfea063",
+            "submission_pre_apex_extlib.csv": "d67d39462c3acb09965dc8c51208a5606f42e495260a7db5c16f617d7d8b0c71",
+            "submission_pre_uniq.csv": "7b4bf951822f830ac3ba2a188a33f5169c29a1c56fdf51a419390e156963df3a"
+          },
+          "ranks_sha256": "aeaa1543f3d911ab499031c33ad7267f0d1c92469253f88a141096864b8e5262",
+          "stratum_groups": {
+            "restpos": 44,
+            "notrestpos": 16
+          },
+          "scope": "Actual native VT lists with original ordering/weights; no scorer inference. Out-of-stratum rows retain the unmodified base."
+        }
+      },
+      "score": {
+        "version": 1,
+        "ref": "jiyujia/enveda-075-vt-fill-np60-score/1",
+        "source_sha256": "f331d86f94e23eb87e9b63a21f6d8670c3f59078255354bfc32da07bfcc55bd0",
+        "status": "COMPLETE",
+        "per_query_file": "075-vt-fill-np60-per-query-2026-11-28.csv",
+        "metrics_file": "075-vt-fill-np60-metrics-2026-11-28.json",
+        "complete": true,
+        "receipt_sha256": "0343cad22ae5d0d10e77a3dbc19030212d0f3b5932e93d6c0c65a5dd23789b18",
+        "receipt": {
+          "status": "scored",
+          "cohort": "np60",
+          "replay_seal_sha256": "fb22a48207abe778847cfc0f4bf2d8319dfaffda8630929b86e691d9117c5170",
+          "labels_sha256": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa",
+          "per_query_sha256": "f63c7fe78d129d99fb7e39b412d1d26a6c21b3a81c7c92fd456dabe48ba21ec0",
+          "scope": "Source/scaffold-masked development panels or class1 independent spectral references. VT strata and candidate origins do not establish class 3 or hidden-test prevalence.",
+          "all": {
+            "n": 60,
+            "arms": {
+              "before": {
+                "top1": 18,
+                "top5": 37,
+                "top25": 48,
+                "mrr25": 0.4368745837495837
+              },
+              "stock": {
+                "top1": 18,
+                "top5": 36,
+                "top25": 48,
+                "mrr25": 0.43156433843933845
+              },
+              "no_fill": {
+                "top1": 18,
+                "top5": 37,
+                "top25": 48,
+                "mrr25": 0.4368745837495837
+              },
+              "fill6": {
+                "top1": 18,
+                "top5": 37,
+                "top25": 48,
+                "mrr25": 0.43560474247974246
+              }
+            },
+            "vs_stock": {
+              "no_fill": {
+                "delta_mrr25": 0.005310245310245309,
+                "improved": [
+                  "m_91b084360271",
+                  "m_ae07d08d1663"
+                ],
+                "worsened": [],
+                "top1": {
+                  "gains": [],
+                  "losses": []
+                },
+                "top5": {
+                  "gains": [
+                    {
+                      "id": "m_91b084360271",
+                      "origin": "before_only"
+                    }
+                  ],
+                  "losses": []
+                },
+                "top25": {
+                  "gains": [],
+                  "losses": []
+                },
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.01515151515151515
+                ]
+              },
+              "fill6": {
+                "delta_mrr25": 0.00404040404040404,
+                "improved": [
+                  "m_91b084360271"
+                ],
+                "worsened": [],
+                "top1": {
+                  "gains": [],
+                  "losses": []
+                },
+                "top5": {
+                  "gains": [
+                    {
+                      "id": "m_91b084360271",
+                      "origin": "before_only"
+                    }
+                  ],
+                  "losses": []
+                },
+                "top25": {
+                  "gains": [],
+                  "losses": []
+                },
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.012759170653907494
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "mb110": {
+      "source_status": "COMPLETE",
+      "source_version": 1,
+      "source_ready": true,
+      "source_log": [
+        "[vt] scorers [['/kaggle/input/datasets/bgunshui/casmi26-scorer-v2-model/final_model.pt', 0.125], ['/kaggle/input/datasets/ishankarnick/casmi-scorer-x1full/final_model.pt', 0.375], ['/kaggle/working/ours_bundle/final_model.pt', 0.15]]",
+        "[vt] neural rerank 109/110 molecules, top-1 changed 60, 3 scorers, 3s on cpu"
+      ],
+      "replay": {
+        "version": 1,
+        "ref": "ccjjllt/enveda-075-vt-fill-mb110/1",
+        "source_sha256": "91acc46385a06d9cf0b8974d8ff7eee4f26e033a3a2558756a08a813d0f85bd7",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "4e3626b65f8bd9fae80d574aa13b1c39de363263cb02fc78d2ef5419b46bd3c3",
+        "receipt": {
+          "status": "sealed",
+          "cohort": "mb110",
+          "source": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+          "smoke_parent_seal_sha256": "d92c126ce5c9b5ea6c177192a5afa164c824d11cc8818c07ccca274a8699b147",
+          "controls": {
+            "stock": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "fill": [
+                3,
+                8
+              ],
+              "cmp1": true
+            },
+            "no_fill": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "cmp1": true
+            },
+            "fill6": {
+              "mode": "score",
+              "c": 1.0,
+              "c1": 1.5,
+              "pmin": 1,
+              "kmax": 1,
+              "strat": "notrestpos",
+              "fill": [
+                6,
+                8
+              ],
+              "cmp1": true
+            }
+          },
+          "query_sha256": "626d355e2c682172f9e49d5e0d6bc1153f56a10a3fef593c8de7919a20dfb7b0",
+          "counts": {
+            "stock_exact": 110,
+            "vt_scored": 110,
+            "native_neural_sn": 109,
+            "vt_enabled": 9,
+            "stock_changed_vs_pre": 9,
+            "no_fill_changed": 9,
+            "fill6_changed": 9
+          },
+          "input_sha256": {
+            "vt_lists.json": "71425a348682b1334dc27b13baef36d9c3a815ffdc85cb5f1ab5568314305945",
+            "submission_before_vt.csv": "ff5decdafd83a23441b2be68633283c684cb75b3b6276bf01dfa7e49a3e40e1b",
+            "koushik_stock.csv": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3",
+            "frozen_candidate_evidence.parquet": "2dd841a5e6372c47e209d286f9f117cd41ffe16e5d0096a2b60ffa69aee68933",
+            "submission_pre_apex_extlib.csv": "36ce6770fd6c6711d2848c1c0dcc15a1251b5a12ea67ebc26f8e7dc52b8fda1e"
+          },
+          "ranks_sha256": "186a335a63796c4d7ff3c41639b3cf38a8141c9e9afa9d4b3347505269240848",
+          "stratum_groups": {
+            "restpos": 101,
+            "notrestpos": 9
+          },
+          "scope": "Actual native VT lists with original ordering/weights; no scorer inference. Out-of-stratum rows retain the unmodified base."
+        }
+      },
+      "score": {
+        "version": 1,
+        "ref": "ccjjllt/enveda-075-vt-fill-mb110-score/1",
+        "source_sha256": "acd5be8303f09bef68f4ada2f4522c374c9047125ce2676172b75d42cac0016d",
+        "status": "COMPLETE",
+        "per_query_file": "075-vt-fill-mb110-per-query-2026-11-28.csv",
+        "metrics_file": "075-vt-fill-mb110-metrics-2026-11-28.json",
+        "complete": true,
+        "receipt_sha256": "88687f3964b992f26c838106f1119b0a3fdea343819fb86226fa3b02651bc15c",
+        "receipt": {
+          "status": "scored",
+          "cohort": "mb110",
+          "replay_seal_sha256": "4e3626b65f8bd9fae80d574aa13b1c39de363263cb02fc78d2ef5419b46bd3c3",
+          "labels_sha256": "dd3d755feb675e485acd8c61cf56e0683c65a50b696a9d891a0438ff6903472a",
+          "per_query_sha256": "b4a0b7fac16ad5f10bceaec9fd412f1586c7f1ee0ff8cdaa06351535c93181df",
+          "scope": "Source/scaffold-masked development panels or class1 independent spectral references. VT strata and candidate origins do not establish class 3 or hidden-test prevalence.",
+          "all": {
+            "n": 110,
+            "arms": {
+              "before": {
+                "top1": 29,
+                "top5": 42,
+                "top25": 53,
+                "mrr25": 0.3100531286894923
+              },
+              "stock": {
+                "top1": 29,
+                "top5": 41,
+                "top25": 53,
+                "mrr25": 0.3063341204250295
+              },
+              "no_fill": {
+                "top1": 29,
+                "top5": 42,
+                "top25": 53,
+                "mrr25": 0.30778040141676505
+              },
+              "fill6": {
+                "top1": 29,
+                "top5": 42,
+                "top25": 53,
+                "mrr25": 0.30778040141676505
+              }
+            },
+            "vs_stock": {
+              "no_fill": {
+                "delta_mrr25": 0.001446280991735537,
+                "improved": [
+                  "U102"
+                ],
+                "worsened": [],
+                "top1": {
+                  "gains": [],
+                  "losses": []
+                },
+                "top5": {
+                  "gains": [
+                    {
+                      "id": "U102",
+                      "origin": "before_only"
+                    }
+                  ],
+                  "losses": []
+                },
+                "top25": {
+                  "gains": [],
+                  "losses": []
+                },
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.004633715798764343
+                ]
+              },
+              "fill6": {
+                "delta_mrr25": 0.001446280991735537,
+                "improved": [
+                  "U102"
+                ],
+                "worsened": [],
+                "top1": {
+                  "gains": [],
+                  "losses": []
+                },
+                "top5": {
+                  "gains": [
+                    {
+                      "id": "U102",
+                      "origin": "before_only"
+                    }
+                  ],
+                  "losses": []
+                },
+                "top25": {
+                  "gains": [],
+                  "losses": []
+                },
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.004633715798764343
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "class1": {
+      "source_ref": "jiyujia/enveda-075-0511-class1-native-top5/1",
+      "superseded_source_ref": "ccjjllt/enveda-075-0511-class1-native-top5/1",
+      "source_migration_reason": "Class1 source changed before replay. CPU follow-up on jiyujia is pinned to its real version 1.",
+      "source_status": "RUNNING",
+      "source_version": 1,
+      "state": "COMBINED_IN_PUBLIC_VARIANTS",
+      "superseded_replay": "jiyujia/enveda-075-vt-public-rules-class1/1",
+      "superseded_score": "jiyujia/enveda-075-vt-public-rules-class1-score/1",
+      "replacement_receipt": "075-vt-public-rules-replay-2026-11-29.json",
+      "control_preserved": {
+        "fill": [
+          6,
+          8
+        ]
+      },
+      "network_status_at_handoff": "official status API HTTP 429",
+      "prior_local_stage": "waiting for the original GPU; no stage or running CLI child in the local record"
+    }
+  },
+  "updated_utc": "2026-11-28T18:52:40+00:00"
+}

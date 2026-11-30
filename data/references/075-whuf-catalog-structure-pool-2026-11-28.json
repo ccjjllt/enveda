@@ -1,0 +1,64 @@
+{
+  "status": "SCORED",
+  "device": "CPU",
+  "competition_submission": false,
+  "prediction": "jiyujia/enveda-075-whuf-catalog-structure-pool/1",
+  "code_sha256": "a8f56bd2e465de74aceed99cb603508bded6a4f0b1a742e8a69eebc079166ad5",
+  "runtime_sha256": "ee6bc5feb50951b9e5c491d3123cab3c372ece0c7902f4e0e9ac45803e5b852b",
+  "checked_utc": "2026-11-28T12:06:14.378569+00:00",
+  "prediction_status": "COMPLETE",
+  "seal_sha256": "7d1580cc4e5f6d46ba02c032902079934c6650020810fc6ccb9d58051882b6c0",
+  "seal": {
+    "status": "sealed",
+    "queries": 42,
+    "predicted_formulas": 111,
+    "source_release_sha256": "74582c17f34ce33ea8ff27ba721a7bcfb654e2521aa94d6d3caf53f19159187a",
+    "source_receipt_sha256": "e9838f712e24bf145eca56fb742e5a883d23e9a61f6e1ca0772c7fa745e111ce",
+    "prior_formula_seal_sha256": "ee9c5d3cc989e7cbb0c260d2c4fb2bc2573a4624d9f8305a71444f46a2feea99",
+    "prior_predictions_sha256": "af1b5cf33b3430a25ba9d1ccc4801dcd5143c6533d95f4ce71827058dfe52800",
+    "structure_candidates_sha256": "d7f694e4b167e40a147bb1672c504b2b649f05004f1643872370aea1deea0ec6",
+    "counts": {
+      "catalog_rows": 738793,
+      "formula_matching_rows": 5486,
+      "valid_source_rows": 5484,
+      "excluded_catalog_charge_or_components": 2
+    },
+    "policy": "Frozen catalog formula top1/top3. Parse the complete CC0 CSV and retain all compatible neutral single-component records whose RDKit formula agrees. Group by official normalized identity. All literal structures, exact masses and sources stay attached. No mass filter, structural ranking or labels in extraction."
+  },
+  "scorer": "jiyujia/enveda-075-whuf-catalog-structure-pool-score/1",
+  "scorer_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "cases": 37,
+    "pilot_identities_excluded": 4,
+    "structure_seal_sha256": "7d1580cc4e5f6d46ba02c032902079934c6650020810fc6ccb9d58051882b6c0",
+    "prediction_formula_seal_sha256": "ee9c5d3cc989e7cbb0c260d2c4fb2bc2573a4624d9f8305a71444f46a2feea99",
+    "labels_sha256": "0b89d470feba6d760e49cc037cb9bc12ea0efae60f89b5d26605a509f5891451",
+    "metrics": {
+      "top1": {
+        "queries": 37,
+        "true_formula_present": 36,
+        "structural_hits": 35,
+        "recall": 0.9459459459459459,
+        "unique_identities_min": 1,
+        "unique_identities_median": 58,
+        "unique_identities_max": 554,
+        "unique_identities_total": 2970,
+        "pools_above_25": 29
+      },
+      "top3": {
+        "queries": 37,
+        "true_formula_present": 36,
+        "structural_hits": 35,
+        "recall": 0.9459459459459459,
+        "unique_identities_min": 2,
+        "unique_identities_median": 69,
+        "unique_identities_max": 555,
+        "unique_identities_total": 3264,
+        "pools_above_25": 32
+      }
+    },
+    "per_query_sha256": "c0c0a2157d55924a107683850f378b1911c2c620f88525a3c94323692c53f183",
+    "scope": "Exact normalized candidate-pool coverage before structural ranking. Published COCONUT overlaps the author corpus, so this tests known-catalog candidate retrieval on the held-out identity roster, not novel-structure ranking or leaderboard performance."
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "status": "SCORED",
+  "competition_submission": false,
+  "scope": "170 fixed query identities on NP60 and MassBank110. Experimental analogs retrieved in three curated measured libraries by a nonzero precursor shift before structure editing. Test the original final-list misses. No query-label structures in reference selection or candidate generation.",
+  "methods": [
+    "mass-window screened against measured reference and query precursors",
+    "direct and shifted peak alignment",
+    "up to three distinct parent structures",
+    "modified-cosine threshold .70 or coverage diagnostic without threshold"
+  ],
+  "stages": {
+    "blind": {
+      "ref": "jiyujia/enveda-075-measured-analog-supply/1",
+      "source_sha256": "42c55b780882ce6030809516dd5c93a4558d3a6dbe0b6555d2bbed6feddad32f",
+      "status": "COMPLETE",
+      "seal": {
+        "status": "sealed",
+        "sha256": "93e59d4490744b27c424f33d65a177e2bbca5bd7f113afb4845328bb0f785c9b",
+        "queries": 170,
+        "scans": 268,
+        "counts": {
+          "usable_window_spectra": 64435,
+          "aligned_scan_pairs": 90794
+        },
+        "parent_cap": 3,
+        "reference_sources": [
+          "masaryk",
+          "pluskal_ms2",
+          "riken"
+        ],
+        "rules": [
+          "methyl_O",
+          "methyl_N",
+          "methyl_c",
+          "demethyl_O",
+          "demethyl_N",
+          "hydroxyl_arom",
+          "hydroxyl_aliph",
+          "hydroxyl_ch",
+          "dehydroxyl_arom",
+          "dehydroxyl_aliph",
+          "hexose_O",
+          "hexose_C",
+          "dehexose",
+          "pentose_O",
+          "depentose",
+          "benzoyl_O",
+          "caffeoyl_O",
+          "galloyl_O",
+          "coumaroyl_O",
+          "feruloyl_O"
+        ],
+        "peaks": "core top80, one-to-one 0.015 Da",
+        "strict": "Source, identity and generic scaffold masked. Same measured adduct, >=6 matched peaks, >=1 direct and >=1 shifted, modified cosine >=.70. Exact neutral product mass checked.",
+        "identity_only": "Same source/identity and peak rules, permits analogs on a held-out scaffold. Diagnostic routes admit >=4 matches without a cosine threshold."
+      },
+      "seal_sha256": "9991f2c79ae1f9e64eb2c0e7f363e1a18c05f0fed1a2d124d4a660479e90832a"
+    },
+    "score": {
+      "ref": "jiyujia/enveda-075-measured-analog-supply-score/1",
+      "source_sha256": "149effc5f3a1992213331baac935fe036cf0d6ecaf72e18c6d0d392e6d01cd63",
+      "status": "COMPLETE"
+    }
+  },
+  "updated_utc": "2026-11-28T09:43:24+00:00",
+  "result": {
+    "status": "scored",
+    "panels": {
+      "np60": {
+        "strict": {
+          "all": {
+            "queries": 60,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "original_misses": {
+            "queries": 12,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 10,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 10,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        },
+        "identity_only": {
+          "all": {
+            "queries": 60,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "original_misses": {
+            "queries": 12,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 10,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 10,
+            "has_parent": 1,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        },
+        "strict_diagnostic": {
+          "all": {
+            "queries": 60,
+            "has_parent": 41,
+            "has_products": 32,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "original_misses": {
+            "queries": 12,
+            "has_parent": 6,
+            "has_products": 3,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 10,
+            "has_parent": 6,
+            "has_products": 3,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 10,
+            "has_parent": 6,
+            "has_products": 3,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        },
+        "identity_diagnostic": {
+          "all": {
+            "queries": 60,
+            "has_parent": 41,
+            "has_products": 32,
+            "produced_truth": 1,
+            "first25": 1,
+            "hit_queries": [
+              "np60:m_325c6b4639a2"
+            ]
+          },
+          "original_misses": {
+            "queries": 12,
+            "has_parent": 6,
+            "has_products": 3,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 10,
+            "has_parent": 6,
+            "has_products": 3,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 10,
+            "has_parent": 6,
+            "has_products": 3,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        }
+      },
+      "mb110": {
+        "strict": {
+          "all": {
+            "queries": 110,
+            "has_parent": 4,
+            "has_products": 1,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "original_misses": {
+            "queries": 52,
+            "has_parent": 1,
+            "has_products": 0,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 45,
+            "has_parent": 0,
+            "has_products": 0,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 52,
+            "has_parent": 1,
+            "has_products": 0,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        },
+        "identity_only": {
+          "all": {
+            "queries": 110,
+            "has_parent": 9,
+            "has_products": 4,
+            "produced_truth": 1,
+            "first25": 1,
+            "hit_queries": [
+              "mb110:U104"
+            ]
+          },
+          "original_misses": {
+            "queries": 52,
+            "has_parent": 1,
+            "has_products": 0,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 45,
+            "has_parent": 0,
+            "has_products": 0,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 52,
+            "has_parent": 1,
+            "has_products": 0,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        },
+        "strict_diagnostic": {
+          "all": {
+            "queries": 110,
+            "has_parent": 94,
+            "has_products": 76,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "original_misses": {
+            "queries": 52,
+            "has_parent": 43,
+            "has_products": 39,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 45,
+            "has_parent": 36,
+            "has_products": 33,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 52,
+            "has_parent": 43,
+            "has_products": 39,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        },
+        "identity_diagnostic": {
+          "all": {
+            "queries": 110,
+            "has_parent": 94,
+            "has_products": 79,
+            "produced_truth": 4,
+            "first25": 4,
+            "hit_queries": [
+              "mb110:U078",
+              "mb110:U085",
+              "mb110:U092",
+              "mb110:U104"
+            ]
+          },
+          "original_misses": {
+            "queries": 52,
+            "has_parent": 43,
+            "has_products": 39,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "all_source_misses": {
+            "queries": 45,
+            "has_parent": 36,
+            "has_products": 33,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          },
+          "absent_from_vt_window_and_original": {
+            "queries": 52,
+            "has_parent": 43,
+            "has_products": 39,
+            "produced_truth": 0,
+            "first25": 0,
+            "hit_queries": []
+          }
+        }
+      }
+    },
+    "seal_sha256": "9991f2c79ae1f9e64eb2c0e7f363e1a18c05f0fed1a2d124d4a660479e90832a",
+    "blind_sha256": "93e59d4490744b27c424f33d65a177e2bbca5bd7f113afb4845328bb0f785c9b",
+    "per_query_sha256": "8155de2be6c5b88cb698961a1d53fecf00102522994675e0e13757c744740e24",
+    "scope": "Products of three experimentally retrieved analog parents. Ties among site isomers have stable hash order. Enumeration coverage only; no benchmark-derived site or score weights."
+  },
+  "per_query": "075-measured-analog-supply-2026-11-28.csv"
+}

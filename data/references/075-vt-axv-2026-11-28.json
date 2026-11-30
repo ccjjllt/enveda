@@ -1,0 +1,315 @@
+{
+  "experiment": "Adduct-likelihood gate on the pinned Koushik 0.511 lists; boundary changes separate from actual AXV predictions.",
+  "competition_submission": false,
+  "author_kernels": {
+    "jiyuhao1213/casmi26-v167-kmax1/1": "b5c39bac85b05b8ebd8f5eeadc4ae8b17f7a04689396361f55e9a253e69c23fd",
+    "jiyuhao1213/casmi26-v168-kmax1-npf/1": "fdc8b56f50cd5d29691e3ad2e529d9f3350574a68b581fdd15bf034f488ddfc6"
+  },
+  "public_cells": {
+    "axv_sha256": "570a4341a051aca52fcf111ebb517b4cc52d55181696f4b5dca1dc35db34af2b",
+    "call_site_sha256": "c14b011f9898e0e409d946e8f316de46b52e98b054374049ca85dc486bc4f26b",
+    "APRIOR_sha256": "6bb1ffc8d7a8caf203ab447664905585b392aaf30f4d61a77f54ca791156a9ae",
+    "v167_cells": [
+      41,
+      42
+    ],
+    "v168_cells": [
+      42,
+      43
+    ]
+  },
+  "cohorts": {
+    "smoke": {
+      "replay": {
+        "version": 1,
+        "ref": "jiyujia/enveda-075-vt-axv-smoke/1",
+        "source_sha256": "9b6f4400f21f4a2a29046d68e019e7b7ea38fa02d6434aebf6a17978543c5e8e",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "5b7f542f8e26d692e5c52ef54ae4603bbf18d4f19b896edb108a9c5e8e2dcfd4",
+        "receipt": {
+          "status": "sealed",
+          "cohort": "smoke",
+          "source": "jiyujia/enveda-0511-koushik-smoke/1",
+          "inputs": {
+            "submission_before_vt.csv": "ea7d6fa81ad709444bb0a45aee2b024a015183f9660e19e4d27c470258f296a3",
+            "submission.csv": "7bf55a16975f9873e0edf68a29b421898907d579860d0f305a30590efe2fc76c",
+            "test.parquet": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+            "frozen_candidate_evidence.parquet": "bbf8388d7850954f5ee33f862b9527586a0fc81dc701caddc202373f047a4aa3",
+            "submission_pre_apex_extlib.csv": "da2989fc7e57b7c325fc249ac57532f1b22eeee13643933c0a4ecf3123d976da",
+            "vt_lists.json": "3ecde4bc8cfce949c0f87dedf646cde69f3c67001eda2187b3b08fd637d5e2b8"
+          },
+          "verified_vt_fill_smoke_sha256": "d92c126ce5c9b5ea6c177192a5afa164c824d11cc8818c07ccca274a8699b147",
+          "paired_bounds_smoke_sha256": null,
+          "counts": {
+            "exact_stock_rows": 400,
+            "true_vt_rows": 12,
+            "active": 12,
+            "low_changes_head": 0,
+            "low_changes_list": 0,
+            "high_changes_head": 1,
+            "high_changes_list": 1,
+            "any_boundary_changes_list": 1,
+            "any_boundary_changes_head": 1,
+            "determined_actual": 12,
+            "actual_changes_head": 1,
+            "actual_changes_list": 1
+          },
+          "native_aprior": {
+            "state": "reconstructed",
+            "original_audit": {
+              "version": "1.0.0",
+              "status": "applied",
+              "lam": 0.5,
+              "gamma": 1.5,
+              "keep1": true,
+              "n_train": 60000,
+              "train_molecules": 60000,
+              "label_rates": [
+                0.932,
+                0.367,
+                0.057,
+                0.049
+              ],
+              "engine": "lightgbm",
+              "train_s": 100.8,
+              "molecules": 400,
+              "scored": 400,
+              "changed_lists": 12,
+              "top1_changed": 0,
+              "elapsed_s": 105.4
+            },
+            "training": {
+              "train_molecules": 60000,
+              "label_rates": [
+                0.932,
+                0.367,
+                0.057,
+                0.049
+              ],
+              "engine": "lightgbm",
+              "train_s": 130.1
+            }
+          },
+          "ranks_sha256": "3322f24d899aead1597b4b25b322138d2da7c64d6e37f43d333570ef1b44bb3d",
+          "protocol": "Only rank-one c1 varies. Unconditional c1=1.25,1.5,2.0 are sensitivity bounds, not adduct predictions. Actual is separately derived only if invariant under all values or rebuilt from the original same-source and query-filtered input. Smoke is a controls/trigger check only."
+        }
+      }
+    },
+    "np60": {
+      "source_status": "COMPLETE",
+      "replay": {
+        "version": 1,
+        "ref": "jiyujia/enveda-075-vt-axv-np60/1",
+        "source_sha256": "3d00484cf7c56a72f18b89c134c61254d3313fba6dbd72d5e19468b11effd4f6",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "ba4f14cece6473ac3dc12f85ff7a6da19a3da4b8393ac878022ac55c24feea37",
+        "receipt": {
+          "status": "sealed",
+          "cohort": "np60",
+          "source": "jiyujia/enveda-075-0511-np60-native-top5/1",
+          "inputs": {
+            "submission_before_vt.csv": "97a6a005dd379cfdd1ea1633d940c31341e86a9be5c78af1d0b41ae8b3e210dc",
+            "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+            "test.parquet": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+            "frozen_candidate_evidence.parquet": "1980376090633dadfc067f09cea212e941903f58584fdfcd97dfec612bfea063",
+            "submission_pre_apex_extlib.csv": "d67d39462c3acb09965dc8c51208a5606f42e495260a7db5c16f617d7d8b0c71",
+            "submission_pre_uniq.csv": "7b4bf951822f830ac3ba2a188a33f5169c29a1c56fdf51a419390e156963df3a",
+            "vt_lists.json": "2e707fb3e008e5629c20353455289b78429f3c0509a0bb031d18e82d043ab5fb"
+          },
+          "verified_vt_fill_smoke_sha256": "d92c126ce5c9b5ea6c177192a5afa164c824d11cc8818c07ccca274a8699b147",
+          "paired_bounds_smoke_sha256": "5b7f542f8e26d692e5c52ef54ae4603bbf18d4f19b896edb108a9c5e8e2dcfd4",
+          "counts": {
+            "exact_stock_rows": 60,
+            "true_vt_rows": 60,
+            "active": 16,
+            "low_changes_head": 0,
+            "low_changes_list": 0,
+            "high_changes_head": 0,
+            "high_changes_list": 0,
+            "any_boundary_changes_list": 0,
+            "any_boundary_changes_head": 0,
+            "determined_actual": 60,
+            "actual_changes_head": 0,
+            "actual_changes_list": 0
+          },
+          "native_aprior": {
+            "state": "mathematically_invariant",
+            "reason": "Every allowed upstream gate produces the same list on every active query"
+          },
+          "ranks_sha256": "f537e94d7b363dc11942e917ba08c76300775b761fc43b4ea8dc8f194f3ef508",
+          "protocol": "Only rank-one c1 varies. Unconditional c1=1.25,1.5,2.0 are sensitivity bounds, not adduct predictions. Actual is separately derived only if invariant under all values or rebuilt from the original same-source and query-filtered input. Smoke is a controls/trigger check only."
+        }
+      },
+      "score": {
+        "version": 1,
+        "ref": "jiyujia/enveda-075-vt-axv-np60-score/1",
+        "source_sha256": "08958537dae79002d278d7ffdf17fb06d90010eb882bfeacaacca4f75ff345d3",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "c70019383841a9e69cbb721efc135ad9992092618cab14f10c2c315c828ee5f0",
+        "receipt": {
+          "status": "scored",
+          "cohort": "np60",
+          "seal": "ba4f14cece6473ac3dc12f85ff7a6da19a3da4b8393ac878022ac55c24feea37",
+          "rows": "c2c279cecd690f4889fc55aaf84a9372a34d7e41d75de123c008db2e6476b828",
+          "metrics": {
+            "low": {
+              "n": 60,
+              "mrr25": 0.43156433843933845,
+              "delta_mrr25": 0.0,
+              "first": 18,
+              "new_first": 0,
+              "lost_first": 0
+            },
+            "stock": {
+              "n": 60,
+              "mrr25": 0.43156433843933845,
+              "delta_mrr25": 0.0,
+              "first": 18,
+              "new_first": 0,
+              "lost_first": 0
+            },
+            "high": {
+              "n": 60,
+              "mrr25": 0.43156433843933845,
+              "delta_mrr25": 0.0,
+              "first": 18,
+              "new_first": 0,
+              "lost_first": 0
+            },
+            "actual": {
+              "n": 60,
+              "mrr25": 0.43156433843933845,
+              "delta_mrr25": 0.0,
+              "first": 18,
+              "new_first": 0,
+              "lost_first": 0
+            }
+          }
+        }
+      }
+    },
+    "mb110": {
+      "source_status": "COMPLETE",
+      "replay": {
+        "version": 1,
+        "ref": "ccjjllt/enveda-075-vt-axv-mb110/1",
+        "source_sha256": "96380139d8887e43aedba2b062e972e2e3e75bbb63a6c3791658a4dfa8c9801f",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "b8beda62f5c3d0df9185f7995c2398b35e69dc17acf43f2a7e4581ae943d3593",
+        "receipt": {
+          "status": "sealed",
+          "cohort": "mb110",
+          "source": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+          "inputs": {
+            "submission_before_vt.csv": "ff5decdafd83a23441b2be68633283c684cb75b3b6276bf01dfa7e49a3e40e1b",
+            "koushik_stock.csv": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3",
+            "test.parquet": "626d355e2c682172f9e49d5e0d6bc1153f56a10a3fef593c8de7919a20dfb7b0",
+            "frozen_candidate_evidence.parquet": "2dd841a5e6372c47e209d286f9f117cd41ffe16e5d0096a2b60ffa69aee68933",
+            "submission_pre_apex_extlib.csv": "36ce6770fd6c6711d2848c1c0dcc15a1251b5a12ea67ebc26f8e7dc52b8fda1e",
+            "vt_lists.json": "71425a348682b1334dc27b13baef36d9c3a815ffdc85cb5f1ab5568314305945"
+          },
+          "verified_vt_fill_smoke_sha256": "d92c126ce5c9b5ea6c177192a5afa164c824d11cc8818c07ccca274a8699b147",
+          "paired_bounds_smoke_sha256": "5b7f542f8e26d692e5c52ef54ae4603bbf18d4f19b896edb108a9c5e8e2dcfd4",
+          "counts": {
+            "exact_stock_rows": 110,
+            "true_vt_rows": 110,
+            "active": 9,
+            "low_changes_head": 0,
+            "low_changes_list": 0,
+            "high_changes_head": 0,
+            "high_changes_list": 0,
+            "any_boundary_changes_list": 0,
+            "any_boundary_changes_head": 0,
+            "determined_actual": 110,
+            "actual_changes_head": 0,
+            "actual_changes_list": 0
+          },
+          "native_aprior": {
+            "state": "mathematically_invariant",
+            "reason": "Every allowed upstream gate produces the same list on every active query"
+          },
+          "ranks_sha256": "f9976b8402a2dd98bb008b9b70ab0598f2b495853199456f2790997846532958",
+          "protocol": "Only rank-one c1 varies. Unconditional c1=1.25,1.5,2.0 are sensitivity bounds, not adduct predictions. Actual is separately derived only if invariant under all values or rebuilt from the original same-source and query-filtered input. Smoke is a controls/trigger check only."
+        }
+      },
+      "score": {
+        "version": 1,
+        "ref": "ccjjllt/enveda-075-vt-axv-mb110-score/1",
+        "source_sha256": "ae38e32df0074293fde074740327c5000175feb5e56b0a427ae863c7ccf9eaae",
+        "status": "COMPLETE",
+        "complete": true,
+        "receipt_sha256": "ae0d8a3d54d4b116a503ab7c862b7b94afc3958c144b6eb628d0cb0fe077b4f2",
+        "receipt": {
+          "status": "scored",
+          "cohort": "mb110",
+          "seal": "b8beda62f5c3d0df9185f7995c2398b35e69dc17acf43f2a7e4581ae943d3593",
+          "rows": "3fb43dc7de1d3be5e48f60ed4db9d9409a3428a15bedcdb420d20e2c921695fb",
+          "metrics": {
+            "low": {
+              "n": 110,
+              "mrr25": 0.3063341204250295,
+              "delta_mrr25": 0.0,
+              "first": 29,
+              "new_first": 0,
+              "lost_first": 0
+            },
+            "stock": {
+              "n": 110,
+              "mrr25": 0.3063341204250295,
+              "delta_mrr25": 0.0,
+              "first": 29,
+              "new_first": 0,
+              "lost_first": 0
+            },
+            "high": {
+              "n": 110,
+              "mrr25": 0.3063341204250295,
+              "delta_mrr25": 0.0,
+              "first": 29,
+              "new_first": 0,
+              "lost_first": 0
+            },
+            "actual": {
+              "n": 110,
+              "mrr25": 0.3063341204250295,
+              "delta_mrr25": 0.0,
+              "first": 29,
+              "new_first": 0,
+              "lost_first": 0
+            }
+          }
+        }
+      }
+    },
+    "class1": {
+      "source": "jiyujia/enveda-075-0511-class1-native-top5/1",
+      "source_status": "RUNNING",
+      "route": "Class1 uses only migrated private jiyujia GPU output and subsequent jiyujia CPU runs. Public AXV smoke and per-panel exact native stock replay remain mandatory.",
+      "decision": "RETIRED_FIXED_STOCK_FALLBACK",
+      "reason": "The frozen Class1 source filter removes Enveda before APRIOR fitting, which selects only enveda-180 rows. With no fitted APRIOR model, AXV preserves the native stock ranking. The available NP60 and MB110 measures are retained.",
+      "source_sha256": "ebe7bd105fa8b2be5102d9ec58701ffbd44afbda0ae6145b9c2b2e9fbd68fd49",
+      "filtered_sources": [
+        "enveda",
+        "nist"
+      ],
+      "aprior_fit_source": "enveda-180",
+      "exact_post_stop": {
+        "jiyujia/enveda-075-vt-axv-class1/1": {
+          "exact_v1": "HTTP 403",
+          "listed": false
+        },
+        "jiyujia/enveda-075-vt-axv-class1-score/1": {
+          "exact_v1": "HTTP 403",
+          "listed": false
+        }
+      },
+      "pending_native_aprior_readback": true
+    }
+  },
+  "status": "MEASURED_PANELS_COMPLETE_CLASS1_RETIRED",
+  "updated_utc": "2026-11-28T18:28:28+00:00"
+}

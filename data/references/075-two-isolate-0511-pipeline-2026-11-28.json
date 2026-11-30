@@ -1,0 +1,702 @@
+{
+  "code_sha256": "983818cba2d2d65e9061a9416ed71e20894bd887af860ef6e778b2f6561cc341",
+  "metadata_sha256": "4920e4eb6d29bfdb5b7f4e00a4090b4e9185811a832e591a06f72a00a7fcc809",
+  "query_sha256": "5fac50acc4a3a35ac3a6aff9fce5299bf50186f57c1131035d8c13864dc5a4f5",
+  "public_source_sha256": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+  "panel_sha256": "567be20354de897de0db51ed1533360153a01832658283955bbbb6b8dfa00561",
+  "ids": [
+    "q_f5a46e55f8c21561a1aa4dcf",
+    "q_fc2ba33d02cd58999b3ac092"
+  ],
+  "blind_input_fields": "random molecule/scan IDs, measured peaks and precursors, polarity/adduct, reported instrument; unknown CE has an empty eV list",
+  "mask": "GNPS / MoNA / MassBank and derivative names, official and raw identity, generic scaffold, near-copy >=0.98. Only global hashes embedded; query-to-structure map is held by independent scoring.",
+  "read_only_public_requirements": {
+    "datasets": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "taeyangg4/casmi26-extlib-gnps-full",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "taeyangg4/casmi26-fr3to25-clean",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "bgunshui/casmi26-scorer-v2-model",
+      "ishankarnick/casmi-scorer-x1full",
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vtlp",
+      "sanpier/catalogue-experiment-saner",
+      "metric/rdkit-2026-3-3-wheel"
+    ],
+    "notebooks": [
+      "popwenman/casmi26-scorer-train-v80"
+    ],
+    "competition": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ]
+  },
+  "status": "SCORED",
+  "planned_version": "jiyujia/enveda-075-independent-two-stock-pipeline/1",
+  "competition_submission": false,
+  "archive_input_only": [
+    "test.parquet",
+    "sample_submission.csv",
+    "mask.json (one-way global reference exclusions)",
+    "four_reference_mask.py"
+  ],
+  "reference_mask_counts": {
+    "global_key_hashes": 3,
+    "generic_scaffold_hashes": 2,
+    "block_acyclic": false,
+    "source_tokens": [
+      "gnps",
+      "gnps2",
+      "massbank",
+      "mona"
+    ]
+  },
+  "no_direct_label_or_original_accession": true,
+  "stages_to_export": [
+    "C34 raw25",
+    "C41 post-physical25",
+    "E2",
+    "P5 generated/base/new-eligible, before/after",
+    "raw VT pre-neural and actual final insertions",
+    "pre-VT",
+    "Koushik original after VT",
+    "native top5"
+  ],
+  "reusable_public_outputs": "Published 0.511 and existing smoke outputs use different spectra; the executable source and public assets are reusable. The two preceding independent snapshot checks contain no scores from the Koushik ranker.",
+  "package_directory": "artifacts/075-frontier/pure-isolates-2026/koushik-blind-jiyujia",
+  "author_kernel": "koushikrudra/lb-0-511-casmi-v80/1",
+  "team_reads": {
+    "jiyujia": {
+      "competition": {
+        "sample_bytes": 43619,
+        "permitted": true
+      },
+      "quota": {
+        "time_used": "0:36:43.843000",
+        "time_reserved": "0:00:00",
+        "total_time_allowed": "1 day, 6:00:00"
+      },
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+        "readable": true
+      },
+      "sanpier/casmi-spectrum-model-v1": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-extlib-gnps-full": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-fr3to25-clean": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+        "readable": true
+      },
+      "bgunshui/casmi26-scorer-v2-model": {
+        "readable": true
+      },
+      "ishankarnick/casmi-scorer-x1full": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vt0": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vtlp": {
+        "readable": true
+      },
+      "sanpier/catalogue-experiment-saner": {
+        "readable": true
+      },
+      "metric/rdkit-2026-3-3-wheel": {
+        "readable": true
+      },
+      "kernel:popwenman/casmi26-scorer-train-v80": {
+        "readable": true
+      }
+    },
+    "ccjjllt": {
+      "competition": {
+        "sample_bytes": 43619,
+        "permitted": true
+      },
+      "quota": {
+        "time_used": "1:58:37.026070",
+        "time_reserved": "0:00:00",
+        "total_time_allowed": "1 day, 6:00:00"
+      },
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+        "readable": true
+      },
+      "sanpier/casmi-spectrum-model-v1": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-extlib-gnps-full": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-fr3to25-clean": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+        "readable": true
+      },
+      "bgunshui/casmi26-scorer-v2-model": {
+        "readable": true
+      },
+      "ishankarnick/casmi-scorer-x1full": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vt0": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vtlp": {
+        "readable": true
+      },
+      "sanpier/catalogue-experiment-saner": {
+        "readable": true
+      },
+      "metric/rdkit-2026-3-3-wheel": {
+        "readable": true
+      },
+      "kernel:popwenman/casmi26-scorer-train-v80": {
+        "readable": true
+      }
+    }
+  },
+  "alternate_reads": {
+    "zhuating": {
+      "competition": {
+        "error": "HTTPError",
+        "http": 403
+      },
+      "quota": {
+        "time_used": "0:00:00",
+        "time_reserved": "0:00:00",
+        "total_time_allowed": "1 day, 6:00:00"
+      },
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+        "readable": true
+      },
+      "sanpier/casmi-spectrum-model-v1": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-extlib-gnps-full": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-fr3to25-clean": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+        "readable": true
+      },
+      "bgunshui/casmi26-scorer-v2-model": {
+        "readable": true
+      },
+      "ishankarnick/casmi-scorer-x1full": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vt0": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vtlp": {
+        "readable": true
+      },
+      "sanpier/catalogue-experiment-saner": {
+        "readable": true
+      },
+      "metric/rdkit-2026-3-3-wheel": {
+        "readable": true
+      },
+      "kernel:popwenman/casmi26-scorer-train-v80": {
+        "readable": true
+      }
+    },
+    "qingyu1232": {
+      "competition": {
+        "error": "HTTPError",
+        "http": 403
+      },
+      "quota": {
+        "time_used": "0:00:00",
+        "time_reserved": "0:00:00",
+        "total_time_allowed": "1 day, 6:00:00"
+      },
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+        "readable": true
+      },
+      "sanpier/casmi-spectrum-model-v1": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-extlib-gnps-full": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+        "readable": true
+      },
+      "taeyangg4/casmi26-fr3to25-clean": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+        "readable": true
+      },
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+        "readable": true
+      },
+      "bgunshui/casmi26-scorer-v2-model": {
+        "readable": true
+      },
+      "ishankarnick/casmi-scorer-x1full": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vt0": {
+        "readable": true
+      },
+      "ishankarnick/casmi26-vtlp": {
+        "readable": true
+      },
+      "sanpier/catalogue-experiment-saner": {
+        "readable": true
+      },
+      "metric/rdkit-2026-3-3-wheel": {
+        "readable": true
+      },
+      "kernel:popwenman/casmi26-scorer-train-v80": {
+        "readable": true
+      }
+    }
+  },
+  "selected_owner": "jiyujia",
+  "priority_jobs": [
+    "jiyujia/enveda-075-0511-np60-native-top5",
+    "jiyujia/enveda-075-0511-e18057-confirmation",
+    "jiyujia/enveda-075-0511-class1-native-top5"
+  ],
+  "checked_utc": "2026-11-28T13:51:56.474343+00:00",
+  "historical_ccjjllt": {
+    "selected_owner": "ccjjllt",
+    "planned_version": "ccjjllt/enveda-075-independent-two-stock-pipeline/1",
+    "status": "FROZEN_WAITING_FOR_RESERVED_TEAM_GPU",
+    "priority_observations": {
+      "enveda-075-0511-mb110-native-top5": "COMPLETE",
+      "enveda-075-0511-native-top5": "CANCEL_ACKNOWLEDGED",
+      "enveda-075-0511-class1-native-top5": "QUEUED"
+    },
+    "package_directory": "artifacts/075-frontier/pure-isolates-2026/koushik-blind-kernel",
+    "no_cc_gpu_push": true,
+    "terminated_scheduler_pid": 54649,
+    "readback": "HTTP_403",
+    "no_cc_gpu_retry": true
+  },
+  "planned_score_version": "jiyujia/enveda-075-independent-two-stock-pipeline-score/1",
+  "queue_watcher": "/private/tmp/enveda-jiyu-two-lanes-reconciled-1128.py",
+  "priority_condition": "NP60, E180-57 and class1 must each already be accepted on jiyujia before requesting spare GPU capacity.",
+  "priority_observations": {
+    "jiyujia/enveda-075-0511-np60-native-top5/1": "COMPLETE",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1": "COMPLETE",
+    "jiyujia/enveda-075-0511-class1-native-top5/1": "QUEUED"
+  },
+  "failure": null,
+  "capacity_state": "ACCEPTED",
+  "last_kaggle_reason": null,
+  "gpu_notebook": "jiyujia/enveda-075-independent-two-stock-pipeline/1",
+  "gpu_version": "jiyujia/enveda-075-independent-two-stock-pipeline/1",
+  "new_dispatch_accepted": true,
+  "gpu_status": "COMPLETE",
+  "gpu_receipt_sha256": "11262b2e669c0833ac19021da707ee05b6dc67d5f319479fb32886ec7d4baf7d",
+  "score_version": "jiyujia/enveda-075-independent-two-stock-pipeline-score/1",
+  "score_source_sha256": "074cb327e504dd3ca60354005ee7706a4a4a7f1125708d3f71300ea2e94656c0",
+  "score_status": "COMPLETE",
+  "kaggle_result_sha256": "bf61cc631da9c5dc44e624ab5bf59d249fcc4ff3a81f81a4a4ec0cb40647b249",
+  "result": {
+    "status": "scored",
+    "blind_seal_sha256": "11262b2e669c0833ac19021da707ee05b6dc67d5f319479fb32886ec7d4baf7d",
+    "scoring_labels_sha256": "9b7e1d90bae2c30dd0c77381b5ff31d62098b4a835218827259333c9fc8abc97",
+    "seal": {
+      "status": "sealed",
+      "query_gzip_sha256": "5fac50acc4a3a35ac3a6aff9fce5299bf50186f57c1131035d8c13864dc5a4f5",
+      "query_parquet_sha256": "567be20354de897de0db51ed1533360153a01832658283955bbbb6b8dfa00561",
+      "queries": 2,
+      "spectra": 3,
+      "hashes": {
+        "submission_before_vt.csv": "8e401346bd1d0546df96f92bdae51d326aae7bb85281efa732bacd1be07bff1c",
+        "koushik_stock.csv": "0d48408f1bbbe48fb1cc78d975f156253f653ce788a6bb3355a6bcf0b0390c9f",
+        "submission.csv": "02d15d839acee8cf498587f2466bd70caf5679fc753955963131dd99667206ef",
+        "e004_candidate_inputs.json": "33b13f524d2d743d612632699125b7a5d4a999f3b412ea3355c60196ca807a3f",
+        "four_source_lists.json": "3029bf8e9f781533824aee626845a58bd324562dd6e29fc236c909c172b7a335",
+        "pc_lists.json": "cbd6579f6fe43e2a7b69af513b219832b3b5d5b7042c0937444c1092dfe66ceb",
+        "p5tail_e1.json": "a2134acaa7ceb48c612380c62c796a6b784766a9abcbe72e19c7957926e3320d",
+        "p5tail_audit.json": "af815467bc83de0182d332c0f99c394cf23fc2e2af9f26044773f987d36d8e90",
+        "isolates_pre_p5.csv": "653184722621cc956d80d80bbf1e0ffbc1ebac6e3ae27e7778848419700ec60d",
+        "isolates_post_p5.csv": "cd93c815f8cec1b39e75bc44bbb60cc00c96d814a134cc47e104d9d9c44f5343",
+        "vt_lists.json": "28558f00e279a2e92675577f61f7923247ad571ad565f4145e6705469399cd68",
+        "execution_receipt.json": "2765160103c4eb4c43b3ed039325e4f87ea00e854aa7d7179301c5d6b063a97c",
+        "v43_execution_receipt.json": "10c7195795e4d6f315741da9087544f8dd18b2a624e9ebaccb146c6221b12928",
+        "e004_verification.json": "2a0ccd895088e5eeef2e15e7175a27cac6a18ea943ff11846e55b3f310f6b3bf",
+        "isolates2_vt_receipt.json": "cac59987b9df59bd6e96568409288a46f891c06b69bab149903ca46bfa2eb2fb",
+        "four_reference_audit.json": "9fa09564e98136f52cea1556669742598f4ade041c9e5d88c8b74a4f46bb2b26",
+        "four_inner_reference.json": "591abaf52ef82d852c916187a766b40e97e9647a9d10c488bb39ff1d90c07d04",
+        "apex_extlib_audit.json": "84fd90819606208f179b01c288fc1bafb1c4c9b1702cf183d166d1edcfd3f537",
+        "final_native_top5_production_receipt.json": "0086e464c85014ab90979b4ab71498a0a8bb6159c1038d5c4ae9f1957d83311a",
+        "isolates_source_rosters.json": "b0fddd4d97272e6b20a9899c72298c61b501af7a96108944b3712390a593ab03"
+      },
+      "native_status": "applied_final_native_top5",
+      "native_changed": {
+        "weak_library": 2,
+        "comparable_pairs": 10,
+        "reranked_rows": 1,
+        "rank1_changed": 0,
+        "same_native_spectra": 1
+      },
+      "accepted_reference": {
+        "unmapped": 0,
+        "heldout_group": 123970,
+        "source": 414992,
+        "total": 2539608,
+        "retained": 2053614,
+        "excluded_raw_keys": 10472
+      },
+      "delta_reference": {
+        "path": null,
+        "added": 0,
+        "keys": 0,
+        "base_rows": 2053614,
+        "validation_removed": 751,
+        "error": null
+      },
+      "vt": {
+        "queries": 2,
+        "changes": 1,
+        "failures": 0,
+        "kmax": 1,
+        "neural_weights": [
+          0.125,
+          0.375,
+          0.15
+        ],
+        "prior": 0.25
+      },
+      "p5_status": "applied",
+      "runtime_device": "Tesla T4\nTesla T4"
+    },
+    "per_query": {
+      "q_fc2ba33d02cd58999b3ac092": {
+        "identity": "Paecilamide",
+        "metric_key": "CUDGZQLYLSTDTK",
+        "scans": 1,
+        "stages": {
+          "main": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "prefusion": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "c34": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "c41": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "engine2": {
+            "rows": 40,
+            "unique": 40,
+            "invalid": 0,
+            "true_position": null
+          },
+          "base_tail": {
+            "rows": 60,
+            "unique": 60,
+            "invalid": 0,
+            "true_position": null
+          },
+          "fusion_overflow": {
+            "rows": 15,
+            "unique": 15,
+            "invalid": 0,
+            "true_position": null
+          },
+          "p5_generated": {
+            "rows": 4,
+            "unique": 4,
+            "invalid": 0,
+            "true_position": null
+          },
+          "p5_base": {
+            "rows": 60,
+            "unique": 60,
+            "invalid": 0,
+            "true_position": null
+          },
+          "p5_new_eligible": {
+            "rows": 4,
+            "unique": 4,
+            "invalid": 0,
+            "true_position": null
+          },
+          "isolates_pre_p5": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "isolates_post_p5": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "vt_pre_neural": {
+            "rows": 50,
+            "unique": 50,
+            "invalid": 0,
+            "true_position": null
+          },
+          "submission_before_vt": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "koushik_stock": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "submission": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          }
+        },
+        "vt_window": 4344,
+        "vt_neural_scores": 40,
+        "vt_actual_insertions": [],
+        "p5_parent_counts": {
+          "p5": 6,
+          "p6": 6
+        }
+      },
+      "q_f5a46e55f8c21561a1aa4dcf": {
+        "identity": "anthracaurisin A",
+        "metric_key": "PHEFSLDFBXDKEH",
+        "scans": 2,
+        "stages": {
+          "main": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "prefusion": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "c34": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "c41": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "engine2": {
+            "rows": 40,
+            "unique": 40,
+            "invalid": 0,
+            "true_position": null
+          },
+          "base_tail": {
+            "rows": 60,
+            "unique": 60,
+            "invalid": 0,
+            "true_position": null
+          },
+          "fusion_overflow": {
+            "rows": 15,
+            "unique": 15,
+            "invalid": 0,
+            "true_position": null
+          },
+          "p5_generated": {
+            "rows": 26,
+            "unique": 26,
+            "invalid": 0,
+            "true_position": null
+          },
+          "p5_base": {
+            "rows": 60,
+            "unique": 60,
+            "invalid": 0,
+            "true_position": null
+          },
+          "p5_new_eligible": {
+            "rows": 0,
+            "unique": 0,
+            "invalid": 0,
+            "true_position": null
+          },
+          "isolates_pre_p5": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "isolates_post_p5": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "vt_pre_neural": {
+            "rows": 50,
+            "unique": 50,
+            "invalid": 0,
+            "true_position": null
+          },
+          "submission_before_vt": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "koushik_stock": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          },
+          "submission": {
+            "rows": 25,
+            "unique": 25,
+            "invalid": 0,
+            "true_position": null
+          }
+        },
+        "vt_window": 2964,
+        "vt_neural_scores": 40,
+        "vt_actual_insertions": [
+          {
+            "rank": 2,
+            "true": false
+          },
+          {
+            "rank": 4,
+            "true": false
+          },
+          {
+            "rank": 5,
+            "true": false
+          },
+          {
+            "rank": 6,
+            "true": false
+          },
+          {
+            "rank": 7,
+            "true": false
+          },
+          {
+            "rank": 8,
+            "true": false
+          },
+          {
+            "rank": 9,
+            "true": false
+          },
+          {
+            "rank": 10,
+            "true": false
+          }
+        ],
+        "p5_parent_counts": {
+          "p5": 6,
+          "p6": 6
+        }
+      }
+    },
+    "summary": {
+      "submission_before_vt": {
+        "mrr25": 0.0,
+        "first": 0,
+        "top5": 0,
+        "top25": 0
+      },
+      "koushik_stock": {
+        "mrr25": 0.0,
+        "first": 0,
+        "top5": 0,
+        "top25": 0
+      },
+      "submission": {
+        "mrr25": 0.0,
+        "first": 0,
+        "top5": 0,
+        "top25": 0
+      }
+    },
+    "scope": "Two preselected public pure isolates with independently published structures. Scores are diagnostics from one masked Koushik run; no unchanged hidden competition score is inferred. P5 generated positions are enumeration positions. VT pre-neural positions are the saved roster before final neural insertion."
+  }
+}

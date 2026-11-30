@@ -1,0 +1,119 @@
+{
+  "status": "SCORED",
+  "competition_submission": false,
+  "scope": "Two newly isolated catalog-absent molecules from three anonymous public spectra. Same previously fixed fragment alignment and 20 edit rules. Only independent scorer receives the structure identities.",
+  "methods": [
+    "mass-window screened against measured reference and query precursors",
+    "direct and shifted peak alignment",
+    "up to three distinct parent structures",
+    "modified-cosine threshold .70 or coverage diagnostic without threshold"
+  ],
+  "stages": {
+    "blind": {
+      "ref": "jiyujia/enveda-075-new2-measured-analogs/1",
+      "source_sha256": "368f67da6ed13b9fa30c2aabf5abb2658307c6e0071ba87165187b3e44005956",
+      "status": "COMPLETE",
+      "seal": {
+        "status": "sealed",
+        "sha256": "3deda516f829972b639a591a1272a5bafaf9647e282c6dc22eca9ef4b73edd0e",
+        "queries": 2,
+        "scans": 3,
+        "counts": {
+          "usable_window_spectra": 397,
+          "aligned_scan_pairs": 468
+        },
+        "parent_cap": 3,
+        "reference_sources": [
+          "masaryk",
+          "pluskal_ms2",
+          "riken"
+        ],
+        "rules": [
+          "methyl_O",
+          "methyl_N",
+          "methyl_c",
+          "demethyl_O",
+          "demethyl_N",
+          "hydroxyl_arom",
+          "hydroxyl_aliph",
+          "hydroxyl_ch",
+          "dehydroxyl_arom",
+          "dehydroxyl_aliph",
+          "hexose_O",
+          "hexose_C",
+          "dehexose",
+          "pentose_O",
+          "depentose",
+          "benzoyl_O",
+          "caffeoyl_O",
+          "galloyl_O",
+          "coumaroyl_O",
+          "feruloyl_O"
+        ],
+        "peaks": "core top80, one-to-one 0.015 Da",
+        "measured": "Uses only the three prespecified experimental libraries, no label or structural mask. Same measured parent and fragment rules as the historical identity-only arm. Actual parental identity and scaffold overlap audited only after prediction.",
+        "diagnostic": "Same search with >=4 matched peaks and without the .70 threshold.",
+        "anonymous_query_sha256": "04a3a5c726d5094e2e5e7f4e3afec05f4ff655c7b64b0ac8ce8da98e4d4aad14"
+      },
+      "seal_sha256": "0f364d6c745609f8867dcd173ceb44729c95f21953adc0e90da4a536277bf823"
+    },
+    "score": {
+      "ref": "jiyujia/enveda-075-new2-measured-analogs-score/1",
+      "source_sha256": "258a0ca6ddd6d890127fa1b1156b2778101c6b5545d022927a9223442bd3f41c",
+      "status": "COMPLETE"
+    }
+  },
+  "updated_utc": "2026-11-28T09:44:56+00:00",
+  "result": {
+    "status": "scored",
+    "queries": 2,
+    "scans": 3,
+    "rows": [
+      {
+        "query": "q_fc2ba33d02cd58999b3ac092",
+        "compound": "Paecilamide",
+        "route": "measured",
+        "selected_parents": 0,
+        "eligible_parents": 0,
+        "selected_on_same_scaffold": 0,
+        "candidate_count": 0,
+        "enumeration_rank": 0
+      },
+      {
+        "query": "q_fc2ba33d02cd58999b3ac092",
+        "compound": "Paecilamide",
+        "route": "diagnostic",
+        "selected_parents": 3,
+        "eligible_parents": 25,
+        "selected_on_same_scaffold": 0,
+        "candidate_count": 23,
+        "enumeration_rank": 0
+      },
+      {
+        "query": "q_f5a46e55f8c21561a1aa4dcf",
+        "compound": "anthracaurisin A",
+        "route": "measured",
+        "selected_parents": 0,
+        "eligible_parents": 0,
+        "selected_on_same_scaffold": 0,
+        "candidate_count": 0,
+        "enumeration_rank": 0
+      },
+      {
+        "query": "q_f5a46e55f8c21561a1aa4dcf",
+        "compound": "anthracaurisin A",
+        "route": "diagnostic",
+        "selected_parents": 3,
+        "eligible_parents": 7,
+        "selected_on_same_scaffold": 0,
+        "candidate_count": 0,
+        "enumeration_rank": 0
+      }
+    ],
+    "seal_sha256": "0f364d6c745609f8867dcd173ceb44729c95f21953adc0e90da4a536277bf823",
+    "blind_sha256": "3deda516f829972b639a591a1272a5bafaf9647e282c6dc22eca9ef4b73edd0e",
+    "per_query_sha256": "02c5699fc27ffedd688908e46ebe8687dc07227f5f89c18db363515facba1179",
+    "scope": "Two externally verified 2026 structures outside the frozen catalogs. Only anonymous measured spectra and public references were used in ranking. Hash order within a generated parent does not resolve modification sites."
+  },
+  "per_query": "075-new2-measured-analogs-2026-11-28.csv"
+}

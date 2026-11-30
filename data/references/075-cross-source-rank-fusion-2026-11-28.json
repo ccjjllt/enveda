@@ -1,0 +1,521 @@
+{
+  "kernel": "jiyujia/enveda-075-cross-source-rank-fusion/1",
+  "competition_submission": false,
+  "device": "private offline Kaggle CPU",
+  "script_sha256": "99836bf9f3de454e69aea6e4914b9cfff1fbbb134cfa5ca574f035961b0bea05",
+  "status": "COMPLETE",
+  "checked_utc": "2026-11-28T09:08:19+00:00",
+  "result_sha256": "14e359dece918d5ae6d1fb9cbae447bbd91d66ba37f28bfc2ed995a12639c213",
+  "result": {
+    "status": "scored",
+    "input_sha256": {
+      "NP60": {
+        "historical_final": "63ffdf07ead065032218caf9ad079502c3be79944a94f42fe77a00b8cc0b47fe",
+        "C41_pc_archive": "351cde50db4d8cee1c68b1bd365955e21e18cdff1ca219d8349ca1148739667f",
+        "library_max_archive": "70b478a2ede1d92ea73df15c17ba526e7ad40bb8c4c637b14b476b78c32ee145"
+      },
+      "MB110": {
+        "historical_final": "a2277d569ccf838c11cc2b8fd36cf6bcb1b6565ffbe3c4312017480eaac7c5a1",
+        "C41_pc_archive": "124c25cb20d039baf975ac7d62f1205838ec51e1ca878f9b5c58f678e17f04a4",
+        "library_max_archive": "0dcc671e581b5632d971c4422d8a748533dc688eab2d53ef5a41b923589d29f8"
+      },
+      "E180": {
+        "historical_final": "2675b3cec0607a93b447c4bfbcac256812bc796cf8794b81fc8414c24fe1f55a",
+        "C41_pc_archive": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7",
+        "library_max_archive": "3b0895aee03299edda67599e255ef77dbd2311d5e82823a2418165b000065f59"
+      },
+      "historical_runs": {
+        "NP60": "jiyujia/enveda-075-np-recall-base/2 plus byte-pinned historical_final from jiyujia/enveda-075-final-native-top5/1",
+        "MB110": "jiyujia/enveda-075b-massbank-pipeline/1",
+        "E180": "jiyujia/enveda-075-first-formula-baseline-e180/2"
+      }
+    },
+    "labels_sha256": {
+      "mb_labels": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+      "e180_compact": "2d55c117a5a8caf90e2cb660881a9dd361ba6ee378c3fae50e43ed339277c50a"
+    },
+    "prediction_sha256": "35e06e62bfd8870833c763a1124a62fa53fdfbf21eaec960fa7021f7fa9ec025",
+    "per_query_sha256": "dace08588eae7c86f14abde91055ef9d66c85b0ce770e69deb8adf89850bafae",
+    "panel_folds": {
+      "NP60": {
+        "train": {
+          "E180": {
+            "total": 121,
+            "used": 104,
+            "removed": 17,
+            "overlapping_reasons": {
+              "held_generic_scaffold": 6,
+              "other_training_domain_generic_scaffold": 16
+            },
+            "fit_ids_sha256": "df04f4b469ef32b942d3d71fddd8ad7adc83f2cf4c50cda50ebc09632e48b01d",
+            "unique_generic": 93
+          },
+          "MB110": {
+            "total": 110,
+            "used": 85,
+            "removed": 25,
+            "overlapping_reasons": {
+              "other_training_domain_generic_scaffold": 22,
+              "held_generic_scaffold": 13
+            },
+            "fit_ids_sha256": "f9925558f081e245a821de4984fe9fb81afb1f96f49e0a0503293fa32bfc651b",
+            "unique_generic": 80
+          }
+        },
+        "positive_in_union_by_training_source": {
+          "E180": 93,
+          "MB110": 41
+        },
+        "beta": {
+          "stock3_over_2plusrank": 1.9270965181784083,
+          "pc3_over_2plusrank": 2.9321838456424243,
+          "in_both": 0.8815317299979671,
+          "library_times_stock3_over_2plusrank": 1.4600845204387491,
+          "outside_union": 5.107042868619154
+        },
+        "objective": 1.6901738136109494
+      },
+      "MB110": {
+        "train": {
+          "E180": {
+            "total": 121,
+            "used": 104,
+            "removed": 17,
+            "overlapping_reasons": {
+              "held_generic_scaffold": 16,
+              "other_training_domain_generic_scaffold": 6
+            },
+            "fit_ids_sha256": "df04f4b469ef32b942d3d71fddd8ad7adc83f2cf4c50cda50ebc09632e48b01d",
+            "unique_generic": 93
+          },
+          "NP60": {
+            "total": 60,
+            "used": 53,
+            "removed": 7,
+            "overlapping_reasons": {
+              "held_generic_scaffold": 5,
+              "other_training_domain_generic_scaffold": 6
+            },
+            "fit_ids_sha256": "102bef58d9b1b14bd977c3cbd595f7ef26d251f48eb1845007d1606fbe36a931",
+            "unique_generic": 39
+          }
+        },
+        "positive_in_union_by_training_source": {
+          "E180": 93,
+          "NP60": 46
+        },
+        "beta": {
+          "stock3_over_2plusrank": 4.1981119556901465,
+          "pc3_over_2plusrank": 1.6093799229750057,
+          "in_both": -0.014107553055102296,
+          "library_times_stock3_over_2plusrank": -0.04262097463527233,
+          "outside_union": 3.277399488106487
+        },
+        "objective": 2.279458102178352
+      },
+      "E180": {
+        "train": {
+          "MB110": {
+            "total": 110,
+            "used": 85,
+            "removed": 25,
+            "overlapping_reasons": {
+              "held_generic_scaffold": 22,
+              "other_training_domain_generic_scaffold": 13
+            },
+            "fit_ids_sha256": "f9925558f081e245a821de4984fe9fb81afb1f96f49e0a0503293fa32bfc651b",
+            "unique_generic": 80
+          },
+          "NP60": {
+            "total": 60,
+            "used": 53,
+            "removed": 7,
+            "overlapping_reasons": {
+              "held_generic_scaffold": 6,
+              "other_training_domain_generic_scaffold": 5
+            },
+            "fit_ids_sha256": "102bef58d9b1b14bd977c3cbd595f7ef26d251f48eb1845007d1606fbe36a931",
+            "unique_generic": 39
+          }
+        },
+        "positive_in_union_by_training_source": {
+          "MB110": 41,
+          "NP60": 46
+        },
+        "beta": {
+          "stock3_over_2plusrank": 3.9299081227612986,
+          "pc3_over_2plusrank": 0.7778094941287738,
+          "in_both": -0.180277738324653,
+          "library_times_stock3_over_2plusrank": -0.15440657955800385,
+          "outside_union": 4.205340799867032
+        },
+        "objective": 2.4324142852636013
+      }
+    },
+    "metrics": {
+      "NP60": {
+        "eligible": 60,
+        "union_hits": 48,
+        "arms": {
+          "stock": {
+            "molecules": 60,
+            "generic_scaffolds": 44,
+            "mrr25": 0.44520791708291707,
+            "delta_vs_stock": 0.0,
+            "paired_generic_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 37,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pc": {
+            "molecules": 60,
+            "generic_scaffolds": 44,
+            "mrr25": 0.0,
+            "delta_vs_stock": -0.44520791708291707,
+            "paired_generic_bootstrap_95": [
+              -0.5746890087773546,
+              -0.3093962383290943
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 0,
+                "gained": 0,
+                "lost": 19
+              },
+              "5": {
+                "count": 0,
+                "gained": 0,
+                "lost": 37
+              },
+              "25": {
+                "count": 0,
+                "gained": 0,
+                "lost": 48
+              }
+            }
+          },
+          "rrf": {
+            "molecules": 60,
+            "generic_scaffolds": 44,
+            "mrr25": 0.23270024955551272,
+            "delta_vs_stock": -0.21250766752740435,
+            "paired_generic_bootstrap_95": [
+              -0.28983911606708873,
+              -0.1343422980810391
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 3,
+                "gained": 0,
+                "lost": 16
+              },
+              "5": {
+                "count": 24,
+                "gained": 0,
+                "lost": 13
+              },
+              "25": {
+                "count": 45,
+                "gained": 0,
+                "lost": 3
+              }
+            }
+          },
+          "learned": {
+            "molecules": 60,
+            "generic_scaffolds": 44,
+            "mrr25": 0.11443891756391758,
+            "delta_vs_stock": -0.3307689995189996,
+            "paired_generic_bootstrap_95": [
+              -0.4390106779621108,
+              -0.21599824831822434
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 1,
+                "gained": 0,
+                "lost": 18
+              },
+              "5": {
+                "count": 15,
+                "gained": 0,
+                "lost": 22
+              },
+              "25": {
+                "count": 42,
+                "gained": 0,
+                "lost": 6
+              }
+            }
+          }
+        }
+      },
+      "MB110": {
+        "eligible": 110,
+        "union_hits": 64,
+        "arms": {
+          "stock": {
+            "molecules": 110,
+            "generic_scaffolds": 88,
+            "mrr25": 0.3368516738288762,
+            "delta_vs_stock": 0.0,
+            "paired_generic_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 33,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 41,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 58,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pc": {
+            "molecules": 110,
+            "generic_scaffolds": 88,
+            "mrr25": 0.36714760729466617,
+            "delta_vs_stock": 0.03029593346578993,
+            "paired_generic_bootstrap_95": [
+              -0.025260842997696015,
+              0.08917604100280052
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 32,
+                "gained": 6,
+                "lost": 7
+              },
+              "5": {
+                "count": 50,
+                "gained": 13,
+                "lost": 4
+              },
+              "25": {
+                "count": 59,
+                "gained": 6,
+                "lost": 5
+              }
+            }
+          },
+          "rrf": {
+            "molecules": 110,
+            "generic_scaffolds": 88,
+            "mrr25": 0.40087262484989755,
+            "delta_vs_stock": 0.06402095102102139,
+            "paired_generic_bootstrap_95": [
+              0.02048587367583767,
+              0.11412290907309544
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 37,
+                "gained": 8,
+                "lost": 4
+              },
+              "5": {
+                "count": 53,
+                "gained": 12,
+                "lost": 0
+              },
+              "25": {
+                "count": 60,
+                "gained": 3,
+                "lost": 1
+              }
+            }
+          },
+          "learned": {
+            "molecules": 110,
+            "generic_scaffolds": 88,
+            "mrr25": 0.36678110565670374,
+            "delta_vs_stock": 0.02992943182782755,
+            "paired_generic_bootstrap_95": [
+              0.01615330139731331,
+              0.046334170086132304
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 34,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 49,
+                "gained": 8,
+                "lost": 0
+              },
+              "25": {
+                "count": 59,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "E180": {
+        "eligible": 121,
+        "union_hits": 108,
+        "arms": {
+          "stock": {
+            "molecules": 121,
+            "generic_scaffolds": 101,
+            "mrr25": 0.5761142047602913,
+            "delta_vs_stock": 0.0,
+            "paired_generic_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 52,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 91,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 103,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "pc": {
+            "molecules": 121,
+            "generic_scaffolds": 101,
+            "mrr25": 0.7615172706081796,
+            "delta_vs_stock": 0.1854030658478884,
+            "paired_generic_bootstrap_95": [
+              0.13730515382000955,
+              0.23682426948051952
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 85,
+                "gained": 33,
+                "lost": 0
+              },
+              "5": {
+                "count": 105,
+                "gained": 14,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 5,
+                "lost": 0
+              }
+            }
+          },
+          "rrf": {
+            "molecules": 121,
+            "generic_scaffolds": 101,
+            "mrr25": 0.7492579118720919,
+            "delta_vs_stock": 0.17314370711180066,
+            "paired_generic_bootstrap_95": [
+              0.12874299731308578,
+              0.22020491952687216
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 83,
+                "gained": 31,
+                "lost": 0
+              },
+              "5": {
+                "count": 103,
+                "gained": 12,
+                "lost": 0
+              },
+              "25": {
+                "count": 107,
+                "gained": 4,
+                "lost": 0
+              }
+            }
+          },
+          "learned": {
+            "molecules": 121,
+            "generic_scaffolds": 101,
+            "mrr25": 0.5854436426750477,
+            "delta_vs_stock": 0.009329437914756341,
+            "paired_generic_bootstrap_95": [
+              0.00419876653911508,
+              0.015288415186549848
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 52,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 94,
+                "gained": 3,
+                "lost": 0
+              },
+              "25": {
+                "count": 105,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "macro": {
+      "stock": {
+        "macro_MRR25": 0.4527245985573615,
+        "macro_delta_vs_stock": 0.0
+      },
+      "pc": {
+        "macro_MRR25": 0.37622162596761527,
+        "macro_delta_vs_stock": -0.07650297258974624
+      },
+      "rrf": {
+        "macro_MRR25": 0.4609435954258341,
+        "macro_delta_vs_stock": 0.00821899686847257
+      },
+      "learned": {
+        "macro_MRR25": 0.35555455529855634,
+        "macro_delta_vs_stock": -0.09717004325880524
+      }
+    },
+    "exposure": "The MB110 single PubChem source advantage was known before this design, and all three historical panels were previously analyzed. Out-of-domain ranking estimates are retrospective. Upstream pretrained models retain their original exposure.",
+    "protocol": "25 slots, raw first metric-identity source rank and pre-frozen union. Stable ties favor better stock rank, then PC rank. All evaluation queries including empty-PC cases kept. Four candidate features plus outside-union bias; equal training-domain weights, ridge=.01; no hyperparameter or threshold selection. Purge other-domain and held-out canonical identity or typed/generic Murcko incl. empty scaffold. Paired bootstrap resamples held-out generic scaffolds within panel, seed 11282026, 3000 replicates."
+  },
+  "per_query": "075-cross-source-rank-fusion-2026-11-28.csv"
+}

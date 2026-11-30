@@ -1,0 +1,90 @@
+{
+  "status": "EXACT_DOWNSTREAM_CACHE_MISSING",
+  "checked_utc": "2026-11-28T15:53:11Z",
+  "account": "jiyujia",
+  "competition_submission": false,
+  "queries": 48,
+  "scans": 184,
+  "query_sha256": "aef188a4c89e5c0ec4dea361f793557edd51950fdbbbf33823b727fc5429f09c",
+  "sample_id_sha256": "27360320e3baf83237eea6549cdc8e8d013c6d2fbb45d94217632ace38edb760",
+  "label_sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+  "native_run": {
+    "ref": "jiyujia/enveda-075-0511-class1-native-top5/1",
+    "status": "QUEUED",
+    "published_outputs": 0,
+    "has_next_output_page": false
+  },
+  "cache_coverage": [
+    {
+      "ref": "jiyujia/enveda-075-class1-query-only/1",
+      "status": "COMPLETE",
+      "exact_query_ids": 48,
+      "files": ["class1_anonymous_ids.csv", "class1_anonymous_queries.parquet"],
+      "scope": "原匿名输入"
+    },
+    {
+      "ref": "jiyujia/enveda-075-class1-apex-entropy/1",
+      "file": "apex_entropy_candidates.json",
+      "sha256": "a5be5b12e422788c1e29c487d9411fe6b9ffd04dcc2bf14765055d7d9b17d8ce",
+      "rows": 48,
+      "exact_query_ids": 48,
+      "stock_candidate_tiers": {"0": 13, "1": 32, "2": 3},
+      "scope": "原 C15 外部源的余弦候选和阈值，正式换首还依赖当时的首位和内库强度"
+    },
+    {
+      "ref": "jiyujia/enveda-075-np-cross-source-library/1",
+      "file": "cross_source_library_blind.json",
+      "sha256": "d3318bc388da21cf01da6683cffaf0bd7d483a65a14c83498c900ccc720bece8",
+      "rows": 234,
+      "exact_query_ids": 48,
+      "scope": "独立实测参考谱库排序，与 v80 的候选融合不同"
+    },
+    {
+      "ref": "jiyujia/enveda-075-np234-transfer-labels/1",
+      "file": "np234_transfer_labels.json",
+      "sha256": "8c01606eb66b678249a60904af8a57af27941b92d7926e081a8c1399f4f08a80",
+      "rows": 198,
+      "exact_query_ids": 0,
+      "mapped_historic_query_ids": 40,
+      "candidate_ref": "jiyujia/enveda-075-np234-formula-forward/1",
+      "candidate_file": "np234_formula_forward_predictions.json",
+      "candidate_sha256": "509145eea64288d9a7f6d4dbb90495b2adec9692c6f1a13d91270220aabf557e",
+      "scope": "质子化子组、WHUF 骨架排除，使用 COCONUT/MIST/GLACIER 候选"
+    },
+    {
+      "ref": "jiyujia/enveda-0511-koushik-smoke/1",
+      "files": {
+        "submission_before_vt.csv": {"rows": 400, "exact_query_ids": 0, "sha256": "ea7d6fa81ad709444bb0a45aee2b024a015183f9660e19e4d27c470258f296a3"},
+        "vt_lists.json": {"rows": 12, "exact_query_ids": 0, "sha256": "3ecde4bc8cfce949c0f87dedf646cde69f3c67001eda2187b3b08fd637d5e2b8"},
+        "e004_candidate_inputs.json:pubchem": {"rows": 12, "exact_query_ids": 0, "sha256": "442baab50c3021b8141214cd33604ae2fc4092025b7fa249a8f6eaa4c15dc406"}
+      }
+    },
+    {
+      "ref": "koushikrudra/lb-0-511-casmi-v80/1",
+      "files": {
+        "submission_before_vt.csv": {"rows": 400, "exact_query_ids": 0, "sha256": "e00a3a7c7f98b7f7de75cad47d454b26571f50ebe2dc9e03f34ad88c8d34d8f0"},
+        "vt_lists.json": {"rows": 12, "exact_query_ids": 0, "sha256": "625e082f7084c6f12bf1f8e19912847e2d6ad3c420acabf65920fe52c4b9f822"}
+      },
+      "no_pubchem_candidate_json_in_inventory": true
+    }
+  ],
+  "measured_query_polarity": {
+    "both": 28,
+    "negative_only": 4,
+    "positive_only": 16,
+    "native_vt_polarity_gate_already_true": 32,
+    "native_vt_needs_internal_library_or_apex_gate": 16,
+    "positive_only_stock_apex_candidate_tiers": {"0": 6, "1": 9, "2": 1}
+  },
+  "exact_downstream_rows_available": {"pre_vt": 0, "vt_evidence": 0, "stock_final": 0, "pubchem_c41": 0, "npx_snapshot": 0},
+  "other_native_trace_rosters": {
+    "np60": {"rows": 60, "exact_query_ids": 0},
+    "mb110": {"rows": 110, "exact_query_ids": 0},
+    "e18057": {"rows": 57, "exact_query_ids": 0}
+  },
+  "minimum_native_evidence": {
+    "vt_and_c41": ["class1_koushik_seal.json", "koushik_stock.csv", "submission_before_vt.csv", "vt_lists.json", "e004_candidate_inputs.json:pubchem", "frozen_candidate_evidence.parquet:library_max", "original APEX / VT route flags, or sealed APEX and downstream snapshots/audits to reproduce them"],
+    "npx_cascade_extra": ["npx_audit.json", "e180x_audit.json", "submission_pre_npx.csv when NPX changes membership order", "submission_pre_e180x.csv when E180X changes order", "pc_lists.json when requiring paired PubChem heads"]
+  },
+  "decision": "沿用已就绪的 Class1 下游 CPU 跟随器，等 48 条同批原生证据封存。未启动新计分。"
+}

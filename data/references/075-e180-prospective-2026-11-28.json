@@ -1,0 +1,307 @@
+{
+  "status": "FROZEN",
+  "purpose": "Prospective same-instrument non-protonated E180 holdout, no models or submissions run",
+  "target_unique_generic_scaffolds": 80,
+  "excluded_prior_panels": [
+    "Every E180 compound with a protonated scan, including the earlier 192/96/121",
+    "NP60/NP250",
+    "MassBank110/101, multi-MS2, CASMI2017",
+    "FraGNNet E180 development/validation 2000"
+  ],
+  "selection_seed": "CASMI26/E180/prospective/nonH/v1/20261128",
+  "stages": {
+    "select": {
+      "version": 2,
+      "ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "source_sha256": "afc84baf1c349cd6a6e0dc7ca7d4b0125cb945727bb75043bcd7ab79d34d9a82",
+      "prior_versions": [
+        {
+          "version": 1,
+          "status": "ERROR",
+          "reason": "Published aromatic Murcko fragments could not all be sanitized as isolated SMILES; v2 directly rebuilds generic graph by element and bond removal on unsanitized connectivity."
+        }
+      ],
+      "status": "COMPLETE",
+      "manifest_sha256": "03722001881c6c6c275f7823a3e98b43af09d8b9a041bb533a40c4948e2369a4",
+      "manifest": {
+        "status": "selected",
+        "selection_seed": "CASMI26/E180/prospective/nonH/v1/20261128",
+        "target_generic_scaffolds": 80,
+        "selection_rule": "Hash order within each supported ion; round-robin among ions ordered by remaining original abundance ascending; one molecule per unseen generic scaffold; no model, CE or outcome used.",
+        "selection_input_scope": "Full compact 2-release E180 library; all competition-supported non-protonated spectra of selected structures kept. Positive m/z has original compact electron subtraction, negative unchanged.",
+        "compact_spectra": 14471,
+        "compact_identities": 3719,
+        "e180_with_protonated_anywhere": 417,
+        "training_rows": 277566,
+        "training_id_keys_union": 278559,
+        "training_nonempty_murcko": 126351,
+        "training_nonempty_generic": 24561,
+        "training_scaffold_texts_rebuilt_from_parent": 0,
+        "dev_identity_sets": {
+          "prior_protonated_all": 417,
+          "MassBank110": 110,
+          "np60": 60,
+          "massbank101": 101,
+          "multims2": 6,
+          "CASMI2017": 170,
+          "NP250": 250,
+          "fragnnet_train_val": 2000
+        },
+        "eligible_input_identities": 1585,
+        "exclusions_or_eligible": {
+          "training_scaffold": 1456,
+          "prior_protonated": 72,
+          "eligible": 57
+        },
+        "eligible_unique_generic": 57,
+        "primary_adduct_eligible": {
+          "[M-H]-": 0,
+          "[M+Na]+": 3,
+          "[M+NH4]+": 15,
+          "[M-H2O+H]+": 27,
+          "[M+K]+": 1,
+          "[M-H2O-H]-": 9,
+          "[M+CH2O2-H]-": 0,
+          "[M+Cl]-": 0,
+          "[M-2H2O+H]+": 9
+        },
+        "selected_molecules": 57,
+        "selected_generic_scaffolds": 57,
+        "selected_spectra": 201,
+        "deduplicated_literal_spectra": 0,
+        "primary_adducts": {
+          "[M+K]+": 1,
+          "[M+Na]+": 3,
+          "[M-H2O-H]-": 8,
+          "[M-2H2O+H]+": 9,
+          "[M+NH4]+": 15,
+          "[M-H2O+H]+": 21
+        },
+        "spectral_adducts": {
+          "[M-H2O+H]+": 91,
+          "[M+NH4]+": 53,
+          "[M-2H2O+H]+": 31,
+          "[M-H2O-H]-": 17,
+          "[M+Na]+": 8,
+          "[M+K]+": 1
+        },
+        "nearest_train_scope": "Maximum over one representative of each scorer_key in the published training structure index. Morgan radius=2, 2048 bits, chirality disabled, on source SMILES before tautomer normalization.",
+        "nearest_training_input": {
+          "representatives": 274195,
+          "usable": 274195
+        },
+        "nearest_dev_input": {
+          "representatives": 1112,
+          "usable": 1112
+        },
+        "nearest_train_max_quantiles": {
+          "0": 0.3392857142857143,
+          "0.25": 0.547945205479452,
+          "0.5": 0.6153846153846154,
+          "0.75": 0.6785714285714286,
+          "1": 0.9411764705882353
+        },
+        "close_neighbours": {
+          "0.6": 33,
+          "0.8": 6,
+          "0.9": 2
+        },
+        "input_sha256": {
+          "compact": "2d55c117a5a8caf90e2cb660881a9dd361ba6ee378c3fae50e43ed339277c50a",
+          "train_index": "7c16c4968a15956e94eba58e3ff94d4a6c2f6899b10a2f2824047601a46bd6c8",
+          "np250": "93469d9bd7e51f9e0c2e891f59844a1ffc56c0921035110495b598c9b4e52eb3",
+          "mb110": "47a176798e7f145b2d537518f98739974f5a736dcf527af623e5d73df3201419",
+          "prior_fragnnet": "7e8a10474e3baee0d805fe919d2cef484ce10cf1259bed9a2b72985604ec4be0"
+        },
+        "files": {
+          "labels.parquet": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+          "selected_spectra.parquet": "4ecd197ed0525f162f3e4cf0a549d07091c2853aa737b7695542ceb54b62cb4a"
+        },
+        "limitations": "Grouping holds out whole normalized structures and nonempty generic Murcko scaffolds from the indexed competition train and named prior development cohorts. It cannot establish absence from all external pretraining or libraries. Domain is E180 drug-like compounds enriched for non-protonated adducts.",
+        "seconds": 296.395645601
+      },
+      "complete": true
+    },
+    "ce": {
+      "version": 1,
+      "ref": "jiyujia/enveda-075-e180-nonprotonated-ce/1",
+      "source_sha256": "fe53e43fb52ec9af6ee1aefd07d01f0b31c495a177316288474f13dc8f6ae736",
+      "status": "COMPLETE",
+      "manifest_sha256": "2ccd83049645c75353de7a45e4b989638360f159666f73c56172b758e31c466e",
+      "manifest": {
+        "status": "sealed",
+        "selection_sha256": "03722001881c6c6c275f7823a3e98b43af09d8b9a041bb533a40c4948e2369a4",
+        "selected_molecules": 57,
+        "selected_spectra": 201,
+        "july_source_sha256": "e578c6f401605cc29250c9c7c93d0016b044f6b8d4dc9c7e05f4adbb9efde256",
+        "july_match_stats": {
+          "identity_adduct_mode_precursor": 194,
+          "one_percent_projection": 184,
+          "full_spectrum": 10
+        },
+        "july_preliminary_with_energy": 177,
+        "may_filtered_official_md5": "9b6f5b7c1fe35bd2dcc4046f841cfc33",
+        "may_fetched_and_verified": true,
+        "may_fetch_error": null,
+        "may_match_stats": {
+          "identity_adduct_mode_precursor": 54,
+          "one_percent_projection": 53,
+          "full_spectrum": 1
+        },
+        "energy_status": {
+          "single_ev": 132,
+          "multiple_ev_one_spectrum": 52,
+          "matched_without_usable_ev": 17
+        },
+        "spectra_with_unique_official_energy": 184,
+        "files": {
+          "test.parquet": "2d4b72ac607b0253f46147be89934f54af91c4f18c2a49793e55eef09bbdc6a0",
+          "sample_submission.csv": "4acbbb578328eb67538a3630f7533b941d75f604c604d3ea7460fda05d84bfed"
+        },
+        "provenance_sha256": "0337aabbb73739bccfc8abddbc292c082d78b8ed8f9c0030717aef5536a34e34",
+        "base_peak_intensity": "null because the compact release preserves only normalized intensity",
+        "rule": "Recovered CE only on a unique normalized identity/adduct/polarity/rounded precursor/full peak or exact published 1%-projection match. Multi-energy scans kept as one spectrum; conflicting/unknown CE retained as null. No selection after CE matching."
+      },
+      "complete": true
+    },
+    "blind": {
+      "version": 1,
+      "ref": "jiyujia/enveda-075-e180-nonprotonated-blind/1",
+      "source_sha256": "718ddfded7272716f7b9c97beced728d966d490b278275e3e05397925696d179",
+      "status": "COMPLETE",
+      "output_files": [
+        "blind_manifest.json",
+        "sample_submission.csv",
+        "test.parquet"
+      ],
+      "manifest_sha256": "32c0d536da09a9bb2b1ac4bc786cc789eb3e3dae89f13e2f30a33b89cad7391d",
+      "manifest": {
+        "status": "frozen",
+        "molecules": 57,
+        "spectra": 201,
+        "files": {
+          "test.parquet": "2d4b72ac607b0253f46147be89934f54af91c4f18c2a49793e55eef09bbdc6a0",
+          "sample_submission.csv": "4acbbb578328eb67538a3630f7533b941d75f604c604d3ea7460fda05d84bfed"
+        },
+        "with_collision_energy": 184,
+        "adducts": {
+          "[M-H2O+H]+": 91,
+          "[M+NH4]+": 53,
+          "[M-2H2O+H]+": 31,
+          "[M-H2O-H]-": 17,
+          "[M+Na]+": 8,
+          "[M+K]+": 1
+        },
+        "scope": "Prediction-only prospective E180 holdout. No labels, original structure names, accession numbers, library source file or mapping are included."
+      },
+      "complete": true,
+      "superseded_reason": "Seventeen negative-mode official values used signed collision-energy text. Corrected release reuses all original peak assignments and the competition negative-mode sign convention."
+    },
+    "signed": {
+      "version": 1,
+      "ref": "jiyujia/enveda-075-e180-nonprotonated-signed-ce/1",
+      "source_sha256": "7ac671e70c5f4e2f14cf83d48ac9ee7cff515f06ab3a315d33458c71cb42c225",
+      "status": "COMPLETE",
+      "complete": true,
+      "manifest": {
+        "status": "sealed",
+        "selection_sha256": "03722001881c6c6c275f7823a3e98b43af09d8b9a041bb533a40c4948e2369a4",
+        "selected_molecules": 57,
+        "selected_spectra": 201,
+        "july_source_sha256": "e578c6f401605cc29250c9c7c93d0016b044f6b8d4dc9c7e05f4adbb9efde256",
+        "july_match_stats": {
+          "identity_adduct_mode_precursor": 194,
+          "one_percent_projection": 184,
+          "full_spectrum": 10
+        },
+        "july_preliminary_with_energy": 177,
+        "may_filtered_official_md5": "9b6f5b7c1fe35bd2dcc4046f841cfc33",
+        "may_fetched_and_verified": true,
+        "may_fetch_error": null,
+        "may_match_stats": {
+          "identity_adduct_mode_precursor": 54,
+          "one_percent_projection": 53,
+          "full_spectrum": 1
+        },
+        "energy_status": {
+          "single_ev": 144,
+          "multiple_ev_one_spectrum": 57
+        },
+        "spectra_with_unique_official_energy": 201,
+        "files": {
+          "test.parquet": "1bf6570d2684bd6f6c831daa08598503d892d75b3bc8dd6be4347e9c63370235",
+          "sample_submission.csv": "4acbbb578328eb67538a3630f7533b941d75f604c604d3ea7460fda05d84bfed"
+        },
+        "provenance_sha256": "456631d56f6ad7a877acbd2c37dd2c690d04590335c1b2687041ed20c82dc219",
+        "base_peak_intensity": "null because the compact release preserves only normalized intensity",
+        "rule": "Recovered CE only on a unique normalized identity/adduct/polarity/rounded precursor/full peak or exact published 1%-projection match. Multi-energy scans kept as one spectrum; conflicting/unknown CE retained as null. No selection after CE matching.",
+        "initial_peak_match_sha256": "2ccd83049645c75353de7a45e4b989638360f159666f73c56172b758e31c466e",
+        "official_matched_instruments": {
+          "Bruker timsTOF Pro 2": 248
+        },
+        "additional_signed_ce_rows": {
+          "negative": 17
+        },
+        "signed_convention": "Official competition enveda-180 negative-mode records preserve signed original values and store their positive magnitudes in collision_energy_ev; -60,-40,-20 maps to [20,40,60]. Previously verified precursor/peak assignments were reused unchanged."
+      },
+      "manifest_sha256": "37c4c31d0b409411a66c484b689dfe2e29a0b12abc3afb4d2252e474d68106e0"
+    },
+    "blind_corrected": {
+      "version": 2,
+      "ref": "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+      "source_sha256": "072b05d77173f8137f92f347f77e330abbd72df9251855b629a2a5a41ecfb981",
+      "status": "COMPLETE",
+      "output_files": [
+        "blind_manifest.json",
+        "sample_submission.csv",
+        "test.parquet"
+      ],
+      "complete": true,
+      "manifest": {
+        "status": "frozen",
+        "molecules": 57,
+        "spectra": 201,
+        "files": {
+          "test.parquet": "1bf6570d2684bd6f6c831daa08598503d892d75b3bc8dd6be4347e9c63370235",
+          "sample_submission.csv": "4acbbb578328eb67538a3630f7533b941d75f604c604d3ea7460fda05d84bfed"
+        },
+        "with_collision_energy": 201,
+        "adducts": {
+          "[M-H2O+H]+": 91,
+          "[M+NH4]+": 53,
+          "[M-2H2O+H]+": 31,
+          "[M-H2O-H]-": 17,
+          "[M+Na]+": 8,
+          "[M+K]+": 1
+        },
+        "scope": "Prediction-only prospective E180 holdout. No labels, original structure names, accession numbers, library source file or mapping are included."
+      },
+      "manifest_sha256": "6e186305b998e7a6fba5b71204730487cfdc9c57919574fc76d8694d1c14f950"
+    }
+  },
+  "updated_utc": "2026-11-28T08:42:23+00:00",
+  "independent_competition_negative_mode_check": {
+    "records_scanned_matching_library_and_mode": 1271,
+    "raw_to_ev_examples": {
+      "-20": [
+        20.0
+      ],
+      "-40": [
+        40.0
+      ],
+      "-60": [
+        60.0
+      ],
+      "-60,-40,-20": [
+        20.0,
+        40.0,
+        60.0
+      ],
+      "-40,-20": [
+        20.0,
+        40.0
+      ]
+    }
+  },
+  "prediction_only_artifact": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+}

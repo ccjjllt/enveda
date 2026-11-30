@@ -1,0 +1,50 @@
+{
+  "scope": "Source audit of original Koushik C32 12+8 HGB fits for E180 confirmation. No private per-query values, labels, group names, structure IDs or spectra.",
+  "pinned_commit": "f4b645acffa70809885eb14082fbe83af47a903d",
+  "primary_sources": {
+    "sim_card": "https://www.kaggle.com/datasets/megayak/casmi26-simulated-ranker-rows/versions/4",
+    "pv_card": "https://www.kaggle.com/datasets/prvsiyan/casmi26-ranker-features/versions/7",
+    "pv_tree": "https://github.com/cubres/enveda-casmi-2026/tree/f4b645acffa70809885eb14082fbe83af47a903d/reproduction/legacy-v2"
+  },
+  "pv_code_sha256": {
+    "ranker_lineage/original_sources/make_ranker3.py": "e94e41a384ee78c027d8c9f3918708aa2d4a94b1eae8fee00c9a7bc5fa427532",
+    "ranker_lineage/original_sources/model_logits_hard.py": "0820ba8d9166ed79c86fa68f7e11acf14b4bb6896d1058dac3da20d244bba2c5",
+    "ranker_lineage/original_sources/hard_logits_combo.py": "7ca4eadf421c1faa266d0e68c00e957729f674b791a59bed0b22fd8e3c6f3ed9",
+    "ranker_lineage/original_sources/hard_logits_m1.py": "2605f39602a93e8862ae369397d28f903cb966f30d7b823a8de7f621e9798d7e",
+    "ranker_lineage/RANKER_COMMANDS.txt": "8631e584dc42d8cf74eb0d422f40b1c972130321a8e2e7a41f3cec02466e9b05",
+    "public_source/OBSERVED_LEGACY_ARTIFACT_BINDINGS.json": "fbd72b7e05afca210e373a833dd3c39576aa32ad1a3624a919451bf8e3a01dd5",
+    "public_source/README.txt": "698b7e3e7731ab1af0305c37b9421b31becdc66dfde7c6a5a5eb08ab304063e1"
+  },
+  "sim_readme_sha256": "89757d07af932c35e4d73e505bfc4a0e81655d04a5722903e879b026563336b4",
+  "dataset_layout_confirmed_by": "jiyujia/enveda-075-e180-c32-public-fit/1",
+  "binding_and_weight_freeze_job": "jiyujia/enveda-075-e180-c32-public-fit/2",
+  "public_engine_cell_sha256": "90af83b179e38273c2a3e7f6bd6719f3dabc062404f87c06b09664926f5a519e",
+  "public_engine_script_sha256": "e461349b37f5097fa2c2e52cedc0716e6fa26567513bab0bb3841cc37e1d5b4f",
+  "sim": {
+    "layout": "399790x51 X; numeric Y/S/G/Q, 4 feature block names and 7 source cohort names. Original C32 reads X,Y,S and blocks.",
+    "author_positive_query_counts": {
+      "enveda-np-examples": 250,
+      "gnps": 400,
+      "riken": 300,
+      "mona": 300,
+      "msdial": 300,
+      "massbank": 300,
+      "pluskal_ms2": 400
+    },
+    "negative_universe": "COCONUT and competition train structures, +/-10 ppm",
+    "support": "Original dataset README explicitly names seven competition training collections and per-regime removal rules. Numeric source grouping is in the exact numeric archive. Individual truth structures and library rows were not released."
+  },
+  "pv": {
+    "layout": "142762x31 X; numeric Y,M,G. V7 parquet duplicates 31 feature columns + Y/M/G. Both previously published and combined C32 NPZ bytes agree (41ccec87fba5f8ab255aaf5a723567f25bd766064265c5cc2b83ba2cf15f57f8).",
+    "positive_source": "make_ranker3.py builds Y from precomputed true candidate index on 250 common NP and 569 obscure structures in two library regimes. Three historical hard-logit writers each require every H.meta key to appear in the library, and align spectral rows with data/train.parquet CE. This supports the historical competition-train domain. Raw positive identities, the exact libsearch object and hard_feats.pkl producer/bytes are unavailable in the pinned source tree.",
+    "negative_universe": "Historical pool candidates, without released individual row keys. Historical feature and FP-logit producer versions remain incompletely bound."
+  },
+  "train_version_comparison": {
+    "author_artifact_bytes": 3033205873,
+    "author_sha256": "e670fc8fcd97e35e87018ee0adf5d6b925409c811c29a4c23929e672fab77784",
+    "local_current_competition_train_bytes": 3033286496,
+    "conclusion": "Original and current parquet bytes differ in size. An earlier file version or equivalent serialization cannot be distinguished by this comparison.",
+    "current_kaggle_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "decision": "Use both unmodified public fits as shared external pretraining. No historical training arrays, source maps or FP feature caches are mounted in inference. Distinguish strong positive-source attribution from per-row proof of structure/source disjointness and from unknown negative/pretrained spectral exposure."
+}

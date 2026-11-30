@@ -1,0 +1,500 @@
+{
+  "status": "SCORED",
+  "competition_submission": false,
+  "device": "CPU",
+  "fit_ref": "jiyujia/enveda-075-class1-precursor-calibration-fit/2",
+  "previous_fit": {
+    "ref": "jiyujia/enveda-075-class1-precursor-calibration-fit/1",
+    "runner": "74db61ab45828a314e5e00512840ca7275309ba35d0a9c65f2984f5f6063fad9",
+    "cause": "Competition directory matching required case-insensitive normalization; fitting never started."
+  },
+  "code_sha256": "ec3cc496219295a52e8bb4f8cdf235dcc76a96804b7bdd4819eaf052b16dde1d",
+  "fit_runtime_sha256": "1d6cd375ef4ff6368c8c602cfe2760ec83ee67c7e7a3da5f391912e5b5608702",
+  "held_labels_sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+  "anonymous_query_sha256": "aef188a4c89e5c0ec4dea361f793557edd51950fdbbbf33823b727fc5429f09c",
+  "mass_convention": "Fit and Class1 scoring use the same untransformed competition train convention. The host says the electron-mass correction applies to hidden data and provides Enveda-180 train/ZD positive-ion conversion examples. Hidden-domain transfer has not been established.",
+  "convention_source": "data/references/submission-review-2026-10-14.json",
+  "checked_utc": "2026-11-28T19:35:26+00:00",
+  "fit_state": "COMPLETE",
+  "fit_sha256": "c97755135175e8d98e0e352ff241d9dad6b66db68cb3d52c47318aac592cc56a",
+  "fit": {
+    "status": "sealed_calibration_fit",
+    "protocol": {
+      "fit": "One signed ppm median per normalized compound/adduct after deduplicating observed m/z. Fit a second median across compounds. Fit radius is the empirical 80th percentile absolute residual of the compound medians. Require >=15 independent compounds per adduct. Purge all Class1 identity keys and generic Murcko scaffolds, including the empty scaffold.",
+      "primary_precision": "Raw vs calibrated median absolute ppm across eligible compound-adduct pairs on the 48 frozen Class1 cases. Scan-weighted precision is secondary.",
+      "ranking": "Equal adduct median neutral centers. The winner must be uniquely closest at the overall center and both extremes of the union of adduct centers expanded by each adduct's training residual radius. Require each mass distance to be within max(5 mDa, 10 ppm). Use the same gate for both arms, preserve candidate membership, and move only the first structure with the winning neutral formula to rank 1."
+    },
+    "exclusion_payload_sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+    "source": "enveda-np-examples/timsTOF",
+    "source_rows": 1184,
+    "held_identities": 48,
+    "held_generic_scaffolds": 35,
+    "held_acyclic": false,
+    "fit_identities": 119,
+    "fit_generic_scaffolds": 84,
+    "excluded_rows": {
+      "held_identity": 188,
+      "other_instrument_or_adduct": 339,
+      "held_scaffold": 216
+    },
+    "adduct_sample_counts": {
+      "[M+H]+": 102,
+      "[M-H]-": 53
+    },
+    "models": {
+      "[M+H]+": {
+        "identities": 102,
+        "bias_ppm": 1.8538126402845023,
+        "residual_radius_ppm": 1.268538392595886
+      },
+      "[M-H]-": {
+        "identities": 53,
+        "bias_ppm": 0.4427377966464974,
+        "residual_radius_ppm": 1.294071617730097
+      }
+    }
+  },
+  "prior_prediction_error": "RuntimeError: 400 Client Error: Bad Request for url: [URL]\n",
+  "publication_fix": "Shortened presentation slug before the prediction was accepted; numerical fit and prediction protocol unchanged.",
+  "fit_code_sha256": "dc0c78ffd9701483a9fc9f0b974fae9ea7211e5ff9dd5f192501ec96e5fcb40c",
+  "mass-predict_ref": "jiyujia/enveda-075-class1-precursor-calibration-mass-pred/1",
+  "mass-predict_runtime_sha256": "43d50565e472b1413f5450b45f202e4955eed2bd7f2aa8bd36fe99cfe8d29034",
+  "mass-predict_state": "COMPLETE",
+  "mass_prediction_sha256": "62a41ef3b9d328ff653a6a3b8093433ef7cdfffcf4978c7f90c3ec11a4e36a19",
+  "mass_seal": {
+    "status": "sealed_predictions",
+    "fit_sha256": "c97755135175e8d98e0e352ff241d9dad6b66db68cb3d52c47318aac592cc56a",
+    "query_sha256": "aef188a4c89e5c0ec4dea361f793557edd51950fdbbbf33823b727fc5429f09c",
+    "gpu_sha256": null,
+    "protocol": {
+      "fit": "One signed ppm median per normalized compound/adduct after deduplicating observed m/z. Fit a second median across compounds. Fit radius is the empirical 80th percentile absolute residual of the compound medians. Require >=15 independent compounds per adduct. Purge all Class1 identity keys and generic Murcko scaffolds, including the empty scaffold.",
+      "primary_precision": "Raw vs calibrated median absolute ppm across eligible compound-adduct pairs on the 48 frozen Class1 cases. Scan-weighted precision is secondary.",
+      "ranking": "Equal adduct median neutral centers. The winner must be uniquely closest at the overall center and both extremes of the union of adduct centers expanded by each adduct's training residual radius. Require each mass distance to be within max(5 mDa, 10 ppm). Use the same gate for both arms, preserve candidate membership, and move only the first structure with the winning neutral formula to rank 1."
+    },
+    "cases": 48,
+    "covered_spectra": 184,
+    "prediction_sha256": "2c7664acf922d9f99ebc50e9ae83273b18a3c12b7aae2500475243c1ce087344"
+  },
+  "mass-grade_ref": "jiyujia/enveda-075-class1-precursor-calibration-mass-grade/1",
+  "mass-grade_runtime_sha256": "c42268ac1889dbc8b6de4907a105f457214f658433a510c4020e0c823481a3cd",
+  "mass-grade_state": "COMPLETE",
+  "mass_result": {
+    "status": "scored",
+    "prediction_sha256": "62a41ef3b9d328ff653a6a3b8093433ef7cdfffcf4978c7f90c3ec11a4e36a19",
+    "label_sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+    "mass": {
+      "primary": {
+        "pairs": 76,
+        "raw": {
+          "median_signed_ppm": 1.1478226774608302,
+          "median_abs_ppm": 1.5871995387439775,
+          "p90_abs_ppm": 4.211933475217755,
+          "within_1ppm": 25,
+          "within_3ppm": 60
+        },
+        "calibrated": {
+          "median_signed_ppm": -0.13178887131592987,
+          "median_abs_ppm": 0.8664672551117469,
+          "p90_abs_ppm": 3.38683396605699,
+          "within_1ppm": 40,
+          "within_3ppm": 65
+        },
+        "improved": 52
+      },
+      "scan_weighted": {
+        "pairs": 184,
+        "raw": {
+          "median_signed_ppm": 1.2474107398130485,
+          "median_abs_ppm": 1.5378902544216366,
+          "p90_abs_ppm": 3.634088067405728,
+          "within_1ppm": 56,
+          "within_3ppm": 152
+        },
+        "calibrated": {
+          "median_signed_ppm": 0.020512880949397072,
+          "median_abs_ppm": 0.8035416571572362,
+          "p90_abs_ppm": 2.010907625060732,
+          "within_1ppm": 103,
+          "within_3ppm": 173
+        },
+        "improved": 139
+      },
+      "by_adduct": {
+        "[M+H]+": {
+          "pairs": 44,
+          "raw": {
+            "median_signed_ppm": 1.8739593606875715,
+            "median_abs_ppm": 1.8739593606875715,
+            "p90_abs_ppm": 3.8070268114198673,
+            "within_1ppm": 8,
+            "within_3ppm": 34
+          },
+          "calibrated": {
+            "median_signed_ppm": 0.02014668301630884,
+            "median_abs_ppm": 0.818005553238077,
+            "p90_abs_ppm": 2.9389633952936487,
+            "within_1ppm": 24,
+            "within_3ppm": 39
+          },
+          "improved": 34
+        },
+        "[M-H]-": {
+          "pairs": 32,
+          "raw": {
+            "median_signed_ppm": 0.23842869090184848,
+            "median_abs_ppm": 0.910020833133629,
+            "p90_abs_ppm": 5.420898531849353,
+            "within_1ppm": 17,
+            "within_3ppm": 26
+          },
+          "calibrated": {
+            "median_signed_ppm": -0.20430901526147238,
+            "median_abs_ppm": 0.9949351409965779,
+            "p90_abs_ppm": 5.1519769830643565,
+            "within_1ppm": 16,
+            "within_3ppm": 26
+          },
+          "improved": 18
+        }
+      },
+      "covered_molecules": 48,
+      "covered_spectra": 184
+    },
+    "rank_metrics": {},
+    "changes": {},
+    "per_query_sha256": "e8ea5e478dc3a97fa225e0ce5c673de2089e8ec769cf20eb870e2e6211b8dcd8"
+  },
+  "upstream_gpu_state": "COMPLETE",
+  "rank_source_sha256": "ce12f141d2032c7ebef899062be82a235b0846226fd314898dd7f182f96f640f",
+  "rank_comparator": "0.000548 Da removed only from original Class1 positive precursor m/z",
+  "previous_observation_error": "RuntimeError: Observation interrupted; Kaggle terminal status remains unknown",
+  "canonical_gpu": "jiyujia/enveda-075-0511-class1-native-top5/1",
+  "canonical_score": "jiyujia/enveda-075-0511-class1-top5-score/1",
+  "phase": "rank-grade",
+  "upstream_gpu_sha256": "d103b84005e63417fb48bbf6ad825e74126fa9e359fbd70707609f3f55db3893",
+  "upstream_gpu_ref": "jiyujia/enveda-075-0511-class1-native-top5/1",
+  "rank-predict_runtime_sha256": "9c39a868b2f9e4849c6bca8c59a157935e41f399167a1cf12f91329a4ebc969e",
+  "pending_rank": "enveda-075-class1-precursor-calibration-rank-pred",
+  "rank-predict_ref": "jiyujia/enveda-075-class1-precursor-calibration-rank-pred/1",
+  "rank-predict_state": "COMPLETE",
+  "rank_prediction_sha256": "4f5cd1843c9c2a81319e7f1478fe1bddd9febcf612997ef8949b7eec199aa5c6",
+  "rank_seal": {
+    "status": "sealed_predictions",
+    "fit_sha256": "c97755135175e8d98e0e352ff241d9dad6b66db68cb3d52c47318aac592cc56a",
+    "query_sha256": "aef188a4c89e5c0ec4dea361f793557edd51950fdbbbf33823b727fc5429f09c",
+    "gpu_sha256": "d103b84005e63417fb48bbf6ad825e74126fa9e359fbd70707609f3f55db3893",
+    "protocol": {
+      "fit": "One signed ppm median per normalized compound/adduct after deduplicating observed m/z. Fit a second median across compounds. Fit radius is the empirical 80th percentile absolute residual of the compound medians. Require >=15 independent compounds per adduct. Purge all Class1 identity keys and generic Murcko scaffolds, including the empty scaffold.",
+      "primary_precision": "Raw vs calibrated median absolute ppm across eligible compound-adduct pairs on the 48 frozen Class1 cases. Scan-weighted precision is secondary.",
+      "ranking": "Equal adduct median neutral centers. The winner must be uniquely closest at the overall center and both extremes of the union of adduct centers expanded by each adduct's training residual radius. Require each mass distance to be within max(5 mDa, 10 ppm). Use the same gate for both arms, preserve candidate membership, and move only the first structure with the winning neutral formula to rank 1."
+    },
+    "cases": 48,
+    "covered_spectra": 184,
+    "prediction_sha256": "2a8b10456014a89dd93841b89179ccb8838bef9fe564253f330a3b82c13de911",
+    "rank_protocol": {
+      "arms": [
+        "stock",
+        "raw_protected",
+        "calibrated_protected",
+        "official_positive_protected"
+      ],
+      "official_positive_offset_da": 0.000548,
+      "official_input": "Simulate the organizer's hidden-test convention on uncorrected Class1 input. Subtract the offset for positive ions and retain negative raw m/z. Use the raw arm's protection gate and fitted residual radii without a fitted bias."
+    }
+  },
+  "rank-grade_runtime_sha256": "69f2983bd03fcfbe659e79455f743b070cca1547045c2bfe3c0c45e978ba8f61",
+  "rank-grade_ref": "jiyujia/enveda-075-class1-precursor-calibration-rank-grade/1",
+  "rank-grade_state": "COMPLETE",
+  "rank_result": {
+    "status": "scored",
+    "prediction_sha256": "4f5cd1843c9c2a81319e7f1478fe1bddd9febcf612997ef8949b7eec199aa5c6",
+    "label_sha256": "ded91fc71d012829020ca30b61f4d741eeea1ef615560f749088fd58bee3b083",
+    "mass": {
+      "primary": {
+        "pairs": 76,
+        "raw": {
+          "median_signed_ppm": 1.1478226774608302,
+          "median_abs_ppm": 1.5871995387439775,
+          "p90_abs_ppm": 4.211933475217755,
+          "within_1ppm": 25,
+          "within_3ppm": 60
+        },
+        "calibrated": {
+          "median_signed_ppm": -0.13178887131592987,
+          "median_abs_ppm": 0.8664672551117469,
+          "p90_abs_ppm": 3.38683396605699,
+          "within_1ppm": 40,
+          "within_3ppm": 65
+        },
+        "improved": 52
+      },
+      "scan_weighted": {
+        "pairs": 184,
+        "raw": {
+          "median_signed_ppm": 1.2474107398130485,
+          "median_abs_ppm": 1.5378902544216366,
+          "p90_abs_ppm": 3.634088067405728,
+          "within_1ppm": 56,
+          "within_3ppm": 152
+        },
+        "calibrated": {
+          "median_signed_ppm": 0.020512880949397072,
+          "median_abs_ppm": 0.8035416571572362,
+          "p90_abs_ppm": 2.010907625060732,
+          "within_1ppm": 103,
+          "within_3ppm": 173
+        },
+        "improved": 139
+      },
+      "by_adduct": {
+        "[M+H]+": {
+          "pairs": 44,
+          "raw": {
+            "median_signed_ppm": 1.8739593606875715,
+            "median_abs_ppm": 1.8739593606875715,
+            "p90_abs_ppm": 3.8070268114198673,
+            "within_1ppm": 8,
+            "within_3ppm": 34
+          },
+          "calibrated": {
+            "median_signed_ppm": 0.02014668301630884,
+            "median_abs_ppm": 0.818005553238077,
+            "p90_abs_ppm": 2.9389633952936487,
+            "within_1ppm": 24,
+            "within_3ppm": 39
+          },
+          "improved": 34
+        },
+        "[M-H]-": {
+          "pairs": 32,
+          "raw": {
+            "median_signed_ppm": 0.23842869090184848,
+            "median_abs_ppm": 0.910020833133629,
+            "p90_abs_ppm": 5.420898531849353,
+            "within_1ppm": 17,
+            "within_3ppm": 26
+          },
+          "calibrated": {
+            "median_signed_ppm": -0.20430901526147238,
+            "median_abs_ppm": 0.9949351409965779,
+            "p90_abs_ppm": 5.1519769830643565,
+            "within_1ppm": 16,
+            "within_3ppm": 26
+          },
+          "improved": 18
+        }
+      },
+      "covered_molecules": 48,
+      "covered_spectra": 184
+    },
+    "rank_metrics": {
+      "stock": {
+        "queries": 48,
+        "mrr25": 0.9004740918803419,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 41,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "raw_protected": {
+        "queries": 48,
+        "mrr25": 0.8900574252136751,
+        "delta_mrr25": -0.010416666666666666,
+        "paired_scaffold_ci95": [
+          -0.03571428571428571,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 40,
+            "gained": [],
+            "lost": [
+              "c0149240e61505940525"
+            ]
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "calibrated_protected": {
+        "queries": 48,
+        "mrr25": 0.8900574252136751,
+        "delta_mrr25": -0.010416666666666666,
+        "paired_scaffold_ci95": [
+          -0.03571428571428571,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 40,
+            "gained": [],
+            "lost": [
+              "c0149240e61505940525"
+            ]
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "official_positive_protected": {
+        "queries": 48,
+        "mrr25": 0.8900574252136751,
+        "delta_mrr25": -0.010416666666666666,
+        "paired_scaffold_ci95": [
+          -0.03571428571428571,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 40,
+            "gained": [],
+            "lost": [
+              "c0149240e61505940525"
+            ]
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "calibrated_vs_raw": {
+        "queries": 48,
+        "mrr25": 0.8900574252136751,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 40,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "per_query_sha256": "ee387624c7c3278fbb0c1b422b8e2ee88d540fcb989499259776f44430fd6375",
+      "official_vs_raw": {
+        "queries": 48,
+        "mrr25": 0.8900574252136751,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 40,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      },
+      "calibrated_vs_official": {
+        "queries": 48,
+        "mrr25": 0.8900574252136751,
+        "delta_mrr25": 0.0,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0
+        ],
+        "cutoffs": {
+          "1": {
+            "count": 40,
+            "gained": [],
+            "lost": []
+          },
+          "5": {
+            "count": 45,
+            "gained": [],
+            "lost": []
+          },
+          "25": {
+            "count": 48,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "changes": {
+      "stock": 0,
+      "raw_protected": 2,
+      "calibrated_protected": 1,
+      "official_positive_protected": 1
+    },
+    "per_query_sha256": "e8ea5e478dc3a97fa225e0ce5c673de2089e8ec769cf20eb870e2e6211b8dcd8",
+    "rank_protocol": {
+      "arms": [
+        "stock",
+        "raw_protected",
+        "calibrated_protected",
+        "official_positive_protected"
+      ],
+      "official_positive_offset_da": 0.000548,
+      "official_input": "Simulate the organizer's hidden-test convention on uncorrected Class1 input. Subtract the offset for positive ions and retain negative raw m/z. Use the raw arm's protection gate and fitted residual radii without a fitted bias."
+    }
+  },
+  "rank_result_sha256": "7674fcf9a9d04374ac606b82a2120b85ae4b4c848fa8597f17559a1e378cc097"
+}
