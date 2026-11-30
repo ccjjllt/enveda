@@ -2,6 +2,7 @@
 
 import argparse
 import ast
+import base64
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -20,6 +21,7 @@ PLAN = 'mb110_fr_rank5_plan.json'
 OUTPUT = 'mb110_fr_rank5_run.json'
 BASELINE_SHA = '8568ed5abecb88ef43243b122fa726959c85893ff7ae32db22f07d72de0fa44d'
 RUNTIME_SHA = '45992cc273789b27025445f42a20ff98ba1c1b6e9633e02ad0fd7f54d444a29e'
+FROZEN_068A_SHA = 'd1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88'
 RUNTIME_IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461'
 ARMS = ('c34', 'fr')
 MODELS = ('ice', 'gl')
@@ -180,10 +182,25 @@ def run(inputs, out, plan_hash, preseed, formula, replace_at_rank):
 def build(seal, runtime, out, planner_version):
     verified_plan(seal)
     seal_sha = file_hash(seal)
-    if planner_version < 1 or file_hash(runtime) != RUNTIME_SHA:
-        raise ValueError('Expected a versioned plan and the verified archived native CPU runtime')
-    old = ''.join(json.loads(runtime.read_bytes())['cells'][1]['source'])
-    site = ('import glob, os, sys\n' + function(old, 'simulator_rdkit_wheel') + '\n' + function(old, '_claw_preseed_site'))
+    if planner_version < 1:
+        raise ValueError('Expected a versioned plan')
+    if runtime is not None:
+        if file_hash(runtime) != RUNTIME_SHA:
+            raise ValueError('Expected the archived native CPU runtime')
+        old = ''.join(json.loads(runtime.read_bytes())['cells'][1]['source'])
+        install = [function(old, name) for name in ('simulator_rdkit_wheel', '_claw_preseed_site')]
+    else:
+        baseline, = (HERE.parents[1] / '068-n1c-lam035' / '068a').glob('*.ipynb')
+        cell = ''.join(json.loads(baseline.read_bytes())['cells'][12]['source'])
+        value, = [n.value for n in ast.parse(cell).body if isinstance(n, ast.Assign)
+                  and any(isinstance(t, ast.Name) and t.id == 'FROZEN_B64' for t in n.targets)]
+        frozen = base64.b64decode(ast.literal_eval(value), validate=True)
+        if sha256(frozen).hexdigest() != FROZEN_068A_SHA:
+            raise ValueError('068a frozen scorer changed')
+        cells = json.loads(frozen)['cells']
+        install = [function(''.join(cells[i]['source']), name) for i, name in
+                   ((26, 'simulator_rdkit_wheel'), (41, '_claw_preseed_site'))]
+    site = 'import glob, os, sys\n' + '\n'.join(install)
     rules = ('from functools import lru_cache\nfrom rdkit import Chem\n'
              'from rdkit.Chem.rdMolDescriptors import CalcMolFormula\n\n@lru_cache(maxsize=32768)\n'
              + function((HERE / 'final_native_top5.py').read_text(), 'formula') + '\n\n'
@@ -195,7 +212,7 @@ def build(seal, runtime, out, planner_version):
     modules.update(native_run=pack(('from hashlib import sha256\nimport json\nfrom pathlib import Path\n' + local).encode()),
                    native_site=pack(site.encode()), native_rule=pack(rules.encode()))
     program = f'''
-import base64, hashlib, sys, zlib
+import base64, hashlib, subprocess, sys, zlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 inputs = Path('/kaggle/input')
@@ -226,7 +243,8 @@ with TemporaryDirectory(prefix='mb110-rank5-run-code-') as tmp:
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('seal', 'runtime', 'out'):
+    for name in ('seal', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--runtime', type=Path, help='Optional archived native CPU notebook; defaults to the retained 068a source')
     parser.add_argument('--planner-version', type=int, default=1)
     print(build(**vars(parser.parse_args())))

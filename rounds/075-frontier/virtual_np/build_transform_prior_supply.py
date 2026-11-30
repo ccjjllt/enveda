@@ -15,10 +15,14 @@ SEED = 20_261_125
 CAP = 8
 
 
-def build(out, workers):
+def build(out, workers, sample_size=SAMPLE_SIZE, fit=False):
     if not 1 <= workers <= 6:
         raise ValueError('Expected one to six Kaggle CPU workers')
-    modules = ('generate.py', 'transform_prior_supply.py')
+    if not BANDS <= sample_size <= 710_701:
+        raise ValueError('Parent sample must cover all mass bands and fit in the public pool')
+    modules = ['generate.py', 'transform_prior_supply.py']
+    if fit:
+        modules.append('transform_prior_fit.py')
     payload = {}
     for name in modules:
         source = (HERE / name).read_bytes()
@@ -52,9 +56,15 @@ with tempfile.TemporaryDirectory(prefix='transform-prior-supply-') as directory:
         (scratch / name).write_bytes(data)
     subprocess.run([sys.executable, str(scratch / 'transform_prior_supply.py'),
                     '--pool', str(pool), '--derive-source', str(derive), '--out', '/kaggle/working',
-                    '--workers', {str(workers)!r}, '--sample-size', {str(SAMPLE_SIZE)!r}, '--bands', {str(BANDS)!r},
+                    '--workers', {str(workers)!r}, '--sample-size', {str(sample_size)!r}, '--bands', {str(BANDS)!r},
                     '--seed', {str(SEED)!r}, '--cap', {str(CAP)!r}], check=True)
 '''
+    if fit:
+        code += """    working = Path('/kaggle/working')
+    seal = sha256((working / 'transform_prior_supply_receipt.json').read_bytes()).hexdigest()
+    subprocess.run([sys.executable, str(scratch / 'transform_prior_fit.py'),
+                    '--supply', str(working), '--expected-sha256', seal, '--out', str(working)], check=True)
+"""
     compile(code, SLUG, 'exec')
     cell = dict(cell_type='code', id='public-transform-supply', execution_count=None, metadata={}, outputs=[],
                 source=code.strip().splitlines(keepends=True))
@@ -77,4 +87,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--sample-size', type=int, default=SAMPLE_SIZE)
+    parser.add_argument('--fit', action='store_true', help='Fit and score the existing held-out scaffold folds after sealing the supply')
     print(json.dumps(build(**vars(parser.parse_args()))))

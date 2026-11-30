@@ -1,0 +1,42 @@
+
+if not IS_RERUN:
+    def audit_smoke(work):
+        def read(name):
+            return json.loads((work/name).read_bytes())
+
+        def lists(name):
+            with (work/name).open(newline='') as stream:
+                reader = csv.DictReader(stream)
+                assert reader.fieldnames == ['molecule_id','smiles']
+                rows = list(reader)
+            ids = {r['molecule_id'] for r in rows}
+            assert len(ids) == len(rows) == 400 and ids == set(SAMPLE_IDS)
+            return {r['molecule_id']:r['smiles'].split(';') for r in rows}
+
+        assert PIPELINE_DONE and COMMIT_MODE=='smoke'
+        evidence = read('e004_verification.json')
+        processed = set(evidence['processed_ids'])
+        assert len(processed)==12 and evidence['processed_molecules']==12 and not evidence['is_full_run']
+        assert evidence['main_rdkit']=='2026.03.3' and len(evidence['gpu'].splitlines())==2
+        before, stock, result = (lists(n) for n in ('submission_before_vt.csv','koushik_stock.csv','submission.csv'))
+        assert len({result[m][0] for m in processed})>=2
+        vt = read('vt_lists.json')
+        assert len(vt)==VT_SMOKE_N==12 and set(vt)<=set(SAMPLE_IDS)
+        audit = read('final_native_top5_production_receipt.json')
+        assert audit['input_sha256']==sha256((work/'koushik_stock.csv').read_bytes()).hexdigest()
+        assert audit['output_sha256']==sha256((work/'submission.csv').read_bytes()).hexdigest()
+        for mid in result:
+            candidates = result[mid]
+            assert 1<=len(candidates)<=25 and all(candidates) and len(set(candidates))==len(candidates)
+            assert candidates[5:]==stock[mid][5:] and Counter(candidates[:5])==Counter(stock[mid][:5])
+            assert all(a==b or formula(a)==formula(b) for a,b in zip(candidates[:5],stock[mid][:5]))
+        assert all(Chem.MolFromSmiles(s) is not None for s in {s for candidates in result.values() for s in candidates})
+        report=dict(rows=len(result), real_queries=len(processed), vt_queries=len(vt),
+                    vt_processed_overlap=len(processed & set(vt)), vt_changed=sum(before[m]!=stock[m] for m in stock),
+                    rerank_changed=sum(stock[m]!=result[m] for m in stock),
+                    changed_rank1=sum(stock[m][0]!=result[m][0] for m in stock),
+                    status=audit['status'], route=audit, rows_by_length=dict(Counter(map(len,result.values()))),
+                    gpu=evidence['gpu'].splitlines(), core_seconds=evidence['elapsed_seconds'],
+                    total_seconds=time.time()-NB_T0, new_forward_requests=0)
+        (work/'koushik_smoke_audit.json').write_text(json.dumps(report,indent=2)+'\n')
+    audit_smoke(Path('/kaggle/working'))

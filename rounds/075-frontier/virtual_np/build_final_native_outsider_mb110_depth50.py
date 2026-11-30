@@ -45,7 +45,7 @@ def supplement_inputs(inputs):
     return paths
 
 
-def spectral_array_bytes(path):
+def spectral_array_bytes(path, *, allow_empty=False):
     """Return the original JSON byte span of each top-level request's spectra value."""
     text = path.read_bytes().decode('utf-8')
     decoder = json.JSONDecoder()
@@ -82,7 +82,8 @@ def spectral_array_bytes(path):
             position = take(position, ',')
         position = take(position, '}')
         mid = row['mid']
-        if mid in arrays or not row['spectra'] or not isinstance(row['spectra'], list) or raw is None:
+        if (mid in arrays or not isinstance(row['spectra'], list) or raw is None
+                or (not allow_empty and not row['spectra'])):
             raise ValueError(f'Missing, empty or duplicate original spectra in {path.name}')
         arrays[mid] = raw
         if text.startswith(']', position):

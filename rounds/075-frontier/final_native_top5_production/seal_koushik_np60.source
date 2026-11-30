@@ -1,0 +1,43 @@
+
+def seal_panel(work):
+    def read(filename):
+        return json.loads((work/filename).read_bytes())
+    def answers(filename):
+        with (work/filename).open(newline='') as f:
+            rows = list(csv.DictReader(f))
+        result = {r['molecule_id']:r['smiles'].split(';') for r in rows}
+        assert len(rows)==len(result)==PANEL_SIZE and set(result)==set(SAMPLE_IDS)
+        assert all(1<=len(v)<=25 and all(v) for v in result.values())
+        return result
+    assert IS_RERUN and PIPELINE_DONE and NEURAL_OK
+    query_hash = sha256((COMP/'test.parquet').read_bytes()).hexdigest()
+    assert query_hash==QUERY_SHA
+    outer, inner, device = (read(name) for name in ('execution_receipt.json','v43_execution_receipt.json','e004_verification.json'))
+    assert outer['is_full_run'] and outer['processed_molecules']==PANEL_SIZE
+    assert inner['scoring_rerun'] and inner['main_errors']==inner['placeholder_rows']==0
+    assert inner['test']['sha256']==inner['processed_test']['sha256']==query_hash
+    assert set(inner['processed_ids'])==set(SAMPLE_IDS)
+    assert device['main_rdkit']=='2026.03.3' and 'Tesla T4' in device['gpu']
+    assert read('four_inner_reference.json')['error'] is None and read('four_reference_audit.json')['retained']>0
+    if PANEL_NAME=='class1':
+        assert read('class1_apex_reference_counts.json')['retained']>=0 and (work/'c39_direct_library_leads.json').is_file()
+    else:
+        assert read('apex_extlib_audit.json')['status']=='excluded by source'
+    vt = read(f'{PANEL_NAME}_vt_receipt.json')
+    assert vt['queries']==PANEL_SIZE and vt['failures']==0 and vt['kmax']==1 and vt['prior']==0.25
+    assert vt['neural_weights']==[0.125,0.375,0.15]
+    receipt = read('final_native_top5_production_receipt.json')
+    assert receipt['status']=='applied_final_native_top5',receipt
+    arms = ('submission_before_vt.csv','koushik_stock.csv','submission.csv')
+    pre, stock, ranked = map(answers,arms)
+    for mid in stock:
+        assert stock[mid][5:]==ranked[mid][5:] and Counter(stock[mid][:5])==Counter(ranked[mid][:5])
+        assert all(a==b or formula(a)==formula(b) for a,b in zip(stock[mid][:5],ranked[mid][:5]))
+    hashes={name:sha256((work/name).read_bytes()).hexdigest() for name in arms}
+    assert hashes['koushik_stock.csv']==receipt['input_sha256'] and hashes['submission.csv']==receipt['output_sha256']
+    report=dict(status='sealed', hashes=hashes, queries_sha256=query_hash,queries=len(stock),device=device['gpu'],
+                virtual=vt, native=receipt,reference=read('four_reference_audit.json'),
+                external_reference=read('four_inner_reference.json'),query_sources=PANEL_SOURCES)
+    (work/f'{PANEL_NAME}_koushik_seal.json').write_text(json.dumps(report,indent=2)+'\n')
+
+seal_panel(Path('/kaggle/working'))

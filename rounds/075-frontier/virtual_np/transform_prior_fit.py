@@ -46,7 +46,7 @@ def load_inputs(directory, expected_sha):
             or endpoints.empty or edges.empty or endpoints.isna().any().any() or edges.isna().any().any()
             or not endpoints.endpoint_id.is_unique or not endpoints.charge.eq(0).all()
             or endpoints[['endpoint_id', 'family', 'formula', 'smiles']].eq('').any().any()
-            or (endpoints.pool_match & ~endpoints.pool_key_present).any()
+            or (endpoints.pool_match & ~endpoints.pool_key_present & ~endpoints.sampled_parent).any()
             or edges.parent_id.eq(edges.product_id).any() or edges.multiplicity.le(0).any()
             or edges.duplicated(['parent_id', 'product_id', 'rule']).any()):
         raise ValueError('Endpoint or path schema violates the neutral distinct-product study')

@@ -62,8 +62,8 @@ def replace_once(source, anchor, replacement):
     return source.replace(anchor, replacement)
 
 
-def patch_inner(book):
-    original = text(book,10)
+def patch_inner(book, bundle_index=10, driver_index=11, capture=CAPTURE):
+    original = text(book,bundle_index)
     assignments = {node.targets[0].id:node for node in ast.parse(original).body
                    if isinstance(node,ast.Assign) and len(node.targets)==1
                    and getattr(node.targets[0],'id',None) in ('FROZEN_B64','FROZEN_SHA256')}
@@ -74,16 +74,16 @@ def patch_inner(book):
     body = json.loads(raw)
     if body['cells'][41]['id']!='3653cea7':
         raise ValueError('Expected the authored C41 prediction cell')
-    write(body,41,text(body,41)+CAPTURE)
+    write(body,41,text(body,41)+capture)
     revised = json.dumps(body,ensure_ascii=False,separators=(',',':')).encode()
     values = {'FROZEN_SHA256':sha256(revised).hexdigest(),
               'FROZEN_B64':base64.b64encode(zlib.compress(revised,9)).decode()}
     lines = original.splitlines(keepends=True)
     for name,node in sorted(assignments.items(),key=lambda item:item[1].lineno,reverse=True):
         lines[node.lineno-1:node.end_lineno] = [f'{name} = {values[name]!r}\n']
-    write(book,10,''.join(lines))
-    loader = text(book,11)
-    write(book,11,replace_once(loader,'    FROZEN.write_bytes(base64.b64decode(FROZEN_B64))',
+    write(book,bundle_index,''.join(lines))
+    loader = text(book,driver_index)
+    write(book,driver_index,replace_once(loader,'    FROZEN.write_bytes(base64.b64decode(FROZEN_B64))',
                                                     '    import zlib\n    FROZEN.write_bytes(zlib.decompress(base64.b64decode(FROZEN_B64)))'))
     return old_sha,values['FROZEN_SHA256']
 

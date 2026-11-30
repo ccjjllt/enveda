@@ -21,7 +21,7 @@ def encoded(data):
     return base64.b85encode(zlib.compress(data, 9)).decode()
 
 
-def prepare_source(blind, holdout, bootstrap):
+def prepare_source(blind, holdout, bootstrap, extra_reference_source=''):
     groups = json.loads(holdout.read_text())
     hashes = lambda values: sorted({digest(s.encode()) for s in values if s})
     patterns = {re.sub(r'[^a-z0-9]+', '', s.lower()) for s in groups['blocked_sources']}
@@ -29,7 +29,7 @@ def prepare_source(blind, holdout, bootstrap):
                 sources=sorted(patterns - {''}), block_acyclic=bool(groups.get('block_acyclic', False)))
     files = {name: (blind / name).read_bytes() for name in ['test.parquet', 'sample_submission.csv']}
     files['mask.json'] = json.dumps(mask).encode()
-    files['four_reference_mask.py'] = (HERE / 'reference_mask.py').read_bytes()
+    files['four_reference_mask.py'] = (HERE / 'reference_mask.py').read_bytes() + extra_reference_source.encode()
     blobs = {name: (encoded(data), digest(data)) for name, data in files.items()}
     return bootstrap + '\n' + f'_four_blobs = {blobs!r}\n' + """
 import json, os, zlib, base64, hashlib

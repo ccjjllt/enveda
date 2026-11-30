@@ -17,6 +17,7 @@ from c39_request_cache import identity_function
 
 
 RUNNER = 'enveda-075-mb110-fr-rank5-run'
+PLANNER = 'enveda-075-mb110-fr-rank5-plan'
 SLUG = 'enveda-075-mb110-fr-rank5-score'
 SEAL = 'mb110_fr_rank5_run.json'
 ACTIONS = 'mb110_fr_rank5_actions.json'
@@ -103,6 +104,25 @@ def reciprocal(position):
     return 1 / position if position else 0.
 
 
+def sealed_nominees(inputs, planner, plan_hash, actions, baseline):
+    path = pinned(artifact(inputs, planner, 'mb110_fr_rank5_plan.json'), plan_hash)
+    plan = json.loads(path.read_bytes())
+    result = {}
+    for arm in ARMS[1:]:
+        filename = f'{arm}_requests.json'
+        requests = json.loads(pinned(path.with_name(filename), plan['files'][filename]).read_bytes())
+        pool = {row['mid']: row['cands'] for row in requests}
+        if len(pool) != len(requests) or not pool.keys() <= baseline.keys():
+            raise ValueError(f'Unexpected nomination population for {arm}')
+        for mid, original in baseline.items():
+            candidates = pool.get(mid, [])
+            if (max(0, len(candidates) - 1) != actions[mid][arm]['logical_nominees']
+                    or candidates and candidates[0] != original[4]):
+                raise ValueError(f'Nomination ledger disagrees for {mid}/{arm}')
+        result[arm] = {mid: candidates[1:] for mid, candidates in pool.items()}
+    return result
+
+
 def score_summary(rows):
     metrics, comparisons = {}, {}
     for arm in ARMS:
@@ -126,7 +146,7 @@ def score_summary(rows):
     return metrics, comparisons
 
 
-def score(inputs, output, reference, digest):
+def score(inputs, output, reference, digest, planner):
     import pyarrow.parquet as pq
     from rdkit import Chem, RDLogger
     from rdkit.Chem.rdMolDescriptors import CalcMolFormula
@@ -140,6 +160,7 @@ def score(inputs, output, reference, digest):
     receipt = pinned(artifact(inputs, reference, SEAL), digest)
     seal = load_seal(receipt)
     rosters, known, source_counts, actions = verify_lists(inputs, receipt, seal, identity, formula)
+    nominees = sealed_nominees(inputs, planner, seal['plan_sha256'], actions, rosters['historical'])
     # The already archived labels are opened only after verifying all blind outputs.
     label_path = pinned(artifact(inputs, LABELS, 'labels.parquet'), LABELS_SHA)
     labels = pq.read_table(label_path, columns=['molecule_id', 'candidate_id', 'truth_smiles']).to_pylist()
@@ -158,6 +179,7 @@ def score(inputs, output, reference, digest):
         for arm in ARMS:
             row[f'{arm}_rank'] = ranks[arm]
             if arm != 'historical':
+                row[f'{arm}_truth_nomination_rank'] = rank(nominees[arm].get(mid, []), truth, identity)
                 smiles = rosters[arm][mid][4]
                 row[f'{arm}_rank5_smiles'] = smiles
                 row[f'{arm}_replaced'] = smiles != row['historical_rank5_smiles']
@@ -169,6 +191,14 @@ def score(inputs, output, reference, digest):
             row[f'{pair}_rank_gain'] = (ranks[control] or 26) - (ranks[arm] or 26)
         rows.append(row)
     metrics, comparisons = score_summary(rows)
+    opportunity = {}
+    for arm in ARMS[1:]:
+        nominated = [r for r in rows if r[f'{arm}_truth_nomination_rank']]
+        if any(r['seen_in_original_union'] for r in nominated):
+            raise ValueError(f'{arm} nominees include an original-source hit')
+        opportunity[arm] = dict(all_source_misses_nominated=[r['molecule_id'] for r in nominated],
+                                nominated_but_not_recovered=[r['molecule_id'] for r in nominated if not r[f'{arm}_rank']],
+                                oracle_delta_mrr25_if_correct_only_at_5=len(nominated) / (5 * len(rows)))
     history = metrics['historical']
     misses = sum(not row['seen_in_original_union'] for row in rows)
     if ([history[key] for key in ('top1', 'top5', 'top25')] != [33, 41, 58]
@@ -186,21 +216,23 @@ def score(inputs, output, reference, digest):
                   paired_queries=seal['paired_queries'], swaps=seal['swaps'],
                   logical_requests_per_arm_and_model=seal['logical_requests_per_arm_and_model'],
                   shared_actual_requests_per_model=seal['shared_actual_requests_per_model'],
+                  plan=planner, plan_sha256=seal['plan_sha256'], nomination_opportunity=opportunity,
                   arms=metrics, comparisons=comparisons, per_query_sha256=checksum(per_query))
     (output / SUMMARY).write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
     print(json.dumps(report, allow_nan=False), flush=True)
 
 
-def build(seal, out, runner_version=1):
+def build(seal, out, runner_version=1, planner_version=1):
     load_seal(seal)
     reference = f'jiyujia/{RUNNER}/{runner_version}'
+    planner = f'jiyujia/{PLANNER}/{planner_version}'
     constants = ('ARMS', 'PAIRS', 'BASE', 'BASELINE_MRR', 'LABELS', 'LABELS_SHA', 'PINS',
                  'SEAL', 'ACTIONS', 'SUMMARY', 'PER_QUERY', 'HISTORICAL_SHA')
     runtime = ('from collections import Counter\nimport csv\nfrom functools import lru_cache\n'
                'from hashlib import file_digest\nimport json\nfrom math import fsum, isfinite\nfrom pathlib import Path\nimport re\n\n'
                + '\n'.join(f'{key} = {globals()[key]!r}' for key in constants)
                + '\n\n' + '\n'.join(map(getsource, (identity_function, artifact, checksum, pinned, read_baseline, rank,
-                                           load_seal, verify_lists, reciprocal, score_summary, score))))
+                                           load_seal, verify_lists, reciprocal, sealed_nominees, score_summary, score))))
     compile(runtime, 'scorer.py', 'exec')
     payload, digest = pack(runtime.encode())
     code = f'''
@@ -214,12 +246,12 @@ if sha256(body).hexdigest() != {digest!r}:
     raise ValueError('Embedded scoring source checksum differs')
 scope = types.ModuleType('scorer')
 exec(compile(body, 'scorer.py', 'exec'), scope.__dict__)
-scope.score(inputs, Path('/kaggle/working'), {reference!r}, {checksum(seal)!r})
+scope.score(inputs, Path('/kaggle/working'), {reference!r}, {checksum(seal)!r}, {planner!r})
 '''
     compile(code, 'score.py', 'exec')
     metadata = dict(id=f'jiyujia/{SLUG}', title=SLUG, code_file='score.py', language='python', kernel_type='script',
                     is_private=True, enable_gpu=False, enable_internet=False, dataset_sources=[WHEEL],
-                    kernel_sources=[reference, BASE, LABELS], competition_sources=[], docker_image=IMAGE)
+                    kernel_sources=[reference, planner, BASE, LABELS], competition_sources=[], docker_image=IMAGE)
     out.mkdir(exist_ok=True, parents=True)
     (out / 'score.py').write_text(code)
     (out / 'kernel-metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
@@ -231,4 +263,5 @@ if __name__ == '__main__':
     parser.add_argument('--seal', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--runner-version', type=int, default=1)
+    parser.add_argument('--planner-version', type=int, default=1)
     print(build(**vars(parser.parse_args())))
