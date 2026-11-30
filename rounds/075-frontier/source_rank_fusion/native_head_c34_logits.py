@@ -79,7 +79,7 @@ def energy_key(row, energy):
     return unit, tuple(values.tolist()), tuple(energy.tolist())
 
 
-def spectral_groups(raw):
+def spectral_groups(raw, expected_scans=SCANS, expected_orbitrap=128):
     groups = defaultdict(list)
     for row in raw:
         x, y = (np.asarray(row[k], dtype='<f8') for k in ('ms2_mzs', 'ms2_normalized_intensities'))
@@ -98,9 +98,9 @@ def spectral_groups(raw):
                                               ce_n=len(energy) or 1, instrument=row['instrument_type'],
                                               energy=energy_key(row, energy), peak_hash=peak_hash,
                                               spectrum_id=row['spectrum_id']))
-    if (sum(len(r) for r in groups.values()) != SCANS or any(not 1 <= len(r) <= 16 for r in groups.values())
+    if (sum(len(r) for r in groups.values()) != expected_scans or any(not 1 <= len(r) <= 16 for r in groups.values())
             or any(len({s['instrument'] for s in scans}) != 1 for scans in groups.values())
-            or sum(scans[0]['instrument'] == 'Orbitrap' for scans in groups.values()) != 128):
+            or sum(scans[0]['instrument'] == 'Orbitrap' for scans in groups.values()) != expected_orbitrap):
         raise ValueError('Scan cap or the acquisition-only external-role classification changed')
     return groups
 
@@ -199,6 +199,24 @@ def capture(inputs, out, pins, provenance):
     print(json.dumps(dict(status='sealed', cases=CASES, wrong_pairs=len(indices), elapsed_s=result['elapsed_s'])), flush=True)
 
 
+def exact_logits_helpers(base, inner_sha256):
+    book = json.loads(native.checked(base, V4_SOURCE_SHA).read_bytes())
+    wrapper = native.literals(''.join(book['cells'][4]['source']), 'FROZEN_B64', 'FROZEN_SHA256')
+    archived = base64.b64decode(wrapper['FROZEN_B64'], validate=True)
+    if sha256(archived).hexdigest() != wrapper['FROZEN_SHA256'] or wrapper['FROZEN_SHA256'] != inner_sha256:
+        raise ValueError('Frozen competition C34 donor is not the one from the archived Main run')
+    cell = ''.join(json.loads(archived)['cells'][34]['source'])
+    helper = native.function(native.literals(cell, 'CORE')['CORE'], 'molecule_logits')
+    if (sha256(cell.encode()).hexdigest(), sha256(helper.encode()).hexdigest()) != (native.CELL_PIN, native.HELPER_PIN):
+        raise ValueError('Original C34 aggregation helper changed')
+    merge = "mm, ii = merge_spectra([(s['mz'], s['it']) for s in grp])"
+    if helper.count(merge) != 1:
+        raise ValueError('Could not locate the original no-fragment merge site')
+    zero_helper = helper.replace('def molecule_logits(', 'def zero_molecule_logits(', 1).replace(
+        merge, 'mm, ii = np.empty(0, np.float64), np.empty(0, np.float64)', 1)
+    return helper, zero_helper
+
+
 def build(out, base=BASE):
     refs = ROOT / 'data/references'
     roster = json.loads((refs / '075-native-head-training-roster-2026-11-29.json').read_bytes())
@@ -218,20 +236,7 @@ def build(out, base=BASE):
             or features['result']['feature_refs']['fold'] not in (native.FOLD, fold)
             or provenance['checkpoints'] != native.CHECKPOINTS or provenance['ordered_bits_sha256'] != native.BIT_PIN):
         raise ValueError('Use the sealed Main512 archive and exact original fingerprint checkpoints')
-    book = json.loads(native.checked(base, V4_SOURCE_SHA).read_bytes())
-    wrapper = native.literals(''.join(book['cells'][4]['source']), 'FROZEN_B64', 'FROZEN_SHA256')
-    archived = base64.b64decode(wrapper['FROZEN_B64'], validate=True)
-    if sha256(archived).hexdigest() != wrapper['FROZEN_SHA256'] or wrapper['FROZEN_SHA256'] != original['provenance']['inner_sha256']:
-        raise ValueError('Frozen competition C34 donor is not the one from the archived Main run')
-    cell = ''.join(json.loads(archived)['cells'][34]['source'])
-    helper = native.function(native.literals(cell, 'CORE')['CORE'], 'molecule_logits')
-    if (sha256(cell.encode()).hexdigest(), sha256(helper.encode()).hexdigest()) != (native.CELL_PIN, native.HELPER_PIN):
-        raise ValueError('Original C34 aggregation helper changed')
-    merge = "mm, ii = merge_spectra([(s['mz'], s['it']) for s in grp])"
-    if helper.count(merge) != 1:
-        raise ValueError('Could not locate the original no-fragment merge site')
-    zero_helper = helper.replace('def molecule_logits(', 'def zero_molecule_logits(', 1).replace(
-        merge, 'mm, ii = np.empty(0, np.float64), np.empty(0, np.float64)', 1)
+    helper, zero_helper = exact_logits_helpers(base, original['provenance']['inner_sha256'])
     assets = run_path(str(HERE.parent / 'e180_holdout/native_adduct_fpnet_features.py'))
     common = run_path(str(HERE.parent / 'virtual_np/build.py'))
     names = ('ARRAY', 'PAIRS', 'SEAL', 'BLIND_SEAL', 'MAIN_SEAL', 'MAIN_ROWS', 'CASES', 'SCANS', 'MAX_PPM', 'N_BITS', 'FIELDS')

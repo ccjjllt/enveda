@@ -67,7 +67,8 @@ def exact_reservoir(inputs, pins):
     pool, table = read_reservoir(inputs, *pins['reservoir'])
     if (pool['output']['sha256'] != pins['reservoir_parquet_sha256']
             or pool['totals'] != dict(original=355534, normalized=355534, invalid=0, aliases=0)
-            or len(pool['counts']) != 101):
+            or len(pool['counts']) != 101
+            or pool.get('canonical_equivalence') != pins['reservoir_equivalence']):
         raise ValueError('The mounted candidate table does not reproduce the original C34 reservoir')
     return pool, table
 
@@ -322,7 +323,7 @@ def run_grade(inputs, out, pins, prediction_ref, prediction_pin):
 
 
 def build(stage, out, owner='qingyu1232', gpu=False, prediction_ref=None, prediction_pin=None,
-          reservoir_ref=None, reservoir_pin=None):
+          reservoir_ref=None, reservoir_pin=None, reservoir_seal_file=None, reference=None):
     grading, probe = stage == 'grade', stage == 'probe'
     if grading and (not re.fullmatch(rf'{owner}/{SLUG}/[1-9][0-9]*', prediction_ref or '')
                     or not re.fullmatch('[a-f0-9]{64}', prediction_pin or '')):
@@ -340,6 +341,7 @@ def build(stage, out, owner='qingyu1232', gpu=False, prediction_ref=None, predic
         raise ValueError('The frozen fits, measured roster or original modeling source differ')
     measured_mount = [measured['ref'], measured['seal_sha256']]
     reservoir_mount = list(deep.DEEP_RELAY_POOL)
+    artifact_sha, equivalence = rebuild.NORMALIZED_TABLE_PIN, None
     if owner == rebuild.OWNER:
         reservoir_ref = reservoir_ref or rebuild.NORMALIZED_REF
         if not (deep.pinned(reservoir_ref, deep.PREP_SLUG, reservoir_pin) and reservoir_ref.startswith(owner + '/')):
@@ -351,9 +353,23 @@ def build(stage, out, owner='qingyu1232', gpu=False, prediction_ref=None, predic
             raise ValueError('The owner-side original blind MassBank roster differs from the frozen mirror')
         reservoir_mount = [reservoir_ref, reservoir_pin]
         measured_mount = [native_measured['ref'], native_measured['result_sha256']]
-    elif reservoir_ref is not None or reservoir_pin is not None:
+        if reservoir_seal_file is not None or reference is not None:
+            if reservoir_seal_file is None or reference is None:
+                raise ValueError('Supply the exact owner-side normalization seal and independent witness together')
+            pool = json.loads(blind.checked(reservoir_seal_file, reservoir_pin))
+            base, artifact_sha = reference['normalized'], pool['output']['sha256']
+            equivalence = pool.get('canonical_equivalence')
+            expected = dict(witness_ref=reference['ref'], witness_sha256=reference['sha256'], reference=base,
+                            encoding=rebuild.CANONICAL_FORMAT, parquet_bytes_equal=artifact_sha == base['parquet_sha256'],
+                            **{name: base[name] for name in ('rows', 'queries', 'rows_sha256', 'rows_and_scores_sha256')})
+            if (equivalence != expected or not re.fullmatch('[a-f0-9]{64}', artifact_sha)
+                    or pool['source']['ref'] != f'{owner}/{deep.c34.SLUG}/2'
+                    or pool['totals'] != dict(original=355534, normalized=355534, invalid=0, aliases=0)):
+                raise ValueError('The owner-side normalized artifact lacks exact ordered-row and score proof')
+    elif any(value is not None for value in (reservoir_ref, reservoir_pin, reservoir_seal_file, reference)):
         raise ValueError('An independently recomputed reservoir version is accepted only under jiyujia')
-    pins = dict(reservoir=reservoir_mount, measured=measured_mount, reservoir_parquet_sha256=rebuild.NORMALIZED_TABLE_PIN,
+    pins = dict(reservoir=reservoir_mount, measured=measured_mount, reservoir_parquet_sha256=artifact_sha,
+                reservoir_equivalence=equivalence,
                 case_sha256=measured['case_sha256'], fit_ref=FIT_REF,
                 fit_seal_sha256=receipt['fit_seal_sha256'], train_ref=receipt['training_input'],
                 train_seal_sha256=receipt['input_seal_sha256'], checkpoints=receipt['fit']['outputs'])
@@ -407,4 +423,9 @@ if __name__ == '__main__':
     cli.add_argument('--prediction-pin')
     cli.add_argument('--reservoir-ref')
     cli.add_argument('--reservoir-pin')
-    print(json.dumps(build(**vars(cli.parse_args()))))
+    cli.add_argument('--reservoir-seal-file', type=Path)
+    cli.add_argument('--reference-witness', type=Path)
+    cli.add_argument('--reference-witness-pin')
+    args = vars(cli.parse_args())
+    args['reference'] = rebuild.load_witness(args.pop('reference_witness'), args.pop('reference_witness_pin'))
+    print(json.dumps(build(**args)))

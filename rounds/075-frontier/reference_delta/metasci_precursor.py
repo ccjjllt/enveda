@@ -80,12 +80,26 @@ def parse_mgf(raw, sign):
     return rows
 
 
-def public_structure(session, name, formula):
+def pubchem_property_url(name):
+    path = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/" + quote(name, safe="")
+    return path + "/property/ConnectivitySMILES,MolecularFormula,InChIKey/JSON"
+
+
+def pubchem_structure_record(row, formula):
     from rdkit import Chem
     from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
-    path = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/" + quote(name, safe="")
-    path += "/property/ConnectivitySMILES,MolecularFormula,InChIKey/JSON"
+    smiles = row.get("ConnectivitySMILES") or row.get("CanonicalSMILES")
+    mol = Chem.MolFromSmiles(smiles) if smiles else None
+    if (mol is None or Chem.GetFormalCharge(mol) or len(Chem.GetMolFrags(mol)) != 1
+            or row["MolecularFormula"] != formula or CalcMolFormula(mol) != formula):
+        return None
+    key = Chem.MolToInchiKey(mol)[:14]
+    return (key, int(row["CID"]), smiles, mol) if key == row["InChIKey"][:14] else None
+
+
+def public_structure(session, name, formula):
+    path = pubchem_property_url(name)
     for _ in range(3):
         time.sleep(.25)
         try:
@@ -101,15 +115,11 @@ def public_structure(session, name, formula):
         return None
     choices = {}
     for row in records:
-        smiles = row.get("ConnectivitySMILES") or row.get("CanonicalSMILES")
-        mol = Chem.MolFromSmiles(smiles) if smiles else None
-        if (mol is None or Chem.GetFormalCharge(mol) or len(Chem.GetMolFrags(mol)) != 1
-                or row["MolecularFormula"] != formula or CalcMolFormula(mol) != formula):
+        structure = pubchem_structure_record(row, formula)
+        if structure is None:
             continue
-        key = Chem.MolToInchiKey(mol)[:14]
-        if key != row["InChIKey"][:14]:
-            continue
-        choices[key] = (int(row["CID"]), smiles)
+        key, cid, smiles, _ = structure
+        choices[key] = (cid, smiles)
     if len(choices) != 1:
         return None
     key, (cid, smiles) = next(iter(choices.items()))

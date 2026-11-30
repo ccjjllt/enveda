@@ -144,6 +144,28 @@ def collect(scope, ids):
     return rows, requests
 
 
+def capture_main(scratch, panel, structures, ids, blocks):
+    import os
+
+    scope = dict(__name__='__main__', COMP=str(panel))
+    os.environ['NATIVE_HEAD_MAIN_PANEL'] = str(panel)
+    os.environ['NATIVE_HEAD_STRUCTURE_CATALOGUE'] = str(structures)
+    for index, source in blocks:
+        stage_started = monotonic()
+        print(f'Native Main authored cell {index} start', flush=True)
+        os.chdir(scratch)
+        exec(compile(source, f'native-main-authored-{index}', 'exec'), scope)
+        if index == 26:
+            pool = Path(scope['POOL_DIR'])
+            if {name: digest(pool / name) for name in POOL_FILES} != POOL_FILES:
+                raise ValueError('The exact authored Engine1 pool and SID alignment changed')
+        if index == 32 and not scope['ENG']:
+            raise ValueError('Authored Engine2 failed on the curated reference source')
+        print(f'Native Main authored cell {index} in {monotonic() - stage_started:.1f}s', flush=True)
+    rows, requests = collect(scope, ids)
+    return scope, rows, requests
+
+
 def run(inputs, out, blind, curated, blocks, provenance, seconds):
     import gc
     import os
@@ -154,22 +176,7 @@ def run(inputs, out, blind, curated, blocks, provenance, seconds):
     with TemporaryDirectory(prefix='native-head-main-') as folder:
         scratch = Path(folder)
         panel, structs, ids, manifest = bind_inputs(inputs, scratch, blind, curated)
-        scope = dict(__name__='__main__', COMP=str(panel))
-        os.environ['NATIVE_HEAD_MAIN_PANEL'] = str(panel)
-        os.environ['NATIVE_HEAD_STRUCTURE_CATALOGUE'] = str(structs)
-        for index, source in blocks:
-            stage_started = monotonic()
-            print(f'Native Main authored cell {index} start', flush=True)
-            os.chdir(scratch)
-            exec(compile(source, f'native-main-authored-{index}', 'exec'), scope)
-            if index == 26:
-                pool = Path(scope['POOL_DIR'])
-                if {name: digest(pool / name) for name in POOL_FILES} != POOL_FILES:
-                    raise ValueError('The exact authored Engine1 pool and SID alignment changed')
-            if index == 32 and not scope['ENG']:
-                raise ValueError('Authored Engine2 failed on the curated reference source')
-            print(f'Native Main authored cell {index} in {monotonic() - stage_started:.1f}s', flush=True)
-        rows, requests = collect(scope, ids)
+        scope, rows, requests = capture_main(scratch, panel, structs, ids, blocks)
         for key in ('V', 'E', 'L', 'P', 'tfp', 'bank', 'RK', 'RK_B'):
             scope.pop(key, None)
         gc.collect()
@@ -305,7 +312,7 @@ def build(out, receipt_path=CURATED, base=BASE):
                    '    return type(value) in (int, float) and isfinite(value)')
     compile(worker, 'native_main_worker.py', 'exec')
     own = Path(__file__)
-    definitions = ('digest', 'retrieve', 'verify_file', 'bind_inputs', 'collect', 'run')
+    definitions = ('digest', 'retrieve', 'verify_file', 'bind_inputs', 'collect', 'capture_main', 'run')
     declarations = ('CASES', 'SCANS', 'ROWS', 'SEAL', 'PHYSICAL_DIR', 'BLIND_SEAL', 'POOL_FILES', 'STUDY')
     body = '\n\n'.join((
         'import json, shutil, sys\nfrom hashlib import file_digest, sha256\nfrom math import isfinite\n'
