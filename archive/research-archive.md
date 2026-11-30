@@ -1,6 +1,6 @@
 # 研究归档
 
-更新于 2026-11-26。此处记录已终止的配置和放弃原因。当前入口见 [075 前沿](../rounds/075-frontier/progress.md)。逐题指标、数据来源和版本指纹保存在 [机器回执](../data/references/)。
+更新于 2026-11-28。此处记录已终止的配置和放弃原因。当前入口见 [075 前沿](../rounds/075-frontier/progress.md)。逐题指标、数据来源和版本指纹保存在 [机器回执](../data/references/)。
 
 ## 基线沿革
 
@@ -21,10 +21,17 @@
 | 四臂训练与 60 题融合改造 | 17 题的原版、判式、式内配对、联合均 **0.454927**。60 题截断前评分、汇总去重、联合相对原版 **0.445208** 分别净变 **−0.001122 / +0.006207 / −0.000141**，均无原各来源漏题进前五。去重保留为对照结论，停止扩大这组训练。 [17 题](../data/references/075-np-four-arm-2026-11-24.json) · [60 题](../data/references/075-np-recall-results-2026-11-25.json) |
 | 早期 C39/C41 加槽和原生重排 | 提前重排在 C43 有升幅，经整线融合后旧追加与仅原生版最终分别为 **−0.006109 / −0.004407 MRR**。停止早期赛用分支。融合后的独立前五重排仍保留。 [阶段与逐题](../data/references/075-c39-depth-routing-2026-11-25.json) |
 | 扩大重排范围与换公式 | E180 的前 10／25 对照均低于同式前五；跨式换首在 E180、NP60、MassBank 101 分别有升、持平、降。旧 068a 异式规则独立 101 题为 **−0.01997**。保留同式前五，停止跨式换首及旧深池插首版本。 [三批回执](../data/references/075-c39-depth-routing-2026-11-25.json) |
-| FLARE/MIST、MSAlign、CFM-ID | 固定 MassBank 110 题的 FLARE/MIST 直接重排 **0.33685→0.24740 / 0.10255**；MSAlign 测试通道在 NP60 为 **0.44521→0.40776**，低于置乱控制的净效果；负离子 CFM-ID **0.41062→0.36877**。停止这些具体评分配置。MSAlign 的 DreaMS 通道未实测。 [MSAlign 回执](../data/references/075-msalign-fixed-panel-2026-11-25.json) |
+| FLARE/MIST、MSAlign、CFM-ID | 固定 MassBank 110 题的 FLARE/MIST 直接重排 **0.33685→0.24740 / 0.10255**。NP60 的 MSAlign 分箱 × Morgan 排名融合为 **0.44521→0.40776**。11 月 28 日 DreaMS × Morgan 在同一候选名单上得到 **0.40492**，仅重排同式前五得 **0.42910**。负离子 CFM-ID 为 **0.41062→0.36877**。停止这些评分配置。[分箱回执](../data/references/075-msalign-fixed-panel-2026-11-25.json) · [DreaMS 回执](../data/references/075-msalign-dreams-2026-11-28.json) |
+| DreaMS 线性指纹头全局换序 | 用 8,192 个质子化训练结构拟合 10,226 位，排除 MassBank 评价身份及重叠骨架后，原 FPNet A、DreaMS、等权融合的 PubChem 分支 MRR 分别为 0.130123、0.073598、0.094141。终榜换位 **0.336852→0.298518**，0 升首、7 丢首。关闭此换序；复查既有物理分后，U016 缺挑战者的两项分数，尚无可确认的新命中。[原生分缓存核对](../data/references/075-dreams-cached-rank5-2026-11-28.json) · [独立评分](../data/references/075-dreams-native-fp-2026-11-28.json) |
+| 同式名单的重复指纹位降权 | NP60 的主库分支首位多 5 题，4 个补召回名额增量为零。MassBank 110 的主库整线持平；换到前 100 覆盖 75 个真结构的 PubChem 候选，同式降权使单 FPNet A 的 MRR **0.130123→0.091743**。只用逆转证据调终榜前五，7 次换序、丢 1 个首位，整线 **0.336852→0.330791**。停止此权重和换序规则，冻结谱向量和候选池继续供独立表征比较使用。[原始计分](../data/references/075-fp-partitions-pubchem-2026-11-28.json) |
+| 母体位点先验的两种推理用法 | 同母体异构体的目录代理指标升高；换到真实谱后，等权加入虚拟候选预筛使 NP60 和 MB110 的前 50 真命中总数 **7→3**，MB110 原有的 5 个虚拟首位全部丢失。用于三个旧面板中物理模型意见相反的前五候选时，NP60 持平，E180 和 MB101 的 MRR 分别下降 0.008264、0.007426。停止这两种应用。[虚拟候选](../data/references/075-vt-site-transfer-2026-11-28.json) · [前五异构体](../data/references/075-site-prior-native-pairs-2026-11-28.json) |
+| 固定采集条件的异构体差谱换首 | 同式、同加合物、同 40 eV 的训练域难例 1,730 对，配对正确率 **70.46%**。独立 MassBank 110 题上 13 次换首、0 升首、5 丢首，MRR **0.336852→0.314124**。近质量错配谱的结果为 **0.309579**。停止直接换首。[外部逐题结果](../data/references/075-isomer-contrast-2026-11-28.json) |
 | 碎片覆盖、重建及跨能量加权 | 绝对覆盖在 NP60 **+0.027778**，但 CASMI17 无变化、E180 **−0.004132**、MassBank 110 **−0.004546**，停止直接换首。GLACIER 同式 239 对原余弦 **0.807531**，共同峰重建 **0.763598**、错配 **0.765167**。逐峰似然、双模型拟合和逐谱中位/峰数加权均未胜原评分。两键均匀覆盖有小幅配对收益，学习权重未胜均匀版。 [碎片实测](../data/references/075-forward-hard-pairs-2026-11-25.json) · [两键实测](../data/references/075-two-cut-hard-pairs-2026-11-25.json) |
 | 峰图和自研预测 | 实测参比定位 60 题中 **0** 题得到位点分。MSnLib 直接核对到原生父扫描，但跨文件同式匹配只涉及 **4** 个身份，单键切口跨骨架支持不足。FraGNNet 第 30 轮在 132 题有增益，另一批 96 题下降 **0.00868**。LOTUS 模拟谱小模型在 MassBank 110 题融合 **0.336852→0.291993**。停止扩大这些模型/数据配置。 [参比定位](../data/references/075-anchor-preflight-2026-11-25.json) · [MSnLib](../data/references/075-msnlib-branch-support-2026-11-25.json) · [模拟谱](../data/references/075-np-simulation-transfer-2026-11-24.json) |
-| 扩库、生成与候选先验 | COCONUT 2026 对 NP60 和 MassBank 110 零新增真结构；NP-MRD 也为零；WineDB 的 **174/174** 个结构均在训练中。THEOBROMA 对 63 个漏题零增量。MS-GPT 两臂各 4,700 次采样，短名单均零真结构；五类糖苷补召回也零。原一步编辑可达性仍有参考价值，当前编辑先验两次超时，尚无拟合分数。 [覆盖](../data/references/075-np-virtual-raw-coverage-2026-11-25.json) · [WineDB](../data/references/075-winedb-2026-11-25.json) · [MS-GPT](../data/references/075-ms-gpt-assets-2026-11-25.json) |
+| 扩库、生成与候选先验 | COCONUT 2026 相对旧质量窗索引在 NP60 和 MassBank 110 上均无新增真结构。按分子式取目录候选的 NP60 复验在历史终榜漏题中找到了 9 个真结构，实际排名见当前研究。NP-MRD 相对旧索引也为零。WineDB 的 **174/174** 个结构均在训练中。THEOBROMA 对 63 个漏题零增量。MS-GPT 两臂各 4,700 次采样，短名单均零真结构，五类糖苷补召回也为零。原 8,192 母体编辑先验两次超时。缩至 576 母体后完成训练，同位点异构体的目录排序结果见当前研究。 [旧索引覆盖](../data/references/075-np-virtual-raw-coverage-2026-11-25.json) · [当前研究](../rounds/075-frontier/progress.md) · [WineDB](../data/references/075-winedb-2026-11-25.json) · [MS-GPT](../data/references/075-ms-gpt-assets-2026-11-25.json) |
+| 母体直接拼接 | 同位碳直接成键的同二聚体在两版 172 题名单和独立 WHUF 41 个身份中均零前 25。整数元素组成去重后，两批唯一原池真结构的单键碎片匹配分仍为零。酰胺或羧酸酯的两母体闭合在原前 25 漏掉的 64 道旧题及两道新题中均无可用母体对。停止扩大这两种拼接规则，保留脚本和逐题证据。 [同二聚体](../data/references/075-homodimer-formula-fragments-2026-11-28.json) · [WHUF](../data/references/075-whuf42-dimer-rescore-2026-11-28.json) · [双母体](../data/references/075-two-parent-condensation-2026-11-28.json) |
+| MOLSMARTS 公开分卷补召回 | 完整扫描作者发布的 CC BY 4.0 成员，E18057 的实测中位窗和扩展窗均产生 **1,120** 个题–候选结构对，独立计分新增真结构 **0/57**。停止这份发布样本的赛用索引构建。保留来源、代码和机器证据。 [完整窗口计分](../data/references/075-e18057-molsmarts-windows-2026-11-28.json) |
+| 学习型来源首位交换 | 按采集来源、规范结构及泛骨架留出后，MassBank 110 仅 6 个前五训练对有一方正确，实际 25 次换首丢失 12 个正确首位，MRR@25 **0.306334→0.243001**。停止部署该分类器，保留逐题证据。仅用物理 PubChem 且限原前五的固定规则另行验证。 [独立计分](../data/references/075-v80-source-head-loso-2026-11-28.json) |
 
 ## 可复用结论
 
