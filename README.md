@@ -2,7 +2,7 @@
 
 [Kaggle 比赛](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)使用 **MRR@25**，每题提交最多 25 个有序结构。项目以中文记录。
 
-截至 11 月 30 日，本队正式最好为 Koushik v1 复现的 **0.511**（`59042751`），公榜首位为 **0.569**（`59075922`）。C45 末段换首版正式得分同为 **0.511**（`59116968`）。仅关闭 VT 批量填槽的候选已提交（`59131456`），等待评分。v4 组合为 **0.505**（`59083018`），两次 Pablo v29 复现均为 **0.506**。仓库保留的 068a 研究基线为 **0.492**。[C45 正式回执](data/references/075-v80-c45-terminal-formal-submission-2026-11-30.json) · [0.511 正式回执](data/references/075-public-0511-submission-2026-11-28.json) · [v4 正式回执](data/references/075-v80-guarded-npx-v4-formal-submission-2026-11-29.json) · [0.506 历史成绩](data/references/075-public-0506-submission-2026-11-24.json) · [公榜](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard)
+截至 11 月 30 日，本队正式最好为 Koushik v1 复现的 **0.511**（`59042751`），公榜首位 **0.569**，仓库基线 068a 为 **0.492**。正式回执、独立评分及在跑作业见 [当前研究](rounds/075-frontier/progress.md)。 [公榜](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard)
 
 | 入口 | 内容 |
 | --- | --- |

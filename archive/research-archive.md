@@ -1,46 +1,30 @@
-# 研究归档
+# 已停止的研究
 
-更新于 2026-11-28。此处记录已终止的配置和放弃原因。当前入口见 [075 前沿](../rounds/075-frontier/progress.md)。逐题指标、数据来源和版本指纹保存在 [机器回执](../data/references/)。
+2026-11-30 更新。当前实验和正式分数见 [075 当前研究](../rounds/075-frontier/progress.md)，版本、输入和逐题证据见 [机器回执](../data/references/)。
 
 ## 基线沿革
 
-| 阶段 | 代表公榜与结论 |
+- 001–067 从早期 GLACIER 和扩库的 **0.323**，推进到 065a N-1c 的 **0.488**。随机留出与公榜多次反号，停用旧 TPU、硬负例重训和简化面板。
+- 068a N-1c `LAM=0.35` 为 **0.492**（`58412029`），源码仍在。069–074 的 kNN **0.492**、ICE **0.491**、对齐 **0.490**，严格门无动作，放宽后误提候选。
+- 075 公开方案锚点为 Taeyang **0.495**、goodpjw **0.498**、Pablo **0.506**、Koushik **0.511**。有条件 NPX、VT 去填槽和 C41 组合正式仅 **0.505**，停止该组合。作者 VTLP **0.509** 和母体谱 **0.512** 的部分中间产物生成规则未公开。 [组合回执](../data/references/075-v80-guarded-npx-v4-formal-submission-2026-11-29.json) · [0.512 核验](../data/references/075-public-0512-parent-spectrum-evidence-2026-11-30.json)
+
+## 放弃原因
+
+| 方向 | 实测结果与处置 |
 | --- | --- |
-| 001–043 | 早期 GLACIER、MassBank 扩库到 **0.323**，公开 E006/N1 融合到 **0.465**。随机留出和 CPU 简化面板多次与公榜反号，旧 TPU、Colab 和扩池配方已替换。 |
-| 039–067 | 公开管线累积到 **0.487**，065a 的 N-1c 到 **0.488** `58329677`。自研硬负例及 sanpier 融合在独立域未迁移，067a 公榜仍 **0.488** `58380689`。 |
-| 068a | N-1c `LAM=0.35`，公榜 **0.492** `58412029`。保留本仓可重建基线。 |
-| 075 | Taeyang v2 **0.495** `58605458`，goodpjw **0.498** `58695195`，NPX+E180X **0.505** `58804528`，Pablo v29 **0.506** `58820476`。加合物分别合峰得 **0.488** `58695253`，同域离线收益未迁移。 |
-
-## 已停止的实验
-
-| 方向 | 实测结果与放弃原因 |
-| --- | --- |
-| 069–074 名次插入、RR8 与旧复现 | ISDB 0/400，kNN **0.492**，ICE **0.491**，对齐 **0.490**。旧重排中严门无触发，松门误提候选。RR8 重训、质量 prior 网格、class2 MLP（OOD **0.205**）无可用增益。0.495 演示提交被拒，Dante 0.494 公开配方复现 **0.492**。 |
-| 075c/d NX 异构体 | 075c 面板存在结构曝光及输入不等量，离线高估。接入真实管线后 **0.492→0.381** `58519267`。不同输入、谱选择和模型误排的具体归因未分离。 |
-| 首式扩池与负离子适配 | 121 题整线 **0.576114→0.576750**，分支新增 15 个真结构中 14 个原整线已命中。负离子 47 题配对、完整质量窗和难负例重训的固定预算整线未改善；难负例臂正确名次逐题不变，MRR **0.410616**。保留五题索引审计及真实质量窗作为后续数据口径。 [121 题](../data/references/075-e180-full-compare-2026-11-23.json) · [负离子](../data/references/075-negative-hard-comparison-2026-11-24.json) |
-| 四臂训练与 60 题融合改造 | 17 题的原版、判式、式内配对、联合均 **0.454927**。60 题截断前评分、汇总去重、联合相对原版 **0.445208** 分别净变 **−0.001122 / +0.006207 / −0.000141**，均无原各来源漏题进前五。去重保留为对照结论，停止扩大这组训练。 [17 题](../data/references/075-np-four-arm-2026-11-24.json) · [60 题](../data/references/075-np-recall-results-2026-11-25.json) |
-| 早期 C39/C41 加槽和原生重排 | 提前重排在 C43 有升幅，经整线融合后旧追加与仅原生版最终分别为 **−0.006109 / −0.004407 MRR**。停止早期赛用分支。融合后的独立前五重排仍保留。 [阶段与逐题](../data/references/075-c39-depth-routing-2026-11-25.json) |
-| 扩大重排范围与换公式 | E180 的前 10／25 对照均低于同式前五；跨式换首在 E180、NP60、MassBank 101 分别有升、持平、降。旧 068a 异式规则独立 101 题为 **−0.01997**。保留同式前五，停止跨式换首及旧深池插首版本。 [三批回执](../data/references/075-c39-depth-routing-2026-11-25.json) |
-| FLARE/MIST、MSAlign、CFM-ID | 固定 MassBank 110 题的 FLARE/MIST 直接重排 **0.33685→0.24740 / 0.10255**。NP60 的 MSAlign 分箱 × Morgan 排名融合为 **0.44521→0.40776**。11 月 28 日 DreaMS × Morgan 在同一候选名单上得到 **0.40492**，仅重排同式前五得 **0.42910**。负离子 CFM-ID 为 **0.41062→0.36877**。停止这些评分配置。[分箱回执](../data/references/075-msalign-fixed-panel-2026-11-25.json) · [DreaMS 回执](../data/references/075-msalign-dreams-2026-11-28.json) |
-| DreaMS 线性指纹头全局换序 | 用 8,192 个质子化训练结构拟合 10,226 位，排除 MassBank 评价身份及重叠骨架后，原 FPNet A、DreaMS、等权融合的 PubChem 分支 MRR 分别为 0.130123、0.073598、0.094141。终榜换位 **0.336852→0.298518**，0 升首、7 丢首。关闭此换序；复查既有物理分后，U016 缺挑战者的两项分数，尚无可确认的新命中。[原生分缓存核对](../data/references/075-dreams-cached-rank5-2026-11-28.json) · [独立评分](../data/references/075-dreams-native-fp-2026-11-28.json) |
-| 同式名单的重复指纹位降权 | NP60 的主库分支首位多 5 题，4 个补召回名额增量为零。MassBank 110 的主库整线持平；换到前 100 覆盖 75 个真结构的 PubChem 候选，同式降权使单 FPNet A 的 MRR **0.130123→0.091743**。只用逆转证据调终榜前五，7 次换序、丢 1 个首位，整线 **0.336852→0.330791**。停止此权重和换序规则，冻结谱向量和候选池继续供独立表征比较使用。[原始计分](../data/references/075-fp-partitions-pubchem-2026-11-28.json) |
-| 母体位点先验的两种推理用法 | 同母体异构体的目录代理指标升高；换到真实谱后，等权加入虚拟候选预筛使 NP60 和 MB110 的前 50 真命中总数 **7→3**，MB110 原有的 5 个虚拟首位全部丢失。用于三个旧面板中物理模型意见相反的前五候选时，NP60 持平，E180 和 MB101 的 MRR 分别下降 0.008264、0.007426。停止这两种应用。[虚拟候选](../data/references/075-vt-site-transfer-2026-11-28.json) · [前五异构体](../data/references/075-site-prior-native-pairs-2026-11-28.json) |
-| 固定采集条件的异构体差谱换首 | 同式、同加合物、同 40 eV 的训练域难例 1,730 对，配对正确率 **70.46%**。独立 MassBank 110 题上 13 次换首、0 升首、5 丢首，MRR **0.336852→0.314124**。近质量错配谱的结果为 **0.309579**。停止直接换首。[外部逐题结果](../data/references/075-isomer-contrast-2026-11-28.json) |
-| 碎片覆盖、重建及跨能量加权 | 绝对覆盖在 NP60 **+0.027778**，但 CASMI17 无变化、E180 **−0.004132**、MassBank 110 **−0.004546**，停止直接换首。GLACIER 同式 239 对原余弦 **0.807531**，共同峰重建 **0.763598**、错配 **0.765167**。逐峰似然、双模型拟合和逐谱中位/峰数加权均未胜原评分。两键均匀覆盖有小幅配对收益，学习权重未胜均匀版。 [碎片实测](../data/references/075-forward-hard-pairs-2026-11-25.json) · [两键实测](../data/references/075-two-cut-hard-pairs-2026-11-25.json) |
-| 峰图和自研预测 | 实测参比定位 60 题中 **0** 题得到位点分。MSnLib 直接核对到原生父扫描，但跨文件同式匹配只涉及 **4** 个身份，单键切口跨骨架支持不足。FraGNNet 第 30 轮在 132 题有增益，另一批 96 题下降 **0.00868**。LOTUS 模拟谱小模型在 MassBank 110 题融合 **0.336852→0.291993**。停止扩大这些模型/数据配置。 [参比定位](../data/references/075-anchor-preflight-2026-11-25.json) · [MSnLib](../data/references/075-msnlib-branch-support-2026-11-25.json) · [模拟谱](../data/references/075-np-simulation-transfer-2026-11-24.json) |
-| 扩库、生成与候选先验 | COCONUT 2026 相对旧质量窗索引在 NP60 和 MassBank 110 上均无新增真结构。按分子式取目录候选的 NP60 复验在历史终榜漏题中找到了 9 个真结构，实际排名见当前研究。NP-MRD 相对旧索引也为零。WineDB 的 **174/174** 个结构均在训练中。THEOBROMA 对 63 个漏题零增量。MS-GPT 两臂各 4,700 次采样，短名单均零真结构，五类糖苷补召回也为零。原 8,192 母体编辑先验两次超时。缩至 576 母体后完成训练，同位点异构体的目录排序结果见当前研究。 [旧索引覆盖](../data/references/075-np-virtual-raw-coverage-2026-11-25.json) · [当前研究](../rounds/075-frontier/progress.md) · [WineDB](../data/references/075-winedb-2026-11-25.json) · [MS-GPT](../data/references/075-ms-gpt-assets-2026-11-25.json) |
-| 母体直接拼接 | 同位碳直接成键的同二聚体在两版 172 题名单和独立 WHUF 41 个身份中均零前 25。整数元素组成去重后，两批唯一原池真结构的单键碎片匹配分仍为零。酰胺或羧酸酯的两母体闭合在原前 25 漏掉的 64 道旧题及两道新题中均无可用母体对。停止扩大这两种拼接规则，保留脚本和逐题证据。 [同二聚体](../data/references/075-homodimer-formula-fragments-2026-11-28.json) · [WHUF](../data/references/075-whuf42-dimer-rescore-2026-11-28.json) · [双母体](../data/references/075-two-parent-condensation-2026-11-28.json) |
-| MOLSMARTS 公开分卷补召回 | 完整扫描作者发布的 CC BY 4.0 成员，E18057 的实测中位窗和扩展窗均产生 **1,120** 个题–候选结构对，独立计分新增真结构 **0/57**。停止这份发布样本的赛用索引构建。保留来源、代码和机器证据。 [完整窗口计分](../data/references/075-e18057-molsmarts-windows-2026-11-28.json) |
-| 学习型来源首位交换 | 按采集来源、规范结构及泛骨架留出后，MassBank 110 仅 6 个前五训练对有一方正确，实际 25 次换首丢失 12 个正确首位，MRR@25 **0.306334→0.243001**。停止部署该分类器，保留逐题证据。仅用物理 PubChem 且限原前五的固定规则另行验证。 [独立计分](../data/references/075-v80-source-head-loso-2026-11-28.json) |
-
-## 可复用结论
-
-- 真实式、候选是否入围、模型是否有分、融合后名次和公榜分须分开。占位集只是运行检查。结构和骨架组按来源留出，用真实候选保持预算，计升首、丢首与错配谱。
-- 对照显示上游召回增益可被融合抵消。原有物理分在最终同式前五的稳定重排值得继续验证。库外补召回目前仅有小增益，优先查原质量窗内真结构粗筛和排序的落点。
-- `0.509` 的公开 VTLP 方案有正式成绩，现有公开结果数组缺少生成代码。`0.506` 的可复现版本与 `068a` 研究基线分开管理。 [复现要求](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/760376)
+| 早期异构体换首与跨式重排 | 075c/d 有结构曝光或输入不等量，整线 **0.492→0.381**。同式定采集差谱在 MB110 **0.336852→0.314124**，丢 5 个正确首位。前 10/25 或跨式操作在来源之间反号，保留原候选保护。 [异构体](../data/references/075-isomer-contrast-2026-11-28.json) · [范围对照](../data/references/075-c39-depth-routing-2026-11-25.json) |
+| 早期首式扩池、负离子与四臂训练 | 旧 E180121 追加 15 个真结构，14 个整线已命中，实际 **0.576114→0.576750**；负离子难负例逐题持平。四臂在 17 题同为 **0.454927**。固定前五和独立结构留出继续沿用。 [早期整线](../data/references/075-e180-full-compare-2026-11-23.json) · [负离子](../data/references/075-negative-hard-comparison-2026-11-24.json) · [四臂](../data/references/075-np-four-arm-2026-11-24.json) |
+| MSAlign、DreaMS、指纹降权与物理替代分 | NP60 的 MSAlign **0.44521→0.40776**；DreaMS 全表 **0.336852→0.298518**，丢 7 个正确首位；MB110 同式指纹降权分支 **0.130123→0.091743**。绝对碎片覆盖跨来源反号，EvidenceRank 在 MB110 丢 5 个正确首位。停用直接改榜；保留共用的指纹归一化和对照读档。 [DreaMS](../data/references/075-dreams-native-fp-2026-11-28.json) · [EvidenceRank](../data/references/075-mb110-evidence-rank-assignment-2026-11-29.json) |
+| 位点先验、同二聚体与双母体闭合 | 小目录的位点代理有改进，真实谱预筛将两面板真命中 **7→3**；同式前五应用在 E180、MB101 分别降低 **0.008264、0.007426**。同位二聚体在 172 题与 WHUF41 零前 25，酰胺／酯闭合在 64 个旧漏题和 2 个新题无可用母体对。 [位点](../data/references/075-vt-site-transfer-2026-11-28.json) · [二聚体](../data/references/075-whuf42-dimer-rescore-2026-11-28.json) · [闭合](../data/references/075-two-parent-condensation-2026-11-28.json) |
+| MS-GPT、MSFlow 与 DualLGD | MS-GPT 两臂各 4,700 次采样，短名单零真结构。MSFlow 的 WHUF 四题盲式及真式臂均 **0/4**，质量合格候选分别 **0/12、0/16**。DualLGD 停在权重下载，由于编码器来源未封闭，未获得独立效果分。 [MS-GPT](../data/references/075-ms-gpt-assets-2026-11-25.json) · [MSFlow 真式](../data/references/075-msflow-whuf-oracle-formula-2026-11-28.json) · [DualLGD](../data/references/075-duallgd-release-2026-11-29.json) |
+| UltraMS、MVP、MetGenX 与 SELECT-MS/MS | UltraMS 同池 MB110 **0.247368→0.031869**、E180121 **0.761517→0.146644**。MVP 的 E180121 保首融合 **0.738561**，MetGenX 同口径 **0.748773**，SELECT-MS/MS **0.748432**，均低于 **0.761517**。停止赛用替换，共用候选和评分助手留用。 [UltraMS](../data/references/075-ultrams-e180121-open-transfer-2026-11-29.json) · [MVP](../data/references/075-mvp-e180121-consensus-2026-11-29.json) · [SELECT-MS/MS](../data/references/075-selective-msms-e180121-2026-11-29.json) |
+| MS2DeepScore 与其他公开谱图嵌入 | MS2DeepScore 的 E18057 同池前 25 **0.008772→0.000975**，深池 **0.000797**，均只命中 1/57。ChemEmbed 在 E180121 的质量窗零覆盖且训练含 NIST。ANN-SoLo、ScaledMIST 的固定迁移留作对照，未成为可用赛用排序。 [MS2DeepScore](../data/references/075-e18057-ms2ds-measured-analog-2026-11-29.json) · [ChemEmbed](../data/references/075-e180121-chemembed-reference-reach-2026-11-30.json) · [ANN-SoLo](../data/references/075-e180121-annsolo-shortlist-score-2026-11-30.json) · [ScaledMIST 补位](../data/references/075-mist-msg-fixed-pool-rescue-score-2026-11-30.json) |
+| 天然产物目录与人工碎片模式 | COCONUT 2026、NP-MRD 对旧质量索引零新增，WineDB **174/174** 已在训练，THEOBROMA **0/63**。CIeaD 的 2,102 个身份覆盖 E180121 和 MB110 的 72 个漏题为零，实验室 ZIP 许可未核实。DeepMet 在 E180121 旧 C41 的 13 个漏题零覆盖。六种 MassBank 人工模式在 121 题中仅触发一次，保护后无新增。 [THEOBROMA](../data/references/075-theobroma-overlap-2026-11-24.json) · [CIeaD](../data/references/075-ciead-catalog-reachability-score-2026-11-30.json) · [DeepMet](../data/references/075-deepmet-e180121-reach-score-2026-11-30.json) · [碎片模式](../data/references/075-e180121-massbank-motif-score-2026-11-30.json) |
+| 深池补位、空峰扣除及峰频降权 | MB110 两种 MaxSim 深池重排远低于 C34。E18057 的空峰扣除提高部分前百覆盖，四路均一得一失，锁前 20 后 **0.004386** 持平；峰频降权和实谱相对错谱提名也未补回。E180121 分能量 FPNet 的唯一深池真结构未进前 25，MB110 的 C43 丢弃候选单槽未补回。保留候选池及共用模型入口。 [空峰](../data/references/075-e18057-c34-peak-residual-score-2026-11-30.json) · [错谱补位](../data/references/075-e18057-native-ranklift-tail-score-2026-11-30.json) · [分能量](../data/references/075-e180121-c34-split-fpnet-score-2026-11-30.json) · [C43](../data/references/075-mb110-v80-c43-restore-score-2026-11-30.json) |
+| 来源分类换首、合成谱预训练 | 留一来源的分类器在 MB110 **0.306334→0.243001**，25 次交换丢 12 个正确首位。FRIGID、GLACIER 的等预算合成预训练接实谱适配，MassBank＋CASMI 均低于原榜 **0.293896**。停止这些配置。 [来源分类](../data/references/075-v80-source-head-loso-2026-11-28.json) · [FRIGID](../data/references/075-frigid-native-latefit-chain-2026-11-30.json) · [GLACIER](../data/references/075-glacier-matched-latefit-chain-2026-11-30.json) |
 
 ## 清理与恢复
 
-- 11-16 至 11-19 的清理移除了旧轮次、notebook、模型缓存和中间产物。恢复标签为 `pre-cleanup-2026-11-16`、`pre-cleanup-069-2026-11-16`、`cleanup-070-dead-2026-11-17`、`pre-cleanup-2026-11-19`。
-- 11-26 的清理前标签为 `pre-cleanup-2026-11-26`，指向提交 `b7c85d7`。共清理 170 个旧跟踪路径，涉及旧模型、谱库预审、母体版本更新、早期 C41、直接换首和重复计划。MSAlign 训练曝光回执移入 `data/references/`。历史完整进展可用 `git show pre-cleanup-2026-11-26:rounds/075-frontier/progress.md` 查看。
-- 未跟踪清理范围为 `/private/tmp` 的四臂掩码训练副本和 smoke 子集、Kudo 虚拟环境及包缓存、两份 MSG 下载、MassBank 发布 ZIP、NP250 原始 ZIP、WineDB 下载的元数据，以及研究目录的 Python 字节码。删除路径原占用合计约 **6.32 GiB**，清理前后系统可用空间增加约 **6.07 GiB**。这些未跟踪产物无法从 Git 标签恢复，公开下载可按机器回执获取。保留相邻的小型结果、原始比赛数据、机器回执和 `068a`。
+- **2026-11-30** 的预清理标签为 `pre-cleanup-2026-11-30`，快照为 `248644dd7ff50bc23fe4e7314870977dddd503bf`（基于 `ddb8e61`）。旧日志可用 `git show pre-cleanup-2026-11-30:rounds/075-frontier/progress.md` 查阅。清理范围为独立失败的生成、异构体、母体拼接和公开模型探针，外加已停止的目录与排序叶脚本。共删除 **64** 个跟踪文件。需要逐路径核查时可运行 `git diff --name-only --diff-filter=D pre-cleanup-2026-11-30 -- rounds/075-frontier`。
+- 同批忽略产物为 `artifacts/075-frontier/` 中旧级联、旧 VT/NPF、被替代的 C41 生产包和 MSFlow 构包。另清理研究目录 Python 字节码，以及 `/private/tmp` 中 CIeaD ZIP、THEOBROMA 环境和缓存、WHUF 二聚体工作目录、MSFlow 与 DualLGD 的公开源码克隆。共移除 **18** 组运行包、**14** 个缓存目录、**6** 组临时产物，清理前分配空间约 **405 MiB**，实测可用空间增加约 **402 MiB**。这些本地产物无法从标签恢复，版本和证据见上表。原始比赛数据、机器回执及在跑作业所用输入保留。
+- 11 月 16–26 日的标签为 `pre-cleanup-2026-11-16`、`pre-cleanup-069-2026-11-16`、`cleanup-070-dead-2026-11-17`、`pre-cleanup-2026-11-19`、`pre-cleanup-2026-11-26`（`b7c85d7`）。11 月 26 日移除 170 个旧跟踪路径；未跟踪缓存清理使系统可用空间增加约 6.07 GiB。
