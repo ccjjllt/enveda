@@ -20,7 +20,8 @@ HERE = Path(__file__).resolve().parent
 REFS = HERE.parents[2] / 'data/references'
 OWNER = 'jiyujia'
 SLUG = 'enveda-075-v80-nlc-transfer'
-BLIND = f'{OWNER}/{SLUG}-blind/1'
+BLIND_VERSION = 2
+BLIND = f'{OWNER}/{SLUG}-blind/{BLIND_VERSION}'
 SEAL = 'v80_nlc_transfer_seal.json'
 ORDERS = 'v80_nlc_transfer_digest_orders.json'
 RESULT = 'v80_nlc_transfer_score.json'
@@ -50,6 +51,7 @@ POLICY = (
 )
 COLUMNS = ('molecule_id', 'spectrum_id', 'adduct', 'precursor_mz', 'ionization_mode', 'instrument_type',
            'collision_energy_orig', 'collision_energy_orig_units', 'ms2_mzs', 'ms2_normalized_intensities')
+ACQUISITION_FIELDS = (*COLUMNS, 'collision_energy_ev', 'base_peak_intensity')
 
 
 def published_functions(author, author_b):
@@ -78,11 +80,15 @@ def published_functions(author, author_b):
 
 def exact_scans(panel):
     seal = checked_json(locate(panel['bridge_ref'], 'acquisition_bridge_seal.json'), panel['bridge_sha256'])
-    if (seal['status'], seal['cases'], seal['scans'], seal['output_sha256']['test.parquet'],
-            seal['labels_exported']) != ('BRIDGED', panel['cases'], panel['scans'], panel['query_sha256'], False):
+    if (seal['status'], seal['cases'], seal['scans'], seal['output_sha256']['test.parquet']) != (
+            'BRIDGED', panel['cases'], panel['scans'], panel['query_sha256']):
         raise ValueError('The anonymous measured bridge does not bind the native archive')
     path = checked(locate(panel['bridge_ref'], 'test.parquet'), panel['query_sha256'])
-    table = pq.read_table(path, columns=list(COLUMNS)).to_pandas()
+    parquet = pq.ParquetFile(path)
+    if (parquet.schema_arrow.names != seal['input_fields'] or set(seal['input_fields']) != set(ACQUISITION_FIELDS)
+            or seal.get('labels_exported', False) is not False):
+        raise ValueError('The sealed bridge must contain only the original anonymous acquisition fields')
+    table = parquet.read(columns=list(COLUMNS)).to_pandas()
     if (len(table) != panel['scans'] or table.molecule_id.nunique() != panel['cases']
             or not table.spectrum_id.is_unique or not np.isfinite(table.precursor_mz.to_numpy()).all()):
         raise ValueError('The measured panel has a changed scan roster')
@@ -312,7 +318,8 @@ def build_blind(out, author, author_b):
         meta = json.loads((package / 'kernel-metadata.json').read_bytes())
     setup = source[:source.index('\ndef diagnose_panel(')]
     constants = {key: globals()[key] for key in
-                 ('SEAL', 'ORDERS', 'ARMS', 'POLICY', 'PUBLIC', 'PUBLIC_B', 'NOTEBOOK_PINS', 'CELL_PINS', 'COLUMNS')}
+                 ('SEAL', 'ORDERS', 'ARMS', 'POLICY', 'PUBLIC', 'PUBLIC_B', 'NOTEBOOK_PINS', 'CELL_PINS',
+                  'COLUMNS', 'ACQUISITION_FIELDS')}
     body = '\n\n'.join((setup, 'import re, pyarrow.parquet as pq',
                          '\n'.join(f'{key}={value!r}' for key, value in constants.items()),
                          published_functions(author, author_b),
@@ -323,7 +330,8 @@ def build_blind(out, author, author_b):
     mounts = list(dict.fromkeys(panel[key] for panel in panels.values() for key in ('ref', 'bridge_ref')))
     meta.update(id=BLIND.rsplit('/', 1)[0], title=SLUG + '-blind', kernel_sources=mounts)
     return write_package(out, meta, body.encode(), dict(device='CPU', labels_mounted=False, outputs=[SEAL, ORDERS],
-                         author_notebooks=list(NOTEBOOK_PINS), author_cells=list(CELL_PINS), new_model_requests=0))
+                         author_notebooks=list(NOTEBOOK_PINS), author_cells=list(CELL_PINS), new_model_requests=0),
+                         version=BLIND_VERSION)
 
 
 def build_grade(out, blind_pin):
