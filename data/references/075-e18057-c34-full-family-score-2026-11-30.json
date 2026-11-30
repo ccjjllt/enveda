@@ -1,0 +1,408 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-c34-full-family-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T07:23:28.819690+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 3600,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e18057-c34-full-family/1",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "672c3d28921a7cce7dad773b07f48d5805f70c4080bba477e621f77e7da2765d",
+  "metadata_sha256": "d29d2d5a3fc2da0fb46996a394af297a91a532b4fc80475308f57bd2e03907bf",
+  "observer_output": "e18057_c34_full_family_result.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-c34-full-family-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "11c7b6e13b881fd0e5b16697ab2d30350d0610aef57c57fd0d75e71185cf98d6",
+  "result": {
+    "status": "scored",
+    "cases": 57,
+    "policy": "Use the full strict PubChem source, the four unchanged blind formula routes and the original 10 ppm gate. Use the original FPNet dot product and CID tie order. After the exact mass gate, deduplicate official identities per formula and group generic Murcko scaffolds, using full generic connectivity for acyclic molecules. Rank families by log-mean-exp of native candidate scores with one within-formula standard deviation as the temperature. Within each family keep original order. In the candidate comparison take each family's first candidate, then second and so on, preserving the original sequence of formula slots. Eight fixed controls permute family assignments within each 64-row native rank band. Report family and individual ranks separately. A best-member oracle uses the true family rank in the first C34 formula, with the stock rank retained if already better. This oracle is label-side only.",
+    "inputs": {
+      "prediction_ref": "jiyujia/enveda-075-e18057-c34-full-family/1",
+      "prediction_seal": "6ee23799819f9127ca26006f290f9d7d6fba2262744c7655a6356ca6ea4cdcf0",
+      "baseline_ref": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+      "baseline_seal": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+      "label_ref": "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "label_sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552"
+    },
+    "blind_inputs": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26"
+    },
+    "competition_submission": false,
+    "blind_seal_sha256": "6ee23799819f9127ca26006f290f9d7d6fba2262744c7655a6356ca6ea4cdcf0",
+    "exact_original_top100_parity": true,
+    "metrics": {
+      "catalog_top5": {
+        "raw": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "raw_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "family": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "family_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_0": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_0_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_1": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_1_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_2": {
+          "mrr25": 0.017543859649122806,
+          "top25": 1
+        },
+        "permuted_2_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_3": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_3_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_4": {
+          "mrr25": 0.005847953216374269,
+          "top25": 1
+        },
+        "permuted_4_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_5": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_5_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_6": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_6_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_7": {
+          "mrr25": 0.009473684210526316,
+          "top25": 2
+        },
+        "permuted_7_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "real_family_minus_permuted_mrr25": {
+          "pure": 0.0013742690058479532,
+          "_protected": 0.0
+        }
+      },
+      "fiddle_top5": {
+        "raw": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "raw_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "family": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "family_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_0": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_0_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_1": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_1_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_2": {
+          "mrr25": 0.017543859649122806,
+          "top25": 1
+        },
+        "permuted_2_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_3": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_3_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_4": {
+          "mrr25": 0.005847953216374269,
+          "top25": 1
+        },
+        "permuted_4_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_5": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_5_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_6": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_6_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_7": {
+          "mrr25": 0.009473684210526316,
+          "top25": 2
+        },
+        "permuted_7_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "real_family_minus_permuted_mrr25": {
+          "pure": 0.0013742690058479532,
+          "_protected": 0.0
+        }
+      },
+      "shifted_fiddle_top5": {
+        "raw": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "raw_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "family": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "family_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_0": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_0_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_1": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_1_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_2": {
+          "mrr25": 0.017543859649122806,
+          "top25": 1
+        },
+        "permuted_2_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_3": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_3_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_4": {
+          "mrr25": 0.005847953216374269,
+          "top25": 1
+        },
+        "permuted_4_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_5": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_5_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_6": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_6_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_7": {
+          "mrr25": 0.009473684210526316,
+          "top25": 2
+        },
+        "permuted_7_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "real_family_minus_permuted_mrr25": {
+          "pure": 0.0013742690058479532,
+          "_protected": 0.0
+        }
+      },
+      "c34_mass_top5": {
+        "raw": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "raw_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "family": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "family_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_0": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_0_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_1": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_1_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_2": {
+          "mrr25": 0.017543859649122806,
+          "top25": 1
+        },
+        "permuted_2_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_3": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_3_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_4": {
+          "mrr25": 0.005847953216374269,
+          "top25": 1
+        },
+        "permuted_4_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_5": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_5_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_6": {
+          "mrr25": 0.0,
+          "top25": 0
+        },
+        "permuted_6_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "permuted_7": {
+          "mrr25": 0.008771929824561403,
+          "top25": 1
+        },
+        "permuted_7_protected": {
+          "mrr25": 0.0043859649122807015,
+          "top25": 1
+        },
+        "real_family_minus_permuted_mrr25": {
+          "pure": 0.0014619883040935672,
+          "_protected": 0.0
+        }
+      }
+    },
+    "result_rows_sha256": "86017f8732217c1c5cbfdfa09f91a6cad26487042df36bf7c2aefeca8f4091fe",
+    "first_c34": {
+      "stock_mrr25": 0.0043859649122807015,
+      "family_oracle_delta_mrr25": 0.0043859649122807015,
+      "family_oracle_new_top25": 0,
+      "minimum_delta": 0.01,
+      "minimum_new_top25": 3,
+      "gate_met": false
+    }
+  }
+}
