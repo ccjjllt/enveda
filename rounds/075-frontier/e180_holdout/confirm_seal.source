@@ -1,0 +1,39 @@
+assert IS_RERUN and PIPELINE_DONE and NEURAL_OK
+_root=Path('/kaggle/working')
+def _read(name):
+    return json.loads((_root/name).read_bytes())
+def _rankings(name):
+    with (_root/name).open(newline='') as stream:
+        rows=list(csv.DictReader(stream))
+    ranks={r['molecule_id']:[s for s in r['smiles'].split(';') if s] for r in rows}
+    assert len(rows)==len(ranks)==57 and set(ranks)==set(SAMPLE_IDS)
+    assert all(1<=len(v)<=25 for v in ranks.values())
+    return ranks
+_files=('koushik_stock.csv','submission.csv','submission_before_vt.csv')
+_stock,_new,_before=map(_rankings,_files)
+for _mid,_row in _stock.items():
+    assert _new[_mid][5:]==_row[5:] and Counter(_new[_mid][:5])==Counter(_row[:5])
+    assert all(x==y or formula(x)==formula(y) for x,y in zip(_new[_mid][:5],_row[:5]))
+_outer=_read('execution_receipt.json')
+_inner=_read('v43_execution_receipt.json')
+_native=_read('final_native_top5_production_receipt.json')
+assert _outer['is_full_run'] and _outer['processed_molecules']==57
+assert _inner['scoring_rerun'] and _inner['main_errors']==_inner['placeholder_rows']==0
+assert set(_inner['processed_ids'])==set(SAMPLE_IDS)
+assert _inner['test']['sha256']==_inner['processed_test']['sha256']==_confirm_raw['files']['test.parquet']
+assert _inner['train']['sha256']==_confirm_sha(COMP/'train.parquet')
+assert _read('e004_verification.json')['main_rdkit']=='2026.03.3'
+assert _native['status']=='applied_final_native_top5'
+assert _native['input_sha256']==_confirm_sha(_root/'koushik_stock.csv')
+assert _native['output_sha256']==_confirm_sha(_root/'submission.csv')
+_vt=_read('e18057_vt_audit.json')
+assert _vt['queries']==57 and _vt['failures']==0 and _vt['kmax']==1
+_assert_model_layers={name:_read(name).get('status') for name in ('aprior_audit.json','npx_audit.json','e180x_audit.json')}
+assert all(v=='disabled' for v in _assert_model_layers.values()),_assert_model_layers
+_seal=dict(status='sealed',molecules=57,files={name:_confirm_sha(_root/name) for name in _files},
+           blind_manifest_sha256=CONFIRM_BLIND_SHA,reference_manifest_sha256=CONFIRM_REFERENCE_SHA,
+           pretrained_ranker_manifest_sha256=CONFIRM_RANKER_SHA,original_ranker_provenance=_confirm_models['classification'],
+           reference_scope='Curated source, structure, scaffold and spectrum masks shared by both arms. Exclusion of APRIOR, NPX and E180X removes E180-derived information from both runs.',
+           pretrained_exposure='Shipped FPNet, incumbent rankers, ICEBERG, GLACIER and VT models have known published inputs where documented; complete upstream identity exposure is unverified.',
+           raw_stage_statuses=_assert_model_layers,virtual=_vt,native=_native)
+(_root/'e180_confirm_seal.json').write_text(json.dumps(_seal,indent=2)+'\n')

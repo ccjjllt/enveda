@@ -1,0 +1,42 @@
+from hashlib import file_digest as _confirm_file_digest
+import os
+def _confirm_sha(p):
+    with p.open('rb') as f:
+        return _confirm_file_digest(f,'sha256').hexdigest()
+def _confirm_file(slug,name,expected):
+    p, = [f for f in INPUT.rglob(name) if slug in f.parts]
+    assert _confirm_sha(p)==expected, name
+    return p
+_confirm_blind=_confirm_file('enveda-075-e180-nonprotonated-blind','blind_manifest.json',CONFIRM_BLIND_SHA)
+_confirm_raw=json.loads(_confirm_blind.read_bytes())
+assert (_confirm_raw['molecules'],_confirm_raw['spectra'],_confirm_raw['with_collision_energy'])==(57,201,201)
+_confirm_manifest=_confirm_file('enveda-075-e180-curated-refs','curation_manifest.json',CONFIRM_REFERENCE_SHA)
+_confirm_ref=json.loads(_confirm_manifest.read_bytes())
+CONFIRM_SAFE=_confirm_manifest.parent
+COMP=Path('/tmp/e18057_confirmation')
+COMP.mkdir(exist_ok=True)
+for _name in ('test.parquet','sample_submission.csv'):
+    _original=_confirm_blind.with_name(_name)
+    assert _confirm_sha(_original)==_confirm_raw['files'][_name]
+    (COMP/_name).symlink_to(_original)
+_confirm_train=CONFIRM_SAFE/'train.parquet'
+_confirm_candidates=CONFIRM_SAFE/'structure_candidates.parquet'
+assert _confirm_ref['status']=='sealed' and (_confirm_ref['queries'],_confirm_ref['spectra'])==(57,201)
+assert set(_confirm_ref['files'])=={'train.parquet','structure_candidates.parquet','gnps/ext_meta.parquet',
+                                  'gnps/ext_mz.npy','gnps/ext_in.npy','massbank/spectra.parquet'}
+for _rel,_expected in _confirm_ref['files'].items():
+    assert _confirm_sha(CONFIRM_SAFE/_rel)==_expected,_rel
+(COMP/'train.parquet').symlink_to(_confirm_train)
+os.environ['E18057_QUERY_ROOT']=str(COMP)
+os.environ['E18057_STRUCTURES']=str(_confirm_candidates)
+
+_confirm_ranker=_confirm_file('enveda-075-e180-c32-public-fit','ranker_manifest.json',CONFIRM_RANKER_SHA)
+_confirm_models=json.loads(_confirm_ranker.read_bytes())
+assert _confirm_models['status']=='sealed_external_pretraining'
+import sklearn
+assert _confirm_models['runtime']['sklearn']==sklearn.__version__
+for _kind in ('sim','pv'):
+    _model_rel='pretrained/c32_'+_kind+'.joblib'
+    _model_file=_confirm_ranker.parent/_model_rel
+    assert _confirm_sha(_model_file)==_confirm_models['files'][_model_rel]
+    os.environ['E18057_C32_'+_kind.upper()]=str(_model_file)
