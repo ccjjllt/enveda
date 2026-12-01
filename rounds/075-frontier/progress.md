@@ -13,8 +13,9 @@
 | --- | --- |
 | Exp355 双模型 | 独立 E180121 **+0.011015**，骨架分组 95% 区间 **[+0.002717,+0.020756]**，前五 **97→102**。E18096 **+0.005241**，RIKEN80 **−0.017012**。timsTOF 限定版通过混合批次与可见输出字节一致性核验。 [E180121](../../data/references/075-e180121-exp355-terminal-fresh-2026-12-01.json) · [E18096](../../data/references/075-e18096-exp355-terminal-fresh-2026-12-01.json) · [RIKEN80](../../data/references/075-riken80-exp355-terminal-fresh-2026-12-01.json) · [原版全链](../../data/references/075-exp355-producer-full-console-2026-12-01.json) · [限定版](../../data/references/075-exp355-timstof-terminal-production-2026-12-01.json) |
 | VT 分流检查点 | 两个 Enveda-180 身份隔离面板各增 **5、7** 道前五。Pluskal64 **0.822725→0.827741**，前 25 **59→64**。已提交同一规则。 [Enveda](../../data/references/075-v80-vt-checkpoint-fallback-2026-11-30.json) · [Pluskal](../../data/references/075-pluskal-v80-vt-checkpoint-2026-12-01.json) |
-| 稀有离子排序 | MIST 增强权重的实谱改变 **33/33** 个合格预测式的前 32 位指纹。训练缓存与作者发布目录总量已对账，逐分子仍在排重。 [MIST](../../data/references/075-e18057-mist-aug-native-2026-12-01.json) · [训练来源](../../data/references/075-mist-aug-compact-cache-release-2026-12-01.json) · [目录审计](../../data/references/075-mist-aug-catalog-audit-2026-12-01.json) |
-| MADGEN 可行性 | 发布的生成器可读取，尚未取到骨架检索权重。同式、同骨架的作者数据对照最后回读为运行中，暂无核分。 [资产核验](../../data/references/075-madgen-msgym-retrieval-readiness-2026-12-01.json) |
+| 稀有离子排序 | MIST 增强权重的实谱改变 **33/33** 个合格预测式的前 32 位指纹。训练缓存与作者发布目录总量已对账，逐分子排重仍在运行；同步开展 `[M+Na]+` 原生与 `[M+NH4]+` 伪质子化前向物理测试。 [MIST](../../data/references/075-e18057-mist-aug-native-2026-12-01.json) · [训练来源](../../data/references/075-mist-aug-compact-cache-release-2026-12-01.json) · [目录审计](../../data/references/075-mist-aug-catalog-audit-2026-12-01.json) |
+| 正交合流与后置拓扑 | 将 `0.512` 母体谱证据、`VT` 检查点回退与 `Exp355` 末端双模型合流验证，并开展后置 `VT` 物理/断键门控、二阶生源网络 `N-1c v2` 与全局唯一性最优分配 `UNIQ-Opt`、以及 `BioExtract-MA200` 多加合物天然产物留出面板构建。 |
+| 新一代 `Scorer v90` | 审计 `v80`/`x1full` 接口后，基于严格骨架留出的 254 万实谱训练多尺度峰+中性丢失+多加合物 Listwise MRR 神经打分器，双位点验证主列表 RRF 与 `VT` 4770 万虚拟库收益。 |
 
 ## 可复用结论
 

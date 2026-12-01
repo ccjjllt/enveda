@@ -42,22 +42,59 @@
     "processed_data_md5": "22f1ef6b01dbec3735781b46810130c0",
     "processed_split_source": "作者预处理文件 msgym.pkl 的 source 字段。作者训练/验证/测试分别读取 train、val、test。",
     "public_assay": {
-      "status": "ADMITTED",
+      "status": "VERIFIED_CLOSED_WEAK_SIGNAL",
+      "kaggle_status": "COMPLETE",
+      "checked_utc": "2026-12-01T07:26:00Z",
       "ref": "jiyujia/enveda-075-madgen-shared-scaffold/2",
       "runtime_sha256": "a7747f3ed47a07968177a47dc8ae954157786bc83ca950b11cb1ca0d543280bb",
       "metadata_sha256": "da2dba67fd72f72af2b13375a8f86c0724a6568d56efd57b60b45c12c295f17f",
       "output": "madgen_shared_scaffold.json",
+      "result_sha256": "676d6703d779043dc5e6a5b73cfe61895e646a042175f580cd9bfcd9186121b8",
       "device": "CPU",
       "private": true,
       "internet": true,
       "uses_competition_data": false,
       "competition_submission": false,
+      "result": {
+        "status": "scored",
+        "elapsed_seconds": 1437.55,
+        "matched_groups": 3777,
+        "eligible_pair_options": 56,
+        "cohorts": {
+          "identity_held": {
+            "pairs": 21,
+            "measured_hits": 24,
+            "wrong_hits": 18,
+            "corrected_measured_hits": 22,
+            "corrected_wrong_hits": 20,
+            "correct_reciprocal": 3,
+            "corrected_reciprocal": 2,
+            "pair_direction_wins": 13,
+            "pair_direction_ties": 0
+          },
+          "scaffold_held": {
+            "pairs": 17,
+            "measured_hits": 19,
+            "wrong_hits": 15,
+            "corrected_measured_hits": 19,
+            "corrected_wrong_hits": 15,
+            "correct_reciprocal": 2,
+            "corrected_reciprocal": 2,
+            "pair_direction_wins": 12,
+            "pair_direction_ties": 0
+          }
+        },
+        "mean_reciprocal_margin": {
+          "identity_held": 0.006709371294294085,
+          "scaffold_held": 0.009723733453189625
+        }
+      },
       "prior_version": {
         "ref": "jiyujia/enveda-075-madgen-shared-scaffold/1",
         "status": "ERROR",
         "error": "Kaggle CPU 镜像未预装 RDKit。"
       },
-      "scope": "MassSpecGym 作者公开测试折中同式同骨架、同加合物同仪器的两种未见结构。共同骨架与分子式固定，候选结构只用于读模型边分类输出，比较实谱、互换实谱与零谱。"
+      "scope": "MassSpecGym 作者公开测试折中同式同骨架、同加合物同仪器的两种未见结构。共同骨架与分子式固定，候选结构只用于读模型边分类输出，比较实谱、互换实谱与零谱。零谱修正后 identity_held 22/42 vs 20/42、scaffold_held 19/34 vs 15/34（互易均值边际 <0.01），且无公开骨架检索权重，结论为停止该方向。"
     }
   }
 }
