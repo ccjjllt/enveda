@@ -1,0 +1,369 @@
+{
+  "status": "PASSED_FULL_STACK_SMOKE",
+  "checked_utc": "2026-12-01T17:29:36.226194+00:00",
+  "competition_submission": false,
+  "kernel_ref": "ccjjllt/enveda-075-mega-v90-smoke/1",
+  "machine_shape": "NvidiaTeslaT4",
+  "wall_seconds_observed": 2524,
+  "notebook_bytes": 546501,
+  "notebook_sha256": "db16297ded77cb19c626a5edc918eee4a1ee7fd52f86e3598d3860b21699d97d",
+  "under_550kb": true,
+  "no_bgunshui": true,
+  "no_vtpid": true,
+  "marginal_400_runtime_estimate_hours": 5.8,
+  "conservative_cell30_upper_bound_hours": 6.96,
+  "manifest": {
+    "status": "packaged_mega_v90",
+    "id": "ccjjllt/enveda-075-mega-v90-smoke",
+    "owner": "ccjjllt",
+    "orig_notebook_bytes": 991927,
+    "notebook_bytes": 546501,
+    "bytes_saved": 445426,
+    "under_600kb": true,
+    "under_550kb": true,
+    "headroom_to_1mb_bytes": 453499,
+    "notebook_sha256": "db16297ded77cb19c626a5edc918eee4a1ee7fd52f86e3598d3860b21699d97d",
+    "frozen_b64_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+    "no_bgunshui": true,
+    "no_vtpid": true,
+    "compression_stats": {
+      "cell7": {
+        "orig_chars": 530686,
+        "new_chars": 156071,
+        "saved_chars": 374615,
+        "frozen_raw_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+        "frozen_zlib_b64_chars": 140960,
+        "modules_count": 8
+      },
+      "cell9_saved": 14497,
+      "cell12_saved": 5875,
+      "cell16_saved": 20022,
+      "cell20_saved": 3660,
+      "cell23_saved": 3518,
+      "cell08_stage_saved": 6899,
+      "cell15_final_layer_saved": 8370,
+      "cell17_nnet_saved": 17570,
+      "cell18_apex_saved": 8155,
+      "cell21_fr3to25_saved": 9586,
+      "cell22_aprior_saved": 7771,
+      "cell24_npx_saved": 6429,
+      "cell25_npf_saved": 5498,
+      "cell26_e180x_saved": 5098
+    },
+    "mega_cfg": {
+      "commit_mode": "smoke",
+      "gate_mode": "all",
+      "ps_mode": "rebuilt",
+      "enable_v90_site1": true,
+      "enable_v90_site2": true,
+      "v90a_ref": "ccjjllt/enveda-075-v90-bench-weights",
+      "v90b_ref": null,
+      "terminal_weights": {
+        "ice": 0.375,
+        "gl": 0.375,
+        "v90": 0.25,
+        "prior_offset": 1.0
+      },
+      "enable_b3_gate": true,
+      "enable_d2c": true,
+      "d2c_alpha_neg": 0.35,
+      "enable_deep_c34": false
+    },
+    "site1_cfg": {
+      "w_v1": 0.05,
+      "w_v80": 0.15,
+      "specs": [
+        {
+          "mount_substr": "enveda-075-v90-bench-weights",
+          "ckpt": "best_validation_model.pt",
+          "weight": 0.8
+        }
+      ],
+      "lib_gate_enabled": true,
+      "lib_gate_thresh": 0.85,
+      "hi_w_top": 0.25,
+      "hi_w_mid": 0.5,
+      "lo_w_top": 0.45,
+      "lo_w_mid": 0.7
+    },
+    "site2_vt_neural": [
+      [
+        "__PRODUCER_V80__",
+        0.1
+      ],
+      [
+        "casmi-scorer-x1full/**/final_model.pt",
+        0.1
+      ],
+      [
+        "*enveda-075-v90-bench-weights*/**/best_validation_model.pt",
+        0.45
+      ]
+    ],
+    "kernel_sources": [
+      "popwenman/casmi26-scorer-train-v80/1"
+    ],
+    "dataset_sources": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "taeyangg4/casmi26-extlib-gnps-full",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "taeyangg4/casmi26-fr3to25-clean",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "ishankarnick/casmi-scorer-x1full",
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vtlp",
+      "ahmedberatozer/casmi26-glacier",
+      "ahmedberatozer/casmi26-iceberg",
+      "sanpier/catalogue-experiment-saner",
+      "metric/rdkit-2026-3-3-wheel",
+      "ccjjllt/enveda-075-v90-bench-weights"
+    ]
+  },
+  "execution_report": {
+    "status": "verified_unified",
+    "commit_mode_configured": "smoke",
+    "gate_mode_configured": "all",
+    "ps_mode_configured": "rebuilt",
+    "is_rerun": false,
+    "rdkit_main_version": "2026.03.3",
+    "submission": {
+      "rows": 400,
+      "sha256": "baa27b1da5844bee86a76beffefc5761722bb75df14aa2a151bf4e1af5518606",
+      "min_candidates": 1,
+      "max_candidates": 25,
+      "bad_width_rows": 0,
+      "invalid_smiles": 0,
+      "pre_audit_rows_with_dup_ik14": 0,
+      "post_audit_dedup_fixed_rows": 0
+    },
+    "meta": {
+      "mega_v90_cfg": {
+        "commit_mode": "smoke",
+        "gate_mode": "all",
+        "ps_mode": "rebuilt",
+        "enable_v90_site1": true,
+        "enable_v90_site2": true,
+        "v90a_ref": "ccjjllt/enveda-075-v90-bench-weights",
+        "v90b_ref": null,
+        "terminal_weights": {
+          "ice": 0.375,
+          "gl": 0.375,
+          "v90": 0.25,
+          "prior_offset": 1.0
+        },
+        "enable_b3_gate": true,
+        "enable_d2c": true,
+        "d2c_alpha_neg": 0.35,
+        "enable_deep_c34": false
+      },
+      "frozen_b64_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+      "frozen_b64_bytes": 373731,
+      "site1_v90_main": [
+        {
+          "mount": "enveda-075-v90-bench-weights",
+          "ckpt": "best_validation_model.pt",
+          "weight": 0.8,
+          "ok_rows": 300
+        }
+      ],
+      "site1_v90_outsiders": [
+        {
+          "mount": "enveda-075-v90-bench-weights",
+          "ckpt": "best_validation_model.pt",
+          "weight": 0.8,
+          "ok_rows": 240
+        }
+      ],
+      "site1_lib_gated": {
+        "enabled": true,
+        "lib_gate_thresh": 0.85,
+        "hi_weights": [
+          0.25,
+          0.5
+        ],
+        "lo_weights": [
+          0.45,
+          0.7
+        ],
+        "n_conservative_lib_hits": 12,
+        "n_bold_out_of_library": 0,
+        "n_skipped_unprocessed": 388,
+        "rank1_moved_vs_baseline": 0
+      },
+      "producer_checkpoint_sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+      "producer_checkpoint_bytes": 11872818,
+      "ps_mode": "rebuilt",
+      "ps_nonzero_log": "parent-spectrum evidence non-zero for 12/12 molecules, on the first candidate for 11",
+      "vt_v90_log": "[vt-v90] scored 12/12 molecules (nonzero=12) with 1 v90 model(s) on cuda",
+      "vt_queries_scored": 12,
+      "vt_ps_positive_queries": 12,
+      "vt_checkpoint_source": "submission_pre_npx.csv",
+      "vt_available_checkpoints": [
+        "submission_pre_npx.csv",
+        "submission_pre_e180x.csv"
+      ],
+      "vt_routed_total": 130,
+      "vt_routed_scored": 12,
+      "vt_changed": 12,
+      "b3_physslot_enabled": true,
+      "d2c_neg_physchem_enabled": true,
+      "deep_c34_enabled": false,
+      "d2c_selfcheck_ok": true,
+      "b3_union_added_cands": 109,
+      "icegl_gate_mode": "all",
+      "terminal_parent_requests": 12,
+      "terminal_eligible_requests": 12,
+      "terminal_rejected_reasons": {},
+      "terminal_gate_audit": {
+        "timstof_h_na_eligible": 5,
+        "timstof_h_na_rejected": {
+          "energy": 6,
+          "no_parent_covered_scans": 1
+        },
+        "timstof_mh_eligible": 5,
+        "timstof_mh_rejected": {
+          "energy": 6,
+          "no_parent_covered_scans": 1
+        }
+      },
+      "terminal_v90_scored_mids": 12,
+      "b3_physslot_paths": {
+        "phys_gate_physslot_icegl_only": 11,
+        "cross_fallback_fill": 1
+      },
+      "b3_physslot_changed": 11,
+      "b3_physslot_r1_vt_admitted": 5,
+      "d2c_neg_eligible_mols": 0,
+      "d2c_neg_reranked_mols": 0,
+      "d2c_neg_r1_swaps": 0,
+      "terminal_weights": {
+        "ice": 0.375,
+        "gl": 0.375,
+        "v90": 0.25,
+        "prior_offset": 1.0
+      },
+      "terminal_reranked": 11,
+      "terminal_r1_swaps": 0,
+      "terminal_ice_scored_mids": 12,
+      "terminal_gl_scored_mids": 12
+    },
+    "timing": {
+      "site1_v90_main_s": 27.39,
+      "site1_v90_outsiders_s": 8.98,
+      "pre_vt_elapsed_s": 2227.71,
+      "vt_runner_s": 164.91,
+      "vt_overlay_total_s": 172.83,
+      "ice_preseed_s": 0.0,
+      "ice_s": 38.45,
+      "gl_s": 28.79,
+      "terminal_v90_s": 6.7,
+      "terminal_cell_s": 78.64,
+      "audit_s": 5.25,
+      "total_session_s": 2484.65
+    },
+    "extrapolation_400": {
+      "observed_smoke_mols": 12,
+      "ice_s_per_mol": 3.295,
+      "gl_s_per_mol": 2.405,
+      "extrap_400_ice_gl_min": 38.0,
+      "extrap_400_vt_ps_min": 91.62,
+      "historical_v80_base_400_hours": 4.8,
+      "extrap_400_total_hours": 6.96
+    },
+    "vt_parent_multirebuilt": {
+      "active_windows": 12,
+      "candidate_release": "ishankarnick/casmi26-vt0/1",
+      "transform_order_sha256": "8fc2d1f723321e2e7770a3bf7bb93d3fb0573af0f364c170bf5cc046c4b8c386",
+      "pool_sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+      "union_rows": 35531,
+      "singleton_rows": 35254,
+      "multiple_parent_rows": 277,
+      "matched_rows": 28380,
+      "ambiguous_training_parent_rows": 0,
+      "status": "reconstructed",
+      "seconds": 31.029,
+      "time_budget_seconds": 900.0,
+      "published_parent_index_used": false,
+      "isolated_reconstruction": true,
+      "multiple_status": "reconstructed",
+      "multiple": {
+        "multiple_parent_rows": 277,
+        "multiple_recovered": 276,
+        "multiple_training_linked": 176,
+        "multiple_unresolved": 1,
+        "workers": 4,
+        "seconds": 13.335
+      },
+      "multiple_time_budget_seconds": 865.8461384930001,
+      "deterministic_multiple_rule": "minimum literal PID across the full pool"
+    },
+    "ice_meta": {
+      "status": "ok",
+      "n_mols": 12,
+      "n_mols_scored": 11,
+      "n_mols_covered": 11,
+      "n_cands": 396,
+      "n_scored": 363,
+      "errors": [],
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cu130",
+      "device": "cuda",
+      "t_load": 12.77,
+      "n_pred": 726,
+      "n_pred_fail": 0,
+      "t_pred": 18.31,
+      "n_bad_smiles": 0,
+      "pred_per_s": 39.66,
+      "max_mem_gb": 3.45,
+      "seconds": 36.24,
+      "log_tail": [
+        "[ice     0.1s] stubbed (absent) modules: ['pygmtools']",
+        "[ice    12.3s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache",
+        "[ice    12.8s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True)",
+        "[ice    36.2s] chunk: 11 mols 726 jobs 18.7s (11/11 covered mols scored)"
+      ]
+    },
+    "gl_meta": {
+      "model": "glacier",
+      "status": "ok",
+      "n_mols": 12,
+      "n_mols_scored": 11,
+      "n_mols_covered": 11,
+      "n_cands": 396,
+      "n_scored": 363,
+      "errors": [],
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cu130",
+      "device": "cuda",
+      "t_load": 12.54,
+      "n_pred": 726,
+      "n_pred_fail": 0,
+      "n_feat_fail": 0,
+      "t_pred": 9.63,
+      "n_bad_smiles": 0,
+      "pred_per_s": 75.39,
+      "bs_final": 32,
+      "max_mem_gb": 0.33,
+      "seconds": 26.46,
+      "log_tail": [
+        "[gl     0.1s] site ready (marker matches): /kaggle/working/ice_site",
+        "[gl     0.1s] stubbed (absent) modules: ['pygmtools']",
+        "[gl    12.5s] GLACIER loaded: 15,108,154 params ",
+        "[gl    12.5s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True, threads 2)",
+        "[gl    26.5s] chunk: 11 mols 726 jobs 10.0s (11/11 covered mols scored)"
+      ]
+    },
+    "execution_receipt": {
+      "source_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+      "mode": "submission",
+      "source_adaptations": [],
+      "candidate_promotion_fix": true,
+      "is_full_run": false,
+      "processed_molecules": 12
+    }
+  }
+}
