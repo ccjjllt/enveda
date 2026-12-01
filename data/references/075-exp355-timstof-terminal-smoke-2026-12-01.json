@@ -1,0 +1,159 @@
+{
+  "status": "VERIFIED_SMOKE",
+  "competition_submission": false,
+  "production": {
+    "status": "PACKAGED",
+    "ref": "zhuating/enveda-075-exp355-timstof-terminal/1",
+    "runtime_sha256": "6d42ccb0f1cb12b02e0070398278066b4f7245f427d3e642f3fe591c4c5ff1d2",
+    "metadata_sha256": "106851f00714e0d7b7c126cf35dc10774fb8f51ac994523ce30eeb9c0100927d",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "popwenman/casmi26-scorer-train-v80/1"
+    ],
+    "policy": "The terminal physical stage only receives intact original requests whose parent-covered scans all explicitly use timsTOF, native positive [M+H]+, and matching original singleton 20, 40, or 60 eV. The gate operates before either model. Out-of-domain rows retain the preterminal prediction field. All prior stages, original VT source, budgets and fusion weights stay as in the attributable Exp355 parent.",
+    "device": "NvidiaTeslaT4",
+    "source_ref": "adityaraj0612/casmi26-exp355-0511-icegl-only/1",
+    "source_sha256": "9326d69adc78f1693b1581c0e99a4a2d050fb21d5cd5de971b82afc975137e77",
+    "producer_ref": "popwenman/casmi26-scorer-train-v80/1",
+    "producer_checkpoint": {
+      "bytes": 11872818,
+      "sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46"
+    },
+    "vt_weights": [
+      0.125,
+      0.375,
+      0.15
+    ],
+    "parent_runtime_sha256": "c9269a52feacfa0cdad2933e79f67620436d24c12c2da7d4f111a82e507d7ca9",
+    "changed_author_cells": [
+      27,
+      29
+    ],
+    "parent_delta_cells": [
+      29
+    ]
+  },
+  "smoke": {
+    "status": "VERIFIED",
+    "ref": "zhuating/enveda-075-exp355-timstof-terminal-smoke/1",
+    "runtime_sha256": "0acd57bdf3ddcb04679b0508818fc4cd788b8452ecca4af21d96f458e24f6104",
+    "metadata_sha256": "bd98e4d3321be39f1896ef521c1c44495ab32070bb418095b2608e0e90008aa2",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "zhuating/enveda-075-e180121-v80-source-held/1",
+      "zhuating/enveda-075-e180121-v80-acquisition-bridge/1"
+    ],
+    "policy": "The terminal physical stage only receives intact original requests whose parent-covered scans all explicitly use timsTOF, native positive [M+H]+, and matching original singleton 20, 40, or 60 eV. The gate operates before either model. Out-of-domain rows retain the preterminal prediction field. All prior stages, original VT source, budgets and fusion weights stay as in the attributable Exp355 parent.",
+    "stage": "smoke",
+    "device": "NvidiaTeslaT4",
+    "production_runtime_sha256": "6d42ccb0f1cb12b02e0070398278066b4f7245f427d3e642f3fe591c4c5ff1d2",
+    "outputs": [
+      "exp355_tims_gate_smoke.json"
+    ],
+    "admission": "Kaggle CLI acknowledged exact v1",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "verified_smoke",
+      "policy": "The terminal physical stage only receives intact original requests whose parent-covered scans all explicitly use timsTOF, native positive [M+H]+, and matching original singleton 20, 40, or 60 eV. The gate operates before either model. Out-of-domain rows retain the preterminal prediction field. All prior stages, original VT source, budgets and fusion weights stay as in the attributable Exp355 parent.",
+      "competition_submission": false,
+      "labels_mounted": false,
+      "production_runtime_sha256": "6d42ccb0f1cb12b02e0070398278066b4f7245f427d3e642f3fe591c4c5ff1d2",
+      "runtime_sha256": "0acd57bdf3ddcb04679b0508818fc4cd788b8452ecca4af21d96f458e24f6104",
+      "visible_schema": {
+        "molecule_id": "object",
+        "spectrum_id": "object",
+        "instrument_type": "object",
+        "adduct": "object",
+        "ionization_mode": "object",
+        "collision_energy_ev": "object",
+        "collision_energy_orig": "object",
+        "collision_energy_orig_units": "object",
+        "precursor_mz": "float64",
+        "ms2_mzs": "object",
+        "ms2_normalized_intensities": "object"
+      },
+      "visible_cases": 400,
+      "visible_scans": 1213,
+      "visible_eligible": 115,
+      "visible_rejected_reasons": {
+        "adduct": 16,
+        "energy": 250,
+        "no_parent_covered_scans": 29
+      },
+      "held_scans": 299,
+      "held_eligible": 121,
+      "held_candidates": 121,
+      "synthetic_rejected": {
+        "adduct": 2,
+        "energy": 2,
+        "instrument": 2
+      },
+      "exact_eligible_wire": true,
+      "parity": {
+        "eligible_ranks_equal": 6,
+        "eligible_parent_changed": 6,
+        "rejected_preterminal_equal": 6,
+        "rejected_parent_changed": 6
+      },
+      "forward_differences": {
+        "ice": {
+          "positions": 146,
+          "max_abs": 3.801412884474331e-08,
+          "bit_equal": 83
+        },
+        "gl": {
+          "positions": 146,
+          "max_abs": 0.00165241450486997,
+          "bit_equal": 74
+        }
+      },
+      "forwards": {
+        "parent": {
+          "ice": {
+            "device": "cuda",
+            "n_mols": 12,
+            "n_cands": 292,
+            "n_scored": 292,
+            "rdkit": "2025.03.6",
+            "torch": "2.11.0+cu130"
+          },
+          "gl": {
+            "device": "cuda",
+            "n_mols": 12,
+            "n_cands": 292,
+            "n_scored": 292,
+            "rdkit": "2025.03.6",
+            "torch": "2.11.0+cu130"
+          }
+        },
+        "gated": {
+          "ice": {
+            "device": "cuda",
+            "n_mols": 6,
+            "n_cands": 146,
+            "n_scored": 146,
+            "rdkit": "2025.03.6",
+            "torch": "2.11.0+cu130"
+          },
+          "gl": {
+            "device": "cuda",
+            "n_mols": 6,
+            "n_cands": 146,
+            "n_scored": 146,
+            "rdkit": "2025.03.6",
+            "torch": "2.11.0+cu130"
+          }
+        }
+      }
+    },
+    "result_sha256": "f07de9266b9d4844bf27c9a131cfc709512ec913eb3c223f0135c5ef71171a44",
+    "exact_code": true,
+    "exact_console_seal": true,
+    "exact_artifact_bytes": false
+  },
+  "checked_utc": "2026-12-01T06:13:11.443844+00:00"
+}
