@@ -1101,6 +1101,9 @@ def build_mega_v90(
     v90b_ref: str | None = None,
     v90a_ckpt: str = "best_validation_model.pt",
     v90b_ckpt: str = "final_model.pt",
+    v90a_source_type: str = "kernel",
+    v90b_source_type: str = "kernel",
+    machine_shape: str | None = None,
     enable_v90_site1: bool = True,
     enable_v90_site2: bool = True,
     site1_w_v1: float = 0.05,
@@ -1156,10 +1159,13 @@ def build_mega_v90(
         ]
 
     kernel_sources = list(meta.get("kernel_sources") or [])
+    dataset_sources = list(meta.get("dataset_sources") or [])
     # Normalize producer ref
     kernel_sources = [k if k != "popwenman/casmi26-scorer-train-v80" else "popwenman/casmi26-scorer-train-v80/1" for k in kernel_sources]
-    if (enable_v90_site1 or enable_v90_site2 or terminal_w_v90 > 0) and v90a_ref not in kernel_sources:
-        kernel_sources.append(v90a_ref)
+    if enable_v90_site1 or enable_v90_site2 or terminal_w_v90 > 0:
+        tgt_a = dataset_sources if v90a_source_type == "dataset" else kernel_sources
+        if v90a_ref not in tgt_a:
+            tgt_a.append(v90a_ref)
 
     if v90b_ref:
         v90b_slug = v90b_ref.split("/")[1]
@@ -1178,8 +1184,9 @@ def build_mega_v90(
                 site2_neural.append([f"*{v90b_slug}*/**/{v90b_ckpt}", s2_b])
             else:
                 site2_neural.append([f"*{v90b_slug}*/**/{v90b_ckpt}", float(site2_w_v90b)])
-        if v90b_ref not in kernel_sources:
-            kernel_sources.append(v90b_ref)
+        tgt_b = dataset_sources if v90b_source_type == "dataset" else kernel_sources
+        if v90b_ref not in tgt_b:
+            tgt_b.append(v90b_ref)
 
     site1_cfg = {
         "w_v1": float(site1_w_v1),
@@ -1280,7 +1287,6 @@ def build_mega_v90(
     if "scorer-v2-model" in cells[27]["source"]:
         raise ValueError("Forbidden 'scorer-v2-model' reference found in Cell 27")
 
-    dataset_sources = list(meta.get("dataset_sources") or [])
     for s in dataset_sources + kernel_sources:
         if "bgunshui" in s or "scorer-v2-model" in s or "vtpid" in s:
             raise ValueError(f"Forbidden unattributable source in metadata: {s}")
@@ -1306,7 +1312,7 @@ def build_mega_v90(
         "dataset_sources": dataset_sources,
         "kernel_sources": kernel_sources,
         "docker_image": meta["docker_image"],
-        "machine_shape": meta.get("machine_shape", "NvidiaTeslaT4"),
+        "machine_shape": machine_shape or meta.get("machine_shape", "NvidiaTeslaT4"),
     }
     (out_dir / "kernel-metadata.json").write_text(json.dumps(new_meta, indent=2) + "\n")
 
@@ -1348,6 +1354,9 @@ if __name__ == "__main__":
     p.add_argument("--v90b-ref", default=None)
     p.add_argument("--v90a-ckpt", default="best_validation_model.pt")
     p.add_argument("--v90b-ckpt", default="final_model.pt")
+    p.add_argument("--v90a-source-type", default="kernel", choices=("kernel", "dataset"))
+    p.add_argument("--v90b-source-type", default="kernel", choices=("kernel", "dataset"))
+    p.add_argument("--machine-shape", default=None)
     p.add_argument("--no-v90-site1", action="store_true", default=False)
     p.add_argument("--no-v90-site2", action="store_true", default=False)
     p.add_argument("--site1-w-v1", type=float, default=0.05)
@@ -1387,6 +1396,9 @@ if __name__ == "__main__":
         v90b_ref=a.v90b_ref,
         v90a_ckpt=a.v90a_ckpt,
         v90b_ckpt=a.v90b_ckpt,
+        v90a_source_type=a.v90a_source_type,
+        v90b_source_type=a.v90b_source_type,
+        machine_shape=a.machine_shape,
         enable_v90_site1=not a.no_v90_site1,
         enable_v90_site2=not a.no_v90_site2,
         site1_w_v1=a.site1_w_v1,
