@@ -1,5 +1,5 @@
 {
-  "status": "GRADE_V2_ADMITTED",
+  "status": "VERIFIED_SCORE",
   "competition_submission": false,
   "blind": {
     "status": "VERIFIED_BLIND",
@@ -61,9 +61,9 @@
       "elapsed_seconds": 28.866
     }
   },
-  "checked_utc": "2026-12-01T05:32:03.991388+00:00",
+  "checked_utc": "2026-12-01T05:32:51.422564+00:00",
   "grade": {
-    "status": "ADMITTED",
+    "status": "VERIFIED_SCORE",
     "ref": "jiyujia/enveda-075-e180121-jestr-tail-score/2",
     "runtime_sha256": "a2c4c29e2a3d312d3a3aee249392bb81c7d584cebbc0dd9c7e2b9ad416fb997d",
     "metadata_sha256": "03c8df8ce430f817dd28402fcb3386d68840ff49ed02bccf6e4ff0dbde557937",
@@ -86,8 +86,1408 @@
       "requested_exact": "HTTP_404"
     },
     "admission": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e180121-jestr-tail-score",
-    "kaggle_status": "RUNNING",
-    "readback_issue": "SSLError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))"
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "scored",
+      "policy": "Terminal stock protected rank 1 and credible library/APEX; same-formula fixed slots 2–5; stock group order plus 0.2 × full tail width × population-z JESTR score over the frozen tail.",
+      "blind_ref": "jiyujia/enveda-075-e180121-jestr-tail/1",
+      "blind_sha256": "0bc279b38a8c4566c297275eb1d2dbbbd33b4ce6339d7649b5aeae91608b86dd",
+      "truth_binding": {
+        "exact_compact_scan_bindings": 299,
+        "distinct_peak_signatures": 299,
+        "ambiguous_scan_signatures": 0
+      },
+      "truth_sha256": "cf0d59f2ea11ea0202eb7d811b8bfd58b2f9723b3ceb5268318cf8659a98a886",
+      "training": {
+        "fold_rows": {
+          "train": 25046,
+          "valid": 3386,
+          "test": 3170
+        },
+        "unparseable_training_literals": 0,
+        "author_split_sha256": "a1650f4baf575aadfe7885123fa415eddd401df3acfc4d13de8533f458657a3d",
+        "author_commit": "a5619c18a85a49171d60ead079684ae667cc0dd0",
+        "normalization_parity_cases": 128,
+        "evaluated_literals": 28432,
+        "workers": 4,
+        "scope": "Author-bundled positive and validation SMILES roster"
+      },
+      "results": {
+        "all": {
+          "cases": 121,
+          "model_scoreable": 120,
+          "stock_truth_in_tail": 23,
+          "strict_wrong_pairs": 16,
+          "comparisons": {
+            "real_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": -0.0013774104683195588,
+              "paired_scaffold_ci95": [
+                -0.00737469171623386,
+                0.00448770491803279
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 4
+            },
+            "precursor_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6964232656016808,
+              "delta_mrr25": -0.002066115702479339,
+              "paired_scaffold_ci95": [
+                -0.008620689655172414,
+                0.003937789026371707
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 4
+            },
+            "zero_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.698902604444656,
+              "delta_mrr25": 0.00041322314049586765,
+              "paired_scaffold_ci95": [
+                -0.006267806267806268,
+                0.007066666666666668
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 3
+            },
+            "shift_minus_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6940816678055376,
+              "delta_mrr25": -0.00440771349862259,
+              "paired_scaffold_ci95": [
+                -0.011904761904761904,
+                0.0024795444266271956
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 6
+            },
+            "shift_plus_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6947703730396974,
+              "delta_mrr25": -0.00371900826446281,
+              "paired_scaffold_ci95": [
+                -0.01081940963519911,
+                0.0030423280423280425
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 6
+            },
+            "real_cosine_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6939439267587056,
+              "delta_mrr25": -0.004545454545454546,
+              "paired_scaffold_ci95": [
+                -0.011548585209743521,
+                0.002016450444132774
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 7
+            },
+            "precursor_cosine_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6932552215245458,
+              "delta_mrr25": -0.005234159779614325,
+              "paired_scaffold_ci95": [
+                -0.012903225806451613,
+                0.0016528925619834717
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 6
+            },
+            "kaggle_scale_real_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.7009687201471353,
+              "delta_mrr25": 0.0024793388429752063,
+              "paired_scaffold_ci95": [
+                -0.003561507936507937,
+                0.00866168405778546
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 5,
+              "rank_losses": 2
+            },
+            "kaggle_scale_precursor_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6991780865383199,
+              "delta_mrr25": 0.0006887052341597794,
+              "paired_scaffold_ci95": [
+                -0.006000150150150151,
+                0.007376277391487576
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 3
+            },
+            "real_vs_precursor": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": 0.00068870523415978,
+              "paired_scaffold_ci95": [
+                -0.004273504273504274,
+                0.006199185531201345
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 3
+            },
+            "real_vs_zero": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": -0.0017906336088154267,
+              "paired_scaffold_ci95": [
+                -0.009153346994535518,
+                0.004637681159420291
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 3
+            },
+            "real_vs_shift_minus": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": 0.003030303030303031,
+              "paired_scaffold_ci95": [
+                -0.0031019959714338025,
+                0.009804725168756034
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 2
+            },
+            "real_vs_shift_plus": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": 0.002341597796143251,
+              "paired_scaffold_ci95": [
+                -0.0032793362540041444,
+                0.008333333333333333
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 2
+            },
+            "real_cosine_vs_precursor_cosine": {
+              "queries": 121,
+              "mrr25": 0.6939439267587056,
+              "delta_mrr25": 0.00068870523415978,
+              "paired_scaffold_ci95": [
+                -0.007588075880758808,
+                0.008477139778325125
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 5,
+              "rank_losses": 5
+            },
+            "kaggle_scale_real_vs_kaggle_scale_precursor": {
+              "queries": 121,
+              "mrr25": 0.7009687201471353,
+              "delta_mrr25": 0.0017906336088154271,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.005093482905982909
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 0
+            },
+            "strict_wrong_pair": {
+              "queries": 16,
+              "mrr25": 0.7500728438228438,
+              "delta_mrr25": -0.010416666666666668,
+              "paired_scaffold_ci95": [
+                -0.03125,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 11,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 13,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 15,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 1
+            }
+          }
+        },
+        "identity_held": {
+          "cases": 121,
+          "model_scoreable": 120,
+          "stock_truth_in_tail": 23,
+          "strict_wrong_pairs": 16,
+          "comparisons": {
+            "real_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": -0.0013774104683195588,
+              "paired_scaffold_ci95": [
+                -0.00737469171623386,
+                0.00448770491803279
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 4
+            },
+            "precursor_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6964232656016808,
+              "delta_mrr25": -0.002066115702479339,
+              "paired_scaffold_ci95": [
+                -0.008620689655172414,
+                0.003937789026371707
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 4
+            },
+            "zero_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.698902604444656,
+              "delta_mrr25": 0.00041322314049586765,
+              "paired_scaffold_ci95": [
+                -0.006267806267806268,
+                0.007066666666666668
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 3
+            },
+            "shift_minus_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6940816678055376,
+              "delta_mrr25": -0.00440771349862259,
+              "paired_scaffold_ci95": [
+                -0.011904761904761904,
+                0.0024795444266271956
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 6
+            },
+            "shift_plus_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6947703730396974,
+              "delta_mrr25": -0.00371900826446281,
+              "paired_scaffold_ci95": [
+                -0.01081940963519911,
+                0.0030423280423280425
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 6
+            },
+            "real_cosine_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6939439267587056,
+              "delta_mrr25": -0.004545454545454546,
+              "paired_scaffold_ci95": [
+                -0.011548585209743521,
+                0.002016450444132774
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 7
+            },
+            "precursor_cosine_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6932552215245458,
+              "delta_mrr25": -0.005234159779614325,
+              "paired_scaffold_ci95": [
+                -0.012903225806451613,
+                0.0016528925619834717
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 6
+            },
+            "kaggle_scale_real_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.7009687201471353,
+              "delta_mrr25": 0.0024793388429752063,
+              "paired_scaffold_ci95": [
+                -0.003561507936507937,
+                0.00866168405778546
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 5,
+              "rank_losses": 2
+            },
+            "kaggle_scale_precursor_vs_stock": {
+              "queries": 121,
+              "mrr25": 0.6991780865383199,
+              "delta_mrr25": 0.0006887052341597794,
+              "paired_scaffold_ci95": [
+                -0.006000150150150151,
+                0.007376277391487576
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 3
+            },
+            "real_vs_precursor": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": 0.00068870523415978,
+              "paired_scaffold_ci95": [
+                -0.004273504273504274,
+                0.006199185531201345
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 3,
+              "rank_losses": 3
+            },
+            "real_vs_zero": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": -0.0017906336088154267,
+              "paired_scaffold_ci95": [
+                -0.009153346994535518,
+                0.004637681159420291
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 3
+            },
+            "real_vs_shift_minus": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": 0.003030303030303031,
+              "paired_scaffold_ci95": [
+                -0.0031019959714338025,
+                0.009804725168756034
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 2
+            },
+            "real_vs_shift_plus": {
+              "queries": 121,
+              "mrr25": 0.6971119708358405,
+              "delta_mrr25": 0.002341597796143251,
+              "paired_scaffold_ci95": [
+                -0.0032793362540041444,
+                0.008333333333333333
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 4,
+              "rank_losses": 2
+            },
+            "real_cosine_vs_precursor_cosine": {
+              "queries": 121,
+              "mrr25": 0.6939439267587056,
+              "delta_mrr25": 0.00068870523415978,
+              "paired_scaffold_ci95": [
+                -0.007588075880758808,
+                0.008477139778325125
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 5,
+              "rank_losses": 5
+            },
+            "kaggle_scale_real_vs_kaggle_scale_precursor": {
+              "queries": 121,
+              "mrr25": 0.7009687201471353,
+              "delta_mrr25": 0.0017906336088154271,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.005093482905982909
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 74,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 97,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 106,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 0
+            },
+            "strict_wrong_pair": {
+              "queries": 16,
+              "mrr25": 0.7500728438228438,
+              "delta_mrr25": -0.010416666666666668,
+              "paired_scaffold_ci95": [
+                -0.03125,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 11,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 13,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 15,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 1
+            }
+          }
+        },
+        "strict_scaffold_held": {
+          "cases": 38,
+          "model_scoreable": 38,
+          "stock_truth_in_tail": 6,
+          "strict_wrong_pairs": 6,
+          "comparisons": {
+            "real_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.675668629615998,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                -0.013157894736842105,
+                0.013157894736842105
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 1
+            },
+            "precursor_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6800545945282788,
+              "delta_mrr25": 0.004385964912280702,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.013157894736842105
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 0
+            },
+            "zero_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6800545945282788,
+              "delta_mrr25": 0.004385964912280702,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.013157894736842105
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 0
+            },
+            "shift_minus_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6800545945282788,
+              "delta_mrr25": 0.004385964912280702,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.013157894736842105
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 0
+            },
+            "shift_plus_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6778616120721385,
+              "delta_mrr25": 0.002192982456140352,
+              "paired_scaffold_ci95": [
+                -0.006578947368421051,
+                0.013157894736842105
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 1
+            },
+            "real_cosine_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6787388050545945,
+              "delta_mrr25": 0.003070175438596492,
+              "paired_scaffold_ci95": [
+                -0.003947368421052631,
+                0.013157894736842105
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 1
+            },
+            "precursor_cosine_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6721598576861735,
+              "delta_mrr25": -0.0035087719298245606,
+              "paired_scaffold_ci95": [
+                -0.018421052631578946,
+                0.009649122807017546
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 2
+            },
+            "kaggle_scale_real_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6822475769844191,
+              "delta_mrr25": 0.006578947368421052,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.01754385964912281
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 0
+            },
+            "kaggle_scale_precursor_vs_stock": {
+              "queries": 38,
+              "mrr25": 0.6822475769844191,
+              "delta_mrr25": 0.006578947368421052,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.01754385964912281
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 0
+            },
+            "real_vs_precursor": {
+              "queries": 38,
+              "mrr25": 0.675668629615998,
+              "delta_mrr25": -0.004385964912280702,
+              "paired_scaffold_ci95": [
+                -0.013157894736842105,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 1
+            },
+            "real_vs_zero": {
+              "queries": 38,
+              "mrr25": 0.675668629615998,
+              "delta_mrr25": -0.004385964912280702,
+              "paired_scaffold_ci95": [
+                -0.013157894736842105,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 1
+            },
+            "real_vs_shift_minus": {
+              "queries": 38,
+              "mrr25": 0.675668629615998,
+              "delta_mrr25": -0.004385964912280702,
+              "paired_scaffold_ci95": [
+                -0.013157894736842105,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 1
+            },
+            "real_vs_shift_plus": {
+              "queries": 38,
+              "mrr25": 0.675668629615998,
+              "delta_mrr25": -0.002192982456140352,
+              "paired_scaffold_ci95": [
+                -0.013157894736842105,
+                0.006578947368421051
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 1,
+              "rank_losses": 1
+            },
+            "real_cosine_vs_precursor_cosine": {
+              "queries": 38,
+              "mrr25": 0.6787388050545945,
+              "delta_mrr25": 0.006578947368421052,
+              "paired_scaffold_ci95": [
+                -0.0026315789473684206,
+                0.019298245614035085
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 2,
+              "rank_losses": 1
+            },
+            "kaggle_scale_real_vs_kaggle_scale_precursor": {
+              "queries": 38,
+              "mrr25": 0.6822475769844191,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 23,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 29,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 32,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 0
+            },
+            "strict_wrong_pair": {
+              "queries": 6,
+              "mrr25": 0.6818181818181818,
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "cutoffs": {
+                "1": {
+                  "count": 4,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "5": {
+                  "count": 4,
+                  "gained": 0,
+                  "lost": 0
+                },
+                "25": {
+                  "count": 5,
+                  "gained": 0,
+                  "lost": 0
+                }
+              },
+              "rank_gains": 0,
+              "rank_losses": 0
+            }
+          }
+        }
+      },
+      "individual_rows_exported": false,
+      "competition_submission": false,
+      "runtime_sha256": "a2c4c29e2a3d312d3a3aee249392bb81c7d584cebbc0dd9c7e2b9ad416fb997d"
+    },
+    "aggregate_sha256": "f57454215f1401bcdb20286710c8bf2fe0a3e68dd7e04e97ebbb894d9ceb9c32",
+    "readback_source_matches": true
   },
   "prior_grade": {
     "status": "PACKAGED",

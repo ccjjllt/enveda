@@ -1,0 +1,343 @@
+{
+  "status": "VERIFIED_SCORE",
+  "competition_submission": false,
+  "previous_fit": {
+    "ref": "jiyujia/enveda-075-native-fragment-chain-fit/1",
+    "runtime_sha256": "b4f0abc9c7c313ddba84faea222dea12c5cac9b4b7d442e8bba754cf16fa3371",
+    "metadata_sha256": "49bb1e9b6304cbfccaff93f0f430b4843e70a78d2551eda27af036ea165d763e",
+    "mounts": [
+      "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+      "jiyujia/enveda-075-cr1-official-train-inventory/2"
+    ],
+    "output": "native_fragment_chain_fit.json",
+    "device": "CPU",
+    "role": "train",
+    "competition_submission": false,
+    "admission": "Kaggle CLI acknowledged exact v1",
+    "kaggle_status": "ERROR",
+    "remote_errors": [
+      "Traceback (most recent call last):",
+      "ValueError: The frozen graph inventory does not match the selected endpoint identities"
+    ],
+    "cause": "The CR1 inventory and hard-isomer archive define different candidate populations and split roles. Use the exact dual-energy candidate archive named by both frozen hard-isomer seals."
+  },
+  "fit": {
+    "ref": "jiyujia/enveda-075-native-fragment-chain-fit/2",
+    "runtime_sha256": "a641480165dd803717885233e979c01337f0454de837e2052289b5494b3d2a6d",
+    "metadata_sha256": "4447caa46fe7dd3d9227250b4354bfd95880081daa9f8f7d039579e9c224abaa",
+    "mounts": [
+      "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+      "jiyujia/enveda-075-dual-energy-pair-supply/2"
+    ],
+    "output": "native_fragment_chain_fit.json",
+    "device": "CPU",
+    "role": "train",
+    "graph_source": {
+      "ref": "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "sha256": "9b2deb821d94e0771ac2531f6528308ce04d4ab5053fd0aba8d6b25550197192"
+    },
+    "competition_submission": false,
+    "admission": "Kaggle CLI acknowledged exact v2",
+    "kaggle_status": "COMPLETE",
+    "status": "VERIFIED",
+    "output_sha256": "e801859879064140c6861e808e86c97b8212232a9bdee82f3ac659b163119bc9",
+    "exact_source": true,
+    "result": {
+      "status": "sealed",
+      "policy": "Use the exact frozen 40 eV Enveda-180 hard-isomer pair roles. A sequential hypothesis requires a closed-shell carbon-containing parent product from a bridge cut and a retained subfragment from one additional cut in that product. Require both neutral losses to be composition- and mass-feasible. Match the same one-to-one peak assignments in each arm. Compare shared marginal intensity-rank features with additional joint-match excess terms for true links or degree-preserving rewirings within loss bands. Fit the same weighted conditional logistic model by formula on the train-only role, then score individual candidate choices and reciprocal spectrum assignments on the detached validation role. Outputs contain only trained coefficients and aggregate scores.",
+      "role": {
+        "ref": "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+        "sha256": "e1c46eda85e13ebe0671122aa54135249c35276adb7555a7960dbe1610e8a9d2"
+      },
+      "selection": {
+        "train": "f7c677ff312cf09a36193cab1c7bc11fc8bc3f7531b40f26e9d292721d62dba1",
+        "validation": "a720ce644500b879ae8d1a1f5f0c04b472de1dcacf08be8a0a08f3ae1c9fbd67"
+      },
+      "held_formula_sha256": "c4dec74302cfc5d2d9a84633f0506a12456723ede10f97c4036965ebff88206c",
+      "coverage": {
+        "pairs": 337,
+        "with_both_candidate_graphs": 336,
+        "with_correct_joint_peaks": 336,
+        "with_rewired_relationships": 333,
+        "edges": 174783,
+        "rewired_edges": 68809
+      },
+      "coefficients": {
+        "marginal": [
+          9.070637320300419,
+          4.116121378533028,
+          -4.267851014999045,
+          -32.36536631247697,
+          8.847890357996889,
+          16.070368910264655,
+          -2.0771627777666004,
+          6.034423980887872,
+          5.414835154539955
+        ],
+        "chain": [
+          9.961253069867018,
+          3.027928481220087,
+          -3.449735078662196,
+          -30.15420397728822,
+          8.568821326668553,
+          15.69820936075168,
+          -1.656689178816907,
+          6.723617530316317,
+          5.735834885841946,
+          -14.231452535242852,
+          3.854788524844065,
+          -8.067408129449483,
+          3.279638208378065,
+          -3.7703468459195366,
+          1.407652335100633,
+          -16.904314616492556,
+          4.082790920092531
+        ],
+        "rewired": [
+          8.83889385859577,
+          4.031392729649535,
+          -4.121468751869954,
+          -30.83536013924888,
+          8.622513720104521,
+          14.911203781027565,
+          -2.3101909831362186,
+          6.137824332310522,
+          5.564090006088676,
+          -2.57538552136165,
+          0.8969377866383051,
+          -0.3811411723921297,
+          -0.005490233169615353,
+          5.097653889994535,
+          -1.2090699784427081,
+          -2.8492725226242483,
+          0.30136383859423393
+        ]
+      },
+      "competition_submission": false,
+      "seconds": 11.227
+    }
+  },
+  "checked_utc": "2026-12-01T06:43:50.281861+00:00",
+  "score": {
+    "ref": "jiyujia/enveda-075-native-fragment-chain-score/1",
+    "runtime_sha256": "bd71b33c3afbb99b90464cb064a89b7df26d80ec9ffa9f84bbfdfab3c451c39d",
+    "metadata_sha256": "da15db61dbf7e280dec23f2cfd161fa15cacee10892d8a3262a18918f75c2590",
+    "mounts": [
+      "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+      "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "jiyujia/enveda-075-native-fragment-chain-fit/2"
+    ],
+    "output": "native_fragment_chain_result.json",
+    "device": "CPU",
+    "role": "validation",
+    "graph_source": {
+      "ref": "jiyujia/enveda-075-dual-energy-pair-supply/2",
+      "sha256": "9b2deb821d94e0771ac2531f6528308ce04d4ab5053fd0aba8d6b25550197192"
+    },
+    "competition_submission": false,
+    "admission": "Kaggle CLI acknowledged exact v1",
+    "kaggle_status": "COMPLETE",
+    "status": "VERIFIED",
+    "output_sha256": "6be27edfcdb3acafc134c7d8ad98ed6a4c6217cd7b16f0c664a10a7d0fe54940",
+    "exact_source": true,
+    "result": {
+      "status": "scored",
+      "policy": "Use the exact frozen 40 eV Enveda-180 hard-isomer pair roles. A sequential hypothesis requires a closed-shell carbon-containing parent product from a bridge cut and a retained subfragment from one additional cut in that product. Require both neutral losses to be composition- and mass-feasible. Match the same one-to-one peak assignments in each arm. Compare shared marginal intensity-rank features with additional joint-match excess terms for true links or degree-preserving rewirings within loss bands. Fit the same weighted conditional logistic model by formula on the train-only role, then score individual candidate choices and reciprocal spectrum assignments on the detached validation role. Outputs contain only trained coefficients and aggregate scores.",
+      "validation": {
+        "ref": "jiyujia/enveda-075-native-hard-pairs-m060-validation/1",
+        "sha256": "9b2831c260edacbf55dba38193ccc0cc153ccd46f728044e8205111b1ac83576"
+      },
+      "training": {
+        "ref": "jiyujia/enveda-075-native-hard-pairs-m060-train/1",
+        "sha256": "e1c46eda85e13ebe0671122aa54135249c35276adb7555a7960dbe1610e8a9d2"
+      },
+      "fit": {
+        "ref": "jiyujia/enveda-075-native-fragment-chain-fit/2",
+        "sha256": "e801859879064140c6861e808e86c97b8212232a9bdee82f3ac659b163119bc9"
+      },
+      "coverage": {
+        "pairs": 51,
+        "with_both_candidate_graphs": 51,
+        "with_correct_joint_peaks": 50,
+        "with_rewired_relationships": 51,
+        "edges": 27874,
+        "rewired_edges": 11020
+      },
+      "metrics": {
+        "all": {
+          "pairs": 51,
+          "arms": {
+            "marginal": {
+              "top1": 0.49019607843137253,
+              "reciprocal": 0.5294117647058824,
+              "both_correct": 4,
+              "assignment_ties": 26
+            },
+            "chain": {
+              "top1": 0.5098039215686274,
+              "reciprocal": 0.5882352941176471,
+              "both_correct": 6,
+              "assignment_ties": 26
+            },
+            "rewired": {
+              "top1": 0.5294117647058824,
+              "reciprocal": 0.5980392156862745,
+              "both_correct": 9,
+              "assignment_ties": 3
+            }
+          },
+          "contrasts": {
+            "chain_vs_marginal": {
+              "top1": {
+                "delta": 0.0196078431372549,
+                "formula_bootstrap_ci95": [
+                  -0.019230769230769232,
+                  0.06
+                ]
+              },
+              "reciprocal": {
+                "delta": 0.058823529411764705,
+                "formula_bootstrap_ci95": [
+                  0.0,
+                  0.13725490196078433
+                ]
+              }
+            },
+            "chain_vs_rewired": {
+              "top1": {
+                "delta": -0.0196078431372549,
+                "formula_bootstrap_ci95": [
+                  -0.09803921568627451,
+                  0.05555555555555555
+                ]
+              },
+              "reciprocal": {
+                "delta": -0.00980392156862745,
+                "formula_bootstrap_ci95": [
+                  -0.15,
+                  0.13
+                ]
+              }
+            }
+          }
+        },
+        "observed_joint": {
+          "pairs": 50,
+          "arms": {
+            "marginal": {
+              "top1": 0.49,
+              "reciprocal": 0.53,
+              "both_correct": 4,
+              "assignment_ties": 25
+            },
+            "chain": {
+              "top1": 0.51,
+              "reciprocal": 0.59,
+              "both_correct": 6,
+              "assignment_ties": 25
+            },
+            "rewired": {
+              "top1": 0.53,
+              "reciprocal": 0.6,
+              "both_correct": 9,
+              "assignment_ties": 2
+            }
+          },
+          "contrasts": {
+            "chain_vs_marginal": {
+              "top1": {
+                "delta": 0.02,
+                "formula_bootstrap_ci95": [
+                  -0.02,
+                  0.061224489795918366
+                ]
+              },
+              "reciprocal": {
+                "delta": 0.06,
+                "formula_bootstrap_ci95": [
+                  0.0,
+                  0.13725490196078433
+                ]
+              }
+            },
+            "chain_vs_rewired": {
+              "top1": {
+                "delta": -0.02,
+                "formula_bootstrap_ci95": [
+                  -0.10204081632653061,
+                  0.06
+                ]
+              },
+              "reciprocal": {
+                "delta": -0.01,
+                "formula_bootstrap_ci95": [
+                  -0.15306122448979592,
+                  0.1326530612244898
+                ]
+              }
+            }
+          }
+        },
+        "mutable_links": {
+          "pairs": 51,
+          "arms": {
+            "marginal": {
+              "top1": 0.49019607843137253,
+              "reciprocal": 0.5294117647058824,
+              "both_correct": 4,
+              "assignment_ties": 26
+            },
+            "chain": {
+              "top1": 0.5098039215686274,
+              "reciprocal": 0.5882352941176471,
+              "both_correct": 6,
+              "assignment_ties": 26
+            },
+            "rewired": {
+              "top1": 0.5294117647058824,
+              "reciprocal": 0.5980392156862745,
+              "both_correct": 9,
+              "assignment_ties": 3
+            }
+          },
+          "contrasts": {
+            "chain_vs_marginal": {
+              "top1": {
+                "delta": 0.0196078431372549,
+                "formula_bootstrap_ci95": [
+                  -0.019230769230769232,
+                  0.06
+                ]
+              },
+              "reciprocal": {
+                "delta": 0.058823529411764705,
+                "formula_bootstrap_ci95": [
+                  0.0,
+                  0.13725490196078433
+                ]
+              }
+            },
+            "chain_vs_rewired": {
+              "top1": {
+                "delta": -0.0196078431372549,
+                "formula_bootstrap_ci95": [
+                  -0.09803921568627451,
+                  0.05555555555555555
+                ]
+              },
+              "reciprocal": {
+                "delta": -0.00980392156862745,
+                "formula_bootstrap_ci95": [
+                  -0.15,
+                  0.13
+                ]
+              }
+            }
+          }
+        }
+      },
+      "competition_submission": false,
+      "seconds": 5.335
+    }
+  }
+}

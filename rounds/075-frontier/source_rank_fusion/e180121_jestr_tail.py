@@ -259,7 +259,24 @@ def blind():
     print(json.dumps(report, allow_nan=False), flush=True)
 
 
+def exposure_row(literal):
+    mol = Chem.MolFromSmiles(literal)
+    if mol is None:
+        return None
+    formula = tuple(sorted(Counter(a.GetSymbol() for a in mol.GetAtoms() if a.GetSymbol() != 'H').items()))
+    Chem.RemoveStereochemistry(mol)
+    canonical = TAUT.Canonicalize(mol)
+    key = Chem.MolToInchiKey(canonical)[:14]
+    if len(key) != 14:
+        return None
+    raw = generic_mol(MurckoScaffold.GetScaffoldForMol(mol))
+    core = generic_mol(MurckoScaffold.GetScaffoldForMol(canonical))
+    return (key, formula), raw, core
+
+
 def author_exposure():
+    from multiprocessing import get_context
+    import os
     import pickle
 
     class PrimitiveUnpickler(pickle.Unpickler):
@@ -274,22 +291,39 @@ def author_exposure():
         raise ValueError('Unexpected author split keys')
     if any(not isinstance(rows, list) or not all(isinstance(x, str) for x in rows) for rows in split.values()):
         raise ValueError('Author split is not a fold-to-SMILES list')
-    seen, scaffolds, invalid = set(), set(), 0
-    for literal in sorted(set(split['train']) | set(split['valid'])):
+    literals = sorted(set(split['train']) | set(split['valid']))
+    stride = max(1, len(literals) // 128)
+    checked_count = 0
+    for literal in literals[::stride][:128]:
         profile = describe(literal)
+        actual = exposure_row(literal)
         if profile is None:
-            invalid += 1
-            continue
-        identity = identify(literal)
-        if identity is not None:
-            seen.add(identity)
-        mol = Chem.MolFromSmiles(literal)
-        Chem.RemoveStereochemistry(mol)
-        raw_scaffold = generic_mol(MurckoScaffold.GetScaffoldForMol(mol))
-        scaffolds.update(x for x in (profile[3], raw_scaffold) if x)
+            if actual is not None:
+                raise ValueError('Shared canonicalization changed an excluded training structure')
+        else:
+            mol = Chem.MolFromSmiles(literal)
+            Chem.RemoveStereochemistry(mol)
+            raw_core = generic_mol(MurckoScaffold.GetScaffoldForMol(mol))
+            if actual != (identify(literal), raw_core, profile[3]):
+                raise ValueError('Shared canonicalization differs from the frozen identity/scaffold rule')
+        checked_count += 1
+    seen, scaffolds, invalid = set(), set(), 0
+    workers = min(4, len(os.sched_getaffinity(0)))
+    with get_context('fork').Pool(workers) as pool:
+        for i, result in enumerate(pool.imap_unordered(exposure_row, literals, chunksize=32), 1):
+            if result is None:
+                invalid += 1
+            else:
+                identity, raw_core, canonical_core = result
+                seen.add(identity)
+                scaffolds.update(core for core in (raw_core, canonical_core) if core)
+            if i % 4000 == 0:
+                print(f'Normalized {i} of {len(literals)} official JESTR training structures', flush=True)
     return seen, scaffolds, dict(fold_rows={fold: len(rows) for fold, rows in split.items()},
                                  unparseable_training_literals=invalid, author_split_sha256=sha256(raw).hexdigest(),
-                                 author_commit=AUTHOR_COMMIT, scope='Author-bundled positive and validation SMILES roster')
+                                 author_commit=AUTHOR_COMMIT, normalization_parity_cases=checked_count,
+                                 evaluated_literals=len(literals), workers=workers,
+                                 scope='Author-bundled positive and validation SMILES roster')
 
 
 def grade():
@@ -396,7 +430,7 @@ def build(stage, out, blind_receipt=None, author_split=None, version=1):
                             BLIND_PIN=receipt['aggregate_sha256'],
                             AUTHOR_SPLIT=base64.b64encode(zlib.compress(raw_split, 9)).decode())
         code += [functions(HERE / 'npx_head_protection.py', ('summary',)),
-                 *map(getsource, (author_exposure, grade, aggregate)), 'identify = identity_function()']
+                 *map(getsource, (exposure_row, author_exposure, grade, aggregate)), 'identify = identity_function()']
         mounts.append(receipt['ref'])
         datasets.append(truth['compact_ref'])
         slug, outputs, entry = SLUG + '-score', [GRADE], 'grade()'
