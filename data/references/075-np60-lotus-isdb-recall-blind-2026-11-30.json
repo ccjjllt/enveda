@@ -1,0 +1,83 @@
+{
+  "ref": "qingyu1232/enveda-075-np60-lotus-isdb-recall/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T12:06:08+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": true,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "qingyu1232/enveda-075-lotus-isdb-positive-index/1",
+    "jiyujia/enveda-075-0511-np60-native-top5/1",
+    "jiyujia/enveda-075-npx-vt-c41-joint/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "ab5e37561b50466e473e97ca242762a47354689fe68262c2ee388f52e79557ef",
+  "metadata_sha256": "ea3de4200dd4ed0ac80a9b0d45ebfd1ff015cc26380cd4e981252d4d6d91598c",
+  "observer_output": "np60_lotus_isdb_recall_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-np60-lotus-isdb-recall",
+  "anonymous_query_bytes_in_package": true,
+  "label_bytes_in_package": false,
+  "labels_mounted": false,
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "656a16827df1b74018adf8b059656bb6e144063308d0af120ac4c944356dc735",
+  "result": {
+    "status": "sealed",
+    "cases": 60,
+    "scans": 98,
+    "no_labels": true,
+    "competition_submission": false,
+    "policy": "Use unchanged measured NP60 spectra with explicit protonated positive mode and 10 ppm precursor windows. Use the original joint unrestricted 25-candidate order, preserve its first 20 positions, and keep previously protected queries unchanged. Evaluate only official identities absent from all original source branches and the joint order. Greedy distinct sqrt-intensity cosine uses absolute 0.01 Da or 20 ppm, whichever is larger. Exclude peaks at or above precursor minus 0.5 Da. A qualifying real score needs at least six matched peaks and cosine at least .2 in some explicitly protonated scan. Fill up to five positions with novel qualifiers. Use the same per-query budget for mass-error and permuted spectral-score controls. Report the novelty oracle and detach labels until after writing the order seal. No formal submission.",
+    "budget": 25,
+    "protected_head": 20,
+    "arms": [
+      "v4",
+      "real_peaks",
+      "mass_error",
+      "permuted_peaks"
+    ],
+    "counts": {
+      "native_protonated": 48,
+      "native_cases": 47,
+      "eligible": 47,
+      "spectrum_parity": 60,
+      "reservoir_cases": 27,
+      "action_cases": 10,
+      "total_slots": 49,
+      "distinct_novel_candidates": 1373,
+      "permuted_distinct_cases": 10
+    },
+    "source_pins": {
+      "archive": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+      "query": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+      "joint": "2fca8b879bc2c06b2ffa238283f6e3abffbee28929323d1bd5865ff783815b23",
+      "joint_orders": "62ffe05c47db339cb79198542ff4f92fd755edcd01fbe9e072b41a334b8da252",
+      "slates": {
+        "koushik_stock.csv": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+        "submission_before_vt.csv": "97a6a005dd379cfdd1ea1633d940c31341e86a9be5c78af1d0b41ae8b3e210dc"
+      },
+      "inputs": {
+        "effective_query_spectra.parquet": "1b1431a7ee13652fc037781dc05aa5284a0e52292ee57d5fa531764eb1511531",
+        "four_source_lists.json": "68d95a7f2d215c8db39ce08d75e4d8ff65b71afce268fd1f1f768ce0b029aad1",
+        "pc_lists.json": "ee1b424851860bc77d293fdb16fd0c80d288337a9c1428caf9c205cad9f63f7f",
+        "vt_lists.json": "2e707fb3e008e5629c20353455289b78429f3c0509a0bb031d18e82d043ab5fb",
+        "frozen_candidate_evidence.parquet": "1980376090633dadfc067f09cea212e941903f58584fdfcd97dfec612bfea063",
+        "final_top5_c41_provenance.json": "106d2f4316cdae413fb655b3f4b0059eb483bfc3d630ff20dec0d237decb266f"
+      },
+      "execution": "ee0de1632fec02c93777fe860d970ae9893605317646708f42200257ee8b603f",
+      "engine": "916a35c1a6eae60a0719d8564dc93d1a5a3819791fee1d1d73bf76be37fed85c",
+      "effective": "1b1431a7ee13652fc037781dc05aa5284a0e52292ee57d5fa531764eb1511531",
+      "index_ref": "qingyu1232/enveda-075-lotus-isdb-positive-index/1",
+      "index": "31f21684adaec5ee37370c8ca616b05323dcd658b18432401264988bfb3da440",
+      "database": "ca59b55ca69bc15c2fd7fc94c1b1d874183186c078a37c4fa7742f7d289b9eb1"
+    },
+    "predictions_sha256": "9efb351fad9af163ae2bf1902e3ae84d38424307be5d046fc2c06b958e133977"
+  }
+}

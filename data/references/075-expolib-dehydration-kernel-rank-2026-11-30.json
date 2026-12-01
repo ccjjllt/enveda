@@ -1,0 +1,62 @@
+{
+  "ref": "jiyujia/enveda-075-expolib-dehydration-kernel/1",
+  "observer_output": "expolib_dehydration_kernel_seal.json",
+  "remote_timeout_seconds": 1200,
+  "runtime_sha256": "2a92339d56e4fe8c50cc5fe4eb7032c787427a630129568f26bfffc28a152d99",
+  "metadata_sha256": "8c00710a19166d8962ddd8381bba0e878ae77a3539b7f2749aebdc7db09f6e0c",
+  "kernel_sources": [
+    "jiyujia/enveda-075-expolib-zenotof-xfer-freeze/1",
+    "jiyujia/enveda-075-expolib-zenotof-xfer-rank/1",
+    "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+    "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+    "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet"
+  ],
+  "competition_sources": [],
+  "mounts_verified": true,
+  "status": "VERIFIED_SEAL",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T17:25:17+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "aggregate_sha256": "70b7a8e9ede80b7d4a642ae5eb8f2c558cfe6b75ee650122f7e505a19ff73e8d",
+  "result": {
+    "author_sha256": "16d69576b10bd2582e36e08ed95104798d18cba549ce2d94e3df68da22df906b",
+    "base_parity": 3,
+    "candidate_positions": 314,
+    "cases": 3,
+    "competition_submission": false,
+    "competition_test_read": false,
+    "development": {
+      "calibration": 12,
+      "calibration_rr": {
+        "0.0": 0.3505281279178338,
+        "0.125": 0.3479760843731432,
+        "0.25": 0.33332727321697914,
+        "0.5": 0.21579237755708347,
+        "0.75": 0.1530528023175082
+      },
+      "paired_wrong": 2,
+      "status": "fitted",
+      "target": 3,
+      "training": 329,
+      "weight": 0.0
+    },
+    "excluded_candidate_formulas": 10,
+    "fixed_weight": 0.25,
+    "freeze_sha256": "b3c61b1e430bf65218c7cd5b9e34e255bc8c07ac753786afec6a3244b9e16abc",
+    "labels_mounted": false,
+    "matched_measured_wrong_cases": 0,
+    "orders_sha256": "0e01b16d5e6c3743c52e16ad3c13b09458234beb310d4eeb09f4bba5cefa39c7",
+    "original_rank_sha256": "03752cb663343995a93de94d1107f3056fb1e2f2b737af2b35acf76ec920e743",
+    "policy": "Three independent ZenoTOF single-dehydration spectra whose identities are absent from train and APEX; no held-out generic scaffold or same-source collision-energy-matched wrong-spectrum pair. Use the exact previous Main 10 ppm roster, three C34 checkpoints, and complete per-query order. Exclude every neutral formula in the scoreable anonymous windows from the original training and calibration cohorts. Apply the predefined .25 residual weight regardless of the original disjoint calibration choice. Match the weight for the pooled residual prior and a deterministic circular product-ion shift on the same measured spectra. The shifted control is not another measured spectrum. Preserve the original candidate membership and bind the recomputed original order to the already sealed reference. Grade only after sealing. This is an independent three-case check of transfer, without evidence of scaffold generalization.",
+    "scaffold_unseen": 0,
+    "status": "sealed"
+  }
+}

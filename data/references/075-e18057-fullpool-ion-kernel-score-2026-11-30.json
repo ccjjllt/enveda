@@ -1,0 +1,182 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-fullpool-ion-kernel-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T16:45:56+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e18057-fullpool-ion-kernel/1",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2",
+    "jiyujia/enveda-075-0511-e18057-score/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "a6924b711e65ea8b4f76cfee2a306e38cf80c12df81c2e2e70b5f2a069c10950",
+  "metadata_sha256": "c7477f5a5a4764854110f982d10a7b1f3787b17ed0a150c98deb189d3dd5fd0c",
+  "observer_output": "e18057_fullpool_ion_kernel_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-fullpool-ion-kernel-score",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "blind_pin": "ea2b30d78b08a1cb3b2a9d649ea1d9aaab1cb3cfaf0e3abe2f54ac469f83b1b3",
+    "results": {
+      "[M+NH4]+": {
+        "c34": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "real": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "prior": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "wrong": {
+          "cases": 15,
+          "scoreable": 13,
+          "ranks": {
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "fixed": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        }
+      },
+      "[M-H2O+H]+": {
+        "c34": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        },
+        "real": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        },
+        "prior": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        },
+        "wrong": {
+          "cases": 21,
+          "scoreable": 18,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.027777777777777776
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.027777777777777776
+          }
+        },
+        "fixed": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 2,
+            "top100": 2,
+            "mrr25": 0.029100529100529102
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        }
+      }
+    },
+    "no_individual_rows": true,
+    "competition_submission": false,
+    "policy": "Reuse every fingerprintable strict PubChem candidate in the union of the frozen formula routes and the exact 10 ppm native precursor gate. Independently by native adduct, fit a kernel on physical development spectra using inverse-frequency weighted product ions and neutral losses, and learn to predict the residual of the true C34 bits after the native C34 logit response. Exclude all blinded proposed formulas before fitting and exclude calibration formulas from training. Select the correction weight on disjoint calibration windows of one true structure and 16 same-formula and measured-mass negative candidates, including zero; also report a fixed .25 probe. Compare a pooled bit prior and nearest same-adduct 10 Da wrong spectra at the same weight. Rank all strict candidates, deduplicate by metric identity, and attach evaluation labels only after sealing."
+  },
+  "aggregate_sha256": "2c5e5036b873826ce912868b711c85cd31d7a3238850aec41faf1193f3b098bd",
+  "detached_labels_encoded": false
+}

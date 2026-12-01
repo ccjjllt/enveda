@@ -1,0 +1,103 @@
+{
+  "ref": "jiyujia/enveda-075-v80-split-bridge-fragments/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T13:24:57.777753+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+    "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/2",
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+    "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "7bc3bd89c0d60d089220f2abf09f2e3abed87fe756c5b33bfccdf9b8dfca855c",
+  "metadata_sha256": "58fba4aeff12c4b2889a6d7f83ea3564ced13f9749bd771531f7e399c0c0f826",
+  "observer_output": "v80_split_bridge_fragments_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-split-bridge-fragments",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "competition_submission": false,
+    "inputs": {
+      "pluskal64": {
+        "archive": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+        "bridge": "jiyujia/enveda-075-pluskal-v80-acquisition-bridge/2",
+        "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+        "cases": 64,
+        "e004_pin": "e4db5211e7bb73b73e6ccfb580d47bb25d6cc63aee9bc0d9347b886fa659a4fd",
+        "early": "e004_candidate_inputs.json",
+        "early_pin": "37cafc54c2519a30dbe0da42cbd3de0fbd12d7884a71e97e82395621fb92d9b2",
+        "gpu": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+        "query": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+        "sample_pin": "13de9814b9596b7fb031132eb0dff593b0b24dcb3cbac94892b27a205691078f",
+        "scans": 128,
+        "scans_pin": "2db0d152448df7f10f8258086820bfa05deea6d5342079e9c1476c5bacf11eca",
+        "seal": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+        "source": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "stock_pin": "5785e4ec41b2fc16cad12c6e600e5e3babf33d5295484339d9088e3f1f48d04a"
+      },
+      "riken80": {
+        "archive": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "bridge": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+        "bridge_pin": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+        "cases": 80,
+        "gpu": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+        "query": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+        "scans": 212,
+        "seal": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+        "stock_pin": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305"
+      }
+    },
+    "new_model_requests": 0,
+    "no_labels": true,
+    "panels": {
+      "pluskal64": {
+        "cases": 64,
+        "donors": 0,
+        "eligible": 48,
+        "exclusive_graph": 39,
+        "observed_split": 0,
+        "pairs": 62,
+        "swaps": {
+          "marginal": 3,
+          "shift_left": 0,
+          "shift_right": 0,
+          "split": 0,
+          "stock": 0,
+          "within": 0,
+          "wrong_donor": 0
+        }
+      },
+      "riken80": {
+        "cases": 80,
+        "donors": 0,
+        "eligible": 27,
+        "exclusive_graph": 26,
+        "observed_split": 0,
+        "pairs": 63,
+        "swaps": {
+          "marginal": 0,
+          "shift_left": 0,
+          "shift_right": 0,
+          "split": 0,
+          "stock": 0,
+          "within": 0,
+          "wrong_donor": 0
+        }
+      }
+    },
+    "plan_sha256": "6cc399e145944be6a47c23ffba1a6ed4a3db2b5c2032cd1c627b8d61ab15ddd2",
+    "policy": "Use the exact guarded terminal five in source-held Pluskal64 first, with official-reference RIKEN80 as a separate FT repeat-acquisition control. Keep at most one same-formula incumbent/challenger transposition. For neutral balanced single-bridge partitions, require the two possible charge-retaining ends, separated by at least 0.10 Da, to appear exclusively in different original measured spectra; neither spectrum may contain both. A product pair must be unique to one candidate within tolerance. Swap only if exactly one contender or incumbent has evidence. Compare within-scan exclusive pairs, repeated individual candidate-specific masses, two opposite 35 mDa partner shifts preserving the product mass sum, and acquisition/10ppm-matched cross-query wrong peaks where available. Use at most two original distinct spectra and never infer a missing collision energy. This tests a structural hypothesis, without assigning a reaction or treating the two charged ends as one event. No fitting or submission.",
+    "status": "sealed"
+  },
+  "aggregate_sha256": "ea2ffbf7d2a74f6e268c47292c0764868c27c20986d2bedc382b030952862055"
+}

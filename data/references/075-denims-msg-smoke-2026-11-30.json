@@ -1,0 +1,74 @@
+{
+  "ref": "zhuating/enveda-075-denims-msg-e180121-smoke/3",
+  "status": "VERIFIED_ENCODER_SMOKE",
+  "checked_utc": "2026-11-30T19:46:21.367829+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_inputs": false,
+  "competition_submission": false,
+  "remote_timeout_seconds": 900,
+  "runtime_sha256": "3dfa9e618fa6b546fab980e8e5848fd9c200dea0d646ef0e55b92eaefe76bfef",
+  "metadata_sha256": "ae5bbe1527297db3a0873ba1f3106aff52350b70768d20469956b987d96db15e",
+  "kernel_sources": [
+    "zhuating/enveda-075-denims-msg-assets/1",
+    "zhuating/enveda-075-denims-msg-static/1",
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+    "zhuating/enveda-075-e180121-v80-source-held/1"
+  ],
+  "weights_sha256": "9d4d722af5a9ba714c55e91cc4a1e6f4e1e6f1552aae0ca578f8816e8f05669e",
+  "static_pin": "cf4464b13956b65ae777673c9a72181e20e335e3ed1143fbc7b3880e7bc2d5fb",
+  "observer_output": "denims_e180121_encoder_smoke.json",
+  "scope": "固定首候选分子式下的匿名实谱和移峰对照，只核对安全权重加载与编码器前向；不运行结构侧、不核分。",
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "previous_attempts": [
+    {
+      "ref": "zhuating/enveda-075-denims-msg-e180121-smoke/1",
+      "status": "REMOTE_ERROR",
+      "runtime_sha256": "155fc5d59e1ac06f83905268043587f9452474299a1003bd491260afd71dfdf3",
+      "metadata_sha256": "c6477e33cfcd52d84e5d4002c6d4cbd5e62e6164b317300fee5fda2c67b93be3",
+      "reason": "ModuleNotFoundError: No module named rdkit in the pinned CPU image.",
+      "log_sha256": "880c5da608253c06dc893d33c8ff511b14acbfda00b5a46a61fae4298c4d942c"
+    },
+    {
+      "ref": "zhuating/enveda-075-denims-msg-e180121-smoke/2",
+      "status": "REMOTE_ERROR",
+      "runtime_sha256": "5134d8e1f473f148bcdcc7a17b41b7cdd599d3026f073e3aa6d5893ac17f3f7b",
+      "metadata_sha256": "ae5bbe1527297db3a0873ba1f3106aff52350b70768d20469956b987d96db15e",
+      "reason": "PyArrow read_table requires a list of column names in this image. All four pinned upstream artifacts were found.",
+      "log_sha256": "4cc2794d9e051534c58c4cb6218593001c9be0c2b77970e6d4d97b4087193250"
+    }
+  ],
+  "kaggle_status": "COMPLETE",
+  "result_sha256": "f10fb34eb853d9b099eb77e80d5226fe2569219b653d7ae88c27b6c0e398b33e",
+  "result": {
+    "status": "VERIFIED_ENCODER_SMOKE",
+    "asked": 16,
+    "usable": 16,
+    "real_fragment_tokens": 986,
+    "shifted_fragment_tokens": 467,
+    "embedding_width": 512,
+    "torch": "2.10.0+cu128",
+    "minimum_real_norm": 11.304366111755371,
+    "median_embedding_l2_difference": 8.687503814697266,
+    "parents": {
+      "query": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+      "stock": "af85671c958f55e789450b07962a7695bc8a8e70eb69a8dbcb62efb6222e09f6",
+      "asset": "b32a00c444095ec9e4d8ba8321939caf10bd095e2d7b458c7c8937fffc55f9f0",
+      "weights": "9d4d722af5a9ba714c55e91cc4a1e6f4e1e6f1552aae0ca578f8816e8f05669e",
+      "static_pickle_seal": "cf4464b13956b65ae777673c9a72181e20e335e3ed1143fbc7b3880e7bc2d5fb"
+    },
+    "deserialization": "weights_only=True with the exact inspected NumPy scalar and numeric dtype globals.",
+    "numeric_dtypes": [
+      "f8"
+    ],
+    "spectrum_annotation": "Nearest sub-formula at 10 ppm, one measured spectrum per roster case, stock-head formula; approximated author cleaner.",
+    "controls": "All precursor/energy/sub-formula bounds identical, peaks moved +0.075 Da in control arm.",
+    "scope": "Forward encoder smoke only. No structural encoder, labels, ranking or efficacy check.",
+    "seconds": 4.696522692999963,
+    "competition_submission": false,
+    "labels_mounted": false
+  }
+}

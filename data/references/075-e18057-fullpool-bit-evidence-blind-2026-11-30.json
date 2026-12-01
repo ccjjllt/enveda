@@ -1,0 +1,102 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-fullpool-bit-evidence/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T16:58:45+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 10800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+    "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+    "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1"
+  ],
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "bd0d7a7558e7a01ece850ee5df59da54dc3d514743e42e4d69e546ddc514ef70",
+  "metadata_sha256": "3bfd74c5a6ebe0bea0ede2d797a6ab3a13bb07d3d0d7543caa4f32014d5e6aa5",
+  "observer_output": "e18057_fullpool_bit_evidence_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-fullpool-bit-evidence",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "policy": "In the strict E18057 10 ppm PubChem pool measure whether calibrated fingerprint evidence improves retrieval. For each native adduct divide each of the original C34 responses into five development quantiles, then estimate the log ratio of the response likelihood when the associated structural bit is present and absent. Use a pooled response-bin pseudocount prior of 16, shrink small-class evidence and clip individual log ratios to two nats. Exclude all target candidate formulas and separately hold development calibration formulas and scaffold components. Choose the calibrated score weight on the development same-formula, strict-mass candidate decks, including zero. Use the unchanged raw C34, fixed .25 blend, learned unconditional mean evidence and nearest same-adduct 10 Da wrong C34 query as controls. Score every eligible candidate before truncating, and attach test labels only for scoring.",
+    "pins": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "feature": "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+      "feature_pin": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+      "decoy": "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1",
+      "decoy_pin": "0330e2510e559961a0960f1da2ea85669b4f39c30e786c41bc7937cc48d425dc",
+      "inventory": "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+      "query_ref": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    },
+    "stock_sha256": "cded7ef840fdff13e824f33c4978049a1d6ff5c3772fbacaa767cf50f409f293",
+    "strict_file_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "strict_source_rows": 856464,
+    "cases": 57,
+    "scored_groups": 42,
+    "literal_scores": 617662,
+    "invalid": 0,
+    "examined": 585010,
+    "development": {
+      "[M+NH4]+": {
+        "status": "fitted",
+        "training": 85,
+        "calibration": 13,
+        "target": 15,
+        "weight": 0.75,
+        "calibration_rr": {
+          "0.0": 0.16167859917859914,
+          "0.125": 0.19566822066822068,
+          "0.25": 0.19468864468864472,
+          "0.5": 0.2024095562557101,
+          "0.75": 0.20606786376017144
+        },
+        "paired_wrong": 13,
+        "usable_bits": 6981,
+        "response_bins": 5
+      },
+      "[M-H2O+H]+": {
+        "status": "fitted",
+        "training": 296,
+        "calibration": 9,
+        "target": 27,
+        "weight": 0.5,
+        "calibration_rr": {
+          "0.0": 0.438425925925926,
+          "0.125": 0.43331128747795417,
+          "0.25": 0.439021164021164,
+          "0.5": 0.4549382716049382,
+          "0.75": 0.43726150392817065
+        },
+        "paired_wrong": 24,
+        "usable_bits": 9195,
+        "response_bins": 5
+      }
+    },
+    "evaluation_labels_mounted": false,
+    "competition_submission": false,
+    "plan_sha256": "db4cffb1e31124350bc0617a47fffe594db843bb253778d6662b251f3223f153",
+    "elapsed_seconds": 2208.011959471
+  },
+  "aggregate_sha256": "749fad1a36b767e52021ddb5ddf0e7d53e0846c1f3aa034416292685134058d5",
+  "detached_labels_encoded": false
+}

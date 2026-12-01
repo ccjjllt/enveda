@@ -1,0 +1,98 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-fullpool-ion-kernel/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T16:43:58+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 10800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+    "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+    "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1"
+  ],
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "60b7df374ffdef4cc3b4ae0ca9273a3ef633a49d9610380cbcaffe16c5018f1c",
+  "metadata_sha256": "82ac4804fc0db603fa07cd06fe9585c11ed31599a3ff9b8eb9b665c5c5080bea",
+  "observer_output": "e18057_fullpool_ion_kernel_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-fullpool-ion-kernel",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "policy": "Reuse every fingerprintable strict PubChem candidate in the union of the frozen formula routes and the exact 10 ppm native precursor gate. Independently by native adduct, fit a kernel on physical development spectra using inverse-frequency weighted product ions and neutral losses, and learn to predict the residual of the true C34 bits after the native C34 logit response. Exclude all blinded proposed formulas before fitting and exclude calibration formulas from training. Select the correction weight on disjoint calibration windows of one true structure and 16 same-formula and measured-mass negative candidates, including zero; also report a fixed .25 probe. Compare a pooled bit prior and nearest same-adduct 10 Da wrong spectra at the same weight. Rank all strict candidates, deduplicate by metric identity, and attach evaluation labels only after sealing.",
+    "pins": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "feature": "jiyujia/enveda-075-e180-native-fpnet-features-full/1",
+      "feature_pin": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+      "decoy": "jiyujia/enveda-075-e180-native-adduct-pc-decoy-pool/1",
+      "decoy_pin": "0330e2510e559961a0960f1da2ea85669b4f39c30e786c41bc7937cc48d425dc",
+      "inventory": "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+      "query_ref": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    },
+    "stock_sha256": "cded7ef840fdff13e824f33c4978049a1d6ff5c3772fbacaa767cf50f409f293",
+    "strict_file_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "strict_source_rows": 856464,
+    "cases": 57,
+    "scored_groups": 42,
+    "literal_scores": 617662,
+    "invalid": 0,
+    "examined": 585010,
+    "development": {
+      "[M+NH4]+": {
+        "status": "fitted",
+        "training": 85,
+        "calibration": 13,
+        "target": 15,
+        "weight": 0.75,
+        "calibration_rr": {
+          "0.0": 0.16167859917859914,
+          "0.125": 0.17906260406260405,
+          "0.25": 0.25073260073260073,
+          "0.5": 0.28898046398046406,
+          "0.75": 0.3120018870018871
+        },
+        "paired_wrong": 13
+      },
+      "[M-H2O+H]+": {
+        "status": "fitted",
+        "training": 296,
+        "calibration": 9,
+        "target": 27,
+        "weight": 0.0,
+        "calibration_rr": {
+          "0.0": 0.438425925925926,
+          "0.125": 0.4370073281837988,
+          "0.25": 0.42024168641815707,
+          "0.5": 0.2724089635854342,
+          "0.75": 0.20501478369125425
+        },
+        "paired_wrong": 24
+      }
+    },
+    "evaluation_labels_mounted": false,
+    "competition_submission": false,
+    "plan_sha256": "291d7ed5c51e07f6c6c297fd972f388c8e2bc4f81eb7bf14aa2198e81a36e564",
+    "elapsed_seconds": 2292.9373599180003
+  },
+  "aggregate_sha256": "ea2b30d78b08a1cb3b2a9d649ea1d9aaab1cb3cfaf0e3abe2f54ac469f83b1b3",
+  "detached_labels_encoded": false
+}

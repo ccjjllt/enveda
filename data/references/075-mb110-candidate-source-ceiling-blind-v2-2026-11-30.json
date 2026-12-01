@@ -1,0 +1,59 @@
+{
+  "ref": "qingyu1232/enveda-075-mb110-candidate-source-ceiling/2",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T14:00:52+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "qingyu1232/enveda-075-mb110-maxsim-deep-blind/1",
+    "qingyu1232/enveda-075-mb110-v80-c41-recovery-blind/1",
+    "qingyu1232/enveda-075-mb110-cfmid4-frozen-head-blind/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "278bee6f0a2a2a45a3e534ce94d0dc21b25e72eb0ca9c91e765ee3d71a762551",
+  "metadata_sha256": "07b82e5ddc0a276897e3ba199cf58cedfaed42daa05ec6324f9e7371a0648c52",
+  "observer_output": "mb110_candidate_source_ceiling_seal.json",
+  "admission": "HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "37785bcd2bca44cb53bad0b8c760e624ff83c4b12f84c42e465cdb1019d8c352",
+  "result": {
+    "status": "sealed",
+    "no_labels": true,
+    "competition_submission": false,
+    "cases": 110,
+    "policy": "Use the official normalized identity and fixed MassBank110 blinded query roster. Compare stock, archived PubChem/C41, Main, Engine2 and virtual candidates plus two independent MaxSim scores on the same PubChem reservoir. CFM-ID can only reorder a stock pair. The retrospective oracle and candidate coverage are separate from terminal scores. On weak-library queries without proxy spectra, compare up to five new slots inserted after unchanged stock first five. Control selects coarse PubChem order. Fusion takes the sum of reciprocal ranks across four candidate families, each capped at its highest vote, with constant 60 and deterministic identity ties. Match the number of new slots per query. No model calls or fitting.",
+    "sources": {
+      "maxsim": {
+        "ref": "qingyu1232/enveda-075-mb110-maxsim-deep-blind/1",
+        "file": "mb110_maxsim_deep_prediction_seal.json",
+        "sha256": "b8d53b32d5bd7a15be41f6c83bc96fbaee5f826ce7b0fef9480b63ee2ece6973"
+      },
+      "c41": {
+        "ref": "qingyu1232/enveda-075-mb110-v80-c41-recovery-blind/1",
+        "file": "mb110_v80_c41_recovery_seal.json",
+        "sha256": "8c1bde0da3b45eadd08351f9c9866f48fbabfb5a30c64a202bc3b68bda5f18a7"
+      },
+      "cfm": {
+        "ref": "qingyu1232/enveda-075-mb110-cfmid4-frozen-head-blind/1",
+        "file": "mb110_cfmid4_frozen_head_seal.json",
+        "sha256": "88b6c0a609470b5b80371ff0ba52f88c4ea6bc77bf537cdb5389f85900535e4a"
+      }
+    },
+    "orders_sha256": "beaac3ea506a8fc5bb25d8dd7d974fcd5e26272d085f4ec4c9ec12d5a3b9b7f1",
+    "stock_sha256": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3",
+    "actions": {
+      "5": 101,
+      "0": 9
+    },
+    "model_calls": 0
+  }
+}

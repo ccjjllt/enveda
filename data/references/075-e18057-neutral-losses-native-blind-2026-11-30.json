@@ -1,0 +1,62 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-neutral-losses-native/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T16:38:14+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 10800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "d715126efb08e859ea5204a43808de68ce547c0f6fb643f660d869998ff5566d",
+  "metadata_sha256": "b6adeba950e5e156ef1837a5047c400954d8d8f27179fd360993f5071651aacb",
+  "observer_output": "e18057_native_neutral_losses_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-neutral-losses-native",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "pins": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "prior_ref": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+      "prior_seal": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+      "query_ref": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    },
+    "policy": "Score every supported neutral strict PubChem graph at the same frozen 10 ppm mass and formula gate. Use observed precursor-relative neutral losses 20\u2013180 Da in all distinct native positive timsTOF scans, with the eight strongest such peaks per scan and equal scan weights. A detached carbon component comes from one or two acyclic single graph cuts and complementary H transfer of up to one H per cut. Require integer nonnegative DBE and at least one carbon in both components. For ammonium allow NH3 departure plus protonation, or retained ammonium where the retained graph contains a neutral N/O/S acceptor. For dehydrated positive ions require an OH-bearing alpha carbon with an adjacent beta carbon carrying hydrogen on the side assigned water loss. Compare unrestricted water placement and ammonium binding on the same graph, a one-cut protonated bracket, and an equal observed-peak +37 mDa control. Every arm subtracts its own lower mass sideband where applicable. Blend no rank learned from target labels. Protect the original first 20 in five-slot views. Graph compatibility is a proposed fragmentation route, not an identification of observed fragments.",
+    "cases": 57,
+    "strict_source_rows": 856464,
+    "scored_groups": 42,
+    "literal_scores": 595769,
+    "invalid_graphs": 20077,
+    "candidate_literals": 663277,
+    "by_ion": {
+      "[M+NH4]+": 15,
+      "[M-H2O+H]+": 27
+    },
+    "evaluation_labels_mounted": false,
+    "competition_submission": false,
+    "plan_sha256": "0826884492542b9d720cc923b5d9d847358c3e6df56a033fd31eafa988bf68be",
+    "elapsed_seconds": 477.28902034
+  },
+  "aggregate_sha256": "9e70e4c6a371a5a2a8a3b8759f0c81d65f7992de90556399779fbb5acaf0117c",
+  "detached_labels_encoded": false
+}

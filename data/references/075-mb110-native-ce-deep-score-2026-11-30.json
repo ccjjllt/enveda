@@ -1,0 +1,966 @@
+{
+  "ref": "jiyujia/enveda-075-mb110-native-ce-deep-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T13:27:44.070399+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2500,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+    "jiyujia/enveda-075-sim-pair-real-blind/1",
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1",
+    "jiyujia/enveda-075-mb110-native-ce-deep/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "5949337b4d07e1d6895b1e901b26e810d01a5ab30ef1e984bffd00741c9c5ad3",
+  "metadata_sha256": "cebe069fb62fe0a9b95de6521b2e348f1506cc74a758640172d040333700363a",
+  "observer_output": "mb110_native_ce_deep_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-native-ce-deep-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "c5942a090fb77ea16f33c4cad4ef2ed4d1ea4dae621f8ac5f3a4500436f3a14a",
+  "result": {
+    "status": "scored",
+    "competition_submission": false,
+    "prediction_ref": "jiyujia/enveda-075-mb110-native-ce-deep/2",
+    "prediction_seal_sha256": "a1605bed770f53375468cd88ce0117ed4003134b7ae9874506a7ac05fcc038e7",
+    "original_rank_parity": 110,
+    "scorer_fit_mount": false,
+    "candidates": 355534,
+    "metrics": {
+      "all": {
+        "cases": 110,
+        "retrieval": {
+          "c34": {
+            "mrr25": 0.2301605125221726,
+            "top1": 18,
+            "top25": 54,
+            "top100": 70
+          },
+          "bce_real": {
+            "mrr25": 0.00045454545454545455,
+            "top1": 0,
+            "top25": 1,
+            "top100": 2
+          },
+          "ce_real": {
+            "mrr25": 0.009595959595959597,
+            "top1": 1,
+            "top25": 2,
+            "top100": 6
+          },
+          "bce_zero": {
+            "mrr25": 0.0006060606060606061,
+            "top1": 0,
+            "top25": 1,
+            "top100": 2
+          },
+          "ce_zero": {
+            "mrr25": 0.0011363636363636363,
+            "top1": 0,
+            "top25": 1,
+            "top100": 2
+          }
+        },
+        "deep_misses": {
+          "c34": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_zero": {
+            "top25": 1,
+            "top100": 1
+          },
+          "ce_zero": {
+            "top25": 1,
+            "top100": 1
+          }
+        },
+        "terminal": {
+          "stock": {
+            "mrr25": 0.3063341204250295,
+            "top1": 29,
+            "top25": 53,
+            "top100": 53
+          },
+          "c34_at6": {
+            "mrr25": 0.30560709850443574,
+            "top1": 29,
+            "top25": 53,
+            "top100": 53
+          },
+          "bce_real_at6": {
+            "mrr25": 0.30560709850443574,
+            "top1": 29,
+            "top25": 53,
+            "top100": 53
+          },
+          "ce_real_at6": {
+            "mrr25": 0.30560709850443574,
+            "top1": 29,
+            "top25": 53,
+            "top100": 53
+          },
+          "bce_zero_at6": {
+            "mrr25": 0.30560709850443574,
+            "top1": 29,
+            "top25": 53,
+            "top100": 53
+          },
+          "ce_zero_at6": {
+            "mrr25": 0.30560709850443574,
+            "top1": 29,
+            "top25": 53,
+            "top100": 53
+          }
+        },
+        "terminal_paired": {
+          "ce_real_at6_vs_stock": {
+            "cases": 110,
+            "scaffold_clusters": 95,
+            "delta_mrr25": -0.0007270219205937949,
+            "paired_scaffold_ci95": [
+              -0.0012195892494889535,
+              -0.00030563475903762355
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_c34_at6": {
+            "cases": 110,
+            "scaffold_clusters": 95,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_real_at6": {
+            "cases": 110,
+            "scaffold_clusters": 95,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_zero_at6": {
+            "cases": 110,
+            "scaffold_clusters": 95,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_ce_zero_at6": {
+            "cases": 110,
+            "scaffold_clusters": 95,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          }
+        },
+        "ce_only_deep_rescues": {
+          "cases": 0,
+          "scaffolds": 0
+        }
+      },
+      "stock_misses": {
+        "cases": 52,
+        "retrieval": {
+          "c34": {
+            "mrr25": 0.05598409742431481,
+            "top1": 2,
+            "top25": 10,
+            "top100": 26
+          },
+          "bce_real": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 1
+          },
+          "bce_zero": {
+            "mrr25": 0.001282051282051282,
+            "top1": 0,
+            "top25": 1,
+            "top100": 1
+          },
+          "ce_zero": {
+            "mrr25": 0.002403846153846154,
+            "top1": 0,
+            "top25": 1,
+            "top100": 1
+          }
+        },
+        "deep_misses": {
+          "c34": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_zero": {
+            "top25": 1,
+            "top100": 1
+          },
+          "ce_zero": {
+            "top25": 1,
+            "top100": 1
+          }
+        },
+        "terminal": {
+          "stock": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "c34_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_real_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_zero_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_zero_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          }
+        },
+        "terminal_paired": {
+          "ce_real_at6_vs_stock": {
+            "cases": 52,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_c34_at6": {
+            "cases": 52,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_real_at6": {
+            "cases": 52,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_zero_at6": {
+            "cases": 52,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_ce_zero_at6": {
+            "cases": 52,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          }
+        },
+        "ce_only_deep_rescues": {
+          "cases": 0,
+          "scaffolds": 0
+        }
+      },
+      "scored": {
+        "cases": 100,
+        "retrieval": {
+          "c34": {
+            "mrr25": 0.25317656377438985,
+            "top1": 18,
+            "top25": 54,
+            "top100": 70
+          },
+          "bce_real": {
+            "mrr25": 0.0005,
+            "top1": 0,
+            "top25": 1,
+            "top100": 2
+          },
+          "ce_real": {
+            "mrr25": 0.010555555555555556,
+            "top1": 1,
+            "top25": 2,
+            "top100": 6
+          },
+          "bce_zero": {
+            "mrr25": 0.0006666666666666666,
+            "top1": 0,
+            "top25": 1,
+            "top100": 2
+          },
+          "ce_zero": {
+            "mrr25": 0.00125,
+            "top1": 0,
+            "top25": 1,
+            "top100": 2
+          }
+        },
+        "deep_misses": {
+          "c34": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_zero": {
+            "top25": 1,
+            "top100": 1
+          },
+          "ce_zero": {
+            "top25": 1,
+            "top100": 1
+          }
+        },
+        "terminal": {
+          "stock": {
+            "mrr25": 0.31791991341991344,
+            "top1": 28,
+            "top25": 49,
+            "top100": 49
+          },
+          "c34_at6": {
+            "mrr25": 0.31712018930726027,
+            "top1": 28,
+            "top25": 49,
+            "top100": 49
+          },
+          "bce_real_at6": {
+            "mrr25": 0.31712018930726027,
+            "top1": 28,
+            "top25": 49,
+            "top100": 49
+          },
+          "ce_real_at6": {
+            "mrr25": 0.31712018930726027,
+            "top1": 28,
+            "top25": 49,
+            "top100": 49
+          },
+          "bce_zero_at6": {
+            "mrr25": 0.31712018930726027,
+            "top1": 28,
+            "top25": 49,
+            "top100": 49
+          },
+          "ce_zero_at6": {
+            "mrr25": 0.31712018930726027,
+            "top1": 28,
+            "top25": 49,
+            "top100": 49
+          }
+        },
+        "terminal_paired": {
+          "ce_real_at6_vs_stock": {
+            "cases": 100,
+            "scaffold_clusters": 87,
+            "delta_mrr25": -0.0007997241126531745,
+            "paired_scaffold_ci95": [
+              -0.0013255570897201829,
+              -0.0003347812346114552
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_c34_at6": {
+            "cases": 100,
+            "scaffold_clusters": 87,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_real_at6": {
+            "cases": 100,
+            "scaffold_clusters": 87,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_zero_at6": {
+            "cases": 100,
+            "scaffold_clusters": 87,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_ce_zero_at6": {
+            "cases": 100,
+            "scaffold_clusters": 87,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          }
+        },
+        "ce_only_deep_rescues": {
+          "cases": 0,
+          "scaffolds": 0
+        }
+      },
+      "scored_stock_misses": {
+        "cases": 51,
+        "retrieval": {
+          "c34": {
+            "mrr25": 0.05708182482479157,
+            "top1": 2,
+            "top25": 10,
+            "top100": 26
+          },
+          "bce_real": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 1
+          },
+          "bce_zero": {
+            "mrr25": 0.00130718954248366,
+            "top1": 0,
+            "top25": 1,
+            "top100": 1
+          },
+          "ce_zero": {
+            "mrr25": 0.0024509803921568627,
+            "top1": 0,
+            "top25": 1,
+            "top100": 1
+          }
+        },
+        "deep_misses": {
+          "c34": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real": {
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_zero": {
+            "top25": 1,
+            "top100": 1
+          },
+          "ce_zero": {
+            "top25": 1,
+            "top100": 1
+          }
+        },
+        "terminal": {
+          "stock": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "c34_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_real_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_real_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "bce_zero_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          },
+          "ce_zero_at6": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "top100": 0
+          }
+        },
+        "terminal_paired": {
+          "ce_real_at6_vs_stock": {
+            "cases": 51,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_c34_at6": {
+            "cases": 51,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_real_at6": {
+            "cases": 51,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_bce_zero_at6": {
+            "cases": 51,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          },
+          "ce_real_at6_vs_ce_zero_at6": {
+            "cases": 51,
+            "scaffold_clusters": 50,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_r_at_1_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_r_at_1": 0.0,
+            "top1": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            },
+            "top25": {
+              "gained": 0,
+              "lost": 0,
+              "gained_ids": [],
+              "lost_ids": []
+            }
+          }
+        },
+        "ce_only_deep_rescues": {
+          "cases": 0,
+          "scaffolds": 0
+        }
+      }
+    },
+    "rows_sha256": "06b5c2c2d2159d36dca70254e65086a0721648e18f0c21618a075f432d9e364e"
+  }
+}

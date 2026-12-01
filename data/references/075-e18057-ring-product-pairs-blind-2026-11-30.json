@@ -1,0 +1,64 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-ring-product-pairs/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T16:54:32+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 10800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "b09e24bba0d6ccc15233107583842cdce60cb992c0177fc25159d346aed76cb5",
+  "metadata_sha256": "c37ea6672a9fd96effbbd94f0bcf9ac6f32918671e4a6824368c430822ca6146",
+  "observer_output": "e18057_ring_product_pairs_seal.json",
+  "admission": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "sdk_retry_version": 1,
+  "sdk_retry_error": "",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "pins": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "prior_ref": "jiyujia/enveda-075-pubchem-e18057-allfp/1",
+      "prior_seal": "617c776ae0101437e79c536b0a9c2e27c04abae8be9931dd4ecb992fcbe8c649",
+      "query_ref": "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+    },
+    "policy": "Score all eligible strict PubChem graphs under the original formula and 10 ppm precursor gates, using distinct real positive timsTOF scans for ammonium and single dehydration. Keep up to 16 product ions with equal scan weights. Compare ordinary single-bridge product coverage (single), coverage also allowing two nonaromatic single bonds on the same perceived ring (relaxed), and the latter plus complementary product support (native). An opposite H adjustment of at most one H per cut must satisfy both fragment DBE constraints. To add complementary ring support, two distinct peaks must be assignable one per side at a shared H adjustment and at least one product must be <=220 Da. At most the strongest such pair adds a bonus per scan. Ammonium loss, retained ammonium at an acceptor, and dehydration on a locally eligible side are alternative hypotheses. Compare an equal +37 mDa shifted control and fixed five-slot insertion. These graph products are hypotheses. No test labels are read before sealing.",
+    "cases": 57,
+    "strict_source_rows": 856464,
+    "scored_groups": 42,
+    "literal_scores": 595769,
+    "invalid_graphs": 20077,
+    "candidate_literals": 663277,
+    "by_ion": {
+      "[M+NH4]+": 15,
+      "[M-H2O+H]+": 27
+    },
+    "evaluation_labels_mounted": false,
+    "competition_submission": false,
+    "plan_sha256": "41b1e3ddfbaebfa73f678b3f69e3441ecdbfbbf4c9a888aa2f87087f5f674f70",
+    "elapsed_seconds": 745.997484404
+  },
+  "aggregate_sha256": "375d11b4584cca16aad86cb04eb503de917c7bdf758a55543a0fe9e4bc825b06",
+  "detached_labels_encoded": false
+}

@@ -1,0 +1,684 @@
+{
+  "ref": "jiyujia/enveda-075-e180121-fpnet-recurrent-peaks-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T14:08:57+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 3600,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e180-full-blind-input/1",
+    "jiyujia/enveda-075-e180121-catalog-pool-score/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "781a6f13297d7e15b4fdaed7b83dfb53763d8aabe1d150718a8101743b51c0e1",
+  "metadata_sha256": "59b186e2cdf5dc530379cc185a94f75a1833ab6fa2e24d989c53d99cbb04ffe5",
+  "observer_output": "e180121_fpnet_recurrent_peaks_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e180121-fpnet-recurrent-peaks-score",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "cases": 121,
+    "scans": 299,
+    "competition_submission": false,
+    "individual_rows_exported": false,
+    "policy": "Freeze reference weights, measured CE, adducts, spectra and 25 C41 candidates. In each scan keep the 16 most intense peaks and up to 48 remaining peaks. Compare intensity alone with recurrence across distinct same-adduct scans at 10 ppm. The matched control shifts donor m/z by 0.375 Da for recurrence matching only. Never shift or synthesize the peaks sent to the model. Report the raw fingerprint rankings and cross-scaffold results. The primary comparison is recurrent versus intensity on queries with differing retained peaks.",
+    "prediction_ref": "zhuating/enveda-075-e180121-fpnet-recurrent-peaks/1",
+    "blind_seal_sha256": "0c96d60380c32a1c3d022410874c553d0b3724fdf588c17cbf00b27e135b3ea0",
+    "primary": "changed/full_recurrent_vs_full_intensity",
+    "metrics": {
+      "all": {
+        "cases": 121,
+        "comparisons": {
+          "full_recurrent_vs_full_intensity": {
+            "queries": 121,
+            "mrr25": 0.6440126741632511,
+            "delta_mrr25": -0.019605223453124074,
+            "paired_scaffold_ci95": [
+              -0.037241489147325765,
+              -0.0042538265227447134
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": 0,
+                "lost": 3
+              },
+              "5": {
+                "count": 101,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_shift": {
+            "queries": 121,
+            "mrr25": 0.6440126741632511,
+            "delta_mrr25": -0.01271817111152628,
+            "paired_scaffold_ci95": [
+              -0.029397423429373844,
+              0.0004090154807360059
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": 0,
+                "lost": 2
+              },
+              "5": {
+                "count": 101,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_native": {
+            "queries": 121,
+            "mrr25": 0.6440126741632511,
+            "delta_mrr25": -0.018793459097427575,
+            "paired_scaffold_ci95": [
+              -0.04102948854980589,
+              0.0015433417106231278
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": 1,
+                "lost": 4
+              },
+              "5": {
+                "count": 101,
+                "gained": 1,
+                "lost": 2
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_intensity_vs_full_native": {
+            "queries": 121,
+            "mrr25": 0.6636178976163751,
+            "delta_mrr25": 0.0008117643556965002,
+            "paired_scaffold_ci95": [
+              -0.01142715934266447,
+              0.013777459741052475
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 65,
+                "gained": 1,
+                "lost": 1
+              },
+              "5": {
+                "count": 103,
+                "gained": 1,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_c41": {
+            "queries": 121,
+            "mrr25": 0.6440126741632511,
+            "delta_mrr25": -0.11750459644492856,
+            "paired_scaffold_ci95": [
+              -0.16306661711686027,
+              -0.07311268920904869
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": 2,
+                "lost": 25
+              },
+              "5": {
+                "count": 101,
+                "gained": 1,
+                "lost": 5
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "protected_recurrent_vs_c41": {
+            "queries": 121,
+            "mrr25": 0.766889171434626,
+            "delta_mrr25": 0.005371900826446281,
+            "paired_scaffold_ci95": [
+              -0.0028937773456490026,
+              0.014814814814814815
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 85,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 105,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "trimmed": {
+        "cases": 107,
+        "comparisons": {
+          "full_recurrent_vs_full_intensity": {
+            "queries": 107,
+            "mrr25": 0.6855010326806571,
+            "delta_mrr25": -0.02217039287689732,
+            "paired_scaffold_ci95": [
+              -0.041704396259543315,
+              -0.005517352141215334
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 59,
+                "gained": 0,
+                "lost": 3
+              },
+              "5": {
+                "count": 94,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 100,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_shift": {
+            "queries": 107,
+            "mrr25": 0.6855010326806571,
+            "delta_mrr25": -0.014382230883127848,
+            "paired_scaffold_ci95": [
+              -0.032248871903974234,
+              0.0008179990834808235
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 59,
+                "gained": 0,
+                "lost": 2
+              },
+              "5": {
+                "count": 94,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 100,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_native": {
+            "queries": 107,
+            "mrr25": 0.6855010326806571,
+            "delta_mrr25": -0.02125241636251156,
+            "paired_scaffold_ci95": [
+              -0.04488689240867924,
+              0.0021165975758383757
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 59,
+                "gained": 1,
+                "lost": 4
+              },
+              "5": {
+                "count": 94,
+                "gained": 1,
+                "lost": 2
+              },
+              "25": {
+                "count": 100,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_intensity_vs_full_native": {
+            "queries": 107,
+            "mrr25": 0.7076714255575544,
+            "delta_mrr25": 0.0009179765143857619,
+            "paired_scaffold_ci95": [
+              -0.014056512987490204,
+              0.015296298939156084
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 62,
+                "gained": 1,
+                "lost": 1
+              },
+              "5": {
+                "count": 96,
+                "gained": 1,
+                "lost": 0
+              },
+              "25": {
+                "count": 100,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_c41": {
+            "queries": 107,
+            "mrr25": 0.6855010326806571,
+            "delta_mrr25": -0.12238298361457414,
+            "paired_scaffold_ci95": [
+              -0.17091589803397295,
+              -0.07505481871994081
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 59,
+                "gained": 1,
+                "lost": 22
+              },
+              "5": {
+                "count": 94,
+                "gained": 0,
+                "lost": 4
+              },
+              "25": {
+                "count": 100,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "protected_recurrent_vs_c41": {
+            "queries": 107,
+            "mrr25": 0.8124011502516175,
+            "delta_mrr25": 0.004517133956386293,
+            "paired_scaffold_ci95": [
+              -0.004412326857348443,
+              0.014286275831087153
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 80,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 100,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "changed": {
+        "cases": 103,
+        "comparisons": {
+          "full_recurrent_vs_full_intensity": {
+            "queries": 103,
+            "mrr25": 0.6999865096779642,
+            "delta_mrr25": -0.023031379008038963,
+            "paired_scaffold_ci95": [
+              -0.04365993554984041,
+              -0.005456497139382966
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": 0,
+                "lost": 3
+              },
+              "5": {
+                "count": 92,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_shift": {
+            "queries": 103,
+            "mrr25": 0.6999865096779642,
+            "delta_mrr25": -0.01494076412130757,
+            "paired_scaffold_ci95": [
+              -0.03398792038354647,
+              0.0003909570238351809
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": 0,
+                "lost": 2
+              },
+              "5": {
+                "count": 92,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_native": {
+            "queries": 103,
+            "mrr25": 0.6999865096779642,
+            "delta_mrr25": -0.022077752920278998,
+            "paired_scaffold_ci95": [
+              -0.046644931230478366,
+              0.001120319064158182
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": 1,
+                "lost": 4
+              },
+              "5": {
+                "count": 92,
+                "gained": 1,
+                "lost": 2
+              },
+              "25": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_intensity_vs_full_native": {
+            "queries": 103,
+            "mrr25": 0.723017888686003,
+            "delta_mrr25": 0.0009536260877599662,
+            "paired_scaffold_ci95": [
+              -0.013802093382441077,
+              0.015845775960672583
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 61,
+                "gained": 1,
+                "lost": 1
+              },
+              "5": {
+                "count": 94,
+                "gained": 1,
+                "lost": 0
+              },
+              "25": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_c41": {
+            "queries": 103,
+            "mrr25": 0.6999865096779642,
+            "delta_mrr25": -0.11985416744426634,
+            "paired_scaffold_ci95": [
+              -0.16728814869741648,
+              -0.0720436873433584
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 58,
+                "gained": 1,
+                "lost": 21
+              },
+              "5": {
+                "count": 92,
+                "gained": 0,
+                "lost": 4
+              },
+              "25": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "protected_recurrent_vs_c41": {
+            "queries": 103,
+            "mrr25": 0.8245332337565348,
+            "delta_mrr25": 0.004692556634304207,
+            "paired_scaffold_ci95": [
+              -0.004457695769576957,
+              0.014705882352941175
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 78,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 96,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 98,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "changed_scaffold_disjoint": {
+        "cases": 100,
+        "comparisons": {
+          "full_recurrent_vs_full_intensity": {
+            "queries": 100,
+            "mrr25": 0.7001527716349698,
+            "delta_mrr25": -0.023786422942382694,
+            "paired_scaffold_ci95": [
+              -0.045564811916444806,
+              -0.005530782236593343
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 0,
+                "lost": 3
+              },
+              "5": {
+                "count": 90,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 95,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_shift": {
+            "queries": 100,
+            "mrr25": 0.7001527716349698,
+            "delta_mrr25": -0.015453089609049363,
+            "paired_scaffold_ci95": [
+              -0.0350449299881717,
+              0.00036672181832200144
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 0,
+                "lost": 2
+              },
+              "5": {
+                "count": 90,
+                "gained": 0,
+                "lost": 2
+              },
+              "25": {
+                "count": 95,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_full_native": {
+            "queries": 100,
+            "mrr25": 0.7001527716349698,
+            "delta_mrr25": -0.022740085507887368,
+            "paired_scaffold_ci95": [
+              -0.04977410840687732,
+              0.002114485868440382
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 1,
+                "lost": 4
+              },
+              "5": {
+                "count": 90,
+                "gained": 1,
+                "lost": 2
+              },
+              "25": {
+                "count": 95,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_intensity_vs_full_native": {
+            "queries": 100,
+            "mrr25": 0.7239391945773526,
+            "delta_mrr25": 0.0010463374344953293,
+            "paired_scaffold_ci95": [
+              -0.014766980780549862,
+              0.01620406190290082
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 59,
+                "gained": 1,
+                "lost": 1
+              },
+              "5": {
+                "count": 92,
+                "gained": 1,
+                "lost": 0
+              },
+              "25": {
+                "count": 95,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "full_recurrent_vs_c41": {
+            "queries": 100,
+            "mrr25": 0.7001527716349698,
+            "delta_mrr25": -0.11928312580092766,
+            "paired_scaffold_ci95": [
+              -0.16943169570407568,
+              -0.07029330348680826
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 56,
+                "gained": 1,
+                "lost": 21
+              },
+              "5": {
+                "count": 90,
+                "gained": 0,
+                "lost": 3
+              },
+              "25": {
+                "count": 95,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "protected_recurrent_vs_c41": {
+            "queries": 100,
+            "mrr25": 0.8242692307692308,
+            "delta_mrr25": 0.004833333333333334,
+            "paired_scaffold_ci95": [
+              -0.004688157617845119,
+              0.015320532053205322
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 93,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 95,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "aggregate_sha256": "a4b6d7071df9de4a9cfc3650b4414cdbea89271d05152bf6d6da2fad4dfed220"
+}

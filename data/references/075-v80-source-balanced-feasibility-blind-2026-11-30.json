@@ -1,0 +1,107 @@
+{
+  "ref": "qingyu1232/enveda-075-v80-source-balanced-feasibility/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T13:46:45.434727+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "jiyujia/enveda-075-0511-np60-native-top5/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1",
+    "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+    "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "c4f18544a6e09c0e0fef4b20443dd7bcad5140499e89fd051b2a7cabe6748c47",
+  "metadata_sha256": "bf9bf223e72ffb5a54207f75d7dbdb9a87aa2279e44d8229f1b51f414671a603",
+  "observer_output": "v80_source_balanced_feasibility_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-v80-source-balanced-feasibility",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "4b5dd7e3827b13c74a3ac8ad0e64565bd9a336b31d2950c288ab11bb9e8d9474",
+  "result": {
+    "status": "sealed",
+    "fit_sizes": {
+      "mb110": 38,
+      "np60": 25
+    },
+    "fit_np_source_counts": {
+      "MycoMSBase": 23,
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 2
+    },
+    "np_source_counts_after_overlap": {
+      "MycoMSBase": 42,
+      "GNPS_TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 4
+    },
+    "cases": 64,
+    "eligible": 63,
+    "calibration_groups": 156,
+    "policy": "Fit the original L2 first-five feasibility features on the original MB110 MassBank cohort and independently acquired NP60 MycoMSBase / GNPS Tübingen non-Eawag measurements. Remove NP60 calibration identity or generic-scaffold overlap with all MB110. Equalize the two cohort blocks at 19 weighted queries each, retaining the original total regularization scale, feature standardization, and solver. Require at least 12 reachable measured non-overlap calibration cases in each cohort. Keep the original frozen MB110 coefficients and the mass/rank, coverage, real and shifted controls. The fitter receives no Pluskal64 truth. Primary detached grading excludes official identity or nonempty generic scaffold overlap with all admitted cohort labels. Keep candidate width and top-five membership through at most one first-five transposition. Use no RIKEN/Class1 outcomes, additional queries, public publication or competition submission.",
+    "no_held_labels": true,
+    "normalized_identities_are_digests": true,
+    "original_coefficient_receipt": "75817b722b4caca03229592ad210fd1600cf4ef63fcbd2fea800119dae15be1f",
+    "measured_acquisition_copies": 0,
+    "competition_submission": false,
+    "new_model_requests": 0,
+    "input_pins": {
+      "calibration": {
+        "mb110": {
+          "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+          "cases": 110,
+          "manifest": "mb110_koushik_seal.json",
+          "manifest_pin": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+          "query_pin": "626d355e2c682172f9e49d5e0d6bc1153f56a10a3fef593c8de7919a20dfb7b0",
+          "stock_pin": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3"
+        },
+        "np60": {
+          "ref": "jiyujia/enveda-075-0511-np60-native-top5/1",
+          "cases": 60,
+          "manifest": "np60_koushik_seal.json",
+          "manifest_pin": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+          "query_pin": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+          "stock_pin": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+          "effective": "1b1431a7ee13652fc037781dc05aa5284a0e52292ee57d5fa531764eb1511531"
+        }
+      },
+      "pluskal": {
+        "archive": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+        "seal": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+        "gpu": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+        "source": "461ac0b6c679ff7ea3c5a985f6d41102fcb2dd51cbcee956edbce5463b23db0e",
+        "query": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+        "stock_pin": "5785e4ec41b2fc16cad12c6e600e5e3babf33d5295484339d9088e3f1f48d04a",
+        "bridge": "qingyu1232/enveda-075-pluskal-v80-acquisition-bridge/1",
+        "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+        "early": "e004_candidate_inputs.json",
+        "early_pin": "37cafc54c2519a30dbe0da42cbd3de0fbd12d7884a71e97e82395621fb92d9b2",
+        "e004_pin": "e4db5211e7bb73b73e6ccfb580d47bb25d6cc63aee9bc0d9347b886fa659a4fd",
+        "sample_pin": "13de9814b9596b7fb031132eb0dff593b0b24dcb3cbac94892b27a205691078f",
+        "scans_pin": "2db0d152448df7f10f8258086820bfa05deea6d5342079e9c1476c5bacf11eca",
+        "cases": 64,
+        "scans": 128
+      },
+      "np_labels": "ab7a98f7f5e35fd9029ebc905de279d25adde894f2ea49949066a72a1b2cb1fa"
+    },
+    "both_source_query_fit_weight": 19,
+    "actions": {
+      "stock": 0,
+      "single_mass_rank": 1,
+      "single_coverage": 2,
+      "single_feasibility": 5,
+      "single_shifted_feasibility": 8,
+      "balanced_mass_rank": 3,
+      "balanced_coverage": 3,
+      "balanced_feasibility": 4,
+      "balanced_shifted_feasibility": 12
+    },
+    "ledger_sha256": "888a745bb8c16ff53074b91c9947320fb0c819ecbd89935da012e5b9327f7c9f"
+  }
+}

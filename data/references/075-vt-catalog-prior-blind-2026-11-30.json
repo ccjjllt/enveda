@@ -1,0 +1,83 @@
+{
+  "ref": "jiyujia/enveda-075-vt-catalog-prior-blind/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T15:41:10+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 3400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-transform-prior-supply/3",
+    "jiyujia/enveda-075-vt0-coverage-window/1",
+    "jiyujia/enveda-075-vt0-coverage-rank/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "4eff6555d5334c73bad5d2d6879bda1b0fc8e45e32945fd09dcaf05600f259ef",
+  "metadata_sha256": "b91bc8ed92b4a99fe237395e778b6d33259590b4529327e66246b49694ec3175",
+  "observer_output": "vt_catalog_prior_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-vt-catalog-prior-blind",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "2098eeba59dc6bc2f44633616a33b6a568deacface218e55f79addeba48d2cf5",
+  "result": {
+    "status": "sealed",
+    "cases": 170,
+    "windows_scored": 168,
+    "inputs": {
+      "supply": "jiyujia/enveda-075-transform-prior-supply/3",
+      "supply_pin": "f970c6f40fb75f4b7dc9de7d81e0ac455ef3630c6b5379bb8828e1637db76840",
+      "window": "jiyujia/enveda-075-vt0-coverage-window/1",
+      "window_pin": "59ab8ff406c4e2e440d709a37f3850e67699205e0773f29ca4114338f4a1deb4",
+      "rank": "jiyujia/enveda-075-vt0-coverage-rank/1",
+      "rank_pin": "43ce52ad1cb387df46f5045aa57d8b033a0b79d2153f48ef02189a5210f68d87",
+      "truth": "jiyujia/enveda-075-vt0-coverage-raw-score/1",
+      "truth_pin": "23f99caef6109678f6a6dc571af1b8ab0bce4e559a594255dd87cc9685989732"
+    },
+    "policy": "Fit only on known public-catalog membership of one-step products already archived as independent product supply. Fit logistic descriptors on other generic Murcko folds for each candidate, with formula-balanced weights and no route, formula or membership feature. Use fixed 0.25 prior weight with the exact native FPNet scores. Compare FPNet, released blend, independent replacement, both priors, and a deterministic permutation on the identical raw mass windows. All ranks are before pool exclusion, neural scoring and terminal merge. Detached labels enter only the score stage.",
+    "fit": {
+      "input_edges": 35440,
+      "input_endpoints": 35806,
+      "input_families": 4294,
+      "same_fold_edges": 28644,
+      "cross_fold_edges_removed": 6796,
+      "ambiguous_edges_removed_within_fold": 0,
+      "eligible_edges": 1153,
+      "eligible_products": 1148,
+      "eligible_formula_groups": 187,
+      "observed_products": 238,
+      "out_of_fold_reciprocal_rank": 0.5036225696229404,
+      "out_of_fold_catalog_top5": 195,
+      "oof_catalog_positives": 238
+    },
+    "transfer": {
+      "unique_rows": 358597,
+      "descriptors_resolved": 358597,
+      "scaffold_families": 39718,
+      "workers": 4
+    },
+    "arms": [
+      "fingerprint",
+      "released",
+      "independent",
+      "independent_plus_released",
+      "permuted"
+    ],
+    "differences_in_first_five": {
+      "fingerprint": 168,
+      "released": 0,
+      "independent": 168,
+      "independent_plus_released": 55,
+      "permuted": 168
+    },
+    "complete_pipeline": false,
+    "no_labels": true,
+    "competition_submission": false,
+    "orders_sha256": "c87fda925a884f6b4562d87e5ed1d3deadaea926b742fa68a1b13205da55e1bd"
+  }
+}

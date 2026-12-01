@@ -1,0 +1,386 @@
+{
+  "ref": "jiyujia/enveda-075-class1-apex-adduct-concordance-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T12:25:40.665336+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-class1-apex-adduct-concordance/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "c13ff3e11ea7b3acf65cf07f50bc75de99447887996b96e3c14f68d979dcd7d4",
+  "metadata_sha256": "3d88c13805cdb0aa0b4409662e9165f4a16a98b6f8df6b6d0b68b6b3334aa930",
+  "observer_output": "class1_apex_adduct_concordance_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-class1-apex-adduct-concordance-score",
+  "previous_transport": "HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))",
+  "held_labels_in_runtime": true,
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "40d4789cd14b16ccb1bae918c5994691be94fbea94ba9e351b1deea0cdb63937",
+  "result": {
+    "status": "scored",
+    "cases": 48,
+    "scans": 184,
+    "blind_sha256": "7bcaae87986196818052391db93f44e40c0c9e0145a5a9157d0d6317c146b22c",
+    "original_rank_parity": 48,
+    "counts": {
+      "explicit_reference_A": 174168,
+      "mixed_cases": 28,
+      "actual_apex_cases": 5,
+      "mixed_actual_apex": 3,
+      "mixed_actual_apex_head_retained": 3,
+      "case_same_formula_top5": 48,
+      "named_source_comparisons": 1,
+      "any_one_ion": 1,
+      "any_two_ions": 0,
+      "mixed_any_two_ions": 0,
+      "permitted_one_ion": 0,
+      "permitted_two_ions": 0,
+      "shift_four_peak_two_ions": 0,
+      "real_swaps": 0,
+      "shift_swaps": 0,
+      "candidate_scan_reference_pairs": 13
+    },
+    "no_individual_rows": true,
+    "labels_exported": false,
+    "competition_submission": false,
+    "policy": "Retrospective diagnostic on the exact 48-identity Class1 timsTOF freeze. A contender is one of the unchanged terminal slots 2–5 and shares the head molecular formula. Require original RDKit identity and neutral mass, an explicit same reported singly charged adduct, 10 ppm on measured and library precursors, named same source and instrument for both references, and at least four aligned peaks against the same measured scan for each side. Per adduct freeze the stronger minimum cosine pair, breaking ties on combined cosine and archive order. Report available comparisons across all cases. For mixed-adduct cases with observed original APEX promotion retained at the terminal head, swap only when the contender strictly improves by .05 on at least two adducts with no .05 opposite margin. The shifted arm repeats scoring on those exact query-reference pairs with a deterministic signed 0.375 Da fragment shift and the same four-peak and margin rules. No refit, new model calls, or label inputs during prediction. This known-identity diagnostic does not establish new-structure transfer.",
+    "metrics": {
+      "all": {
+        "cases": 48,
+        "real_vs_stock": {
+          "queries": 48,
+          "mrr25": 0.9004740918803419,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 41,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 45,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 48,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "shift_vs_stock": {
+          "queries": 48,
+          "mrr25": 0.9004740918803419,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 41,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 45,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 48,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "real_vs_shift": {
+          "queries": 48,
+          "mrr25": 0.9004740918803419,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 41,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 45,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 48,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "mixed": {
+        "cases": 28,
+        "real_vs_stock": {
+          "queries": 28,
+          "mrr25": 0.8472413003663003,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 25,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 28,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "shift_vs_stock": {
+          "queries": 28,
+          "mrr25": 0.8472413003663003,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 25,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 28,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "real_vs_shift": {
+          "queries": 28,
+          "mrr25": 0.8472413003663003,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 22,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 25,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 28,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "mixed_actual_apex": {
+        "cases": 3,
+        "real_vs_stock": {
+          "queries": 3,
+          "mrr25": 0.6666666666666666,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 3,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 3,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "shift_vs_stock": {
+          "queries": 3,
+          "mrr25": 0.6666666666666666,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 3,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 3,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "real_vs_shift": {
+          "queries": 3,
+          "mrr25": 0.6666666666666666,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 1,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 3,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 3,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "protected_strong_no_apex": {
+        "cases": 15,
+        "real_vs_stock": {
+          "queries": 15,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "shift_vs_stock": {
+          "queries": 15,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "real_vs_shift": {
+          "queries": 15,
+          "mrr25": 1.0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 15,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "permitted_two_ions": {
+        "cases": 0
+      }
+    }
+  }
+}

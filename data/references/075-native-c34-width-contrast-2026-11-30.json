@@ -1,0 +1,314 @@
+{
+  "ref": "jiyujia/enveda-075-native-c34-width-contrast/1",
+  "status": "VERIFIED_ASSET",
+  "checked_utc": "2026-11-30T18:47:33+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 14400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e180-nonprotonated-select/2",
+    "jiyujia/enveda-075-e180121-catalog-pool-score/1",
+    "jiyujia/enveda-075-np-cross-source-library/1",
+    "jiyujia/enveda-075-np234-transfer-labels/1",
+    "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1",
+    "jiyujia/enveda-075-e180-native-fpnet-features-full/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "aryanawasthiteykik/casmi26-e180-not-in-train/2",
+    "royalacecat/casmi26-enveda180-zenodo-ccby4/1",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark/10",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior/10",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "4ae328e4a51f9342ab19bfc6b8e8c477175d40b4cbdef0e7e6d26f1f5aca7954",
+  "metadata_sha256": "1f8b570a5b4cb2daeb7d1ab2b984853b1e82ed684f552cde48228727933fa68c",
+  "observer_output": "native_c34_width_contrast.json",
+  "admission": "Kernel push error: Maximum batch CPU session count of 5 reached.",
+  "kaggle_status": "COMPLETE",
+  "predecessor_status": "COMPLETE",
+  "target_exact_absent": true,
+  "prior_packaged_runtime_sha256": "264e6cbdeea867c5eb159f222f986f06ea71785c35aaa1814d909390ffeaab08",
+  "width_scan_mode": "contiguous_mmap_with_bounded_fork",
+  "sdk_retry_version": 1,
+  "sdk_retry_error": "",
+  "result": {
+    "status": "verified_development",
+    "policy": "On two native measured ions, skip the two pilot windows in each frozen fold/adduct/width tertile. Scan all PubChem index rows in each new 10 ppm window, applying the exact development formula, official metric identity and inherited historical, benchmark, raw-alias and scaffold exclusions. Use one deterministic first fingerprintable PubChem representation per accepted identity, independent of spectrum; an exact PubChem witness is required for the true candidate. Remove validation formula overlap with selected training. Keep a common candidate universe under the true and a measured wrong same-fold/adduct spectrum from another formula and scaffold group within 10 Da. Learn nonnegative weights for prevalence-banded signed and clipped C34 evidence. Train on the union of raw true-spectrum top 24, raw wrong-spectrum top 24, and hash-selected 24 negatives, with equal query weighting. Compare an authentic-only paired loss with one adding a true-minus-wrong gap loss. Report both on the entire eligible validation candidate set. Candidate membership is conditional on the measured neutral formula, with no benchmark labels used for training or candidate choice. This is a development experiment.",
+    "no_individual_labels_exported": true,
+    "competition_submission": false,
+    "feature_sha256": "bedd9a8aa0ca61a622ee1e02944654bff608e74a1fc46eb88c22f7ae8303d159",
+    "pubchem_index": "dmitriigluzdov/casmi26-pubchem-popularity-prior/10",
+    "completed_windows": 84,
+    "full_index_rows": 1564980,
+    "schedule_exclusions": {
+      "validation_shared_training_formula": 27
+    },
+    "scan_validation": {
+      "probe_raw_rows": 5887,
+      "probe_identities": 2110,
+      "exact_match": true
+    },
+    "scan_workers": 4,
+    "by_fold_ion": [
+      {
+        "split": "train",
+        "adduct": "[M+NH4]+",
+        "physical_windows": 30,
+        "physical_rows": 636957,
+        "exact_pubchem_witness": 30,
+        "rankable_windows": 30,
+        "eligible_negatives": 136221,
+        "matched_wrong": 30,
+        "training_negatives": 1994
+      },
+      {
+        "split": "train",
+        "adduct": "[M-H2O+H]+",
+        "physical_windows": 30,
+        "physical_rows": 466855,
+        "exact_pubchem_witness": 29,
+        "rankable_windows": 29,
+        "eligible_negatives": 105913,
+        "matched_wrong": 29,
+        "training_negatives": 1989
+      },
+      {
+        "split": "validation",
+        "adduct": "[M+NH4]+",
+        "physical_windows": 12,
+        "physical_rows": 271786,
+        "exact_pubchem_witness": 12,
+        "rankable_windows": 12,
+        "eligible_negatives": 15984,
+        "matched_wrong": 11
+      },
+      {
+        "split": "validation",
+        "adduct": "[M-H2O+H]+",
+        "physical_windows": 12,
+        "physical_rows": 189382,
+        "exact_pubchem_witness": 11,
+        "rankable_windows": 11,
+        "eligible_negatives": 7904,
+        "matched_wrong": 11
+      }
+    ],
+    "evaluation": {
+      "[M+NH4]+": {
+        "raw_c34": {
+          "real": {
+            "queries": 12,
+            "mrr": 0.006306807834205087,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "real_on_pairs": {
+            "queries": 11,
+            "mrr": 0.0067917210331406045,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "wrong": {
+            "queries": 11,
+            "mrr": 0.013060500919418473,
+            "top1": 0,
+            "top10": 1,
+            "top25": 1
+          },
+          "paired_real_minus_wrong": -0.006268779886277869
+        },
+        "real_only": {
+          "real": {
+            "queries": 12,
+            "mrr": 0.006550728477943052,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "real_on_pairs": {
+            "queries": 11,
+            "mrr": 0.007056329277439538,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "wrong": {
+            "queries": 11,
+            "mrr": 0.011691144930920903,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "paired_real_minus_wrong": -0.004634815653481363
+        },
+        "paired_contrast": {
+          "real": {
+            "queries": 12,
+            "mrr": 0.0065509709219760655,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "real_on_pairs": {
+            "queries": 11,
+            "mrr": 0.007056682615565698,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "wrong": {
+            "queries": 11,
+            "mrr": 0.01169088593467164,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "paired_real_minus_wrong": -0.004634203319105942
+        }
+      },
+      "[M-H2O+H]+": {
+        "raw_c34": {
+          "real": {
+            "queries": 11,
+            "mrr": 0.28837425076908396,
+            "top1": 3,
+            "top10": 4,
+            "top25": 4
+          },
+          "real_on_pairs": {
+            "queries": 11,
+            "mrr": 0.28837425076908396,
+            "top1": 3,
+            "top10": 4,
+            "top25": 4
+          },
+          "wrong": {
+            "queries": 11,
+            "mrr": 0.009982359131180556,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "paired_real_minus_wrong": 0.2783918916379034
+        },
+        "real_only": {
+          "real": {
+            "queries": 11,
+            "mrr": 0.28839256595327556,
+            "top1": 3,
+            "top10": 4,
+            "top25": 4
+          },
+          "real_on_pairs": {
+            "queries": 11,
+            "mrr": 0.28839256595327556,
+            "top1": 3,
+            "top10": 4,
+            "top25": 4
+          },
+          "wrong": {
+            "queries": 11,
+            "mrr": 0.00998285784645586,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "paired_real_minus_wrong": 0.2784097081068197
+        },
+        "paired_contrast": {
+          "real": {
+            "queries": 11,
+            "mrr": 0.28839235392632256,
+            "top1": 3,
+            "top10": 4,
+            "top25": 4
+          },
+          "real_on_pairs": {
+            "queries": 11,
+            "mrr": 0.28839235392632256,
+            "top1": 3,
+            "top10": 4,
+            "top25": 4
+          },
+          "wrong": {
+            "queries": 11,
+            "mrr": 0.00998285784645586,
+            "top1": 0,
+            "top10": 0,
+            "top25": 1
+          },
+          "paired_real_minus_wrong": 0.2784094960798667
+        }
+      }
+    },
+    "weights_sha256": "863c632c763f5eee3dadd874f71c655c79b8063332f9f1b20d79b7ffb2fbf429",
+    "panel_exclusions": {
+      "E18057": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "E180121": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "NP234": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "WHUF": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "MB110": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      }
+    },
+    "measured_exclusions": {
+      "E18057": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "E180121": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "NP234": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "WHUF": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      },
+      "MB110": {
+        "official_identity": 0,
+        "raw_connectivity": 0,
+        "nonempty_generic_scaffold": 0
+      }
+    },
+    "elapsed": 4585.282915856
+  },
+  "aggregate_sha256": "c3ef7472ac9823ff585143ed05427b14cf6a6153d9bd3dabe96465897c333eb3"
+}

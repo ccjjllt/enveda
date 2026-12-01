@@ -1,0 +1,49 @@
+{
+  "ref": "jiyujia/enveda-075-flare-e180121-author-preproc/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T14:44:07+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 4500,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e180-full-blind-input/1",
+    "jiyujia/enveda-075-mvp-author-cpu-assets/2",
+    "jiyujia/enveda-075-flare-author-assets/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "329038c05fbc101fe1d57aed06cda73fd62403e1a792c60e22cce82b2fdce67c",
+  "metadata_sha256": "44ef95e485152a7dc0b23538d8d234fe3dcf887157a79db56ca0f7917002b991",
+  "observer_output": "flare_e180121_author_preproc_seal.json",
+  "admission": "aohuaxiang/.local/share/uv/tools/kaggle/lib/python3.13/site-packages/requests/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n  File \"/Users/zhaohuaxiang/.local/share/uv/tools/kaggle/lib/python3.13/site-packages/requests/adapters.py\", line 727, in send\n    raise SSLError(e, request=request)\nrequests.exceptions.SSLError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "03e114ee758d5eff7d1bba8af751e44c3b650902759f26e4e5a7104f5262a87e",
+  "result": {
+    "cases": 121,
+    "competition_submission": false,
+    "inputs": {
+      "author": "jiyujia/enveda-075-flare-author-assets/2",
+      "author_sha": "93a843d0675a094d56ad029f5e77ceb006e1e2d16b35019a347a397ffb4e82a0",
+      "python_sha": "d873f435e58d396a18858d4f52a335f1abe8cea385cb9d411ec511f958249d54",
+      "wheels_sha": "5998cc81026cccf8133f48c321da2f8162833c07b3cebdb35d404dcfae411839"
+    },
+    "metrics": {
+      "maxsim": 118,
+      "paired": 116,
+      "pooled": 118,
+      "shifted": 116
+    },
+    "no_labels": true,
+    "output_sha256": "392fa22bb06e6e54a2f900096dc755442efa590c51c4bca28470c55dcd1caddc",
+    "policy": "Use the first neutral formula of the archived C34 branch as an explicit label-free hypothesis. Only rerank C41 head positions 1\u20135 matching that hypothesis. Freeze all candidate identities, author exact checkpoint, [M+H]+ scans, 20 ppm subformula assignment and 60-peak intensity preprocessing. Compare author bidirectional peak/node MaxSim with cosine of mean token/node embeddings, and compare MaxSim with a +0.031 Da shifted-peak control on common assignable scans. Do not fit a fusion weight. Apply the released MassSpecGym training preprocessing: the explicit composition normalization vector and fixed-intensity precursor token from Subformula_Loader.load_mist_data. The precursor formula is still the same blind C34 hypothesis in all arms. No label formula is used.",
+    "scans": 299,
+    "status": "sealed"
+  }
+}

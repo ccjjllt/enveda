@@ -1,0 +1,125 @@
+{
+  "ref": "zhuating/enveda-075-lipidmaps-standards-audit/1",
+  "runtime_sha256": "21439a42ff602c259fe0423e3df75a1865544138ea03e01369d6ce3f2c189805",
+  "metadata_sha256": "2bececcdb5b7020ccbad50f91aac7b1de8bbf92b8972f68691934d6e3366a042",
+  "observer_output": "lipidmaps_standards_audit.json",
+  "device": "CPU",
+  "private": true,
+  "enable_internet": true,
+  "remote_timeout_seconds": 720,
+  "competition_submission": false,
+  "status": "VERIFIED_ASSET",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "audited",
+    "author": "https://lipidmaps.org/download/files/standards_spectra.json",
+    "author_overview": "https://lipidmaps.org/resources/standard/overview",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "bytes": 15419430,
+    "author_sha256": "fba9845d1276bf02a821295aedbf0a895fb9dad3b4c0ab6f10121e7988780395",
+    "total_spectra": 1991,
+    "schema": [
+      "adduct",
+      "doi_method",
+      "id",
+      "instrument",
+      "ion_mode",
+      "ion_source",
+      "lc_column",
+      "lm_id",
+      "lm_name",
+      "mobile_phase_a",
+      "mobile_phase_b",
+      "mz",
+      "num_peaks",
+      "resolution",
+      "spectra",
+      "spectrum_image",
+      "submitters"
+    ],
+    "all_ions": {
+      "[M-H]-": 1641,
+      "[M+H]+": 142,
+      "[M.CL]-": 46,
+      "[M-CH3]-": 1,
+      "[M+NH4]+": 84,
+      "[M.]+": 19,
+      "[M-INSP]+": 1,
+      "[M-2H]2-": 3,
+      "[M-H2O+H]+": 52,
+      "[M-H2O-H]-": 2
+    },
+    "target_profiles": {
+      "[M+NH4]+": {
+        "labelled": 84,
+        "valid_precursor_spectra_and_identifiers": 30,
+        "lm_id_count": 24,
+        "lipid_classes": {
+          "GL": 21,
+          "ST": 3
+        },
+        "precursor_mz_min_max": [
+          418.3679,
+          1389.284
+        ],
+        "author_details_attempted": 24,
+        "detail_access": {
+          "observed": 23,
+          "ValueError": 1
+        },
+        "single_spectrum_vendor_confirmed": {},
+        "vendor_page_requires_spectrum_link": 1,
+        "detail_tims_or_zeno_mention": 0,
+        "detail_collision_energy_text": 0
+      },
+      "[M-H2O+H]+": {
+        "labelled": 52,
+        "valid_precursor_spectra_and_identifiers": 51,
+        "lm_id_count": 14,
+        "lipid_classes": {
+          "ST": 14
+        },
+        "precursor_mz_min_max": [
+          383.3308,
+          401.3414
+        ],
+        "author_details_attempted": 14,
+        "detail_access": {
+          "ValueError": 2,
+          "observed": 12
+        },
+        "single_spectrum_vendor_confirmed": {},
+        "vendor_page_requires_spectrum_link": 10,
+        "detail_tims_or_zeno_mention": 0,
+        "detail_collision_energy_text": 0
+      }
+    },
+    "mirror": {
+      "url": "https://library.gnps2.org/api/libraries/GNPS-LIPID-MAPS-STANDARDS-SPECTRA-DB/spectra",
+      "status": "observed",
+      "rows": 1638,
+      "sha256": "7e66f1495a851320228e5b979935f8877705d7ddc1915fe1162b95fe98eebae8",
+      "target_ions": {
+        "[M+NH4]+": 0,
+        "[M-H2O+H]+": 51
+      }
+    },
+    "competition_input_read": false,
+    "competition_submission": false,
+    "peaks_exported": false,
+    "policy": "Author analytical standards metadata only. A public component page binds vendor to an ion only when it is explicitly printed with one spectrum for the same LM ID. Numeric peak values are never analyzed or exported. No structure or experimental transfer benefit was measured."
+  },
+  "result_sha256": "24efa58e712315f064b882c49258760bde654374d29e09d272d917dc86056baf",
+  "checked_utc": "2026-11-30T17:27:08+00:00",
+  "readback_limitations": {
+    "collision_energy": "v1 did not match the author field label with a (CE) suffix; zero recognized labels cannot establish absence.",
+    "legacy_ammonium_example": {
+      "author_url": "https://lipidmaps.org/databases/standardspectraDB/components/lmgl03010001",
+      "observation": "Author page attributes the one ammonium spectrum to a Cayman standard. Its legacy payload is image-only; the aggregate does not establish numeric export inclusion."
+    },
+    "numeric_dehydration_example": {
+      "author_url": "https://lipidmaps.org/databases/standardspectraDB/components/lmst01010013",
+      "observation": "Author page attributes a single-dehydration spectrum with numeric peaks to a Steraloids standard measured on an Orbitrap."
+    }
+  }
+}

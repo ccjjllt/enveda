@@ -1,0 +1,66 @@
+{
+  "ref": "jiyujia/enveda-075-riken619-trajectory-rank-blind/1",
+  "runtime_sha256": "1e7d3a075f088db4fdc4030db4f999055cbdb4c8d7a83abd5406c81a5fc4764d",
+  "metadata_sha256": "0babd407b6e55e8e43c3a4cece58d22cd003df43d4bc8fdf18d59b70be32de48",
+  "outputs": [
+    "riken_trajectory_rank_blind.json"
+  ],
+  "mounts": [
+    "jiyujia/enveda-075-riken-cross-source-library/1",
+    "jiyujia/enveda-075-riken-fp-uniq-freeze/1",
+    "jiyujia/enveda-075-riken-hcd-source-modes/1"
+  ],
+  "input_blind_pin": null,
+  "timeout_seconds": 2400,
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "competition_submission": false,
+  "status": "VERIFIED_BLIND",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T18:09:33+00:00",
+  "aggregate_sha256": "bfe1704422251d512b148027ad824f1114c0c696fc185078198afee736857c5e",
+  "result": {
+    "audit": {
+      "all_candidate_queries": 100,
+      "all_competitive_queries": 53,
+      "eligible_reference_pairs": 3624,
+      "graded_2_energy_grids": 67,
+      "graded_3_energy_grids": 314,
+      "graded_shape_grids": 362,
+      "mona_near_copies_removed": 1260,
+      "near_copies_removed": 1490,
+      "without_mona_candidate_queries": 9,
+      "without_mona_competitive_queries": 3
+    },
+    "cases": 619,
+    "competition_submission": false,
+    "competition_test_read": false,
+    "input_pins": {
+      "energy": [
+        "jiyujia/enveda-075-riken-hcd-source-modes/1",
+        "riken_hcd_source_modes_scans.json",
+        "648d70ab30eeaec1757334647bf8c5cf8a6c248ab5d949f6efd6cdcdccc3fad8"
+      ],
+      "query": [
+        "jiyujia/enveda-075-riken-fp-uniq-freeze/1",
+        "riken_fp_uniq_queries.parquet",
+        "04980e75c9827b1852aaa5de50342d1d371c17cf8e3461cabf3660a9f464b2cd"
+      ],
+      "stock": [
+        "jiyujia/enveda-075-riken-cross-source-library/1",
+        "riken_replication_blind.json",
+        "2d02a5629af2149b89bff947e4e65b1513aaa6d7f317aa8907ecf6959e6c7484"
+      ],
+      "train": [
+        "enveda-casmi26-molecule-id-mass-spectra/train",
+        "train.parquet",
+        "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+      ]
+    },
+    "labels_used": false,
+    "output_sha256": "2a8cc59d9881a7c5a36b9f9a468c91725d022c7d39e7ccb3fe787280d9870972",
+    "policy": "Frozen RIKEN619, exact stated original unit, same adduct and two or more common scalar energies. Within each source and recorded device, choose one scan per energy before similarity using core peak count and spectrum hash. Reject every reference near-copy of any scan of that query. Run all references and a separate MoNA-free sensitivity. Keep the widest common grid per candidate, breaking ties by energy-agnostic best cosine and stable provenance. Rank the same grids by maximum energy-agnostic cosine, mean matched cosine, mean reversed-energy cosine, matched cosine plus fixed .15 times the signed low/high change cosine, and the matched sign-flipped control. If fewer than four shared changing fragment anchors remain, set the shape term to zero. Measure standalone 25 slots and protected first 20 plus up to five new references, retaining the old list when the original best cosine is at least .90. Grade detached sealed scores using only the original RIKEN identity namespace. No competition test or formal submission.",
+    "status": "sealed"
+  }
+}

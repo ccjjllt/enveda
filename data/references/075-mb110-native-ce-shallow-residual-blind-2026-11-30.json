@@ -1,0 +1,90 @@
+{
+  "ref": "jiyujia/enveda-075-mb110-native-ce-shallow-residual/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T10:35:48.459727+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+    "jiyujia/enveda-075-sim-pair-real-blind/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "jiyujia/enveda-075-native-contrast-colab-weights/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "70cef5e5d8534681dc9439cbaffed03ea6f8a71c3dd913545a6ad5d0504a9367",
+  "metadata_sha256": "da2e15cb2580b0edd47c5f69fa20d42df0b3c0c52c5465ba1939c4db2cf1c07c",
+  "observer_output": "mb110_native_ce_shallow_residual_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-native-ce-shallow-residual",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "b18f87109c916b688cfe1cdb05175a96d3218627461297831d36bcf1c9adc815",
+  "result": {
+    "status": "sealed",
+    "competition_submission": false,
+    "no_labels": true,
+    "cases": 110,
+    "eligible_candidates": 7504,
+    "scoreable_queries": 100,
+    "proposals": 100,
+    "wrong_donors": 13,
+    "pins": {
+      "reservoir": [
+        "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+        "393289d60b8e89f51be2154905e61c9003c1a72c3cbb5ca2e0926696af219fe2"
+      ],
+      "measured": [
+        "jiyujia/enveda-075-sim-pair-real-blind/1",
+        "566d7e2eb4a4769d4366e2bda517bac0ee72c6fe2614374ed3d2b4b1c75835cb"
+      ],
+      "reservoir_parquet_sha256": "7da153a7775c9698d3e2096449f69b8bf28692cc9f812cdd50be0257bfc366be",
+      "reservoir_equivalence": {
+        "witness_ref": "qingyu1232/enveda-075-mb110-c34-canonical-witness/1",
+        "witness_sha256": "34c7ad433167bdbb5faefd4c409722b8c879dbf97d80f3af2a90d31dbe4e42d1",
+        "reference": {
+          "ref": "qingyu1232/enveda-075-mb110-c34-normalized-reservoir/1",
+          "seal_sha256": "cb33c23fa7101d73235f56df53680772df86ff4b21ead06aaaa1ffbb200c7de7",
+          "parquet_sha256": "7da153a7775c9698d3e2096449f69b8bf28692cc9f812cdd50be0257bfc366be",
+          "rows": 355534,
+          "queries": 101,
+          "rows_sha256": "6f51b14252577ff03b156e7ea75f98f4e8c10a47d4925c038149bed4d824a0d6",
+          "rows_and_scores_sha256": "6b27c0432a506dd465ee840352f9bff2c36b0b8cd301eba4501967c09a5a2511"
+        },
+        "encoding": "c34-v1: query utf8, rank u32, literal utf8, key utf8 or bytes, score f64 big endian",
+        "parquet_bytes_equal": true,
+        "rows": 355534,
+        "queries": 101,
+        "rows_sha256": "6f51b14252577ff03b156e7ea75f98f4e8c10a47d4925c038149bed4d824a0d6",
+        "rows_and_scores_sha256": "6b27c0432a506dd465ee840352f9bff2c36b0b8cd301eba4501967c09a5a2511"
+      },
+      "case_sha256": "df1bba9dacc2e453eac83e3e352f98a20edd67651708f10f615df909a12ec8c5",
+      "fit_ref": "jiyujia/enveda-075-native-contrast-colab-weights/1",
+      "fit_seal_sha256": "bd9781a1d1b60ada6fcf4874e1a769e1795496f96800bbc38a3d58ef804c91e2",
+      "train_ref": "jiyujia/enveda-075-native-candidate-objective-train/2",
+      "train_seal_sha256": "b3ebe32be8d76175ac4f9350fb4a3260014eab33a8047936c97a3f37e289c825",
+      "checkpoints": {
+        "fingerprint_bce.pt": {
+          "bytes": 34090169,
+          "sha256": "e53c8ee052442e7b483b50ad647e6fbabcbdfa6ce020315743850bbd5241f754"
+        },
+        "candidate_cosine_ce.pt": {
+          "bytes": 34090221,
+          "sha256": "c45dc0b3f0ef0659f09fef5c0757df49c8b3f24c7f39440cf61bb2ee1404db7a"
+        }
+      }
+    },
+    "policy": "Compare the original C34 order with frozen Morgan BCE and candidate cosine CE on the same original author ranks 26 to 100, absent from the exact terminal stock. Compare both full measured scores, both zero-peak scores and their corresponding real-minus-zero differences. Nominate a single candidate at rank six, remove rank 25, and preserve the protected cases and ranks one to five. Diagnostic wrong spectra have equal known instrument, adduct, measured energy profile and scan count and lie within 10 Da of the respective precursor. Only their peaks are transplanted. Controls with shared or unresolved generic scaffolds are excluded by the detached grader. No selection with labels or competition submission.",
+    "elapsed_seconds": 199.76258263300002,
+    "output": {
+      "file": "mb110_native_ce_shallow_residual_predictions.json",
+      "bytes": 274499,
+      "sha256": "2893b95346e59a44e2c975a891c6d2a3218cdb9dfa51d2a6992413db0a242ffa"
+    }
+  }
+}

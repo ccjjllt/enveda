@@ -1,0 +1,71 @@
+{
+  "ref": "zhuating/enveda-075-masskg-apex-increment-score/1",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 3600,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "zhuating/enveda-075-msg-prospective-riken-v80-source-held/1",
+    "jiyujia/enveda-075-msg-prospective-riken-blind/1",
+    "zhuating/enveda-075-masskg-apex-increment/2",
+    "zhuating/enveda-075-riken64-msg-truth-source/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "5a7282156a61671bded91d72fa83c65fdf14b896245e8a488448395ebb94d269",
+  "metadata_sha256": "a506490e1cf7a596cb5f007f9b1752a2ed92afc1c18070c785f9050d640de94b",
+  "observer_output": "masskg_apex_increment_score.json",
+  "detached_truth": true,
+  "admission_preflight": {
+    "exact_http": 403,
+    "owner_listing_current_versions": [],
+    "predecessor_status": null,
+    "latest_version": null
+  },
+  "status": "VERIFIED_SCORE",
+  "admission": {
+    "confirmed_version": 1,
+    "sdk_error": false
+  },
+  "checked_utc": "2026-11-30T13:12:04.282470+00:00",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "f14d541e354d429a9bd7929ed9350a3e78bf5fa4044012d1dc0acea0f1c71b93",
+  "result": {
+    "status": "audited",
+    "cases": 64,
+    "scans": 183,
+    "policy": "Match the author standard spectra to the exact APEX A and B bytes by the RDKit competition identity, explicit same adduct and polarity, and measured author precursor within 10 ppm. Record compatible rows with unresolved ion separately. Exclude NIST-tagged and APEX B CASMI subset spectra. Compare exact, precision, projected and near duplicates after restoring raw intensity for APEX A. Then screen the exact protonated RIKEN64 roster without labels. Remove author references matching any receiving query in product or neutral-loss peak space. Compare .72 cosine with four matched fragments for the same novel-identity pool using real or deterministically shifted query fragments. Keep the original candidate count and assess replacing only the final slot with the best missing identity in the detached grade. Absence from these banks and no detected peak copy do not prove independent original vendor frames.",
+    "blind_sha256": "84ef2628ce6021f4cb41b08998e36d00d5639d689a98e17f72fdd0523301b7ba",
+    "detached_truth_sha256": "55ae6b64c47021d106ddfc062c26ac0deac5255f848764f5aade01d83429c2da",
+    "stock_mrr25": 0.6854317434210526,
+    "stock_cutoffs": [
+      38,
+      52,
+      56
+    ],
+    "counts": {
+      "real_actions": 0,
+      "real_top25_gain": 0,
+      "real_top25_loss": 0,
+      "shifted_actions": 0,
+      "shifted_top25_gain": 0,
+      "shifted_top25_loss": 0,
+      "any_reference_truth": 1,
+      "any_reference_truth_miss": 0,
+      "any_reference_weak_truth_miss": 0
+    },
+    "evaluated_mrr25": {
+      "real": 0.6854317434210526,
+      "shifted": 0.6854317434210526
+    },
+    "competition_submission": false,
+    "individual_label_rows_exported": false
+  }
+}

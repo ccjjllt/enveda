@@ -1,0 +1,182 @@
+{
+  "ref": "jiyujia/enveda-075-e18057-fullpool-bit-evidence-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T17:01:35+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1800,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e18057-fullpool-bit-evidence/1",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2",
+    "jiyujia/enveda-075-0511-e18057-score/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "7036ef72dc9aba11c0bf4f3f0a83659ac2f6abfd440350af9a72edd71497d1be",
+  "metadata_sha256": "6309545fb24b829a49d3d1b12165b913376e2dbf6e9ce7a6e5ef195a3ec873e1",
+  "observer_output": "e18057_fullpool_bit_evidence_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-e18057-fullpool-bit-evidence-score",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "blind_pin": "749fad1a36b767e52021ddb5ddf0e7d53e0846c1f3aa034416292685134058d5",
+    "results": {
+      "[M+NH4]+": {
+        "c34": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "real": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "prior": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "wrong": {
+          "cases": 15,
+          "scoreable": 13,
+          "ranks": {
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        },
+        "fixed": {
+          "cases": 15,
+          "scoreable": 15,
+          "ranks": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          },
+          "paired_c34": {
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          }
+        }
+      },
+      "[M-H2O+H]+": {
+        "c34": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        },
+        "real": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015873015873015872
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        },
+        "prior": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.002976190476190476
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        },
+        "wrong": {
+          "cases": 21,
+          "scoreable": 18,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.027777777777777776
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.027777777777777776
+          }
+        },
+        "fixed": {
+          "cases": 21,
+          "scoreable": 21,
+          "ranks": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015873015873015872
+          },
+          "paired_c34": {
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          }
+        }
+      }
+    },
+    "no_individual_rows": true,
+    "competition_submission": false,
+    "policy": "In the strict E18057 10 ppm PubChem pool measure whether calibrated fingerprint evidence improves retrieval. For each native adduct divide each of the original C34 responses into five development quantiles, then estimate the log ratio of the response likelihood when the associated structural bit is present and absent. Use a pooled response-bin pseudocount prior of 16, shrink small-class evidence and clip individual log ratios to two nats. Exclude all target candidate formulas and separately hold development calibration formulas and scaffold components. Choose the calibrated score weight on the development same-formula, strict-mass candidate decks, including zero. Use the unchanged raw C34, fixed .25 blend, learned unconditional mean evidence and nearest same-adduct 10 Da wrong C34 query as controls. Score every eligible candidate before truncating, and attach test labels only for scoring."
+  },
+  "aggregate_sha256": "1c1ab44ebcbe1676069a0d0fec82f9de2e5b45a84017d48b9afcc3488db0c6d8",
+  "detached_labels_encoded": false
+}

@@ -1,0 +1,45 @@
+{
+  "ref": "zhuating/enveda-075-ft-local-fragment-rarity-blind/1",
+  "source_sha256": "229a1ab1de96e5e82123756e4f231024fcce58e2b1b9003cd113fbec24eb3dc2",
+  "metadata_sha256": "fde216915f8d4670f6e201f8aa4c0575337b7d45e11fedcee23ffa52ae42bbc3",
+  "mounts": [
+    "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+    "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1"
+  ],
+  "outputs": [
+    "ft_local_fragment_rarity_seal.json"
+  ],
+  "private": true,
+  "internet": false,
+  "device": "CPU",
+  "cases": 1335,
+  "competition_submission": false,
+  "timeout_seconds": 3600,
+  "status": "VERIFIED_BLIND",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T17:49:53+00:00",
+  "aggregate_sha256": "7b99fb9395be143fc1e236137381a344ed6abe0c883ce84ca0e0b3399f76f6cb",
+  "result": {
+    "background_spectra": 12394,
+    "baseline_parity": 1335,
+    "candidate_counts": {
+      "background_qualified_queries": 1243,
+      "candidate_reference_rows": 8542,
+      "query_candidate_identities": 1850
+    },
+    "cases": 1335,
+    "competition_submission": false,
+    "independent_labels_used": false,
+    "old": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+      "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+    },
+    "orders_sha256": "19ef9b3348ea55b388157ca4578f52397e00b76bdbd9d425bd4eb8c093a22516",
+    "policy": "Use exactly the same held 1,335 source-held FT scans, eligible library sources, same-adduct mass windows, four-reference limit, strict near-copy exclusion and reference identities as the frozen FT search. Estimate query peak frequency from up to 64 other FT identities with the same adduct and neutral mass within 10 Da, outside the query window. Count each structure once and keep one deterministic library reference per structure. Multiply each query peak by 1 + min(1, log((N+1)/(presence+1))), normalize, and average the weighted cosine with raw cosine. Apply a fixed per-query permutation of the same weights as the control. Use the same raw alignment and retain score fallback for fewer than 16 eligible backgrounds. Verify raw strict top-25 identities, order, scores and references against the sealed archive before grade. Compare both pure FT and the existing protected non-FT union at the same 25-slot budget.",
+    "prep": {
+      "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+      "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+    },
+    "status": "sealed"
+  }
+}

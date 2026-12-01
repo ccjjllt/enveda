@@ -1,0 +1,67 @@
+{
+  "ref": "qingyu1232/enveda-075-v80-mass-feasibility-transfer/1",
+  "status": "VERIFIED_FIT",
+  "checked_utc": "2026-11-30T11:58:03.762102+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "jiyujia/enveda-075-0511-np60-native-top5/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "ec921b32998c5b5404900eab5cf64f8c7b2b82ff67c4d11a53ff3211b169ea17",
+  "metadata_sha256": "99ec2829bd69334b31bc99de3be7da78fd473ce198a3eaf062040a8a97f27143",
+  "observer_output": "v80_mass_feasibility_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-v80-mass-feasibility-transfer",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "c2d300432c8f3819b15de8c1d453d7f7cb8bc7bd42b74339edbce6f2fb066a7d",
+  "result": {
+    "status": "sealed",
+    "policy": "Inspired by arXiv:2611.28096; not a reproduction of the paper model. Learn one pairwise L2 ranker per feature arm with unit regularization and query-balanced comparisons, using the original MB110 first five and at least 12 reachable calibration truths. The stock first position must remain eligible. Eligible competitors are connected graphs <=60 heavy atoms matching every supported same-adduct recorded precursor within 10 ppm. Retain only measured positive proton or sodium spectra. Match bridge and two-edge ring proposals to direct ions or precursor-referenced losses at 20 ppm. Compare original rank with matched mass/rank, aggregate and minority coverage, and detailed relative feasibility. A deterministic +/-35 mDa control recomputes only the held spectral features. Swap at most one candidate with stock position 1. Score independently on NP60, excluding Eawag and overlapping calibration identity or nonempty generic scaffold in the primary result. No new model requests or competition submission.",
+    "cases": 60,
+    "fit_cases": 38,
+    "fit_adducts": {
+      "[M+H]+": 38
+    },
+    "held_labels_mounted": false,
+    "eligible": 43,
+    "competition_submission": false,
+    "actions": {
+      "stock": 0,
+      "mass_rank": 0,
+      "coverage": 2,
+      "feasibility": 6,
+      "shifted_feasibility": 14
+    },
+    "config": {
+      "mb110": {
+        "ref": "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+        "cases": 110,
+        "manifest": "mb110_koushik_seal.json",
+        "manifest_pin": "456188fddd5d2a0a2b416076491bcf88d236cb5c6c696d6800f08026d1696e9b",
+        "query_pin": "626d355e2c682172f9e49d5e0d6bc1153f56a10a3fef593c8de7919a20dfb7b0",
+        "stock_pin": "e0734145d51ec69e012218bc4f10fa74e86c628aab8e01466b9d49925292a4c3"
+      },
+      "np60": {
+        "ref": "jiyujia/enveda-075-0511-np60-native-top5/1",
+        "cases": 60,
+        "manifest": "np60_koushik_seal.json",
+        "manifest_pin": "8f08c9f303cac913ddb946dc95bc8bd09ad306e9b5898afb058b902f89dd4de7",
+        "query_pin": "2a8bf747f50e6920fcd4f24e04302b721281f8794c947cc58fe545264b12d0d4",
+        "stock_pin": "ba906d68bc2e5a73b8e67da5d6681442baddc43d389666d75070ac322b40580b",
+        "effective": "1b1431a7ee13652fc037781dc05aa5284a0e52292ee57d5fa531764eb1511531"
+      }
+    },
+    "orders_sha256": "9bc0db4edf5d25dcb2c7d6263d0ca465bf999c49f45ca4809b1b060b43866b86"
+  }
+}

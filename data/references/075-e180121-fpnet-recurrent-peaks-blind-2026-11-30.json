@@ -1,0 +1,63 @@
+{
+  "ref": "zhuating/enveda-075-e180121-fpnet-recurrent-peaks/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T13:57:37+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 3600,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-e180-full-blind-input/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet/5"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "e05085356d6ad4761b66499167a1df4e3107b774ad3f91f9b89ff4bf895cbdf9",
+  "metadata_sha256": "b2ccba3fe805d9b2618f6b454cfdd258978a9f60417a9898051b189ee896201f",
+  "observer_output": "e180121_fpnet_recurrent_peaks_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-e180121-fpnet-recurrent-peaks",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "0c96d60380c32a1c3d022410874c553d0b3724fdf588c17cbf00b27e135b3ea0",
+  "result": {
+    "status": "sealed",
+    "pins": {
+      "blind": "jiyujia/enveda-075-e180-full-blind-input/1",
+      "blind_seal_sha256": "b1cba573bce9b7420ff0c888f245f5f5462aa24aff752789233c231a305211e4",
+      "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+      "archive": "jiyujia/enveda-075-first-formula-baseline-e180/2",
+      "candidate_payload_sha256": "cc3427131e936266de8662c4ea3e72204d3e1b335269aa729fcd6c32c0fe1131",
+      "c41_sha256": "7fc3f74d2f88c9952e11b931ef6624e3fd51c374203d1828b691bed94e1a39c7",
+      "c34_sha256": "f9404c9276c1208e82c4dda93329f3fffd8096c8cedf98338feb76776765422f",
+      "model_assets": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+      "fold_assets": "dmitriigluzdov/casmi26-fold-safe-fpnet/5",
+      "donor_sha256": "f5f6910a6fee804aaa77c94e8ff62192337f4a94932e54f2f9ec7e4968b4da83",
+      "helper_sha256": "e3d6474361cb1082f64dcc0d64de90cddd7a23ba9458b118e0edd0c6f540e8b6",
+      "bits_sha256": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+      "checkpoint_sha256": {
+        "fpnet_0.pt": "edccf479a2a2e53461a06bc5e1aee4341b22abb32302c4f6d2c45281000d742a",
+        "fpnet_1.pt": "6f60a22b3c3b21aa48d47328bb9523bdf07cc004bfb72966e0f9713507c24f2e",
+        "fpnet_fold0.pt": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0"
+      },
+      "source_sha256": {
+        "chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+        "fpnet.py": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+        "spectra.py": "e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74"
+      }
+    },
+    "policy": "Freeze reference weights, measured CE, adducts, spectra and 25 C41 candidates. In each scan keep the 16 most intense peaks and up to 48 remaining peaks. Compare intensity alone with recurrence across distinct same-adduct scans at 10 ppm. The matched control shifts donor m/z by 0.375 Da for recurrence matching only. Never shift or synthesize the peaks sent to the model. Report the raw fingerprint rankings and cross-scaffold results. The primary comparison is recurrent versus intensity on queries with differing retained peaks.",
+    "cases": 121,
+    "scans": 299,
+    "no_labels": true,
+    "device": "CPU",
+    "competition_submission": false,
+    "predictions_sha256": "7732f2986164f9d98d82efe81b0dea5cf3a1aa4a2d8c8aa8d7a9128ea64014a5",
+    "elapsed_seconds": 259.93071566000003
+  }
+}

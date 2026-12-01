@@ -1,0 +1,108 @@
+{
+  "ref": "jiyujia/enveda-075-v80-mass-feasibility-cross-source/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T13:08:57.094446+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "jiyujia/enveda-075-0511-np60-native-top5/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1",
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+    "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+    "jiyujia/enveda-075-0511-class1-native-top5/1",
+    "jiyujia/enveda-075-class1-query-only/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "bbba0e0b7863039a73a042f318af3b83e454c80ef14c1214df84eca485479830",
+  "metadata_sha256": "7647769a67d01b47dfa3d7aa60c411415ee4b8eb3846f769ad00844d52cb118e",
+  "observer_output": "v80_mass_feasibility_cross_source_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-mass-feasibility-cross-source",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "panels": {
+      "riken80": {
+        "cases": 80,
+        "scans": 212,
+        "source_scope": "RIKEN FT source spectra sampled from official training references; original pretraining exposure unresolved.",
+        "stock_sha256": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305",
+        "query_sha256": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+        "instrument_scans": {
+          "ESI-QFT": 119,
+          "LC-ESI-QFT": 48,
+          "LC-ESI-ITFT": 10,
+          "Orbitrap": 35
+        },
+        "recorded_energy_units": {
+          "NCE": 207,
+          "eV": 1,
+          "unknown": 4
+        },
+        "measured_adduct_cases": {
+          "[M+H]+": 80
+        },
+        "eligible": 72,
+        "eligible_adducts": {
+          "[M+H]+": 72
+        },
+        "actions": {
+          "stock": 0,
+          "mass_rank": 0,
+          "coverage": 1,
+          "feasibility": 2,
+          "shifted_feasibility": 6
+        }
+      },
+      "class1": {
+        "cases": 48,
+        "scans": 184,
+        "source_scope": "Held-out Class1 source measurements; original competition/pretraining exposure unresolved.",
+        "stock_sha256": "24fd1afeb4d20370409b7fccdb15e6ebe14ca9c250909c4daef2a1aa43a54a8d",
+        "query_sha256": "aef188a4c89e5c0ec4dea361f793557edd51950fdbbbf33823b727fc5429f09c",
+        "instrument_scans": {
+          "timsTOF": 184
+        },
+        "recorded_energy_units": {
+          "eV": 184
+        },
+        "measured_adduct_cases": {
+          "mixed": 28,
+          "[M+H]+": 16,
+          "[M-H]-": 4
+        },
+        "eligible": 43,
+        "eligible_adducts": {
+          "[M+H]+": 43
+        },
+        "actions": {
+          "stock": 0,
+          "mass_rank": 1,
+          "coverage": 1,
+          "feasibility": 2,
+          "shifted_feasibility": 8
+        }
+      }
+    },
+    "fit_cases": 38,
+    "original_fit": {
+      "seal": "c2d300432c8f3819b15de8c1d453d7f7cb8bc7bd42b74339edbce6f2fb066a7d",
+      "orders": "9bc0db4edf5d25dcb2c7d6263d0ca465bf999c49f45ca4809b1b060b43866b86"
+    },
+    "no_held_labels": true,
+    "rows_sha256": "55b19bda24570aa4dfd99a1aee81b266e2588e1874b47633724b8244438acff7",
+    "policy": "Reproduce the frozen 38-query MB110 fit and the NP60 archived output bytes. Project the unchanged first-five swap on the exact RIKEN80 and Class1 terminal lists using their original measured spectra. Keep candidate membership and the supported adduct, mass, peak, and shifted-control rules unchanged. Score each panel separately after sealing. Primary results exclude MB110 identity and nonempty generic scaffold overlap; RIKEN80 consists of RIKEN FT measurements drawn from official training references and Class1 has unresolved model exposure. Neither panel is a hidden timsTOF surrogate. No new model requests or competition submission.",
+    "new_model_requests": 0,
+    "competition_submission": false
+  },
+  "aggregate_sha256": "3b3f1017850eb9df0a9afda1bd19891f567de681df3a84e2268bb7f418977008"
+}

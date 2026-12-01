@@ -1,0 +1,546 @@
+{
+  "ref": "qingyu1232/enveda-075-v80-mass-feasibility-transfer-score/2",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T12:05:41.034687+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "qingyu1232/enveda-075-v80-mass-feasibility-transfer/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "8cb5ea5daac99eeba79aae1c01c4212fc29e25629b98e11abcbdb1a36884a250",
+  "metadata_sha256": "621167fd34c98a4c890417139836803b16e46c1c2cf7ebbb7d9550b633241d2c",
+  "observer_output": "v80_mass_feasibility_score.json",
+  "admission": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-v80-mass-feasibility-transfer-score",
+  "held_labels_in_runtime": true,
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "dd434df0e06a3927c78a528ffe601cde61cdef67a54f658a66da2833bb297852",
+  "result": {
+    "status": "scored",
+    "fit_pin": "c2d300432c8f3819b15de8c1d453d7f7cb8bc7bd42b74339edbce6f2fb066a7d",
+    "cases": 60,
+    "stock_rank_parity": 60,
+    "eligible": 43,
+    "fit_cases": 38,
+    "policy": "Inspired by arXiv:2611.28096; not a reproduction of the paper model. Learn one pairwise L2 ranker per feature arm with unit regularization and query-balanced comparisons, using the original MB110 first five and at least 12 reachable calibration truths. The stock first position must remain eligible. Eligible competitors are connected graphs <=60 heavy atoms matching every supported same-adduct recorded precursor within 10 ppm. Retain only measured positive proton or sodium spectra. Match bridge and two-edge ring proposals to direct ions or precursor-referenced losses at 20 ppm. Compare original rank with matched mass/rank, aggregate and minority coverage, and detailed relative feasibility. A deterministic +/-35 mDa control recomputes only the held spectral features. Swap at most one candidate with stock position 1. Score independently on NP60, excluding Eawag and overlapping calibration identity or nonempty generic scaffold in the primary result. No new model requests or competition submission.",
+    "metrics": {
+      "primary_non_eawag_disjoint": {
+        "cases": 59,
+        "actions": {
+          "stock": 0,
+          "mass_rank": 0,
+          "coverage": 2,
+          "feasibility": 6,
+          "shifted_feasibility": 14
+        },
+        "scores": {
+          "mass_rank_vs_stock": {
+            "queries": 59,
+            "mrr25": 0.438878988243395,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "coverage_vs_stock": {
+            "queries": 59,
+            "mrr25": 0.438878988243395,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 59,
+            "mrr25": 0.44735356451458147,
+            "delta_mrr25": 0.00847457627118644,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.026797889610389654
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "shifted_feasibility_vs_stock": {
+            "queries": 59,
+            "mrr25": 0.38718407298915775,
+            "delta_mrr25": -0.051694915254237285,
+            "paired_scaffold_ci95": [
+              -0.11475633965163935,
+              0.004310344827586207
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 14,
+                "gained": 1,
+                "lost": 5
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_coverage": {
+            "queries": 59,
+            "mrr25": 0.44735356451458147,
+            "delta_mrr25": 0.00847457627118644,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.026797889610389654
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_shifted_feasibility": {
+            "queries": 59,
+            "mrr25": 0.44735356451458147,
+            "delta_mrr25": 0.060169491525423724,
+            "paired_scaffold_ci95": [
+              0.0038446969696969706,
+              0.12368532560214095
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 6,
+                "lost": 1
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "all_descriptive": {
+        "cases": 60,
+        "actions": {
+          "stock": 0,
+          "mass_rank": 0,
+          "coverage": 2,
+          "feasibility": 6,
+          "shifted_feasibility": 14
+        },
+        "scores": {
+          "mass_rank_vs_stock": {
+            "queries": 60,
+            "mrr25": 0.43156433843933845,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "coverage_vs_stock": {
+            "queries": 60,
+            "mrr25": 0.43156433843933845,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 18,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 60,
+            "mrr25": 0.43989767177267175,
+            "delta_mrr25": 0.008333333333333333,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.02727272727272727
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "shifted_feasibility_vs_stock": {
+            "queries": 60,
+            "mrr25": 0.3807310051060051,
+            "delta_mrr25": -0.05083333333333333,
+            "paired_scaffold_ci95": [
+              -0.11429147465437789,
+              0.00377539912917272
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 14,
+                "gained": 1,
+                "lost": 5
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_coverage": {
+            "queries": 60,
+            "mrr25": 0.43989767177267175,
+            "delta_mrr25": 0.008333333333333333,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.02727272727272727
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_shifted_feasibility": {
+            "queries": 60,
+            "mrr25": 0.43989767177267175,
+            "delta_mrr25": 0.059166666666666666,
+            "paired_scaffold_ci95": [
+              0.004032258064516129,
+              0.123687343358396
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 19,
+                "gained": 6,
+                "lost": 1
+              },
+              "5": {
+                "count": 36,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 48,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "eligible_descriptive": {
+        "cases": 43,
+        "actions": {
+          "stock": 0,
+          "mass_rank": 0,
+          "coverage": 2,
+          "feasibility": 6,
+          "shifted_feasibility": 14
+        },
+        "scores": {
+          "mass_rank_vs_stock": {
+            "queries": 43,
+            "mrr25": 0.36596010578568716,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 9,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 25,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 35,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "coverage_vs_stock": {
+            "queries": 43,
+            "mrr25": 0.36596010578568716,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 9,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 25,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 35,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 43,
+            "mrr25": 0.37758801276243137,
+            "delta_mrr25": 0.011627906976744186,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 10,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 25,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 35,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "shifted_feasibility_vs_stock": {
+            "queries": 43,
+            "mrr25": 0.29502987322754765,
+            "delta_mrr25": -0.07093023255813953,
+            "paired_scaffold_ci95": [
+              -0.15434782608695652,
+              0.005685121564482041
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 5,
+                "gained": 1,
+                "lost": 5
+              },
+              "5": {
+                "count": 25,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 35,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_coverage": {
+            "queries": 43,
+            "mrr25": 0.37758801276243137,
+            "delta_mrr25": 0.011627906976744186,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0375
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 10,
+                "gained": 1,
+                "lost": 0
+              },
+              "5": {
+                "count": 25,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 35,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_shifted_feasibility": {
+            "queries": 43,
+            "mrr25": 0.37758801276243137,
+            "delta_mrr25": 0.08255813953488372,
+            "paired_scaffold_ci95": [
+              0.005555555555555556,
+              0.16625072674418606
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 10,
+                "gained": 6,
+                "lost": 1
+              },
+              "5": {
+                "count": 25,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 35,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "competition_submission": false,
+    "no_individual_rows": true,
+    "labels_exported": false
+  },
+  "scope_correction": "The non-Eawag arm in this record used an exact match on the unnormalized source label, leaking Eawag rows into that arm. The all-descriptive results remain exact. The source roster is restored and checked against the independent CSV in v3."
+}

@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-11-30T13:32:06.631906+00:00",
+  "status": "VERIFIED_BLIND",
+  "device": "CPU",
+  "ref": "ccjjllt/enveda-075-e18096-v80-c41-feasibility-fallback/1",
+  "runtime_sha256": "ed34c4ad717de71f9f635c36f9cbc22b2baabb6d7c3bbab008cb4ce831a02929",
+  "metadata_sha256": "2b05e0e535af4a46c8a6d8ecb4a076b660f800aac168a530b9cc2d609b333dbb",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "ccjjllt/enveda-075-e18096-v80-source-held/1",
+    "ccjjllt/enveda-075-e18096-c41-precedence/1"
+  ],
+  "observer_output": "c41_feasibility_fallback_seal.json",
+  "held_labels_mounted": false,
+  "timeout_seconds": 1800,
+  "admission": "exact_version_1",
+  "mounts_verified": {
+    "ccjjllt/enveda-075-e18096-v80-source-held/1": "COMPLETE",
+    "ccjjllt/enveda-075-e18096-c41-precedence/1": "COMPLETE"
+  },
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "37521d8cf2d29c7781278ec45ec89cb1a782f1e4773cc5fe1381c3f923d5c6ae",
+  "result": {
+    "status": "sealed",
+    "cases": 96,
+    "scans": 241,
+    "no_held_labels": true,
+    "competition_submission": false,
+    "source": {
+      "c41_ref": "ccjjllt/enveda-075-e18096-c41-precedence/1",
+      "c41_seal": "de062843a25fdbbcd4609c88968e05d4f89c677ee1400465075fa66012c459fb",
+      "c41_orders": "37ffb792dab96d3fb7c0d5a9cd924d4c5993ee5feab4f4157cd1fe965ce524d3",
+      "stock": "2ddee81855e085d9bd46c24866e42b58752d07da184b713b355ec6efaeb9747f",
+      "query": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+      "coefficients": "75817b722b4caca03229592ad210fd1600cf4ef63fcbd2fea800119dae15be1f",
+      "calibration_groups": "2e38eb1551940bb02bd106cbe7dc9112b6375784f4079473e98edb5c9c941bf4",
+      "original_stock_actions": {
+        "stock": 0,
+        "mass_rank": 0,
+        "coverage": 2,
+        "feasibility": 1,
+        "shifted_feasibility": 20
+      }
+    },
+    "policy": "Compare four historical arms and a head-guarded stack using only frozen E18096 blind inputs and MB110 coefficients. If C41 changes the terminal leader identity, protect the complete C41 order. Otherwise use the precomputed frozen MB110 feasibility swap on the C41 terminal first five. Respect the original C41 APEX/library and acquisition protections; a non-unprotected reason cannot receive a fallback. Bind held labels in a detached scorer only and report MB110 identity/scaffold-disjoint results. No fitting, threshold tuning, candidate insertion beyond original C41, or competition submission.",
+    "counts": {
+      "c41_protects_head": 24,
+      "fallback_scope": 72,
+      "fallback_swapped": 0
+    },
+    "original_stock_actions": {
+      "stock": 0,
+      "mass_rank": 0,
+      "coverage": 2,
+      "feasibility": 1,
+      "shifted_feasibility": 20
+    },
+    "orders_sha256": "6011bf9604e322240a3f4450e4a7962f0ca59ab6755be44beadb8c08ddd91429"
+  }
+}

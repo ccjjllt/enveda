@@ -1,0 +1,558 @@
+{
+  "ref": "qingyu1232/enveda-075-mb110-candidate-source-ceiling-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T14:04:23+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "qingyu1232/enveda-075-mb110-candidate-source-ceiling/2",
+    "jiyujia/enveda-075b-external-massbank-202611/1",
+    "qingyu1232/enveda-075-mb110-c34-deep-oracle/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "c7e508302c4bdcad3d9fa25516563e8412650b2ba8e291fd4c2d4809cbba3314",
+  "metadata_sha256": "a3e3786c7be270b548fd57126e17431405a82e07500f01e77d7b663c0f337403",
+  "observer_output": "mb110_candidate_source_ceiling_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-mb110-candidate-source-ceiling-score",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "c9675b2b516dd9e59844bb6eb926ceba94f705e2c88339dff7af841ef1c4606d",
+  "result": {
+    "status": "scored",
+    "cases": 110,
+    "original_rank_parity": 110,
+    "policy": "Use the official normalized identity and fixed MassBank110 blinded query roster. Compare stock, archived PubChem/C41, Main, Engine2 and virtual candidates plus two independent MaxSim scores on the same PubChem reservoir. CFM-ID can only reorder a stock pair. The retrospective oracle and candidate coverage are separate from terminal scores. On weak-library queries without proxy spectra, compare up to five new slots inserted after unchanged stock first five. Control selects coarse PubChem order. Fusion takes the sum of reciprocal ranks across four candidate families, each capped at its highest vote, with constant 60 and deterministic identity ties. Match the number of new slots per query. No model calls or fitting.",
+    "blind_sha256": "37785bcd2bca44cb53bad0b8c760e624ff83c4b12f84c42e465cdb1019d8c352",
+    "no_individual_rows": true,
+    "competition_submission": false,
+    "results": {
+      "all": {
+        "cases": 110,
+        "metrics": {
+          "c41": {
+            "mrr25": 0.3671476072946661,
+            "top1": 32,
+            "top25": 59,
+            "in_full_offered_list": 59
+          },
+          "cfmid4_pair": {
+            "mrr25": 0.3063341204250295,
+            "top1": 29,
+            "top25": 53,
+            "in_full_offered_list": 53
+          },
+          "coarse": {
+            "mrr25": 0.2301605125221726,
+            "top1": 18,
+            "top25": 54,
+            "in_full_offered_list": 70
+          },
+          "engine2": {
+            "mrr25": 0.18234848484848484,
+            "top1": 14,
+            "top25": 32,
+            "in_full_offered_list": 33
+          },
+          "main": {
+            "mrr25": 0.03636363636363636,
+            "top1": 4,
+            "top25": 4,
+            "in_full_offered_list": 4
+          },
+          "maxsim_real": {
+            "mrr25": 0.0019283746556473828,
+            "top1": 0,
+            "top25": 3,
+            "in_full_offered_list": 15
+          },
+          "maxsim_sim": {
+            "mrr25": 0.0021645021645021645,
+            "top1": 0,
+            "top25": 2,
+            "in_full_offered_list": 10
+          },
+          "stock": {
+            "mrr25": 0.3063341204250295,
+            "top1": 29,
+            "top25": 53,
+            "in_full_offered_list": 53
+          },
+          "vt": {
+            "mrr25": 0.045454545454545456,
+            "top1": 5,
+            "top25": 5,
+            "in_full_offered_list": 6
+          },
+          "coarse_slots": {
+            "mrr25": 0.3099565654914625,
+            "top1": 29,
+            "top25": 57,
+            "in_full_offered_list": 57
+          },
+          "fused_slots": {
+            "mrr25": 0.30483391036880736,
+            "top1": 29,
+            "top25": 53,
+            "in_full_offered_list": 53
+          },
+          "oracle_best_rank": {
+            "mrr25": 0.4345324951340994,
+            "top1": 41,
+            "top25": 66,
+            "in_full_offered_list": 83
+          }
+        },
+        "original_misses": 57,
+        "recovered_by_any_family": 30,
+        "unique_reach": {
+          "pubchem": 28,
+          "main": 0,
+          "engine2": 1,
+          "vt": 0
+        },
+        "family_reach": {
+          "pubchem": 29,
+          "main": 0,
+          "engine2": 2,
+          "vt": 1
+        },
+        "fusion_vs_equal_budget_coarse": {
+          "top25_gained": 0,
+          "top25_lost": 4,
+          "delta_mrr25": -0.0051226551226551224,
+          "paired_scaffold_ci95": [
+            -0.011410532974006493,
+            0.0
+          ]
+        },
+        "actions": {
+          "5": 101,
+          "0": 9
+        }
+      },
+      "eawag": {
+        "cases": 87,
+        "metrics": {
+          "c41": {
+            "mrr25": 0.28920961841854337,
+            "top1": 18,
+            "top25": 40,
+            "in_full_offered_list": 40
+          },
+          "cfmid4_pair": {
+            "mrr25": 0.18712494402149574,
+            "top1": 12,
+            "top25": 32,
+            "in_full_offered_list": 32
+          },
+          "coarse": {
+            "mrr25": 0.1978416906265482,
+            "top1": 13,
+            "top25": 37,
+            "in_full_offered_list": 53
+          },
+          "engine2": {
+            "mrr25": 0.0842911877394636,
+            "top1": 5,
+            "top25": 11,
+            "in_full_offered_list": 12
+          },
+          "main": {
+            "mrr25": 0.011494252873563218,
+            "top1": 1,
+            "top25": 1,
+            "in_full_offered_list": 1
+          },
+          "maxsim_real": {
+            "mrr25": 0.0005224660397074191,
+            "top1": 0,
+            "top25": 1,
+            "in_full_offered_list": 11
+          },
+          "maxsim_sim": {
+            "mrr25": 0.002736726874657909,
+            "top1": 0,
+            "top25": 2,
+            "in_full_offered_list": 7
+          },
+          "stock": {
+            "mrr25": 0.18712494402149574,
+            "top1": 12,
+            "top25": 32,
+            "in_full_offered_list": 32
+          },
+          "vt": {
+            "mrr25": 0.034482758620689655,
+            "top1": 3,
+            "top25": 3,
+            "in_full_offered_list": 3
+          },
+          "coarse_slots": {
+            "mrr25": 0.19133351557304057,
+            "top1": 12,
+            "top25": 36,
+            "in_full_offered_list": 36
+          },
+          "fused_slots": {
+            "mrr25": 0.18421802569892998,
+            "top1": 12,
+            "top25": 32,
+            "in_full_offered_list": 32
+          },
+          "oracle_best_rank": {
+            "mrr25": 0.33801043446073875,
+            "top1": 24,
+            "top25": 43,
+            "in_full_offered_list": 60
+          }
+        },
+        "original_misses": 55,
+        "recovered_by_any_family": 28,
+        "unique_reach": {
+          "pubchem": 27,
+          "main": 0,
+          "engine2": 1,
+          "vt": 0
+        },
+        "family_reach": {
+          "pubchem": 27,
+          "main": 0,
+          "engine2": 1,
+          "vt": 0
+        },
+        "fusion_vs_equal_budget_coarse": {
+          "top25_gained": 0,
+          "top25_lost": 4,
+          "delta_mrr25": -0.007115489874110564,
+          "paired_scaffold_ci95": [
+            -0.01495016611295681,
+            -0.0015873015873015873
+          ]
+        },
+        "actions": {
+          "5": 80,
+          "0": 7
+        }
+      },
+      "non_eawag": {
+        "cases": 23,
+        "metrics": {
+          "c41": {
+            "mrr25": 0.6619565217391304,
+            "top1": 14,
+            "top25": 19,
+            "in_full_offered_list": 19
+          },
+          "cfmid4_pair": {
+            "mrr25": 0.7572557876905703,
+            "top1": 17,
+            "top25": 21,
+            "in_full_offered_list": 21
+          },
+          "coarse": {
+            "mrr25": 0.35240996925779533,
+            "top1": 5,
+            "top25": 17,
+            "in_full_offered_list": 17
+          },
+          "engine2": {
+            "mrr25": 0.5532608695652174,
+            "top1": 9,
+            "top25": 21,
+            "in_full_offered_list": 21
+          },
+          "main": {
+            "mrr25": 0.13043478260869565,
+            "top1": 3,
+            "top25": 3,
+            "in_full_offered_list": 3
+          },
+          "maxsim_real": {
+            "mrr25": 0.007246376811594202,
+            "top1": 0,
+            "top25": 2,
+            "in_full_offered_list": 4
+          },
+          "maxsim_sim": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 3
+          },
+          "stock": {
+            "mrr25": 0.7572557876905703,
+            "top1": 17,
+            "top25": 21,
+            "in_full_offered_list": 21
+          },
+          "vt": {
+            "mrr25": 0.08695652173913043,
+            "top1": 2,
+            "top25": 2,
+            "in_full_offered_list": 3
+          },
+          "coarse_slots": {
+            "mrr25": 0.7586611456176674,
+            "top1": 17,
+            "top25": 21,
+            "in_full_offered_list": 21
+          },
+          "fused_slots": {
+            "mrr25": 0.7610766045548655,
+            "top1": 17,
+            "top25": 21,
+            "in_full_offered_list": 21
+          },
+          "oracle_best_rank": {
+            "mrr25": 0.7996376811594202,
+            "top1": 17,
+            "top25": 23,
+            "in_full_offered_list": 23
+          }
+        },
+        "original_misses": 2,
+        "recovered_by_any_family": 2,
+        "unique_reach": {
+          "pubchem": 1,
+          "main": 0,
+          "engine2": 0,
+          "vt": 0
+        },
+        "family_reach": {
+          "pubchem": 2,
+          "main": 0,
+          "engine2": 1,
+          "vt": 1
+        },
+        "fusion_vs_equal_budget_coarse": {
+          "top25_gained": 0,
+          "top25_lost": 0,
+          "delta_mrr25": 0.0024154589371980675,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.005747126436781609
+          ]
+        },
+        "actions": {
+          "5": 21,
+          "0": 2
+        }
+      },
+      "deep_truth": {
+        "cases": 17,
+        "metrics": {
+          "c41": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "cfmid4_pair": {
+            "mrr25": 0.0026737967914438505,
+            "top1": 0,
+            "top25": 1,
+            "in_full_offered_list": 1
+          },
+          "coarse": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "engine2": {
+            "mrr25": 0.018627450980392157,
+            "top1": 0,
+            "top25": 2,
+            "in_full_offered_list": 2
+          },
+          "main": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "maxsim_real": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 1
+          },
+          "maxsim_sim": {
+            "mrr25": 0.004201680672268907,
+            "top1": 0,
+            "top25": 1,
+            "in_full_offered_list": 1
+          },
+          "stock": {
+            "mrr25": 0.0026737967914438505,
+            "top1": 0,
+            "top25": 1,
+            "in_full_offered_list": 1
+          },
+          "vt": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "coarse_slots": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "fused_slots": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "oracle_best_rank": {
+            "mrr25": 0.022829131652661067,
+            "top1": 0,
+            "top25": 3,
+            "in_full_offered_list": 4
+          }
+        },
+        "original_misses": 16,
+        "recovered_by_any_family": 3,
+        "unique_reach": {
+          "pubchem": 2,
+          "main": 0,
+          "engine2": 1,
+          "vt": 0
+        },
+        "family_reach": {
+          "pubchem": 2,
+          "main": 0,
+          "engine2": 1,
+          "vt": 0
+        },
+        "fusion_vs_equal_budget_coarse": {
+          "top25_gained": 0,
+          "top25_lost": 0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "actions": {
+          "5": 17
+        }
+      },
+      "outside_full_c34": {
+        "cases": 23,
+        "metrics": {
+          "c41": {
+            "mrr25": 0.09963768115942029,
+            "top1": 1,
+            "top25": 5,
+            "in_full_offered_list": 5
+          },
+          "cfmid4_pair": {
+            "mrr25": 0.2567287784679089,
+            "top1": 5,
+            "top25": 8,
+            "in_full_offered_list": 8
+          },
+          "coarse": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "engine2": {
+            "mrr25": 0.18840579710144925,
+            "top1": 3,
+            "top25": 6,
+            "in_full_offered_list": 6
+          },
+          "main": {
+            "mrr25": 0.17391304347826086,
+            "top1": 4,
+            "top25": 4,
+            "in_full_offered_list": 4
+          },
+          "maxsim_real": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "maxsim_sim": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "stock": {
+            "mrr25": 0.2567287784679089,
+            "top1": 5,
+            "top25": 8,
+            "in_full_offered_list": 8
+          },
+          "vt": {
+            "mrr25": 0.0,
+            "top1": 0,
+            "top25": 0,
+            "in_full_offered_list": 0
+          },
+          "coarse_slots": {
+            "mrr25": 0.2567287784679089,
+            "top1": 5,
+            "top25": 8,
+            "in_full_offered_list": 8
+          },
+          "fused_slots": {
+            "mrr25": 0.2567287784679089,
+            "top1": 5,
+            "top25": 8,
+            "in_full_offered_list": 8
+          },
+          "oracle_best_rank": {
+            "mrr25": 0.302536231884058,
+            "top1": 6,
+            "top25": 9,
+            "in_full_offered_list": 9
+          }
+        },
+        "original_misses": 15,
+        "recovered_by_any_family": 1,
+        "unique_reach": {
+          "pubchem": 1,
+          "main": 0,
+          "engine2": 0,
+          "vt": 0
+        },
+        "family_reach": {
+          "pubchem": 1,
+          "main": 0,
+          "engine2": 0,
+          "vt": 0
+        },
+        "fusion_vs_equal_budget_coarse": {
+          "top25_gained": 0,
+          "top25_lost": 0,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "actions": {
+          "5": 14,
+          "0": 9
+        }
+      }
+    }
+  }
+}

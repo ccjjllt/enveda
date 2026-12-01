@@ -1,0 +1,268 @@
+{
+  "status": "scored",
+  "updated_utc": "2026-11-30T19:24:40+00:00",
+  "competition_submission": false,
+  "public_source": {
+    "ref": "swastikr1001/casmi26-clean-cv-e1/3",
+    "sha256": "e6e4ba04c9cc0619f89acff8b9c6a1b0de30d6d1a10bb41c6873b3822098189c",
+    "merged_C3a_implementation": "Truth keys are excluded from both the base and generated rows at merge (lines 665, 671, 686); generated-only remains interpretable.",
+    "site_method": "One non-ring bond cut maps measured parent fragments; only those containing the edited atom shift by the exact edit delta.",
+    "kernel_id": 148627178,
+    "script_version_id": 376334590,
+    "version_url": "https://www.kaggle.com/code/swastikr1001/casmi26-clean-cv-e1?scriptVersionId=376334590"
+  },
+  "inputs": {
+    "query_spectra": "jiyujia/enveda-075-vt0-coverage-window/1",
+    "query_spectra_sha256": "2e6f42c35dd2d0298aa6d2d83418cb25338167503be1a884e51a1cbe338ebfee",
+    "retrieval_predecessor": "075-measured-analog-supply-2026-11-28.json",
+    "parent_sources": [
+      "masaryk",
+      "pluskal_ms2",
+      "riken"
+    ],
+    "distinct_parents_per_query": 24,
+    "candidate_budget": 25
+  },
+  "stages": {
+    "blind": {
+      "ref": "jiyujia/enveda-075-site-edit-v3-blind/1",
+      "source_sha256": "7250ec7ba84e8d6f3dbef127ecd2b5a05b730cc4cb869189a3ff6446cc4b714a",
+      "status": "COMPLETE",
+      "seal_sha256": "ae29065ae72800479c7ab615712281153e5502c1acc0b4a4120128218cb6b4d3",
+      "seal": {
+        "status": "sealed",
+        "sha256": "7ac10c925de5aae05899b103e802d7182e815d7b95066d5bd8ab4c88b2fc38c8",
+        "source_sha256": "e6e4ba04c9cc0619f89acff8b9c6a1b0de30d6d1a10bb41c6873b3822098189c",
+        "counts": {
+          "usable_window_spectra": 35195,
+          "aligned_scan_pairs": 3080
+        },
+        "queries": 170,
+        "parents_per_query": 24,
+        "candidate_budget": 25,
+        "direct_parent_cosine_floor": 0.15,
+        "rules": [
+          "O_methylation",
+          "N_methylation",
+          "C_methylation",
+          "aromatic_methylation",
+          "aliphatic_hydroxylation",
+          "aromatic_hydroxylation",
+          "O_acetylation",
+          "O_glycosylation",
+          "O_prenylation",
+          "O_sulfation"
+        ],
+        "fixed_arms": [
+          "direct",
+          "shifted",
+          "site",
+          "wrong"
+        ],
+        "search": "Three curated measured banks from frozen predecessor; exact author edit deltas and chemistry; same measured H adduct, source and query-panel identity blocked; strict route also blocks all panel generic Murcko scaffolds.",
+        "scoring": "Identical exact-mass generated candidates in every arm; 0.30 direct parent similarity and 0.70 arm evidence. Wrong arm uses closest-precursor other query spectrum in same panel and adduct, kept fixed."
+      }
+    },
+    "grade": {
+      "ref": "jiyujia/enveda-075-site-edit-v3-grade/1",
+      "source_sha256": "e604debbe5508678c1876623e6bf967e21e774b7055f65ac28c5692e3faabc60",
+      "push_receipt": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-site-edit-v3-grade",
+      "status": "COMPLETE",
+      "result_sha256": "5eb1eb146d0af069c25bc29b7a443608345db4ed7d295bdc0faffaa016e05e29"
+    }
+  },
+  "result": {
+    "metrics": {
+      "strict": {
+        "all": {
+          "queries": 170,
+          "queries_with_parents": 91,
+          "queries_with_products": 61,
+          "truth_generated": 0,
+          "generated_products": 2076,
+          "arms": {
+            "direct": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "shifted": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "site": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "wrong": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            }
+          }
+        },
+        "original_misses": {
+          "queries": 64,
+          "queries_with_parents": 37,
+          "queries_with_products": 28,
+          "truth_generated": 0,
+          "generated_products": 1334,
+          "arms": {
+            "direct": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "shifted": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "site": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "wrong": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            }
+          }
+        },
+        "all_source_misses": {
+          "queries": 55,
+          "queries_with_parents": 30,
+          "queries_with_products": 22,
+          "truth_generated": 0,
+          "generated_products": 1180,
+          "arms": {
+            "direct": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "shifted": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "site": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "wrong": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            }
+          }
+        }
+      },
+      "identity_only": {
+        "all": {
+          "queries": 170,
+          "queries_with_parents": 98,
+          "queries_with_products": 70,
+          "truth_generated": 6,
+          "generated_products": 2385,
+          "arms": {
+            "direct": {
+              "top1": 0,
+              "top25": 6,
+              "mrr25": 0.00784313725490196
+            },
+            "shifted": {
+              "top1": 0,
+              "top25": 5,
+              "mrr25": 0.007450980392156863
+            },
+            "site": {
+              "top1": 0,
+              "top25": 6,
+              "mrr25": 0.007100840336134453
+            },
+            "wrong": {
+              "top1": 0,
+              "top25": 6,
+              "mrr25": 0.007212885154061624
+            }
+          }
+        },
+        "original_misses": {
+          "queries": 64,
+          "queries_with_parents": 37,
+          "queries_with_products": 28,
+          "truth_generated": 0,
+          "generated_products": 1372,
+          "arms": {
+            "direct": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "shifted": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "site": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "wrong": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            }
+          }
+        },
+        "all_source_misses": {
+          "queries": 55,
+          "queries_with_parents": 30,
+          "queries_with_products": 22,
+          "truth_generated": 0,
+          "generated_products": 1217,
+          "arms": {
+            "direct": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "shifted": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "site": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            },
+            "wrong": {
+              "top1": 0,
+              "top25": 0,
+              "mrr25": 0.0
+            }
+          }
+        }
+      }
+    },
+    "per_panel_truth_generated": {
+      "np60": {
+        "strict": 0,
+        "identity_only": 0
+      },
+      "mb110": {
+        "strict": 0,
+        "identity_only": 6
+      }
+    },
+    "per_query_sha256": "352abc7df187008c82a5e1ebe5ddb3aff69371b563e64b2f73f5107d61810fc4",
+    "original_miss_witnesses": []
+  }
+}

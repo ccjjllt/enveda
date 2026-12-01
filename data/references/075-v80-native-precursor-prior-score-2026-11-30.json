@@ -1,0 +1,336 @@
+{
+  "ref": "jiyujia/enveda-075-v80-native-precursor-prior-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T16:10:56+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-v80-native-precursor-prior/1",
+    "jiyujia/enveda-075-e18096-v80-native-stage-score/1"
+  ],
+  "dataset_sources": [],
+  "competition_sources": [],
+  "runtime_sha256": "f6592de1a3914a5ba5b1bc026a17f3e6e2bb3c2cb74fdfc9f3c141d584a16014",
+  "metadata_sha256": "7eec5abcd7bd189ca8186b31b36702bc0e99c186dea2ea40844b95267b829c11",
+  "observer_output": "v80_native_mass_likelihood_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-native-precursor-prior-score",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "actions": {
+      "calibrated": 13,
+      "nearest": 13,
+      "reflected": 13,
+      "stock": 0,
+      "unbiased": 13
+    },
+    "blind_pin": "bc608afe17e46e81569ac171677fa06dcd11986f602e7d4268f5f61efb9daa3e",
+    "cases": 96,
+    "competition_submission": false,
+    "eligible": 44,
+    "individual_rows_exported": false,
+    "metrics": {
+      "calibrated": {
+        "cutoffs": {
+          "1": {
+            "count": 48,
+            "gained": 0,
+            "lost": 8
+          },
+          "2": {
+            "count": 72,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 76,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 82,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": -0.041666666666666664,
+        "mrr25": 0.6433991355866356,
+        "queries": 96,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 8
+      },
+      "nearest": {
+        "cutoffs": {
+          "1": {
+            "count": 48,
+            "gained": 0,
+            "lost": 8
+          },
+          "2": {
+            "count": 72,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 76,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 82,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": -0.04174558080808081,
+        "mrr25": 0.6433202214452215,
+        "queries": 96,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 9
+      },
+      "reflected": {
+        "cutoffs": {
+          "1": {
+            "count": 48,
+            "gained": 0,
+            "lost": 8
+          },
+          "2": {
+            "count": 72,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 76,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 82,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": -0.04174558080808081,
+        "mrr25": 0.6433202214452215,
+        "queries": 96,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 9
+      },
+      "stock": {
+        "cutoffs": {
+          "1": {
+            "count": 56,
+            "gained": 0,
+            "lost": 0
+          },
+          "2": {
+            "count": 72,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 76,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 82,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": 0.0,
+        "mrr25": 0.6850658022533023,
+        "queries": 96,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 0
+      },
+      "unbiased": {
+        "cutoffs": {
+          "1": {
+            "count": 48,
+            "gained": 0,
+            "lost": 8
+          },
+          "2": {
+            "count": 72,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 76,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 82,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": -0.04174558080808081,
+        "mrr25": 0.6433202214452215,
+        "queries": 96,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 9
+      }
+    },
+    "policy": "Calibrate signed precursor ppm residuals on measured Enveda-180 native protonated timsTOF development scans. Exclude every molecular formula appearing anywhere on the blind E18096 slates before computing median and MAD. Use a Student t likelihood with a formula-balanced median center, four degrees of freedom and a .4 ppm scale floor. For unprotected cases use the first member of each different formula. Promote at most one candidate when the median log likelihood advantage over the incumbent is at least log(4), and a strict majority of observed scans supports the winner. On that same budget compare zero and reflected center and raw absolute mass error. Keep all terminal candidates. The independent scorer attaches the original rank positions only.",
+    "status": "scored",
+    "strict": {
+      "calibrated": {
+        "cutoffs": {
+          "1": {
+            "count": 3,
+            "gained": 0,
+            "lost": 0
+          },
+          "2": {
+            "count": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": 0.0,
+        "mrr25": 0.5476190476190477,
+        "queries": 7,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 0
+      },
+      "nearest": {
+        "cutoffs": {
+          "1": {
+            "count": 3,
+            "gained": 0,
+            "lost": 0
+          },
+          "2": {
+            "count": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": 0.0,
+        "mrr25": 0.5476190476190477,
+        "queries": 7,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 0
+      },
+      "reflected": {
+        "cutoffs": {
+          "1": {
+            "count": 3,
+            "gained": 0,
+            "lost": 0
+          },
+          "2": {
+            "count": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": 0.0,
+        "mrr25": 0.5476190476190477,
+        "queries": 7,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 0
+      },
+      "stock": {
+        "cutoffs": {
+          "1": {
+            "count": 3,
+            "gained": 0,
+            "lost": 0
+          },
+          "2": {
+            "count": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": 0.0,
+        "mrr25": 0.5476190476190477,
+        "queries": 7,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 0
+      },
+      "unbiased": {
+        "cutoffs": {
+          "1": {
+            "count": 3,
+            "gained": 0,
+            "lost": 0
+          },
+          "2": {
+            "count": 4,
+            "gained": 0,
+            "lost": 0
+          },
+          "5": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          },
+          "25": {
+            "count": 5,
+            "gained": 0,
+            "lost": 0
+          }
+        },
+        "delta_mrr25": 0.0,
+        "mrr25": 0.5476190476190477,
+        "queries": 7,
+        "truth_rank_improved": 0,
+        "truth_rank_worsened": 0
+      }
+    }
+  },
+  "aggregate_sha256": "ad401c77130dbcf498d5de14adacd9d29ff02a80cfac4133f2584064c5b730f1",
+  "detached_labels_encoded": false
+}

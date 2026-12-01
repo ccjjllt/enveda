@@ -1,0 +1,812 @@
+{
+  "checked_utc": "2026-11-30T13:37:53.688070+00:00",
+  "status": "VERIFIED_SCORE",
+  "device": "CPU",
+  "ref": "zhuating/enveda-075-e180121-v80-c41-feas-fallback-score/1",
+  "runtime_sha256": "0b70631c7b40f15ab0ab5376ae13b411a2ec09f3cd9d3331cfd9e3d085a9cc04",
+  "metadata_sha256": "8bffbf2f8fe432652204a4c703a1c827c090d7f73ad588ed1e7057435605c8ae",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "zhuating/enveda-075-e180121-v80-c41-feasibility-fallback/1",
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1"
+  ],
+  "observer_output": "c41_feasibility_fallback_score.json",
+  "held_labels_mounted": true,
+  "timeout_seconds": 1800,
+  "admission": "exact_version_1",
+  "mounts_verified": {
+    "zhuating/enveda-075-e180121-v80-c41-feasibility-fallback/1": "COMPLETE",
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1": "COMPLETE"
+  },
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "6759a437f751767b54ff763481dc9478e27522dcbe05bf88da64260b7d361341",
+  "result": {
+    "status": "scored",
+    "cases": 121,
+    "scans": 299,
+    "original_rank_parity": 121,
+    "blind_seal_sha256": "88c609917c844844674bfee9f19a60b6c859e53ce3428b95c10f93f64252bea4",
+    "truth_sha256": "cf0d59f2ea11ea0202eb7d811b8bfd58b2f9723b3ceb5268318cf8659a98a886",
+    "policy": "Compare four historical arms and a head-guarded stack using only frozen E180121 blind predictions. If C41 changes the terminal leader identity, protect the complete C41 order. Otherwise use the precomputed frozen MB110 feasibility swap on the C41 terminal first five. Respect the original C41 APEX/library and acquisition protections; a non-unprotected reason cannot receive a fallback. Bind held labels in a detached scorer only and report MB110 identity/scaffold-disjoint results. No fitting, threshold tuning, candidate insertion beyond original C41, or competition submission.",
+    "counts": {
+      "c41_protects_head": 28,
+      "fallback_scope": 93,
+      "fallback_swapped": 0
+    },
+    "metrics": {
+      "all_descriptive": {
+        "cases": 121,
+        "scores": {
+          "stock_vs_stock": {
+            "queries": 121,
+            "mrr25": 0.6984893813041602,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 74,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 97,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 106,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "c41_vs_stock": {
+            "queries": 121,
+            "mrr25": 0.7691460055096419,
+            "delta_mrr25": 0.07065662420548177,
+            "paired_scaffold_ci95": [
+              0.038036816125051415,
+              0.10983342823923767
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 86,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 106,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 121,
+            "mrr25": 0.7163957173923143,
+            "delta_mrr25": 0.017906336088154274,
+            "paired_scaffold_ci95": [
+              0.00373065229408513,
+              0.03736327400815724
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 78,
+                "gained": 4,
+                "lost": 0
+              },
+              "5": {
+                "count": 97,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 106,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "ungated_stack_vs_stock": {
+            "queries": 121,
+            "mrr25": 0.7691460055096419,
+            "delta_mrr25": 0.07065662420548177,
+            "paired_scaffold_ci95": [
+              0.038036816125051415,
+              0.10983342823923767
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 86,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 106,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_stock": {
+            "queries": 121,
+            "mrr25": 0.7691460055096419,
+            "delta_mrr25": 0.07065662420548177,
+            "paired_scaffold_ci95": [
+              0.038036816125051415,
+              0.10983342823923767
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 86,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 106,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_c41": {
+            "queries": 121,
+            "mrr25": 0.7691460055096419,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 86,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 106,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_ungated_stack": {
+            "queries": 121,
+            "mrr25": 0.7691460055096419,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 86,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 106,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 108,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "counts": {
+          "c41_protects_head": 28,
+          "fallback_scope": 93,
+          "fallback_swapped": 0
+        }
+      },
+      "primary_mb110_disjoint": {
+        "cases": 116,
+        "scores": {
+          "stock_vs_stock": {
+            "queries": 116,
+            "mrr25": 0.7027346132569257,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 94,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 103,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "c41_vs_stock": {
+            "queries": 116,
+            "mrr25": 0.7764367816091954,
+            "delta_mrr25": 0.07370216835226978,
+            "paired_scaffold_ci95": [
+              0.038654729761447064,
+              0.11390315254101052
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 83,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 103,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 105,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 116,
+            "mrr25": 0.7214127741764658,
+            "delta_mrr25": 0.01867816091954023,
+            "paired_scaffold_ci95": [
+              0.003937007874015748,
+              0.039473684210526314
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 75,
+                "gained": 4,
+                "lost": 0
+              },
+              "5": {
+                "count": 94,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 103,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "ungated_stack_vs_stock": {
+            "queries": 116,
+            "mrr25": 0.7764367816091954,
+            "delta_mrr25": 0.07370216835226978,
+            "paired_scaffold_ci95": [
+              0.038654729761447064,
+              0.11390315254101052
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 83,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 103,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 105,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_stock": {
+            "queries": 116,
+            "mrr25": 0.7764367816091954,
+            "delta_mrr25": 0.07370216835226978,
+            "paired_scaffold_ci95": [
+              0.038654729761447064,
+              0.11390315254101052
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 83,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 103,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 105,
+                "gained": 2,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_c41": {
+            "queries": 116,
+            "mrr25": 0.7764367816091954,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 103,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 105,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_ungated_stack": {
+            "queries": 116,
+            "mrr25": 0.7764367816091954,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 103,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 105,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "counts": {
+          "c41_protects_head": 27,
+          "fallback_scope": 89,
+          "fallback_swapped": 0
+        }
+      },
+      "primary_fallback_scope": {
+        "cases": 89,
+        "scores": {
+          "stock_vs_stock": {
+            "queries": 89,
+            "mrr25": 0.8496254681647939,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "c41_vs_stock": {
+            "queries": 89,
+            "mrr25": 0.850561797752809,
+            "delta_mrr25": 0.0009363295880149818,
+            "paired_scaffold_ci95": [
+              -0.011829192930416513,
+              0.012592592592592593
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 84,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 89,
+            "mrr25": 0.8496254681647939,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "ungated_stack_vs_stock": {
+            "queries": 89,
+            "mrr25": 0.850561797752809,
+            "delta_mrr25": 0.0009363295880149818,
+            "paired_scaffold_ci95": [
+              -0.011829192930416513,
+              0.012592592592592593
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 84,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_stock": {
+            "queries": 89,
+            "mrr25": 0.850561797752809,
+            "delta_mrr25": 0.0009363295880149818,
+            "paired_scaffold_ci95": [
+              -0.011829192930416513,
+              0.012592592592592593
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 84,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_c41": {
+            "queries": 89,
+            "mrr25": 0.850561797752809,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 84,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_ungated_stack": {
+            "queries": 89,
+            "mrr25": 0.850561797752809,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 83,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 84,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "counts": {
+          "c41_protects_head": 0,
+          "fallback_scope": 89,
+          "fallback_swapped": 0
+        }
+      },
+      "primary_c41_protected": {
+        "cases": 27,
+        "scores": {
+          "stock_vs_stock": {
+            "queries": 27,
+            "mrr25": 0.21853883226432244,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 0,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 11,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 20,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "c41_vs_stock": {
+            "queries": 27,
+            "mrr25": 0.5320987654320988,
+            "delta_mrr25": 0.3135599331677763,
+            "paired_scaffold_ci95": [
+              0.19383927891280833,
+              0.4406495510662178
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 20,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 21,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          },
+          "feasibility_vs_stock": {
+            "queries": 27,
+            "mrr25": 0.29878574584456935,
+            "delta_mrr25": 0.08024691358024692,
+            "paired_scaffold_ci95": [
+              0.018518518518518517,
+              0.16049382716049385
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 4,
+                "gained": 4,
+                "lost": 0
+              },
+              "5": {
+                "count": 11,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 20,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "ungated_stack_vs_stock": {
+            "queries": 27,
+            "mrr25": 0.5320987654320988,
+            "delta_mrr25": 0.3135599331677763,
+            "paired_scaffold_ci95": [
+              0.19383927891280833,
+              0.4406495510662178
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 20,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 21,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_stock": {
+            "queries": 27,
+            "mrr25": 0.5320987654320988,
+            "delta_mrr25": 0.3135599331677763,
+            "paired_scaffold_ci95": [
+              0.19383927891280833,
+              0.4406495510662178
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": 12,
+                "lost": 0
+              },
+              "5": {
+                "count": 20,
+                "gained": 9,
+                "lost": 0
+              },
+              "25": {
+                "count": 21,
+                "gained": 1,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_c41": {
+            "queries": 27,
+            "mrr25": 0.5320987654320988,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 20,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 21,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "head_guarded_stack_vs_ungated_stack": {
+            "queries": 27,
+            "mrr25": 0.5320987654320988,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 12,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 20,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 21,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "counts": {
+          "c41_protects_head": 27,
+          "fallback_scope": 0,
+          "fallback_swapped": 0
+        }
+      }
+    },
+    "individual_rows_exported": false,
+    "held_labels_exported": false,
+    "competition_submission": false
+  }
+}

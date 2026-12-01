@@ -1,0 +1,914 @@
+{
+  "ref": "zhuating/enveda-075-extlib-a-provenance-audit/2",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "notebook_under_audit": "jtheyogi/enveda-casmi26-apex-v2450-adduct-additive-vnps-519/1",
+  "notebook_source_filter": {
+    "cell_index_zero_based": 27,
+    "EXTLIB_NIST_CLEAN": true,
+    "ENABLE_EXTLIB2": false,
+    "EXTLIB_CROSS_ADDUCT": false
+  },
+  "path_receipt": "075-public-0519-repack-route-2026-11-30.json",
+  "source_references": {
+    "Takumuhata Kaggle license field": "https://www.kaggle.com/datasets/takumuhata/casmi26-extlib/versions/2",
+    "Taeyang rebuild": "https://www.kaggle.com/datasets/taeyangg4/casmi26-extlib-gnps-full/versions/1",
+    "Organizer reproducibility and GNPS-NIST14-MATCHES decision": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/760376#3557917",
+    "Organizer non-open data and proprietary NIST rule": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330"
+  },
+  "dataset_declaration": {
+    "Takumuhata": "Kaggle describes this as GNPS + MassBank + MoNA merged, declares CC0, and supplies no long description.",
+    "organizer_review": "The organizer did not fully review the three specific listed datasets. They require source and license documentation, permitted data and reproducibility, and explicitly allow GNPS-NIST14-MATCHES."
+  },
+  "runtime_sha256": "d6469dd94b1496d75f4e11d0209a2c64460f163b6f93ec360541dd4290408450",
+  "metadata_sha256": "7850dcb100056b158673a8ff78391bd5ab6154b67612d88d1a3930d3dbbd4ab2",
+  "earlier_run": {
+    "ref": "zhuating/enveda-075-extlib-a-provenance-audit/1",
+    "status": "ERROR",
+    "reason": "Audit presumed exact_mass in ext_mass.parquet. Kaggle PyArrow reported inchikey14, normalized_smiles, mono_mass, formula. Corrected the audit to apply the notebook column-presence check before projecting."
+  },
+  "status": "VERIFIED_AUDIT",
+  "checked_utc": "2026-11-30T18:25:33.957997+00:00",
+  "kaggle_status": "COMPLETE",
+  "output_sha256": "19e3cbdb001f043302a88d4ce8e35d539e950c6d74090593943c55108c2833d0",
+  "mounts": [
+    "takumuhata/casmi26-extlib/2",
+    "taeyangg4/casmi26-extlib-gnps-full/1"
+  ],
+  "result": {
+    "takumuhata/casmi26-extlib/2": {
+      "files": {
+        "coconut_index.parquet": {
+          "rows": 479721,
+          "columns": {
+            "inchikey14": "large_string",
+            "smiles_coconut": "large_string",
+            "molecular_formula": "large_string",
+            "mono_mass": "double",
+            "name": "large_string",
+            "__index_level_0__": "int64"
+          },
+          "bytes": 41851716
+        },
+        "ext_fp_keys.parquet": {
+          "rows": 144924,
+          "columns": {
+            "inchikey14": "string"
+          },
+          "bytes": 2201107
+        },
+        "ext_mass.parquet": {
+          "rows": 144924,
+          "columns": {
+            "inchikey14": "string",
+            "normalized_smiles": "string",
+            "mono_mass": "double",
+            "formula": "string"
+          },
+          "bytes": 7979821
+        },
+        "ext_meta.parquet": {
+          "rows": 200724,
+          "columns": {
+            "inchikey14": "string",
+            "normalized_smiles": "string",
+            "adduct": "string",
+            "ionization_mode": "string",
+            "instrument_type": "string",
+            "precursor_mz": "double",
+            "formula": "string"
+          },
+          "bytes": 7120766
+        }
+      },
+      "metadata_sha256": "9b0c2d675612580a4aedbdd3c8891d046fdf864b0805aaef852acc6653f7d37f",
+      "source_library_filter_available": false,
+      "by_source": {
+        "<unlabeled>": {
+          "total": 200724,
+          "nist": 0,
+          "mass_valid": 200724,
+          "retained": 200724
+        }
+      },
+      "rows_nist_excluded": 0,
+      "rows_mass_excluded_after_nist_filter": 0,
+      "rows_after_metadata_filters": 200724,
+      "exact_mass_sidecar_attached": false,
+      "provenance_fields": {}
+    },
+    "taeyangg4/casmi26-extlib-gnps-full/1": {
+      "files": {
+        "ext_meta.parquet": {
+          "rows": 198581,
+          "columns": {
+            "inchikey14": "string",
+            "normalized_smiles": "string",
+            "adduct": "string",
+            "ionization_mode": "string",
+            "instrument_type": "string",
+            "precursor_mz": "double",
+            "source_library": "string",
+            "source_id": "string",
+            "licence": "string"
+          },
+          "bytes": 7551470
+        }
+      },
+      "metadata_sha256": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+      "source_library_filter_available": true,
+      "by_source": {
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1": {
+          "total": 45974,
+          "nist": 0,
+          "mass_valid": 45974,
+          "retained": 45974
+        },
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-2": {
+          "total": 33468,
+          "nist": 0,
+          "mass_valid": 33468,
+          "retained": 33468
+        },
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-3": {
+          "total": 33324,
+          "nist": 0,
+          "mass_valid": 33324,
+          "retained": 33324
+        },
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-4": {
+          "total": 37973,
+          "nist": 0,
+          "mass_valid": 37973,
+          "retained": 37973
+        },
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-5": {
+          "total": 34371,
+          "nist": 0,
+          "mass_valid": 34371,
+          "retained": 34371
+        },
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-6": {
+          "total": 9542,
+          "nist": 0,
+          "mass_valid": 9542,
+          "retained": 9542
+        },
+        "gnps2:BERKELEY-LAB": {
+          "total": 204,
+          "nist": 0,
+          "mass_valid": 204,
+          "retained": 204
+        },
+        "gnps2:BIRMINGHAM-UHPLC-MS-NEG": {
+          "total": 2,
+          "nist": 0,
+          "mass_valid": 2,
+          "retained": 2
+        },
+        "gnps2:BIRMINGHAM-UHPLC-MS-POS": {
+          "total": 7,
+          "nist": 0,
+          "mass_valid": 7,
+          "retained": 7
+        },
+        "gnps2:BMDMS-NP": {
+          "total": 103,
+          "nist": 0,
+          "mass_valid": 103,
+          "retained": 103
+        },
+        "gnps2:DMIM-DRUG-METABOLITE-LIBRARY": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:DRUGS-OF-ABUSE-LIBRARY": {
+          "total": 71,
+          "nist": 0,
+          "mass_valid": 71,
+          "retained": 71
+        },
+        "gnps2:GNPS-ALKYLAMINES-BILE-ACIDS-LIBRARY": {
+          "total": 172,
+          "nist": 0,
+          "mass_valid": 172,
+          "retained": 172
+        },
+        "gnps2:GNPS-ALKYLAMINES-LIBRARY": {
+          "total": 995,
+          "nist": 0,
+          "mass_valid": 995,
+          "retained": 995
+        },
+        "gnps2:GNPS-COLLECTIONS-PESTICIDES-POSITIVE": {
+          "total": 4,
+          "nist": 0,
+          "mass_valid": 4,
+          "retained": 4
+        },
+        "gnps2:GNPS-LIBRARY": {
+          "total": 170,
+          "nist": 0,
+          "mass_valid": 170,
+          "retained": 170
+        },
+        "gnps2:GNPS-N-ACYL-LIPIDS-MASSQL": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:GNPS-NIH-NATURALPRODUCTSLIBRARY": {
+          "total": 5,
+          "nist": 0,
+          "mass_valid": 5,
+          "retained": 5
+        },
+        "gnps2:GNPS-NIH-NATURALPRODUCTSLIBRARY_ROUND2_POSITIVE": {
+          "total": 40,
+          "nist": 0,
+          "mass_valid": 40,
+          "retained": 40
+        },
+        "gnps2:GNPS-NIH-SMALLMOLECULEPHARMACOLOGICALLYACTIVE": {
+          "total": 19,
+          "nist": 0,
+          "mass_valid": 19,
+          "retained": 19
+        },
+        "gnps2:GNPS-NIST14-MATCHES": {
+          "total": 117,
+          "nist": 117,
+          "mass_valid": 117,
+          "retained": 0
+        },
+        "gnps2:GNPS-NUTRI-METAB-FEM-POS": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:GNPS-SCIEX-LIBRARY": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:GNPS-SELLECKCHEM-FDA-PART1": {
+          "total": 63,
+          "nist": 0,
+          "mass_valid": 63,
+          "retained": 63
+        },
+        "gnps2:GNPS-SELLECKCHEM-FDA-PART2": {
+          "total": 18,
+          "nist": 0,
+          "mass_valid": 18,
+          "retained": 18
+        },
+        "gnps2:HCE-CELL-LYSATE-LIPIDS": {
+          "total": 3,
+          "nist": 0,
+          "mass_valid": 3,
+          "retained": 3
+        },
+        "gnps2:HMDB": {
+          "total": 3,
+          "nist": 0,
+          "mass_valid": 3,
+          "retained": 3
+        },
+        "gnps2:IQAMDB": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:LEAFBOT": {
+          "total": 4,
+          "nist": 0,
+          "mass_valid": 4,
+          "retained": 4
+        },
+        "gnps2:MASSBANK": {
+          "total": 194,
+          "nist": 0,
+          "mass_valid": 194,
+          "retained": 194
+        },
+        "gnps2:MCE-DRUG": {
+          "total": 10,
+          "nist": 0,
+          "mass_valid": 10,
+          "retained": 10
+        },
+        "gnps2:MIADB": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:MONA": {
+          "total": 30,
+          "nist": 0,
+          "mass_valid": 30,
+          "retained": 30
+        },
+        "gnps2:MSNLIB-NEGATIVE": {
+          "total": 38,
+          "nist": 0,
+          "mass_valid": 38,
+          "retained": 38
+        },
+        "gnps2:MSNLIB-POSITIVE": {
+          "total": 54,
+          "nist": 0,
+          "mass_valid": 54,
+          "retained": 54
+        },
+        "gnps2:NEO-MSMS": {
+          "total": 3,
+          "nist": 0,
+          "mass_valid": 3,
+          "retained": 3
+        },
+        "gnps2:PHENOLICSDB": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:PSU-MSMLS": {
+          "total": 2,
+          "nist": 0,
+          "mass_valid": 2,
+          "retained": 2
+        },
+        "gnps2:RESPECT": {
+          "total": 57,
+          "nist": 0,
+          "mass_valid": 57,
+          "retained": 57
+        },
+        "gnps2:SUMNER": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+          "total": 101,
+          "nist": 0,
+          "mass_valid": 101,
+          "retained": 101
+        },
+        "gnps2:WFSR-LIBRARY": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:WINE-DB-ORBITRAP": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "gnps2:WINE-DB-QTOF": {
+          "total": 2,
+          "nist": 0,
+          "mass_valid": 2,
+          "retained": 2
+        },
+        "massbank:MassBank:ACES_SU": {
+          "total": 7,
+          "nist": 0,
+          "mass_valid": 7,
+          "retained": 7
+        },
+        "massbank:MassBank:Antwerp_Univ": {
+          "total": 18,
+          "nist": 0,
+          "mass_valid": 18,
+          "retained": 18
+        },
+        "massbank:MassBank:BAFG": {
+          "total": 13,
+          "nist": 0,
+          "mass_valid": 13,
+          "retained": 13
+        },
+        "massbank:MassBank:BS": {
+          "total": 11,
+          "nist": 0,
+          "mass_valid": 11,
+          "retained": 11
+        },
+        "massbank:MassBank:Chubu_Univ": {
+          "total": 105,
+          "nist": 0,
+          "mass_valid": 105,
+          "retained": 105
+        },
+        "massbank:MassBank:EAWAG": {
+          "total": 151,
+          "nist": 0,
+          "mass_valid": 151,
+          "retained": 151
+        },
+        "massbank:MassBank:EPA": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:Eawag_Additional_Specs": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:JEOL_Ltd": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:Keio_Univ": {
+          "total": 10,
+          "nist": 0,
+          "mass_valid": 10,
+          "retained": 10
+        },
+        "massbank:MassBank:MLU": {
+          "total": 44,
+          "nist": 0,
+          "mass_valid": 44,
+          "retained": 44
+        },
+        "massbank:MassBank:MSSJ": {
+          "total": 11,
+          "nist": 0,
+          "mass_valid": 11,
+          "retained": 11
+        },
+        "massbank:MassBank:Metabolon": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:NAIST": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:NILU": {
+          "total": 26,
+          "nist": 0,
+          "mass_valid": 26,
+          "retained": 26
+        },
+        "massbank:MassBank:Osaka_MCHRI": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:PFOS_research_group": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:Qingdao_University": {
+          "total": 8,
+          "nist": 0,
+          "mass_valid": 8,
+          "retained": 8
+        },
+        "massbank:MassBank:RIKEN": {
+          "total": 124,
+          "nist": 0,
+          "mass_valid": 124,
+          "retained": 124
+        },
+        "massbank:MassBank:RIKEN_IMS": {
+          "total": 182,
+          "nist": 0,
+          "mass_valid": 182,
+          "retained": 182
+        },
+        "massbank:MassBank:RIKEN_ReSpect": {
+          "total": 5,
+          "nist": 0,
+          "mass_valid": 5,
+          "retained": 5
+        },
+        "massbank:MassBank:SMB_Measured": {
+          "total": 30,
+          "nist": 0,
+          "mass_valid": 30,
+          "retained": 30
+        },
+        "massbank:MassBank:Univ_Toyama": {
+          "total": 1,
+          "nist": 0,
+          "mass_valid": 1,
+          "retained": 1
+        },
+        "massbank:MassBank:Washington_State_Univ": {
+          "total": 6,
+          "nist": 0,
+          "mass_valid": 6,
+          "retained": 6
+        },
+        "massbank:MassBank:mFam": {
+          "total": 159,
+          "nist": 0,
+          "mass_valid": 159,
+          "retained": 159
+        },
+        "massspecgym:MassSpecGym": {
+          "total": 2,
+          "nist": 0,
+          "mass_valid": 2,
+          "retained": 2
+        },
+        "mona:MassBank": {
+          "total": 9,
+          "nist": 0,
+          "mass_valid": 9,
+          "retained": 9
+        },
+        "mona:MetaboBASE": {
+          "total": 4,
+          "nist": 0,
+          "mass_valid": 4,
+          "retained": 4
+        },
+        "mona:Vaniya-Fiehn_Natural_Products_Library": {
+          "total": 4,
+          "nist": 0,
+          "mass_valid": 4,
+          "retained": 4
+        },
+        "ms2deepscore:negative_testing_spectra": {
+          "total": 5,
+          "nist": 0,
+          "mass_valid": 5,
+          "retained": 5
+        },
+        "ms2deepscore:negative_training_spectra": {
+          "total": 105,
+          "nist": 0,
+          "mass_valid": 105,
+          "retained": 105
+        },
+        "ms2deepscore:negative_validation_spectra": {
+          "total": 5,
+          "nist": 0,
+          "mass_valid": 5,
+          "retained": 5
+        },
+        "ms2deepscore:positive_testing_spectra": {
+          "total": 16,
+          "nist": 0,
+          "mass_valid": 16,
+          "retained": 16
+        },
+        "ms2deepscore:positive_training_spectra": {
+          "total": 303,
+          "nist": 0,
+          "mass_valid": 303,
+          "retained": 303
+        },
+        "ms2deepscore:positive_validation_spectra": {
+          "total": 7,
+          "nist": 0,
+          "mass_valid": 7,
+          "retained": 7
+        },
+        "msnlib:ENAMDISC": {
+          "total": 5,
+          "nist": 0,
+          "mass_valid": 5,
+          "retained": 5
+        },
+        "msnlib:ENAMMOL": {
+          "total": 7,
+          "nist": 0,
+          "mass_valid": 7,
+          "retained": 7
+        },
+        "msnlib:MCEBIO": {
+          "total": 12,
+          "nist": 0,
+          "mass_valid": 12,
+          "retained": 12
+        },
+        "msnlib:MCESCAF": {
+          "total": 7,
+          "nist": 0,
+          "mass_valid": 7,
+          "retained": 7
+        },
+        "msnlib:NIHNP": {
+          "total": 16,
+          "nist": 0,
+          "mass_valid": 16,
+          "retained": 16
+        },
+        "msnlib:OTAVAPEP": {
+          "total": 3,
+          "nist": 0,
+          "mass_valid": 3,
+          "retained": 3
+        }
+      },
+      "rows_nist_excluded": 117,
+      "rows_mass_excluded_after_nist_filter": 0,
+      "rows_after_metadata_filters": 198464,
+      "exact_mass_sidecar_attached": false,
+      "provenance_fields": {
+        "source_library": {
+          "nonempty": 198464,
+          "distinct": 84,
+          "pattern_counts": {
+            "OTHER": 194654,
+            "GNPS": 2384,
+            "MASSBANK": 918,
+            "MS": 441,
+            "MSNLIB": 50,
+            "MONA": 17
+          }
+        },
+        "source_id": {
+          "nonempty": 198464,
+          "distinct": 196784,
+          "pattern_counts": {
+            "CCMSLIB": 197349,
+            "MSBNK": 1004,
+            "MSNLIBID": 50,
+            "MONA": 30,
+            "VF": 7,
+            "UT": 6,
+            "OTHER": 6,
+            "NGA": 3,
+            "KNA": 2,
+            "PM": 2,
+            "MT": 1,
+            "MSJ": 1,
+            "PR": 1,
+            "FFF": 1,
+            "PT": 1
+          }
+        },
+        "licence": {
+          "nonempty": 198464,
+          "distinct": 2,
+          "counts": {
+            "GNPS library (CC0 for deposited spectra); propagated-type library": 194652,
+            "per source library (data/external/*/SOURCE.md)": 3812
+          }
+        }
+      }
+    },
+    "taeyang_build": {
+      "variant": "full",
+      "rows": 198581,
+      "structures": 147414,
+      "by_library": {
+        "MULTIPLEX-SYNTHESIS-LIBRARY-ALL": 194652,
+        "gnps2:GNPS-ALKYLAMINES-LIBRARY": 995,
+        "ms2deepscore:positive_training_spectra": 303,
+        "gnps2:BERKELEY-LAB": 204,
+        "gnps2:MASSBANK": 194,
+        "massbank:MassBank:RIKEN_IMS": 182,
+        "gnps2:GNPS-ALKYLAMINES-BILE-ACIDS-LIBRARY": 172,
+        "gnps2:GNPS-LIBRARY": 170,
+        "massbank:MassBank:mFam": 159,
+        "massbank:MassBank:EAWAG": 151,
+        "massbank:MassBank:RIKEN": 124,
+        "gnps2:GNPS-NIST14-MATCHES": 117,
+        "massbank:MassBank:Chubu_Univ": 105,
+        "ms2deepscore:negative_training_spectra": 105,
+        "gnps2:BMDMS-NP": 103,
+        "gnps2:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 101,
+        "gnps2:DRUGS-OF-ABUSE-LIBRARY": 71,
+        "gnps2:GNPS-SELLECKCHEM-FDA-PART1": 63,
+        "gnps2:RESPECT": 57,
+        "gnps2:MSNLIB-POSITIVE": 54
+      },
+      "format": "ext_mz/ext_in float32 [N,128], m/z ascending, sqrt(intensity/max), zero padded"
+    },
+    "metadata_only_join": {
+      "columns": [
+        "inchikey14",
+        "precursor_mz",
+        "adduct",
+        "ionization_mode",
+        "normalized_smiles"
+      ],
+      "compared": true,
+      "note": "Equality of metadata fields only. This does not verify equality or origin of peak arrays.",
+      "by_takumuhata_source": {
+        "<unlabeled>": {
+          "retained": 200724,
+          "any_witness": 193575,
+          "unique_right_witness": 193575
+        }
+      }
+    },
+    "competition_data_mounted": false,
+    "peak_arrays_opened": false,
+    "labels_or_raw_rows_exported": false,
+    "external_metadata_filter": "If source_library exists, exclude source_library.astype(str).str.contains('NIST', case=False, na=False). Attach exact_mass from same-length sidecar if present; keep only positive non-null exact_mass when available."
+  },
+  "exact_peak_validation": {
+    "ref": "zhuating/enveda-075-extlib-a-peak-witness/2",
+    "status": "VERIFIED_EXACT_ARRAY_AUDIT",
+    "checked_utc": "2026-11-30T18:30:00.184643+00:00",
+    "runtime_sha256": "2f83f25d313d2b59d2f48504b82e9d9b7c43920424359ad91aab40bc1c01f911",
+    "metadata_sha256": "743cad56017f6cd0f8771f58a897b426593a3f26cf4be2cfc883dce7f4288302",
+    "device": "CPU",
+    "private": true,
+    "internet": false,
+    "official_gnps_partition_download_directory": "https://external.gnps2.org/gnpslibrary",
+    "taeyang_provenance_license_note": "Taeyang dataset description declares CC BY-NC-SA 4.0 for the compilation with underlying terms per record. These labels are reported as supplied by the dataset.",
+    "kaggle_status": "COMPLETE",
+    "output_sha256": "1f68d80e95557eaad9b62da85b582c42b3b16a579e7c6ff2cf565d0d91b096ae",
+    "result": {
+      "takumuhata_rows": 200724,
+      "taeyang_rows_with_ambiguous_metadata_key": 0,
+      "taeyang_rows": 198581,
+      "takumuhata_rows_after_source_a_peak_count_gate": 200724,
+      "matched_unique_taeyang_rows_using_five_meta_fields": 193692,
+      "metadata_join_columns": [
+        "inchikey14",
+        "precursor_mz",
+        "adduct",
+        "ionization_mode",
+        "normalized_smiles"
+      ],
+      "matched_unique_taeyang_rows_after_original_nist_text_gate": 193575,
+      "taeyang_right_rows_with_multiple_takumuhata_witnesses": 0,
+      "same_bytes_platform": "Bitwise equality of both 128-element little-endian float32 rows, including padding.",
+      "coarse_diagnostic_only": "Positive masks align, m/z rounded at 0.0001 Da, per-row max-normalized intensity rounded at 0.00001.",
+      "counts_over_metadata_witness_pairs": {
+        "mask_equal": 193654,
+        "mz_bytes_equal": 14453,
+        "intensity_bytes_equal": 0,
+        "both_bytes_equal": 0,
+        "active_arrays_bytes_equal": 0,
+        "original_source_a_at_least_three_peaks": 193692,
+        "mz_rounded_1e4_normalized_intensity_rounded_1e5": 187593
+      },
+      "exact_peak_rows_with_three_or_more_peaks": 0,
+      "exact_peak_rows_with_three_or_more_peaks_after_nist_text_gate": 0,
+      "exact_peak_rows_with_three_or_more_peaks_and_nist_named_source": 0,
+      "exact_peak_row_provenance": {
+        "source_library": {
+          "present": 0,
+          "distinct": 0,
+          "counts": {}
+        },
+        "source_id": {
+          "present": 0,
+          "distinct": 0
+        },
+        "licence": {
+          "present": 0,
+          "distinct": 0,
+          "counts": {}
+        },
+        "rows_with_all_three_fields": 0
+      },
+      "exact_active_peaks_only_count": 0,
+      "exact_active_peaks_only_provenance": {
+        "source_library": {
+          "present": 0,
+          "distinct": 0,
+          "counts": {}
+        },
+        "source_id": {
+          "present": 0,
+          "distinct": 0
+        },
+        "licence": {
+          "present": 0,
+          "distinct": 0,
+          "counts": {}
+        },
+        "rows_with_all_three_fields": 0
+      },
+      "coarse_only_diagnostic_count": 187593,
+      "coarse_only_diagnostic_provenance": {
+        "source_library": {
+          "present": 187593,
+          "distinct": 77,
+          "counts": {
+            "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1": 41818,
+            "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-4": 36428,
+            "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-5": 33105,
+            "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-3": 31705,
+            "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-2": 31468,
+            "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-6": 9352,
+            "gnps2:GNPS-ALKYLAMINES-LIBRARY": 974,
+            "ms2deepscore:positive_training_spectra": 281,
+            "gnps2:BERKELEY-LAB": 200,
+            "gnps2:MASSBANK": 176,
+            "massbank:MassBank:RIKEN_IMS": 173,
+            "gnps2:GNPS-ALKYLAMINES-BILE-ACIDS-LIBRARY": 170,
+            "massbank:MassBank:mFam": 159,
+            "gnps2:GNPS-LIBRARY": 159,
+            "massbank:MassBank:EAWAG": 151,
+            "massbank:MassBank:RIKEN": 122,
+            "gnps2:GNPS-NIST14-MATCHES": 113,
+            "massbank:MassBank:Chubu_Univ": 105,
+            "gnps2:BMDMS-NP": 101,
+            "gnps2:TUEBINGEN-NATURAL-PRODUCT-COLLECTION": 100,
+            "ms2deepscore:negative_training_spectra": 90,
+            "gnps2:DRUGS-OF-ABUSE-LIBRARY": 68,
+            "gnps2:GNPS-SELLECKCHEM-FDA-PART1": 63,
+            "gnps2:RESPECT": 56,
+            "gnps2:MSNLIB-POSITIVE": 49,
+            "massbank:MassBank:MLU": 44,
+            "gnps2:GNPS-NIH-NATURALPRODUCTSLIBRARY_ROUND2_POSITIVE": 40,
+            "gnps2:MSNLIB-NEGATIVE": 36,
+            "massbank:MassBank:SMB_Measured": 30,
+            "massbank:MassBank:NILU": 26,
+            "gnps2:GNPS-NIH-SMALLMOLECULEPHARMACOLOGICALLYACTIVE": 19,
+            "gnps2:GNPS-SELLECKCHEM-FDA-PART2": 18,
+            "massbank:MassBank:Antwerp_Univ": 18,
+            "ms2deepscore:positive_testing_spectra": 16,
+            "gnps2:MONA": 16,
+            "massbank:MassBank:BAFG": 12,
+            "massbank:MassBank:MSSJ": 10,
+            "gnps2:MCE-DRUG": 10,
+            "massbank:MassBank:BS": 9,
+            "massbank:MassBank:Keio_Univ": 9,
+            "massbank:MassBank:Qingdao_University": 7,
+            "massbank:MassBank:ACES_SU": 7,
+            "gnps2:BIRMINGHAM-UHPLC-MS-POS": 7,
+            "ms2deepscore:positive_validation_spectra": 6,
+            "massbank:MassBank:Washington_State_Univ": 6,
+            "gnps2:GNPS-NIH-NATURALPRODUCTSLIBRARY": 5,
+            "ms2deepscore:negative_validation_spectra": 5,
+            "ms2deepscore:negative_testing_spectra": 4,
+            "gnps2:LEAFBOT": 4,
+            "massbank:MassBank:RIKEN_ReSpect": 4,
+            "mona:MassBank": 4,
+            "gnps2:GNPS-COLLECTIONS-PESTICIDES-POSITIVE": 3,
+            "gnps2:HMDB": 3,
+            "gnps2:NEO-MSMS": 3,
+            "gnps2:WINE-DB-QTOF": 2,
+            "gnps2:BIRMINGHAM-UHPLC-MS-NEG": 2,
+            "gnps2:HCE-CELL-LYSATE-LIPIDS": 2,
+            "massbank:MassBank:Eawag_Additional_Specs": 1,
+            "massbank:MassBank:EPA": 1,
+            "massbank:MassBank:PFOS_research_group": 1,
+            "massbank:MassBank:Metabolon": 1,
+            "gnps2:IQAMDB": 1,
+            "gnps2:GNPS-SCIEX-LIBRARY": 1,
+            "gnps2:GNPS-NUTRI-METAB-FEM-POS": 1,
+            "gnps2:MIADB": 1,
+            "gnps2:PSU-MSMLS": 1,
+            "massbank:MassBank:Osaka_MCHRI": 1,
+            "massbank:MassBank:NAIST": 1,
+            "massbank:MassBank:Univ_Toyama": 1,
+            "massbank:MassBank:JEOL_Ltd": 1,
+            "gnps2:WFSR-LIBRARY": 1,
+            "gnps2:GNPS-N-ACYL-LIPIDS-MASSQL": 1,
+            "gnps2:PHENOLICSDB": 1,
+            "gnps2:DMIM-DRUG-METABOLITE-LIBRARY": 1,
+            "gnps2:WINE-DB-ORBITRAP": 1,
+            "gnps2:SUMNER": 1,
+            "mona:MetaboBASE": 1
+          }
+        },
+        "source_id": {
+          "present": 187593,
+          "distinct": 187591
+        },
+        "licence": {
+          "present": 187593,
+          "distinct": 2,
+          "counts": {
+            "GNPS library (CC0 for deposited spectra); propagated-type library": 183876,
+            "per source library (data/external/*/SOURCE.md)": 3717
+          }
+        },
+        "rows_with_all_three_fields": 187593
+      },
+      "competition_data_mounted": false,
+      "raw_rows_or_peaks_exported": false,
+      "competition_submission": false
+    }
+  }
+}

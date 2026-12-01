@@ -1,0 +1,51 @@
+{
+  "status": "VERIFIED_BLIND",
+  "ref": "jiyujia/enveda-075-e18057-fullpool-head-median/1",
+  "runtime_sha256": "ef4d3a6d86fc6485e0314c0b28e6d9e1f1ff04649a81dd3d91bf16ef7cc2a65a",
+  "metadata_sha256": "a18335346c72ea87743548e04192116a621a0899d6f11203692e43534cc52378",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1",
+    "jiyujia/enveda-075-e180-native-fpnet-head-views/1"
+  ],
+  "outputs": [
+    "e18057_head_median_seal.json"
+  ],
+  "device": "CPU",
+  "timeout_seconds": 7200,
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T18:38:14+00:00",
+  "aggregate_sha256": "cb48cdaab3b220dff9072ffcba869134d7e4dffc0e95079272387c134c095ff9",
+  "result": {
+    "status": "sealed",
+    "cases": 57,
+    "ordered_sha256": "cc7a261d292e837a43b55ca6f615feff8d04a234dae57648be1c9cc81c9e7f43",
+    "candidate_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "stock_sha256": "cded7ef840fdff13e824f33c4978049a1d6ff5c3772fbacaa767cf50f409f293",
+    "native_logits_sha256": "24b63b17310b376cabf26d4012e5ea7a6479fcd6196e9285aa758120d612a644",
+    "nonzero_corrections": 57,
+    "counts": {
+      "eligible_literals": 743889,
+      "candidate_positions": 816244,
+      "progress": 14
+    },
+    "labels_mounted": false,
+    "competition_submission": false,
+    "seconds": 2573.592905307,
+    "policy": "Use the full frozen E18057 C34 PubChem mass/formula union, original three checkpoints and bit order. Keep the original mixed-acquisition C34 base logits for every query. Add half the coordinatewise median-minus-mean of the three balanced logits from the original dominant observed ion. This changes only the within-ion checkpoint aggregation component. Use a fixed per-query sign randomization of the exact same correction magnitudes at the same weight as a control. Match both candidate and first-20-protected budgets, freeze all lists before grading, and demand exact C34 parity on the 42 earlier full-pool ion orders. No fitting, evaluation labels in prediction, or competition submission.",
+    "pins": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26"
+    }
+  }
+}

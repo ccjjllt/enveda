@@ -1,0 +1,102 @@
+{
+  "ref": "zhuating/enveda-075-e180121-v80-mass-feasibility/1",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 2400,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+    "jiyujia/enveda-075-0511-np60-native-top5/1",
+    "jiyujia/enveda-075b-external-massbank-202611/1",
+    "zhuating/enveda-075-e180121-v80-source-held/1",
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+    "zhuating/enveda-075-e180121-c41-precedence/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "e1d2040571baa3440599f87c9824453b417ce911a03ccd2d39ebdf04b7ef27cc",
+  "metadata_sha256": "632413a146f035727ea2397c48fce835053e6fd691756a981f47e28671912b12",
+  "observer_output": "e180121_v80_mass_feasibility_seal.json",
+  "admission_preflight": {
+    "exact_status_http": 403,
+    "owner_listing_absent": true,
+    "owner_listing_has_next_page": false
+  },
+  "previous_attempt": {
+    "ref": "zhuating/enveda-075-e180121-v80-mass-feasibility/1",
+    "status": "ADMISSION_UNCONFIRMED",
+    "checked_utc": "2026-11-30T12:46:04+00:00",
+    "device": "CPU",
+    "private": true,
+    "internet": false,
+    "remote_timeout_seconds": 2400,
+    "competition_submission": false,
+    "gpu_seconds_unreserved_before": null,
+    "raw_rows_in_package": false,
+    "mounts_verified": true,
+    "kernel_sources": [
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "jiyujia/enveda-075-0511-np60-native-top5/1",
+      "jiyujia/enveda-075b-external-massbank-202611/1",
+      "zhuating/enveda-075-e180121-v80-source-held/1",
+      "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+      "zhuating/enveda-075-e180121-c41-precedence/1"
+    ],
+    "dataset_sources": [
+      "metric/rdkit-2026-3-3-wheel/1"
+    ],
+    "competition_sources": [],
+    "runtime_sha256": "e1d2040571baa3440599f87c9824453b417ce911a03ccd2d39ebdf04b7ef27cc",
+    "metadata_sha256": "632413a146f035727ea2397c48fce835053e6fd691756a981f47e28671912b12",
+    "observer_output": "e180121_v80_mass_feasibility_seal.json",
+    "admission": "HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))"
+  },
+  "checked_utc": "2026-11-30T12:52:27.252419+00:00",
+  "status": "VERIFIED_BLIND",
+  "admission": "Official SDK SaveKernel acknowledged exact version 1",
+  "admitted_version": 1,
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "258651b130ea5eacc992bd72cb9990fc279177c979c7dd03db9531fe92af8192",
+  "result": {
+    "status": "sealed",
+    "cases": 121,
+    "scans": 299,
+    "fit_cases": 38,
+    "policy": "Reproduce the original MB110 38-query fit and NP60 blind prediction bytes. Apply exactly the same first-five swap rule separately to the archived v80 terminal slate and the independently sealed C41 precedence slate on 299 measured protonated timsTOF acquisitions. Hold each slate membership fixed. Compare mass/rank, simple peak coverage, detailed feasibility and deterministic shifted peaks on both slates. Grade on independently bound E180121 source truth and exclude exact MB110 identity and nonempty generic scaffold overlaps from the primary score. E180121 and E18096 share the Enveda-180 source. No fitting or threshold selection on E180121 and no competition submission.",
+    "fit_np60_seal_sha256": "c2d300432c8f3819b15de8c1d453d7f7cb8bc7bd42b74339edbce6f2fb066a7d",
+    "fit_np60_orders_sha256": "9bc0db4edf5d25dcb2c7d6263d0ca465bf999c49f45ca4809b1b060b43866b86",
+    "no_held_labels": true,
+    "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+    "stock_sha256": "af85671c958f55e789450b07962a7695bc8a8e70eb69a8dbcb62efb6222e09f6",
+    "c41_prior_seal_sha256": "a2cf9f3cbc204c4e9a2be600f398a619d0359cc199a6fe00f3486311621b12af",
+    "c41_prior_orders_sha256": "f68b8051e8020651357953b36eadf151177cdbff319905d44e54c3b62ad07b54",
+    "orders_sha256": "588f07222d7f24cfe0eac409c4b6c9f5bcd65fcaa87675569875248363dc576a",
+    "actions": {
+      "stock": {
+        "stock": 0,
+        "mass_rank": 3,
+        "coverage": 4,
+        "feasibility": 7,
+        "shifted_feasibility": 25
+      },
+      "c41": {
+        "stock": 0,
+        "mass_rank": 1,
+        "coverage": 2,
+        "feasibility": 2,
+        "shifted_feasibility": 17
+      }
+    },
+    "eligible": {
+      "stock": 120,
+      "c41": 120
+    },
+    "new_model_requests": 0,
+    "competition_submission": false
+  }
+}

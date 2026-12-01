@@ -1,0 +1,239 @@
+{
+  "status": "VERIFIED_SCORE",
+  "ref": "zhuating/enveda-075-e180121-vt-checkpoint-fallback/2",
+  "runtime_sha256": "377232422f2135e0e58e2247fac55a426f37de7a43b53a3642abcddc5101f1e8",
+  "metadata_sha256": "c2f90c0d8e121959e452c33b0feca0de097a41121620bed44fb106811676c152",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+    "zhuating/enveda-075-e180121-v80-source-held/1"
+  ],
+  "no_labels": true,
+  "outputs": [
+    "v80_vt_checkpoint_fallback_seal.json",
+    "v80_vt_checkpoint_fallback_orders.json"
+  ],
+  "grade_ref": "zhuating/enveda-075-e180121-vt-checkpoint-fallback-grade/2",
+  "device": "CPU",
+  "timeout_seconds": 1500,
+  "parent_public_selector_sha256": "05e64289e256e3441252abf571a2a238f265876e02c4037f052f78a807f5a1e2",
+  "previous_blind": {
+    "ref": "zhuating/enveda-075-e180121-vt-checkpoint-fallback/1",
+    "status": "ERROR",
+    "runtime_sha256": "abbd8e5f5bcf27b4888f2e9059f6c232bc564fcd0ee154ae73877e158ac8aa56",
+    "root_cause": "The wrapper omitted the authored merge definition after the previous entry point."
+  },
+  "checked_utc": "2026-11-30T18:59:54.703916+00:00",
+  "kaggle_status": "COMPLETE",
+  "blind_sha256": "f4a56756007d33d95750028b67f165cd7baf1168aa6c0cf5383dfae8fcd7a6f7",
+  "blind_result": {
+    "status": "sealed",
+    "no_labels": true,
+    "new_model_requests": 0,
+    "competition_submission": false,
+    "individual_structures_exported": false,
+    "orders_sha256": "c0ff64f1e268d10cb6ef1bf6ef83dc69eaf18525a47a05a03f49df711751b532",
+    "arms": [
+      "stock",
+      "public_fallback",
+      "captured_pre_npx"
+    ],
+    "panels": {
+      "e180121": {
+        "ref": "zhuating/enveda-075-e180121-v80-source-held/1",
+        "seal_sha256": "e8dc428c85d5242ff24859805857fa67adcfc927ca7a1b5be8d755795d2bb9cc",
+        "gpu_archive_sha256": "e8ba37b5aa68127e6ae3c0543565489af26866362e80b48c8807b443f0fd250f",
+        "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+        "cases": 121,
+        "scans": 299,
+        "stock_sha256": "af85671c958f55e789450b07962a7695bc8a8e70eb69a8dbcb62efb6222e09f6",
+        "pre_vt_sha256": "674603e2e5047181145e8129d4dc28c1cde9d30a962e4a38072c9f2242b85aea",
+        "stock_csv_byte_parity": true,
+        "authored_backup": "e180x",
+        "available_authored_backups": [
+          "e180x"
+        ],
+        "actions": {
+          "stock": 0,
+          "public_fallback": 46,
+          "captured_pre_npx": 46
+        },
+        "route_counts": {
+          "public_fallback": {
+            "route_on": 0,
+            "route_off": 47,
+            "missing_score_abstentions": 0,
+            "width_abstentions": 0,
+            "head_changes": 1
+          },
+          "captured_pre_npx": {
+            "route_on": 0,
+            "route_off": 47,
+            "missing_score_abstentions": 0,
+            "width_abstentions": 0,
+            "head_changes": 1
+          }
+        }
+      }
+    },
+    "policy": "Exact stock kmax=1, all frozen scores, tower slates and width held fixed. For the comparison head only, choose the first existing authored pre-UNIQ, pre-NPX or pre-E180X file, with terminal pre-VT as the final fallback. A separate diagnostic uses the captured pre-NPX when authored pre-UNIQ is absent. Retain original strong-reference routing and abstain on missing scored candidates or unequal width. Both archives contain only positive protonated cases. No labels in the replay, model requests or submission."
+  },
+  "grade_package": {
+    "status": "PACKAGED",
+    "ref": "zhuating/enveda-075-e180121-vt-checkpoint-fallback-grade/2",
+    "runtime_sha256": "05162e8576d98eb3dfef860e5aa6bb19f48197bb5edb64df622ed65711264d5b",
+    "metadata_sha256": "d6836c64d48f205665e3fe00d7f8fbfd0ae1d2d47aed37ab354b7fd8fba54eb4",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+      "zhuating/enveda-075-e180121-vt-checkpoint-fallback/2",
+      "zhuating/enveda-075-e180121-v80-c41-public-grade/1"
+    ],
+    "no_labels": false,
+    "outputs": [
+      "v80_vt_checkpoint_fallback_grade.json"
+    ]
+  },
+  "grade_admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-e180121-vt-checkpoint-fallback-grade",
+  "grade_kaggle_status": "COMPLETE",
+  "terminal_detail": null,
+  "previous_grade": {
+    "ref": "zhuating/enveda-075-e180121-vt-checkpoint-fallback-grade/1",
+    "status": "ERROR",
+    "reason": "The detached entry shadowed the pinned acquisition SEAL constant."
+  },
+  "result": {
+    "status": "scored",
+    "blind_ref": "zhuating/enveda-075-e180121-vt-checkpoint-fallback/2",
+    "blind_sha256": "f4a56756007d33d95750028b67f165cd7baf1168aa6c0cf5383dfae8fcd7a6f7",
+    "panels": {
+      "e180121": {
+        "cases": 121,
+        "stock_rank_parity": null,
+        "authored_backup": "e180x",
+        "actions": {
+          "stock": 0,
+          "public_fallback": 46,
+          "captured_pre_npx": 46
+        },
+        "route_counts": {
+          "public_fallback": {
+            "route_on": 0,
+            "route_off": 47,
+            "missing_score_abstentions": 0,
+            "width_abstentions": 0,
+            "head_changes": 1
+          },
+          "captured_pre_npx": {
+            "route_on": 0,
+            "route_off": 47,
+            "missing_score_abstentions": 0,
+            "width_abstentions": 0,
+            "head_changes": 1
+          }
+        },
+        "groups": {
+          "all": {
+            "cases": 121,
+            "metrics": {
+              "stock": {
+                "queries": 121,
+                "mrr25": 0.6984893813041602,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 74,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "5": {
+                    "count": 97,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 106,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                },
+                "changed_truth_ranks": 0
+              },
+              "public_fallback": {
+                "queries": 121,
+                "mrr25": 0.7116030434212252,
+                "delta_mrr25": 0.01311366211706513,
+                "paired_scaffold_ci95": [
+                  0.004902490426119233,
+                  0.022870835633538242
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 74,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "5": {
+                    "count": 104,
+                    "gained": 7,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 106,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                },
+                "changed_truth_ranks": 9
+              },
+              "captured_pre_npx": {
+                "queries": 121,
+                "mrr25": 0.7116030434212252,
+                "delta_mrr25": 0.01311366211706513,
+                "paired_scaffold_ci95": [
+                  0.004902490426119233,
+                  0.022870835633538242
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 74,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "5": {
+                    "count": 104,
+                    "gained": 7,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 106,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                },
+                "changed_truth_ranks": 9
+              }
+            }
+          }
+        },
+        "stock_aggregate_parity": true
+      }
+    },
+    "independent_stock_anchor": {
+      "ref": "zhuating/enveda-075-e180121-v80-c41-public-grade/1",
+      "pin": "13f587b2e4d2af83040bbe1448535a5406e69d14ad45ff5c2bc264fe4175c4fb",
+      "file": "e180121_v80_c41_public_grade.json"
+    },
+    "individual_rows_exported": false,
+    "competition_submission": false
+  },
+  "grade_sha256": "20becd8f1677163dc417ecab1750aaf0b956c2c548df87343c0ce671261f0064"
+}

@@ -1,0 +1,854 @@
+{
+  "ref": "jiyujia/enveda-075-v80-acquisition-rank-budget-score/1",
+  "status": "VERIFIED_SCORE",
+  "checked_utc": "2026-11-30T12:16:01.852115+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 1200,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-v80-acquisition-rank-budget/2",
+    "jiyujia/enveda-075-class1-v4-rank-replay-score/1",
+    "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+    "jiyujia/enveda-075-riken-v80-terminal-loss-map/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "91cdb6860f03cfed15def6b1e23f2f72e74f08d72adbd712891f8def7ff47938",
+  "metadata_sha256": "ec27d881e5f36f5ac0b099ec215ac3db730d8bed9aa28b01e4a3bc01de045f78",
+  "observer_output": "v80_acquisition_rank_budget_score.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-acquisition-rank-budget-score",
+  "detached_labels_encoded": true,
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "83b1b8119201bafe224835daec5e653c3bde9485103a2354d9940d1312c2e728",
+  "result": {
+    "status": "scored",
+    "blind_seal_sha256": "dba5502d2e470996f83656a6b4dbecb22903d0f4bc32e579340a1ed3e4b97f2e",
+    "exact_stock_rank_parity": 128,
+    "scope": "Measure retrospective ceilings on the exact baseline. The fixed-list oracle preserves membership. Its head-locked counterpart promotes at most one existing identity to second in an oracle scenario. An upstream-only oracle never changes an existing positive row and replaces at most its last slot. All oracle arms use truth only during scoring and are upper bounds, not selection rules. Class1 has unresolved model exposure. RIKEN80 was selected from official training references and is a FT acquisition control. No new model requests, source pooling across panels, or competition submission.",
+    "metrics": {
+      "riken80": {
+        "acquisition:one_setting": {
+          "queries": 15,
+          "stock_mrr25": 0.9666666666666667,
+          "stock_rank_buckets": {
+            "first": 14,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.03333333333333333,
+          "existing_top5_only_first_delta": 0.03333333333333333,
+          "same_formula_existing_first_delta": 0.03333333333333333,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "acquisition:repeated_settings": {
+          "queries": 65,
+          "stock_mrr25": 0.7162783370475678,
+          "stock_rank_buckets": {
+            "first": 37,
+            "2_to_5": 19,
+            "6_to_10": 1,
+            "11_to_25": 5,
+            "absent": 3
+          },
+          "candidate_only_reorder_ceiling": 0.9538461538461539,
+          "candidate_only_reorder_delta": 0.237567816798586,
+          "existing_top5_only_first_delta": 0.15256410256410263,
+          "same_formula_existing_first_delta": 0.237567816798586,
+          "locked_first_existing_candidate_delta": 0.045260124490893686,
+          "stock_miss_reachable": 2,
+          "stock_miss_reachable_by_stage": {
+            "c45": 2,
+            "stage12": 2,
+            "pre_apex": 2,
+            "post_apex": 2,
+            "pre_vt": 2
+          },
+          "locked_prefix_one_tail_slot_delta": 0.0012307692307692308
+        },
+        "adduct:[M+H]+": {
+          "queries": 80,
+          "stock_mrr25": 0.7632261488511489,
+          "stock_rank_buckets": {
+            "first": 51,
+            "2_to_5": 20,
+            "6_to_10": 1,
+            "11_to_25": 5,
+            "absent": 3
+          },
+          "candidate_only_reorder_ceiling": 0.9625,
+          "candidate_only_reorder_delta": 0.19927385114885104,
+          "existing_top5_only_first_delta": 0.13020833333333331,
+          "same_formula_existing_first_delta": 0.19927385114885104,
+          "locked_first_existing_candidate_delta": 0.03677385114885103,
+          "stock_miss_reachable": 2,
+          "stock_miss_reachable_by_stage": {
+            "c45": 2,
+            "stage12": 2,
+            "pre_apex": 2,
+            "post_apex": 2,
+            "pre_vt": 2
+          },
+          "locked_prefix_one_tail_slot_delta": 0.001
+        },
+        "adduct_protection:[M+H]+/apex_promoted": {
+          "queries": 1,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 1,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M+H]+/strong_no_apex": {
+          "queries": 15,
+          "stock_mrr25": 0.6647619047619048,
+          "stock_rank_buckets": {
+            "first": 8,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 2,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.9333333333333333,
+          "candidate_only_reorder_delta": 0.26857142857142857,
+          "existing_top5_only_first_delta": 0.1444444444444444,
+          "same_formula_existing_first_delta": 0.26857142857142857,
+          "locked_first_existing_candidate_delta": 0.06857142857142856,
+          "stock_miss_reachable": 1,
+          "stock_miss_reachable_by_stage": {
+            "c45": 1,
+            "stage12": 1,
+            "pre_apex": 1,
+            "post_apex": 1,
+            "pre_vt": 1
+          },
+          "locked_prefix_one_tail_slot_delta": 0.0026666666666666666
+        },
+        "adduct_protection:[M+H]+/unknown": {
+          "queries": 24,
+          "stock_mrr25": 0.8365384615384616,
+          "stock_rank_buckets": {
+            "first": 18,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 1,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.9583333333333334,
+          "candidate_only_reorder_delta": 0.1217948717948718,
+          "existing_top5_only_first_delta": 0.08333333333333333,
+          "same_formula_existing_first_delta": 0.1217948717948718,
+          "locked_first_existing_candidate_delta": 0.01762820512820514,
+          "stock_miss_reachable": 1,
+          "stock_miss_reachable_by_stage": {
+            "c45": 1,
+            "stage12": 1,
+            "pre_apex": 1,
+            "post_apex": 1,
+            "pre_vt": 1
+          },
+          "locked_prefix_one_tail_slot_delta": 0.0016666666666666668
+        },
+        "adduct_protection:[M+H]+/weak_no_apex": {
+          "queries": 40,
+          "stock_mrr25": 0.7502435064935066,
+          "stock_rank_buckets": {
+            "first": 24,
+            "2_to_5": 12,
+            "6_to_10": 1,
+            "11_to_25": 2,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.975,
+          "candidate_only_reorder_delta": 0.22475649350649346,
+          "existing_top5_only_first_delta": 0.15625,
+          "same_formula_existing_first_delta": 0.22475649350649346,
+          "locked_first_existing_candidate_delta": 0.037256493506493446,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "all": {
+          "queries": 80,
+          "stock_mrr25": 0.7632261488511489,
+          "stock_rank_buckets": {
+            "first": 51,
+            "2_to_5": 20,
+            "6_to_10": 1,
+            "11_to_25": 5,
+            "absent": 3
+          },
+          "candidate_only_reorder_ceiling": 0.9625,
+          "candidate_only_reorder_delta": 0.19927385114885104,
+          "existing_top5_only_first_delta": 0.13020833333333331,
+          "same_formula_existing_first_delta": 0.19927385114885104,
+          "locked_first_existing_candidate_delta": 0.03677385114885103,
+          "stock_miss_reachable": 2,
+          "stock_miss_reachable_by_stage": {
+            "c45": 2,
+            "stage12": 2,
+            "pre_apex": 2,
+            "post_apex": 2,
+            "pre_vt": 2
+          },
+          "locked_prefix_one_tail_slot_delta": 0.001
+        },
+        "instrument:ESI-QFT": {
+          "queries": 38,
+          "stock_mrr25": 0.7285714285714285,
+          "stock_rank_buckets": {
+            "first": 21,
+            "2_to_5": 13,
+            "6_to_10": 1,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.2714285714285715,
+          "existing_top5_only_first_delta": 0.1754385964912282,
+          "same_formula_existing_first_delta": 0.2714285714285715,
+          "locked_first_existing_candidate_delta": 0.0477443609022557,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "instrument:ESI-QFT;Orbitrap": {
+          "queries": 3,
+          "stock_mrr25": 0.358974358974359,
+          "stock_rank_buckets": {
+            "first": 0,
+            "2_to_5": 2,
+            "6_to_10": 0,
+            "11_to_25": 1,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.6410256410256411,
+          "existing_top5_only_first_delta": 0.33333333333333326,
+          "same_formula_existing_first_delta": 0.6410256410256411,
+          "locked_first_existing_candidate_delta": 0.14102564102564105,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "instrument:LC-ESI-ITFT": {
+          "queries": 2,
+          "stock_mrr25": 0.75,
+          "stock_rank_buckets": {
+            "first": 1,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.25,
+          "existing_top5_only_first_delta": 0.25,
+          "same_formula_existing_first_delta": 0.25,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "instrument:LC-ESI-ITFT;LC-ESI-QFT": {
+          "queries": 3,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 3,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "instrument:LC-ESI-QFT": {
+          "queries": 22,
+          "stock_mrr25": 0.9090909090909091,
+          "stock_rank_buckets": {
+            "first": 20,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 2
+          },
+          "candidate_only_reorder_ceiling": 0.9090909090909091,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 2,
+          "stock_miss_reachable_by_stage": {
+            "c45": 2,
+            "stage12": 2,
+            "pre_apex": 2,
+            "post_apex": 2,
+            "pre_vt": 2
+          },
+          "locked_prefix_one_tail_slot_delta": 0.0036363636363636364
+        },
+        "instrument:Orbitrap": {
+          "queries": 12,
+          "stock_mrr25": 0.649621212121212,
+          "stock_rank_buckets": {
+            "first": 6,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 1,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.9166666666666666,
+          "candidate_only_reorder_delta": 0.2670454545454546,
+          "existing_top5_only_first_delta": 0.1875,
+          "same_formula_existing_first_delta": 0.2670454545454546,
+          "locked_first_existing_candidate_delta": 0.05871212121212125,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "protection:apex_promoted": {
+          "queries": 1,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 1,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "protection:strong_no_apex": {
+          "queries": 15,
+          "stock_mrr25": 0.6647619047619048,
+          "stock_rank_buckets": {
+            "first": 8,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 2,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.9333333333333333,
+          "candidate_only_reorder_delta": 0.26857142857142857,
+          "existing_top5_only_first_delta": 0.1444444444444444,
+          "same_formula_existing_first_delta": 0.26857142857142857,
+          "locked_first_existing_candidate_delta": 0.06857142857142856,
+          "stock_miss_reachable": 1,
+          "stock_miss_reachable_by_stage": {
+            "c45": 1,
+            "stage12": 1,
+            "pre_apex": 1,
+            "post_apex": 1,
+            "pre_vt": 1
+          },
+          "locked_prefix_one_tail_slot_delta": 0.0026666666666666666
+        },
+        "protection:unknown": {
+          "queries": 24,
+          "stock_mrr25": 0.8365384615384616,
+          "stock_rank_buckets": {
+            "first": 18,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 1,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.9583333333333334,
+          "candidate_only_reorder_delta": 0.1217948717948718,
+          "existing_top5_only_first_delta": 0.08333333333333333,
+          "same_formula_existing_first_delta": 0.1217948717948718,
+          "locked_first_existing_candidate_delta": 0.01762820512820514,
+          "stock_miss_reachable": 1,
+          "stock_miss_reachable_by_stage": {
+            "c45": 1,
+            "stage12": 1,
+            "pre_apex": 1,
+            "post_apex": 1,
+            "pre_vt": 1
+          },
+          "locked_prefix_one_tail_slot_delta": 0.0016666666666666668
+        },
+        "protection:weak_no_apex": {
+          "queries": 40,
+          "stock_mrr25": 0.7502435064935066,
+          "stock_rank_buckets": {
+            "first": 24,
+            "2_to_5": 12,
+            "6_to_10": 1,
+            "11_to_25": 2,
+            "absent": 1
+          },
+          "candidate_only_reorder_ceiling": 0.975,
+          "candidate_only_reorder_delta": 0.22475649350649346,
+          "existing_top5_only_first_delta": 0.15625,
+          "same_formula_existing_first_delta": 0.22475649350649346,
+          "locked_first_existing_candidate_delta": 0.037256493506493446,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        }
+      },
+      "class1": {
+        "acquisition:one_setting": {
+          "queries": 22,
+          "stock_mrr25": 0.9772727272727273,
+          "stock_rank_buckets": {
+            "first": 21,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.022727272727272728,
+          "existing_top5_only_first_delta": 0.022727272727272728,
+          "same_formula_existing_first_delta": 0.022727272727272728,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "acquisition:repeated_settings": {
+          "queries": 26,
+          "stock_mrr25": 0.835490631163708,
+          "stock_rank_buckets": {
+            "first": 20,
+            "2_to_5": 3,
+            "6_to_10": 0,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.16450936883629197,
+          "existing_top5_only_first_delta": 0.057692307692307696,
+          "same_formula_existing_first_delta": 0.16450936883629197,
+          "locked_first_existing_candidate_delta": 0.049124753451676585,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct:[M+H]+": {
+          "queries": 16,
+          "stock_mrr25": 0.96875,
+          "stock_rank_buckets": {
+            "first": 15,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.03125,
+          "existing_top5_only_first_delta": 0.03125,
+          "same_formula_existing_first_delta": 0.03125,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct:[M-H]-": {
+          "queries": 4,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 4,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct:mixed": {
+          "queries": 28,
+          "stock_mrr25": 0.8472413003663003,
+          "stock_rank_buckets": {
+            "first": 22,
+            "2_to_5": 3,
+            "6_to_10": 0,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.15275869963369967,
+          "existing_top5_only_first_delta": 0.05357142857142857,
+          "same_formula_existing_first_delta": 0.15275869963369967,
+          "locked_first_existing_candidate_delta": 0.045615842490842544,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M+H]+/apex_promoted": {
+          "queries": 2,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 2,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M+H]+/strong_no_apex": {
+          "queries": 3,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 3,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M+H]+/unknown": {
+          "queries": 5,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 5,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M+H]+/weak_no_apex": {
+          "queries": 6,
+          "stock_mrr25": 0.9166666666666666,
+          "stock_rank_buckets": {
+            "first": 5,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.08333333333333333,
+          "existing_top5_only_first_delta": 0.08333333333333333,
+          "same_formula_existing_first_delta": 0.08333333333333333,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M-H]-/strong_no_apex": {
+          "queries": 2,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 2,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M-H]-/unknown": {
+          "queries": 1,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 1,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:[M-H]-/weak_no_apex": {
+          "queries": 1,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 1,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:mixed/apex_promoted": {
+          "queries": 3,
+          "stock_mrr25": 0.6666666666666666,
+          "stock_rank_buckets": {
+            "first": 1,
+            "2_to_5": 2,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.3333333333333333,
+          "existing_top5_only_first_delta": 0.3333333333333333,
+          "same_formula_existing_first_delta": 0.3333333333333333,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:mixed/strong_no_apex": {
+          "queries": 10,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 10,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:mixed/unknown": {
+          "queries": 12,
+          "stock_mrr25": 0.7268963675213674,
+          "stock_rank_buckets": {
+            "first": 8,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.2731036324786326,
+          "existing_top5_only_first_delta": 0.041666666666666664,
+          "same_formula_existing_first_delta": 0.2731036324786326,
+          "locked_first_existing_candidate_delta": 0.10643696581196593,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "adduct_protection:mixed/weak_no_apex": {
+          "queries": 3,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 3,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "all": {
+          "queries": 48,
+          "stock_mrr25": 0.900474091880342,
+          "stock_rank_buckets": {
+            "first": 41,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.099525908119658,
+          "existing_top5_only_first_delta": 0.041666666666666664,
+          "same_formula_existing_first_delta": 0.099525908119658,
+          "locked_first_existing_candidate_delta": 0.026609241452991334,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "instrument:timsTOF": {
+          "queries": 48,
+          "stock_mrr25": 0.900474091880342,
+          "stock_rank_buckets": {
+            "first": 41,
+            "2_to_5": 4,
+            "6_to_10": 0,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.099525908119658,
+          "existing_top5_only_first_delta": 0.041666666666666664,
+          "same_formula_existing_first_delta": 0.099525908119658,
+          "locked_first_existing_candidate_delta": 0.026609241452991334,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "protection:apex_promoted": {
+          "queries": 5,
+          "stock_mrr25": 0.8,
+          "stock_rank_buckets": {
+            "first": 3,
+            "2_to_5": 2,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.2,
+          "existing_top5_only_first_delta": 0.2,
+          "same_formula_existing_first_delta": 0.2,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "protection:strong_no_apex": {
+          "queries": 15,
+          "stock_mrr25": 1.0,
+          "stock_rank_buckets": {
+            "first": 15,
+            "2_to_5": 0,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.0,
+          "existing_top5_only_first_delta": 0.0,
+          "same_formula_existing_first_delta": 0.0,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "protection:unknown": {
+          "queries": 18,
+          "stock_mrr25": 0.8179309116809117,
+          "stock_rank_buckets": {
+            "first": 14,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 3,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.1820690883190883,
+          "existing_top5_only_first_delta": 0.027777777777777776,
+          "same_formula_existing_first_delta": 0.1820690883190883,
+          "locked_first_existing_candidate_delta": 0.0709579772079772,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        },
+        "protection:weak_no_apex": {
+          "queries": 10,
+          "stock_mrr25": 0.95,
+          "stock_rank_buckets": {
+            "first": 9,
+            "2_to_5": 1,
+            "6_to_10": 0,
+            "11_to_25": 0,
+            "absent": 0
+          },
+          "candidate_only_reorder_ceiling": 1.0,
+          "candidate_only_reorder_delta": 0.05,
+          "existing_top5_only_first_delta": 0.05,
+          "same_formula_existing_first_delta": 0.05,
+          "locked_first_existing_candidate_delta": 0.0,
+          "stock_miss_reachable": 0,
+          "stock_miss_reachable_by_stage": {},
+          "locked_prefix_one_tail_slot_delta": 0.0
+        }
+      }
+    },
+    "no_labels_exported": true,
+    "no_individual_rows": true,
+    "new_model_requests": 0,
+    "competition_submission": false
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "ref": "zhuating/enveda-075-masskg-apex-increment/2",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 3600,
+  "competition_submission": false,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "zhuating/enveda-075-msg-prospective-riken-v80-source-held/1",
+    "jiyujia/enveda-075-msg-prospective-riken-blind/1",
+    "zhuating/enveda-075-masskg-author-standards/1"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "taeyangg4/casmi26-extlib-gnps-full/1",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized/1"
+  ],
+  "competition_sources": [],
+  "runtime_sha256": "82b626494b31da0cea181119f7968e398bf0fec3a6948071838e7e52035798be",
+  "metadata_sha256": "4077f6885ea2b70eb4709f9bce345a49b5be5af0f4a10bf8da8a1482f3d563bd",
+  "observer_output": "masskg_apex_increment_seal.json",
+  "detached_truth": false,
+  "predecessor_failure": {
+    "ref": "zhuating/enveda-075-masskg-apex-increment/1",
+    "status": "ERROR",
+    "message": "APEX A generator reused its emitted fragment-mass variable name"
+  },
+  "admission_preflight": {
+    "exact_http": 404,
+    "owner_listing_current_versions": [
+      0
+    ],
+    "predecessor_status": "ERROR",
+    "latest_version": 1
+  },
+  "status": "VERIFIED_BLIND",
+  "admission": {
+    "confirmed_version": 2,
+    "sdk_error": false
+  },
+  "checked_utc": "2026-11-30T13:00:27.905025+00:00",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "84ef2628ce6021f4cb41b08998e36d00d5639d689a98e17f72fdd0523301b7ba",
+  "result": {
+    "status": "sealed",
+    "policy": "Match the author standard spectra to the exact APEX A and B bytes by the RDKit competition identity, explicit same adduct and polarity, and measured author precursor within 10 ppm. Record compatible rows with unresolved ion separately. Exclude NIST-tagged and APEX B CASMI subset spectra. Compare exact, precision, projected and near duplicates after restoring raw intensity for APEX A. Then screen the exact protonated RIKEN64 roster without labels. Remove author references matching any receiving query in product or neutral-loss peak space. Compare .72 cosine with four matched fragments for the same novel-identity pool using real or deterministically shifted query fragments. Keep the original candidate count and assess replacing only the final slot with the best missing identity in the detached grade. Absence from these banks and no detected peak copy do not prove independent original vendor frames.",
+    "config": {
+      "archive_ref": "zhuating/enveda-075-msg-prospective-riken-v80-source-held/1",
+      "archive_pin": "c120f488b3f8f99f4d3d96434e0d039901569a6359b10a93a9db84466aa35680",
+      "gpu_pin": "36344dc94bb4b25c0d32d2497f7d4c55398d4950e6e4a7fd640f2ee592d37bc6",
+      "bridge_ref": "jiyujia/enveda-075-msg-prospective-riken-blind/1",
+      "bridge_pin": "53c1cd72280737ab50a361c71624b056931732bdf8756a7985757aa2fce33635",
+      "query_pin": "a181c5ea6b5af55d4b6c219a72822ab03f467eb1d414ae34db76ad9d37bbf15f",
+      "msg_ref": "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+      "msg_seal": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8",
+      "msg_release": "aee5a595960ef1284fe9977b6560a1ff771c07bb28c4a8e2e2ef47020b35724e",
+      "msg_peaks": "da50af4ee0d07130534df921a455d84245fe484b95a179a420b63d197d8f615e"
+    },
+    "author_ref": "zhuating/enveda-075-masskg-author-standards/1",
+    "author_sha256": "8e6993ff9ea9161dba08f14a0428bfcf6923492a28cb7821c6af4feffa29b5c4",
+    "author_roster": {
+      "positive": 314,
+      "negative": 320
+    },
+    "exact_apex_assets": [
+      [
+        "taeyangg4/casmi26-extlib-gnps-full/1",
+        "ext_meta.parquet",
+        "normalized_smiles",
+        "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6"
+      ],
+      [
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized/1",
+        "spectra.parquet",
+        "smiles",
+        "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477"
+      ]
+    ],
+    "apex_array_pins": {
+      "ext_mz.npy": "ff0e5fd070320793721b3c2457e9f4e76ad42115f5d53730195021671b7be481",
+      "ext_in.npy": "a47fe1d8f270d73eae9ca2d3e59eb618d55a8c1a3801ea1b7abd797c2caa61eb"
+    },
+    "apex_a_counts": {
+      "library_rows": 198581,
+      "excluded_tagged_rows": 2,
+      "matched_apex_rows": 30,
+      "peak_pair_different_peaks": 31,
+      "peak_pair_unusable_training_peaks": 1
+    },
+    "apex_b_counts": {
+      "library_rows": 139744,
+      "excluded_tagged_rows": 24,
+      "matched_apex_rows": 2876,
+      "peak_pair_unusable_training_peaks": 571,
+      "peak_pair_different_peaks": 2655,
+      "peak_pair_near_duplicate": 2
+    },
+    "apex_overlap": {
+      "positive/all": {
+        "masskg": {
+          "spectra": 310,
+          "identities": 192
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 19,
+          "identities": 13
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 97,
+          "identities": 83
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 32,
+          "identities": 29
+        },
+        "apex_b_peak_copy": {
+          "spectra": 2,
+          "identities": 2
+        },
+        "any_apex_window": {
+          "spectra": 103,
+          "identities": 84
+        },
+        "no_apex_window": {
+          "spectra": 207,
+          "identities": 129
+        }
+      },
+      "positive/[M+H]+": {
+        "masskg": {
+          "spectra": 136,
+          "identities": 128
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 13,
+          "identities": 12
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 76,
+          "identities": 70
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 32,
+          "identities": 29
+        },
+        "apex_b_peak_copy": {
+          "spectra": 1,
+          "identities": 1
+        },
+        "any_apex_window": {
+          "spectra": 77,
+          "identities": 71
+        },
+        "no_apex_window": {
+          "spectra": 59,
+          "identities": 57
+        }
+      },
+      "positive/[M+NH4]+": {
+        "masskg": {
+          "spectra": 39,
+          "identities": 36
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 2,
+          "identities": 2
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "any_apex_window": {
+          "spectra": 2,
+          "identities": 2
+        },
+        "no_apex_window": {
+          "spectra": 37,
+          "identities": 34
+        }
+      },
+      "positive/[M+Na]+": {
+        "masskg": {
+          "spectra": 104,
+          "identities": 94
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 4,
+          "identities": 3
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 16,
+          "identities": 15
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_peak_copy": {
+          "spectra": 1,
+          "identities": 1
+        },
+        "any_apex_window": {
+          "spectra": 19,
+          "identities": 17
+        },
+        "no_apex_window": {
+          "spectra": 85,
+          "identities": 77
+        }
+      },
+      "positive/[M-H2O+H]+": {
+        "masskg": {
+          "spectra": 31,
+          "identities": 31
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 5,
+          "identities": 5
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "any_apex_window": {
+          "spectra": 5,
+          "identities": 5
+        },
+        "no_apex_window": {
+          "spectra": 26,
+          "identities": 26
+        }
+      },
+      "negative/all": {
+        "masskg": {
+          "spectra": 312,
+          "identities": 191
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 13,
+          "identities": 13
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 120,
+          "identities": 104
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 35,
+          "identities": 32
+        },
+        "apex_b_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "any_apex_window": {
+          "spectra": 121,
+          "identities": 105
+        },
+        "no_apex_window": {
+          "spectra": 191,
+          "identities": 138
+        }
+      },
+      "negative/[2M-H]-": {
+        "masskg": {
+          "spectra": 52,
+          "identities": 51
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 5,
+          "identities": 5
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "any_apex_window": {
+          "spectra": 5,
+          "identities": 5
+        },
+        "no_apex_window": {
+          "spectra": 47,
+          "identities": 46
+        }
+      },
+      "negative/[M+FA-H]-": {
+        "masskg": {
+          "spectra": 88,
+          "identities": 86
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 12,
+          "identities": 12
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 13,
+          "identities": 13
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "any_apex_window": {
+          "spectra": 13,
+          "identities": 13
+        },
+        "no_apex_window": {
+          "spectra": 75,
+          "identities": 73
+        }
+      },
+      "negative/[M-H]-": {
+        "masskg": {
+          "spectra": 172,
+          "identities": 161
+        },
+        "apex_a_explicit_ion": {
+          "spectra": 1,
+          "identities": 1
+        },
+        "apex_a_unresolved_ion": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_a_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "apex_b_explicit_ion": {
+          "spectra": 102,
+          "identities": 95
+        },
+        "apex_b_unresolved_ion": {
+          "spectra": 35,
+          "identities": 32
+        },
+        "apex_b_peak_copy": {
+          "spectra": 0,
+          "identities": 0
+        },
+        "any_apex_window": {
+          "spectra": 103,
+          "identities": 96
+        },
+        "no_apex_window": {
+          "spectra": 69,
+          "identities": 65
+        }
+      }
+    },
+    "cases": 64,
+    "scans": 183,
+    "stock_sha256": "770b1c644118fb9dc0a279d5aacdd8169237e74339312b4a46e30078c2011a0a",
+    "panel_counts": {
+      "usable_nonduplicate_masskg_h": 133,
+      "any_reference_hypotheses": 6,
+      "outside_stock_hypotheses": 3,
+      "apex_new_reference_hypotheses": 3,
+      "outside_both_hypotheses": 2,
+      "real_cases": 0,
+      "shifted_cases": 0
+    },
+    "weak_library_without_apex_promotion": 30,
+    "evidence_sha256": "672041b49c0ff5b7ea74b847a9ace29494fb1db1b86147edb2fd4a4524e106b7",
+    "no_labels": true,
+    "raw_structures_exported": false,
+    "peak_arrays_exported": false,
+    "competition_submission": false
+  }
+}

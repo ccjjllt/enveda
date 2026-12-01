@@ -1,0 +1,131 @@
+{
+  "ref": "jiyujia/enveda-075-v80-dual-parent-blind/1",
+  "status": "VERIFIED_BLIND",
+  "checked_utc": "2026-11-30T14:33:49+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "remote_timeout_seconds": 18000,
+  "competition_submission": false,
+  "gpu_seconds_unreserved_before": null,
+  "raw_rows_in_package": false,
+  "mounts_verified": true,
+  "kernel_sources": [
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+    "ccjjllt/enveda-075-e18096-v80-source-held/1",
+    "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+    "jiyujia/enveda-075-e18096-v80-acquisition-bridge/1",
+    "popwenman/casmi26-scorer-train-v80/1",
+    "jiyujia/enveda-075-v80-parent-index-windows/1",
+    "jiyujia/enveda-075-v80-dual-parent-index/1",
+    "jiyujia/enveda-075-v80-parent-spectrum-window-blind/2"
+  ],
+  "dataset_sources": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark/10",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet/5",
+    "bgunshui/casmi26-scorer-v2-model/1",
+    "ishankarnick/casmi-scorer-x1full/1",
+    "ishankarnick/casmi26-vt0/1",
+    "ishankarnick/casmi26-vtlp/2",
+    "ishankarnick/casmi26-vtpid/1"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "runtime_sha256": "03e26e050ea6d2c0122f4b1ba5ae08be064503532a224e1329d05a2142498613",
+  "metadata_sha256": "dcde5b590a8fdae2af0905f650369d00275a557778c4128260b0389e760088bd",
+  "observer_output": "v80_dual_parent_blind_seal.json",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-v80-dual-parent-blind",
+  "kaggle_status": "COMPLETE",
+  "aggregate_sha256": "de0809ca8a60e8641ad5ef593423d058ae2f1794c5d5bd7bf7e0c45942c5bc08",
+  "result": {
+    "status": "sealed",
+    "no_labels": true,
+    "competition_submission": false,
+    "orders_sha256": "e2e0ef6bf90c2cfccc05b7908c0468b500b8c0b7c6b65178b9cd300ef5f00381",
+    "policy": "Keep the author PID and its bonus. Test one fixed, distinct alternative training identity on the same VT0 candidate, only on adducts measured for both parents and the query. Use the maximum of the original bonus and the alternative matched-peak score before the top-50 cut. Shift only the alternative fragment masses in the equal-work control. Keep the original terminal budget and gate.",
+    "arms": [
+      "stock",
+      "author",
+      "dual",
+      "shift"
+    ],
+    "shift_da": 0.375,
+    "cases": 176,
+    "pairs_ref": "jiyujia/enveda-075-v80-dual-parent-index/1",
+    "pairs_sha256": "a0244aa02d76a502e5613b5c0f7e72442e0edd518e530e305e765fd82ea644c5",
+    "author_ref": "jiyujia/enveda-075-v80-parent-spectrum-window-blind/2",
+    "author_sha256": "56f93c2f8fca71a6192e37839d758f470272ebdd1c36cc5211771e7bf09f6e34",
+    "panels": {
+      "riken80": {
+        "ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "seal_sha256": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+        "gpu_archive_sha256": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+        "query_sha256": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+        "cases": 80,
+        "scans": 212,
+        "stock_sha256": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305",
+        "pre_vt_sha256": "66d4aa9f99f003f235c0b9abdcda492072c7b2c287d3aeb498f8afbafa3109f5",
+        "bridge": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+        "excluded_sources": [
+          "riken",
+          "nist"
+        ],
+        "routed": 40,
+        "impacted": 17,
+        "total_shared_exposures": 64,
+        "exposed_queries": 15,
+        "stock_csv_byte_parity": true,
+        "budget_abstentions": {
+          "dual": 0,
+          "shift": 0
+        },
+        "improved_exposures": {
+          "dual": 28,
+          "shift": 0
+        },
+        "actions": {
+          "stock": 0,
+          "author": 26,
+          "dual": 27,
+          "shift": 26
+        }
+      },
+      "e18096": {
+        "ref": "ccjjllt/enveda-075-e18096-v80-source-held/1",
+        "seal_sha256": "ca5613837ad85553d6a7591c63fbc7d13ef954dd17e31879ef6acc4b8eefeaab",
+        "gpu_archive_sha256": "40308c6ac72130d298906c498012ac5ce128868c8255c75e20e5fe79e836a46a",
+        "query_sha256": "105bfc15bf8427f8d88e02680fb8efcb2052c6acfb303c244529a48936fd1b24",
+        "cases": 96,
+        "scans": 241,
+        "stock_sha256": "2ddee81855e085d9bd46c24866e42b58752d07da184b713b355ec6efaeb9747f",
+        "pre_vt_sha256": "9cb312c70e4adbb7f72a2baa7967bbf20ab014ada1a551fd63da2f14df7eca65",
+        "bridge": "jiyujia/enveda-075-e18096-v80-acquisition-bridge/1",
+        "excluded_sources": [
+          "enveda180"
+        ],
+        "routed": 43,
+        "impacted": 37,
+        "total_shared_exposures": 19,
+        "exposed_queries": 9,
+        "stock_csv_byte_parity": true,
+        "budget_abstentions": {
+          "dual": 0,
+          "shift": 0
+        },
+        "improved_exposures": {
+          "dual": 8,
+          "shift": 0
+        },
+        "actions": {
+          "stock": 0,
+          "author": 16,
+          "dual": 16,
+          "shift": 16
+        }
+      }
+    }
+  }
+}
