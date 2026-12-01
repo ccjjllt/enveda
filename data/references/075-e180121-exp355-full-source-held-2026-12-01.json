@@ -1,8 +1,8 @@
 {
-  "status": "BLIND_PENDING",
+  "status": "VERIFIED_SCORE",
   "competition_submission": false,
   "blind": {
-    "status": "PACKAGED",
+    "status": "VERIFIED",
     "ref": "zhuating/enveda-075-e180121-exp355-full-blind/1",
     "runtime_sha256": "416e2e0192ce86690c8771edf15f2ec23c449dff5257ff47ebb87c6b0d4d30eb",
     "metadata_sha256": "fe18a4b1685858da5ee0bee1064d46e6616b5832308c32c5544383b97899859f",
@@ -37,7 +37,322 @@
       "exp355_after_terminal.csv"
     ],
     "admission": "Kaggle CLI acknowledged exact new kernel v1",
-    "kaggle_status": "RUNNING"
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "bridge_ref": "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+      "bridge_sha256": "3384743acdfa8b09420a352003c5cf691d02a21b6d6ce21e1581ea114455dd92",
+      "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+      "source_ref": "adityaraj0612/casmi26-exp355-0511-icegl-only/1",
+      "source_sha256": "9326d69adc78f1693b1581c0e99a4a2d050fb21d5cd5de971b82afc975137e77",
+      "policy": "Run the attributable original Exp355 independently on the exact E180121 measured acquisitions with the same source and near-copy filters as the held-out v80 archive. Use the exact original Popwenman producer checkpoint for both terms and preserve all original weights. Seal the candidate lists on each side of the terminal physical layer. Detach aggregation against the exact independently proven public scan truth. No competition submission.",
+      "producer_ref": "popwenman/casmi26-scorer-train-v80/1",
+      "checkpoint": {
+        "bytes": 11872818,
+        "sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46"
+      },
+      "vt_weights": [
+        0.125,
+        0.375,
+        0.15
+      ],
+      "status": "sealed",
+      "labels_mounted": false,
+      "competition_submission": false,
+      "outputs": {
+        "exp355_before_terminal.csv": "39bc4f6aed9e6840170cf843de28355a53bca2a2a1db670a130c71f6d19b8d00",
+        "exp355_after_terminal.csv": "5adfeb4d57fa5ee909d33a3d2deeaf1cf7841b8da40748c16c668652138759e6",
+        "pre_vt": "273c5ef7f19a5eb8e49e2b4602f02b1b9990cd47db0b96500126332f9c430de8",
+        "references": "1e4ea1bde6790236475aa068814d5f8e4161ce77e0ec041f70ee6bf2e2b10531"
+      },
+      "format_cases": 121,
+      "terminal_scoring": {
+        "ice": {
+          "scored": 121,
+          "metadata": {
+            "status": "ok",
+            "n_mols": 121,
+            "n_mols_scored": 121,
+            "n_mols_covered": 121,
+            "n_cands": 2955,
+            "n_scored": 2955,
+            "errors": [],
+            "rdkit": "2025.03.6",
+            "torch": "2.11.0+cu130",
+            "device": "cuda",
+            "t_load": 13.55,
+            "n_pred": 7187,
+            "n_pred_fail": 0,
+            "t_pred": 163.93,
+            "n_bad_smiles": 0,
+            "pred_per_s": 43.84,
+            "max_mem_gb": 3.69,
+            "seconds": 189.02,
+            "log_tail": [
+              "[ice     0.1s] stubbed (absent) modules: ['pygmtools']",
+              "[ice    13.2s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache",
+              "[ice    13.6s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True)",
+              "[ice    86.1s] chunk: 51 mols 3013 jobs 65.9s (51/121 covered mols scored)",
+              "[ice   159.1s] chunk: 51 mols 3047 jobs 69.8s (102/121 covered mols scored)",
+              "[ice   189.0s] chunk: 19 mols 1159 jobs 28.7s (121/121 covered mols scored)"
+            ]
+          }
+        },
+        "gl": {
+          "scored": 121,
+          "metadata": {
+            "model": "glacier",
+            "status": "ok",
+            "n_mols": 121,
+            "n_mols_scored": 121,
+            "n_mols_covered": 121,
+            "n_cands": 2955,
+            "n_scored": 2955,
+            "errors": [],
+            "rdkit": "2025.03.6",
+            "torch": "2.11.0+cu130",
+            "device": "cuda",
+            "t_load": 13.65,
+            "n_pred": 7187,
+            "n_pred_fail": 0,
+            "n_feat_fail": 0,
+            "t_pred": 70.15,
+            "n_bad_smiles": 0,
+            "pred_per_s": 102.46,
+            "bs_final": 32,
+            "max_mem_gb": 0.33,
+            "seconds": 89.89,
+            "log_tail": [
+              "[gl     0.2s] site ready (marker matches): /kaggle/working/ice_site",
+              "[gl     0.3s] stubbed (absent) modules: ['pygmtools']",
+              "[gl    13.6s] GLACIER loaded: 15,108,154 params ",
+              "[gl    13.6s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True, threads 2)",
+              "[gl    47.8s] chunk: 51 mols 3013 jobs 29.8s (51/121 covered mols scored)",
+              "[gl    78.5s] chunk: 51 mols 3047 jobs 29.9s (102/121 covered mols scored)",
+              "[gl    89.9s] chunk: 19 mols 1159 jobs 11.0s (121/121 covered mols scored)"
+            ]
+          }
+        }
+      },
+      "terminal_moves": 121,
+      "terminal_rank1_moves": 2
+    },
+    "result_sha256": "fd8ecc22fec5757d0a7bcdb07ac474e25ec29c718b473c127ce8375842160c3f",
+    "verified_source": true,
+    "exact_console_seal": true,
+    "exact_cdn_file": false
   },
-  "checked_utc": "2026-12-01T05:43:42.781225+00:00"
+  "checked_utc": "2026-12-01T07:07:45.638134+00:00",
+  "grade": {
+    "status": "VERIFIED",
+    "ref": "zhuating/enveda-075-e180121-exp355-full-grade/1",
+    "runtime_sha256": "5173e03708cc73a17747bf891784b56cb78472696a790c9b1ca8db8bc36fd821",
+    "metadata_sha256": "a50f6dcbfc191dc55635a0141e5301036abfc0ddff41965ca43bb6296dee59f3",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "zhuating/enveda-075-e180121-exp355-full-blind/1",
+      "zhuating/enveda-075-e180121-v80-source-held/1",
+      "zhuating/enveda-075-e180121-v80-acquisition-bridge/1"
+    ],
+    "stage": "grade",
+    "device": "CPU",
+    "outputs": [
+      "e180121_exp355_full_grade.json"
+    ],
+    "blind_pin": "fd8ecc22fec5757d0a7bcdb07ac474e25ec29c718b473c127ce8375842160c3f",
+    "admission": "Kaggle CLI acknowledged exact new kernel v1",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "bridge_ref": "zhuating/enveda-075-e180121-v80-acquisition-bridge/1",
+      "bridge_sha256": "3384743acdfa8b09420a352003c5cf691d02a21b6d6ce21e1581ea114455dd92",
+      "query_sha256": "6fe782c57481b6fea95d1197da05ce4968c393881e3d962bcf8cdaed09b3bf7b",
+      "source_ref": "adityaraj0612/casmi26-exp355-0511-icegl-only/1",
+      "source_sha256": "9326d69adc78f1693b1581c0e99a4a2d050fb21d5cd5de971b82afc975137e77",
+      "policy": "Run the attributable original Exp355 independently on the exact E180121 measured acquisitions with the same source and near-copy filters as the held-out v80 archive. Use the exact original Popwenman producer checkpoint for both terms and preserve all original weights. Seal the candidate lists on each side of the terminal physical layer. Detach aggregation against the exact independently proven public scan truth. No competition submission.",
+      "producer_ref": "popwenman/casmi26-scorer-train-v80/1",
+      "checkpoint": {
+        "bytes": 11872818,
+        "sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46"
+      },
+      "vt_weights": [
+        0.125,
+        0.375,
+        0.15
+      ],
+      "status": "scored",
+      "blind_sha256": "fd8ecc22fec5757d0a7bcdb07ac474e25ec29c718b473c127ce8375842160c3f",
+      "truth_pin": "cf0d59f2ea11ea0202eb7d811b8bfd58b2f9723b3ceb5268318cf8659a98a886",
+      "metrics": {
+        "v80_vs_v80": {
+          "queries": 121,
+          "mrr25": 0.6984893813041602,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 97,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_vt_vs_v80": {
+          "queries": 121,
+          "mrr25": 0.7116030434212252,
+          "delta_mrr25": 0.01311366211706513,
+          "paired_scaffold_ci95": [
+            0.004902490426119233,
+            0.022870835633538242
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 104,
+              "gained": 7,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_terminal_vs_v80": {
+          "queries": 121,
+          "mrr25": 0.6984893813041602,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 97,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "post_terminal_vs_v80": {
+          "queries": 121,
+          "mrr25": 0.709504132231405,
+          "delta_mrr25": 0.01101475092724485,
+          "paired_scaffold_ci95": [
+            0.002716627252114498,
+            0.020755515983844158
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 102,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_terminal_vs_pre_vt": {
+          "queries": 121,
+          "mrr25": 0.6984893813041602,
+          "delta_mrr25": -0.01311366211706513,
+          "paired_scaffold_ci95": [
+            -0.022870835633538235,
+            -0.004902490426119232
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 97,
+              "gained": 0,
+              "lost": 7
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "post_terminal_vs_pre_terminal": {
+          "queries": 121,
+          "mrr25": 0.709504132231405,
+          "delta_mrr25": 0.01101475092724485,
+          "paired_scaffold_ci95": [
+            0.002716627252114498,
+            0.020755515983844158
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 102,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      },
+      "stage_artifact_keys": {
+        "pre_vt": "pre_vt",
+        "pre_terminal": "exp355_before_terminal.csv",
+        "post_terminal": "exp355_after_terminal.csv"
+      },
+      "labels_exported": false,
+      "individual_rows_exported": false,
+      "competition_submission": false
+    },
+    "result_sha256": "a705cf36b3951c06a9a07deff63225e8d1f3f8a457b215077f4bdc6e3633b5be",
+    "verified_source": true,
+    "exact_console_seal": true,
+    "exact_cdn_file": true
+  }
 }
