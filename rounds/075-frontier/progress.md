@@ -5,7 +5,7 @@
 ## 正式成绩与可复现版本
 
 - 本队最好 **0.514**（`59190641` 可归因原作者 VT 权重 Exp355 版，12-01 11:58 UTC 实测出分；此前 0.512、0.511，068a 底座 **0.492** `58412029`），12 月 1 日公榜首位 **0.573**。已核实的最高公开代码为 Aditya 的 Exp355、Exp356，原作者正式成绩均为 **0.514**。 [Exp355 0.514 回执](../../data/references/075-exp355-producer-vt-formal-2026-12-01.json) · [VT 回退 0.512 回执](../../data/references/075-v80-parent-checkpoint-fallback-formal-2026-12-01.json) · [公开版本](../../data/references/075-public-exp355-score-binding-2026-12-01.json)
-- 当日团队余 **1** 个提交名额。Exp355 原权重版 **59190641** 已出分 **0.514**，重建母体索引复现版 **59182778** 与 VT 回退版 **59183192** 均已出分 **0.512**；timsTOF 限定版 **59192914** 仍在计分。 [限定版](../../data/references/075-exp355-timstof-terminal-formal-2026-12-01.json) · [复现版](../../data/references/075-v80-parent-parallel-formal-2026-12-01.json) · [VT 回退](../../data/references/075-v80-parent-checkpoint-fallback-formal-2026-12-01.json) · [Exp355 原版](../../data/references/075-exp355-producer-vt-formal-2026-12-01.json)
+- 当日团队余 **1** 个提交名额（次日 08:00 北京刷新）。四笔对照全部出分：Exp355 原权重全开版 **59190641** 达 **0.514**（队史新高），重建母体索引复现版 **59182778** 与 VT 回退版 **59183192** 均为 **0.512**，而严格 timsTOF 门控版 **59192914** 回落至 **0.511**（证实隐藏测试集不可使用严苛仪器/单能量/全扫描 `[M+H]+` 字符串门控，生产全面锁定 `gate_mode='all'`）。 [限定版 0.511](../../data/references/075-exp355-timstof-terminal-formal-2026-12-01.json) · [复现版 0.512](../../data/references/075-v80-parent-parallel-formal-2026-12-01.json) · [VT 回退 0.512](../../data/references/075-v80-parent-checkpoint-fallback-formal-2026-12-01.json) · [Exp355 全开 0.514](../../data/references/075-exp355-producer-vt-formal-2026-12-01.json)
 
 ## 保留方向
 
