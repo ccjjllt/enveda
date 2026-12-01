@@ -5,7 +5,7 @@
 | 停用方向 | 代表结果与放弃原因 |
 | --- | --- |
 | 旧训练与结构编辑 | 075c/d 公榜 **0.492→0.381**。E1 扩到 913 个候选仍漏全部 64 道缺失题，保式枚举、MolSMARTS 和 SAVI 无独有真值。编辑先验的学习与规则结果接近，缺少独立实谱收益。 [E1](../data/references/075-site-edit-v6-reachability-2026-12-01.json) · [保式枚举](../data/references/075-mb110-gems-exact-score-2026-11-30.json) · [编辑先验](../data/references/075-transform-prior-576-2026-11-28.json) |
-| 生产分支直接替换 | 去 VT 填槽和 NPX+C41 公榜 **0.508、0.505**，原版 **0.511**。C32/C41/C45 单改和 Exp355 家族先验均持平，放宽归档池使 Pluskal64、RIKEN80 掉分。C41 整线和单槽只在 MassBank 表现较好，Pluskal64 单槽丢 **32** 个首位。 [正式对照](../data/references/075-v80-guarded-npx-v4-formal-submission-2026-11-29.json) · [跨来源](../data/references/075-pluskal-v80-rank-action-holdout-2026-12-01.json) · [家族先验](../data/references/075-e180121-exp355-npf-2026-12-01.json) |
+| 生产分支直接替换 | 去 VT 填槽和 NPX+C41 公榜 **0.508、0.505**，原版 **0.511**。C32/C41/C45 单改和 Exp355 家族先验均持平，放宽归档池使 Pluskal64、RIKEN80 掉分。C41 整线和单槽只在 MassBank 表现较好，Pluskal64 单槽丢 **32** 个首位。后置二阶 `N-1c v2` 在 6 面板（含 34 条真实生源边的 RIKEN619）仅 **+0.00003**（CI 跨零）；后置无标定 `UNIQ-Opt` 在 410 池仅 0 处 R1 冲突、Sinkhorn (`τ=1`) 掉分 **-0.00104**（E18096）。 [正式对照](../data/references/075-v80-guarded-npx-v4-formal-submission-2026-11-29.json) · [跨来源](../data/references/075-pluskal-v80-rank-action-holdout-2026-12-01.json) · [家族先验](../data/references/075-e180121-exp355-npf-2026-12-01.json) · [Post-VT N-1c v2](../data/references/075-post-vt-n1c-v2-2026-12-01.json) · [Post-VT UNIQ-Opt](../data/references/075-post-vt-uniq-opt-2026-12-01.json) |
 | 深池补位、分子式与质量 | MB110 固定末槽零新增，C34 五槽拖低 NP60。同式等预算加深在 E180121 最多 **+0.002004**、MB110 持平。NPASS、MIST-CF、SIBER 无独有命中，LOTUS 低于移峰。前体校准与质量对照均丢 **8** 个首位，跨式补第二在独立 E180121 持平。 [固定补位](../data/references/075-mb110-c34-conditional-innovation-score-2026-11-30.json) · [同式加深](../data/references/075-v80-depth-iceberg21-2026-12-01.json) · [前体校准](../data/references/075-v80-native-precursor-prior-score-2026-11-30.json) |
 | 固定预测谱换首 | CFM-ID、FLARE、DeniMS 和 MassFormer 掉分。ICEBERG/GLACIER 一致换首在 E180121 **+0.004132**，区间触零，MB110 持平。E1、C41 跨能量、Dennis v7 固定规则在独立来源欠缺支持。 [模型一致](../data/references/075-e180121-exclusive-model-agreement-2026-12-01.json) · [跨能量](../data/references/075-c41-replicated-fragment-head-2026-12-01.json) · [Dennis 复验](../data/references/075-dennis-v7-doc-guard-transfer-2026-12-01.json) |
 | Exp355 换首与前五约束 | 跨域校准零换首，双模型加移峰直接换首 **0.698489→0.660197**。前五约束在两个 Enveda 面板弱于原融合，RIKEN80 仍 **−0.010417**。QTOF 上 GLACIER 仅用质子谱 **0.886458→0.879948**。 [跨域拟合](../data/references/075-v80-stage-arbitration-2026-12-01.json) · [直接换首](../data/references/075-e180121-exp355-paired-head-2026-12-01.json) · [前五约束](../data/references/075-exp355-front-five-replay-2026-12-01.json) · [QTOF](../data/references/075-multims2-exp355-gl-proton-2026-12-01.json) |
@@ -19,6 +19,7 @@
 
 ## 清理与恢复
 
+- 2026-12-01（后置拓扑 B2/B3 结案）封存 `post_vt_n1c_v2.py` 与 `post_vt_uniq_opt.py`（保留胜出的 `post_vt_phys_gate.py`），源码恢复标签为 `pre-cleanup-2026-12-01-post-vt-b2b3`。
 - 2026-12-01（晚些时候）封存结案的 MADGEN 同骨架探测脚本 `madgen_shared_scaffold.py`，源码恢复标签为 `pre-cleanup-2026-12-01-madgen`。
 - 2026-12-01 本批封存 **33** 个结案脚本，清除其工作树副本、字节码和 **40** 项已结案或可重取的临时件，移除文件原占用约 **11.9 MiB**。源码恢复标签为 `pre-cleanup-2026-12-01-closed-replays`。临时件按回执中的精确版本或来源重新获取。
 - 前一批 44 个脚本见 `pre-cleanup-2026-12-01-retired-probes`，Exp355 家族先验见 `pre-cleanup-2026-12-01-exp355-npf`。历史标签用 `git tag -l 'pre-cleanup-*'` 查询，源码用 `git restore --source=<标签> -- <路径>` 恢复。
