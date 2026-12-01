@@ -5,7 +5,7 @@
 ## 正式成绩与可复现版本
 
 - 本队最好 **0.512**（`59183192` VT 检查点分流回退版，12-01 07:46 UTC 实测出分；此前 0.511，068a 底座 **0.492** `58412029`），12 月 1 日公榜首位 **0.573**。已核实的最高公开代码为 Aditya 的 Exp355、Exp356，原作者正式成绩均为 **0.514**。 [VT 回退 0.512 回执](../../data/references/075-v80-parent-checkpoint-fallback-formal-2026-12-01.json) · [前 0.511 回执](../../data/references/075-public-0511-submission-2026-11-28.json) · [公开版本](../../data/references/075-public-exp355-score-binding-2026-12-01.json)
-- 当日团队余 **1** 个提交名额。VT 回退版 **59183192** 已出分 **0.512**；复现版 **59182778**、Exp355 原权重版 **59190641**、timsTOF 限定版 **59192914** 仍在计分。 [限定版](../../data/references/075-exp355-timstof-terminal-formal-2026-12-01.json) · [复现版](../../data/references/075-v80-parent-parallel-formal-2026-12-01.json) · [VT 回退](../../data/references/075-v80-parent-checkpoint-fallback-formal-2026-12-01.json) · [Exp355 原版](../../data/references/075-exp355-producer-vt-formal-2026-12-01.json)
+- 当日团队余 **1** 个提交名额。重建母体索引复现版 **59182778** 与 VT 回退版 **59183192** 均已出分 **0.512**；Exp355 原权重版 **59190641**、timsTOF 限定版 **59192914** 仍在计分。 [限定版](../../data/references/075-exp355-timstof-terminal-formal-2026-12-01.json) · [复现版](../../data/references/075-v80-parent-parallel-formal-2026-12-01.json) · [VT 回退](../../data/references/075-v80-parent-checkpoint-fallback-formal-2026-12-01.json) · [Exp355 原版](../../data/references/075-exp355-producer-vt-formal-2026-12-01.json)
 
 ## 保留方向
 
