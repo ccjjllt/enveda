@@ -1,0 +1,508 @@
+{
+  "status": "VERIFIED_SCORE",
+  "competition_submission": false,
+  "blind": {
+    "status": "VERIFIED",
+    "ref": "qingyu1232/enveda-075-riken80-exp355-terminal-fresh-blind/1",
+    "runtime_sha256": "6d7bb84cd63dae9a406dc7df11f3cf712aa76fbc9048927f3fa6d1242aa43be7",
+    "metadata_sha256": "fb18878ea54a9fb65cb9167e842d59395092b676b5cd8001fd4fa29c0f1fc5c0",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+      "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2"
+    ],
+    "stage": "blind",
+    "device": "NvidiaTeslaT4",
+    "outputs": [
+      "riken80_exp355_terminal_fresh_seal.json",
+      "riken80_exp355_terminal_fresh_orders.json"
+    ],
+    "blind_pin": null,
+    "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-riken80-exp355-terminal-fresh-blind",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "sealed",
+      "panel": {
+        "cases": 80,
+        "scans": 212,
+        "ref": "jiyujia/enveda-075-riken-pc-guard-v80-archive/1",
+        "seal": "8989925e1688b2042e5339b3f11e00d9d18e2d5b76620613d95bfd2ae75b9e1b",
+        "gpu": "2be24b36b89d1bd4b53d59c485ab7282a46a4166bc265a48bbd98eebcc0bdea6",
+        "bridge": "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge/2",
+        "bridge_pin": "42bcef7f60690bf36cae68b3ed9145be41134f13a3d1c98a1daa896ff2da87c4",
+        "query": "1f0e1db53c7febd3be265f15d0730adb11f64df447d7be872e873677443ff27a",
+        "lane": {
+          "ice_work/ice_in.json": "153ee4ff5b497ac07ae11bd8c1e65affa3518604683b0708d29aa9e2a61b5dc5",
+          "ice_work/ice_out.json": "2f7e047bb093bbf056e142f9aa6b35bdba0749b51f40636729093bf57133a9b8",
+          "ice_work/ice_out.json.meta.json": "1802f96ed9c99fed5408904976b866329e7d9cdd8571481b21773ef5de000562",
+          "gl_work/gl_in.json": "153ee4ff5b497ac07ae11bd8c1e65affa3518604683b0708d29aa9e2a61b5dc5",
+          "gl_work/gl_out.json": "4a3f1c0c2d6d23ab774dee671ab29443fb766c9a64f84480063d57b87df026ba",
+          "gl_work/gl_out.json.meta.json": "6e191886b0fc6bd367277eef3d5f9dd785adc8b4ae3f756804e4afc3ea51a6a2"
+        },
+        "score": "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+        "score_pin": "0de729c03395fd905bec571154e0d93db9a1787e6b1e0338ab2fccd2226e4690",
+        "score_name": "pc_guard_blind_result.json",
+        "rank_name": "pc_guard_blind_score_rows.csv",
+        "rank_column": "stock",
+        "rank_pin": "bbe738e5c98fe39f14dc65b616baa6eed5adc2fdef9bce52f25d93706370065d"
+      },
+      "policy": "Recompute both published forwards for the original terminal same-formula groups of at least three positions. Require byte-pinned acquisitions and exact equality of each measured event with both archived requests. Use original peaks and the same signed 0.073 Da shift as E18096, preserving other spectral metadata. Reorder only groups fully covered by both models in both arms. Keep formula slots, candidate membership, and the one unmatched case fixed. Grade in a detached job against exact pre-existing stock ranks; RIKEN spectra are present in the official training table.",
+      "cases": 80,
+      "coverage": {
+        "exact_requests": 79,
+        "unchanged_unmatched": 1,
+        "two_candidate_groups_proven_invariant": 23,
+        "real_changed": 78,
+        "real_head": 1,
+        "shift_changed": 67,
+        "shift_head": 5,
+        "planned_case": 78,
+        "full_case": 78,
+        "planned_groups": 100,
+        "full_groups": 100,
+        "planned_candidates": 1843,
+        "full_candidates": 1843
+      },
+      "cached_proof": {
+        "ref": "jiyujia/enveda-075-exp355-terminal-physical-blind/1",
+        "sha256": "6b4f9b526b8fb3b31402986fe7cbe0d3a51e074c9ca372d3c0786a1ed07f2c63"
+      },
+      "model_runs": {
+        "ice": {
+          "device": "cuda",
+          "n_mols": 156,
+          "n_cands": 3686,
+          "n_scored": 3686,
+          "rdkit": "2025.03.6",
+          "torch": "2.11.0+cu130",
+          "request_sha256": "69005e083f1cc3cfc31b84b196992894f1ac738e4176ecc17a135eb5968f44f8",
+          "budget_seconds": 5000
+        },
+        "gl": {
+          "device": "cuda",
+          "n_mols": 156,
+          "n_cands": 3686,
+          "n_scored": 3686,
+          "rdkit": "2025.03.6",
+          "torch": "2.11.0+cu130",
+          "request_sha256": "69005e083f1cc3cfc31b84b196992894f1ac738e4176ecc17a135eb5968f44f8",
+          "budget_seconds": 3000
+        }
+      },
+      "weights": {
+        "ice": [
+          "casmi26-iceberg",
+          "fuse.py",
+          {
+            "fuse.py": "6d1bdf0c63ff8844d6994bb83cdadf07951ee40ed87ea5a2d870577c6fc76bb1",
+            "ice_runner.py": "dc0d5d1e14053e2e7d9088817c620d6615372abc3afdd02be2fc7ff9ee0b2802",
+            "ckpt/gen.pt": "deef0451c1870d2125653bb212c9d95c5b5d9bf80156dfa9b22fedda7db49bea",
+            "ckpt/inten.pt": "c49e330e049d3a8b0095026ed694fcf70045c24305354853732aaa5f89d55068"
+          }
+        ],
+        "gl": [
+          "casmi26-glacier",
+          "gl_fuse.py",
+          {
+            "gl_fuse.py": "ea390f5f29705c015f39c509cc2b86e6a360d0bb90db61c87c507068f38ae58e",
+            "gl_runner.py": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+            "ckpt/glacier.pt": "9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+          }
+        ]
+      },
+      "stock_sha256": "97958511820608a85c7828764f0039106d5831d2eca406080ed86daa9fef6305",
+      "orders_sha256": "ab1535eccc96660c1d0c7a3ef49b832a3994e7f9599c58307617963ba9dc4306",
+      "labels_mounted": false,
+      "competition_submission": false,
+      "runtime_sha256": "6d7bb84cd63dae9a406dc7df11f3cf712aa76fbc9048927f3fa6d1242aa43be7"
+    },
+    "result_sha256": "8c35171ccb45ab6252e86d8f1712b0a15f89bef325a6afdf5662ba73233b39c5",
+    "readback_source_matches": true
+  },
+  "equal_model_weights": [
+    0.5,
+    0.5
+  ],
+  "terminal_head_depth": 25,
+  "min_covered": 2,
+  "min_mutable_formula_group": 3,
+  "run_timeout_seconds": 9300,
+  "unmatched_stock_cases": 1,
+  "checked_utc": "2026-12-01T05:14:38.297141+00:00",
+  "quota_seconds_unreserved_before": 38713.66,
+  "versioned_dataset_file_counts": {
+    "metric/rdkit-2026-3-3-wheel/1": 4,
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9": 20
+  },
+  "grade": {
+    "status": "VERIFIED",
+    "ref": "qingyu1232/enveda-075-riken80-exp355-terminal-fresh-grade/1",
+    "runtime_sha256": "9b490ad66d39ba75e94b17123743bb2ec4de1c29624c1d07916529b70154574f",
+    "metadata_sha256": "5174f7d5c5c10e9cddcfcb76d38773319a083c1385d2da4b00b338b69a274eef",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "qingyu1232/enveda-075-riken80-exp355-terminal-fresh-blind/1",
+      "jiyujia/enveda-075-riken-pc-guard-blind-score/1"
+    ],
+    "stage": "grade",
+    "device": "CPU",
+    "outputs": [
+      "riken80_exp355_terminal_fresh_grade.json"
+    ],
+    "blind_pin": "8c35171ccb45ab6252e86d8f1712b0a15f89bef325a6afdf5662ba73233b39c5",
+    "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/qingyu1232/enveda-075-riken80-exp355-terminal-fresh-grade",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "scored",
+      "policy": "Recompute both published forwards for the original terminal same-formula groups of at least three positions. Require byte-pinned acquisitions and exact equality of each measured event with both archived requests. Use original peaks and the same signed 0.073 Da shift as E18096, preserving other spectral metadata. Reorder only groups fully covered by both models in both arms. Keep formula slots, candidate membership, and the one unmatched case fixed. Grade in a detached job against exact pre-existing stock ranks; RIKEN spectra are present in the official training table.",
+      "cases": 80,
+      "blind_sha256": "8c35171ccb45ab6252e86d8f1712b0a15f89bef325a6afdf5662ba73233b39c5",
+      "coverage": {
+        "exact_requests": 79,
+        "unchanged_unmatched": 1,
+        "two_candidate_groups_proven_invariant": 23,
+        "real_changed": 78,
+        "real_head": 1,
+        "shift_changed": 67,
+        "shift_head": 5,
+        "planned_case": 78,
+        "full_case": 78,
+        "planned_groups": 100,
+        "full_groups": 100,
+        "planned_candidates": 1843,
+        "full_candidates": 1843
+      },
+      "metrics": {
+        "all": {
+          "stock_vs_stock": {
+            "queries": 80,
+            "mrr25": 0.7632261488511489,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "real_vs_stock": {
+            "queries": 80,
+            "mrr25": 0.7462142882515325,
+            "delta_mrr25": -0.017011860599616353,
+            "paired_scaffold_ci95": [
+              -0.03561618220245938,
+              -0.001459707585147157
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 2,
+                "lost": 2
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "shift_vs_stock": {
+            "queries": 80,
+            "mrr25": 0.717174787018537,
+            "delta_mrr25": -0.04605136183261183,
+            "paired_scaffold_ci95": [
+              -0.07472208910880787,
+              -0.02131475122100122
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 47,
+                "gained": 0,
+                "lost": 4
+              },
+              "5": {
+                "count": 71,
+                "gained": 1,
+                "lost": 1
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "real_vs_shift": {
+            "queries": 80,
+            "mrr25": 0.7462142882515325,
+            "delta_mrr25": 0.02903950123299548,
+            "paired_scaffold_ci95": [
+              0.0014152258964039636,
+              0.05925986627706976
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 51,
+                "gained": 4,
+                "lost": 0
+              },
+              "5": {
+                "count": 71,
+                "gained": 1,
+                "lost": 1
+              },
+              "25": {
+                "count": 77,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "exact_requests": {
+          "stock_vs_stock": {
+            "queries": 79,
+            "mrr25": 0.7602290114948344,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 50,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 70,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "real_vs_stock": {
+            "queries": 79,
+            "mrr25": 0.7430018108876278,
+            "delta_mrr25": -0.017227200607206436,
+            "paired_scaffold_ci95": [
+              -0.035556611885260436,
+              -0.001527219913639832
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 50,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 70,
+                "gained": 2,
+                "lost": 2
+              },
+              "25": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "shift_vs_stock": {
+            "queries": 79,
+            "mrr25": 0.7135947210314298,
+            "delta_mrr25": -0.046634290463404386,
+            "paired_scaffold_ci95": [
+              -0.07614891920667236,
+              -0.019576826127459042
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 46,
+                "gained": 0,
+                "lost": 4
+              },
+              "5": {
+                "count": 70,
+                "gained": 1,
+                "lost": 1
+              },
+              "25": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "real_vs_shift": {
+            "queries": 79,
+            "mrr25": 0.7430018108876278,
+            "delta_mrr25": 0.029407089856197954,
+            "paired_scaffold_ci95": [
+              0.0007569264002784036,
+              0.060852568603891904
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 50,
+                "gained": 4,
+                "lost": 0
+              },
+              "5": {
+                "count": 70,
+                "gained": 1,
+                "lost": 1
+              },
+              "25": {
+                "count": 76,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        },
+        "complete_group": {
+          "stock_vs_stock": {
+            "queries": 78,
+            "mrr25": 0.7571550244627168,
+            "delta_mrr25": 0.0,
+            "paired_scaffold_ci95": [
+              0.0,
+              0.0
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 49,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 69,
+                "gained": 0,
+                "lost": 0
+              },
+              "25": {
+                "count": 75,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "real_vs_stock": {
+            "queries": 78,
+            "mrr25": 0.7397069623092641,
+            "delta_mrr25": -0.01744806215345267,
+            "paired_scaffold_ci95": [
+              -0.03600112305994659,
+              -0.0012023800474887428
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 49,
+                "gained": 0,
+                "lost": 0
+              },
+              "5": {
+                "count": 69,
+                "gained": 2,
+                "lost": 2
+              },
+              "25": {
+                "count": 75,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "shift_vs_stock": {
+            "queries": 78,
+            "mrr25": 0.7099228584805507,
+            "delta_mrr25": -0.04723216598216598,
+            "paired_scaffold_ci95": [
+              -0.0771327861952862,
+              -0.019808181490873794
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 45,
+                "gained": 0,
+                "lost": 4
+              },
+              "5": {
+                "count": 69,
+                "gained": 1,
+                "lost": 1
+              },
+              "25": {
+                "count": 75,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          },
+          "real_vs_shift": {
+            "queries": 78,
+            "mrr25": 0.7397069623092641,
+            "delta_mrr25": 0.029784103828713313,
+            "paired_scaffold_ci95": [
+              0.0005389015171623854,
+              0.06090683661855338
+            ],
+            "cutoffs": {
+              "1": {
+                "count": 49,
+                "gained": 4,
+                "lost": 0
+              },
+              "5": {
+                "count": 69,
+                "gained": 1,
+                "lost": 1
+              },
+              "25": {
+                "count": 75,
+                "gained": 0,
+                "lost": 0
+              }
+            }
+          }
+        }
+      },
+      "reference_mode": "exact_kernel_mount",
+      "earlier_exact_score": "jiyujia/enveda-075-riken-pc-guard-blind-score/1",
+      "earlier_rank_sha256": "bbe738e5c98fe39f14dc65b616baa6eed5adc2fdef9bce52f25d93706370065d",
+      "competition_submission": false,
+      "runtime_sha256": "9b490ad66d39ba75e94b17123743bb2ec4de1c29624c1d07916529b70154574f"
+    },
+    "result_sha256": "882914efab02ed88ee85f1010109b1820adcaddd62c4809d6a2327dec0fea443",
+    "readback_source_matches": true
+  }
+}

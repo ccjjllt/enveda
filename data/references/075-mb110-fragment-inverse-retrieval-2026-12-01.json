@@ -1,7 +1,8 @@
 {
-  "status": "OBSERVER_ENDED",
+  "status": "VERIFIED_SCORE",
   "competition_submission": false,
-  "blind": {
+  "owner": "jiyujia",
+  "prior_blind": {
     "status": "ADMITTED",
     "ref": "jiyujia/enveda-075-mb110-fragment-inverse-blind/1",
     "runtime_sha256": "3737c2d5ed73c09f8f4001ddb47802502de8f9bdbe62a2d01693f43780e8121c",
@@ -20,9 +21,535 @@
     "output": "mb110_fragment_inverse_seal.json",
     "plan_sha256": "291425592e3668c90606fa7fbac353d89ae2ecf075490f07dfb6b40f4fd37f2f",
     "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-fragment-inverse-blind",
-    "kaggle_status": "ERROR"
+    "kaggle_status": "ERROR",
+    "diagnostic": "Missing lru_cache runtime import"
   },
-  "prior_admission_probe_error": "ValueError: Cannot access kernel 'jiyujia/enveda-075-mb110-fragment-inverse-blind/1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
-  "checked_utc": "2026-12-01T04:25:42.568230+00:00",
-  "error": "RuntimeError: Exact Kaggle blind is terminal: ERROR"
+  "blind": {
+    "status": "VERIFIED",
+    "ref": "jiyujia/enveda-075-mb110-fragment-inverse-blind/2",
+    "runtime_sha256": "405f2f4358a3916f24bcefdf29f5fd9da1dbfe82f642b4c712e22158b8bbb5a0",
+    "metadata_sha256": "c8812376404ba3263d30d14a8c107b40759e6e90ddef7f44082c6ce318ed36c2",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-mb110-mist-aug-preflight/1",
+      "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "jiyujia/enveda-075-mb110-native-ce-query/1"
+    ],
+    "stage": "blind",
+    "device": "CPU",
+    "output": "mb110_fragment_inverse_seal.json",
+    "plan_sha256": "291425592e3668c90606fa7fbac353d89ae2ecf075490f07dfb6b40f4fd37f2f",
+    "admission": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-fragment-inverse-blind",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "sealed",
+      "no_labels": true,
+      "competition_submission": false,
+      "cases": 53,
+      "candidate_count": 76461,
+      "plan_sha256": "291425592e3668c90606fa7fbac353d89ae2ecf075490f07dfb6b40f4fd37f2f",
+      "order_sha256": "dd259ea15deafd2f8b18219a56e13ca89ad48e4e22a05cb7d1c72fce6b1d6743",
+      "pool_sha256": "393289d60b8e89f51be2154905e61c9003c1a72c3cbb5ca2e0926696af219fe2",
+      "workers": 4,
+      "policy": "Keep every neutral connected C34 candidate from the registered first five 10 ppm formulas. Enumerate closed-shell bridge and two-edge ring fragments with the existing deterministic graph rules. Match measured ion masses or observed precursor-referenced neutral losses. Count each observed peak at most once per candidate, give ring-only evidence half weight, and inverse-weight candidate-wide fragment support. Report fragment-only ranking and equal-weight reciprocal-rank fusion with authentic C34 ranks (offset 60). The signed 0.1 Da peak shift and the fragment-free precursor baseline retain exactly the same candidates; fragment-free fusion equals the coarse arm. Do not substitute a donor when strict matched spectra are absent. Offer one non-stock outsider at rank 2 or 6 on shared support, preserving strong-library rows. Generate blind orders before reading detached labels; use no trained fragment weights.",
+      "active_cases": 52,
+      "real_positive_positions": 52315,
+      "shift_positive_positions": 726,
+      "strict_wrong_cases": 0,
+      "elapsed_seconds": 256.59984055399997,
+      "runtime_sha256": "405f2f4358a3916f24bcefdf29f5fd9da1dbfe82f642b4c712e22158b8bbb5a0"
+    },
+    "result_sha256": "7f36687db264de419527eb2f80b4d868088d00ba059068655821a22cefedff89",
+    "readback_source_matches": true
+  },
+  "checked_utc": "2026-12-01T04:43:12.548309+00:00",
+  "grade": {
+    "status": "VERIFIED",
+    "ref": "jiyujia/enveda-075-mb110-fragment-inverse-grade/1",
+    "runtime_sha256": "76f5f63535a1887e4caa8528b9742cd3c735e69a63f795b54e5e89ddf08cbed6",
+    "metadata_sha256": "bf27150cc0dc304f8d6ee8c4f1ca1057f2544c7d5256786a4c6be34bb2fb16ff",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-mb110-mist-aug-preflight/1",
+      "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "jiyujia/enveda-075-mb110-fragment-inverse-blind/2",
+      "jiyujia/enveda-075b-external-massbank-202611/1"
+    ],
+    "stage": "grade",
+    "device": "CPU",
+    "output": "mb110_fragment_inverse_grade.json",
+    "plan_sha256": "291425592e3668c90606fa7fbac353d89ae2ecf075490f07dfb6b40f4fd37f2f",
+    "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-fragment-inverse-grade",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "status": "scored",
+      "competition_submission": false,
+      "no_individual_rows": true,
+      "policy": "Keep every neutral connected C34 candidate from the registered first five 10 ppm formulas. Enumerate closed-shell bridge and two-edge ring fragments with the existing deterministic graph rules. Match measured ion masses or observed precursor-referenced neutral losses. Count each observed peak at most once per candidate, give ring-only evidence half weight, and inverse-weight candidate-wide fragment support. Report fragment-only ranking and equal-weight reciprocal-rank fusion with authentic C34 ranks (offset 60). The signed 0.1 Da peak shift and the fragment-free precursor baseline retain exactly the same candidates; fragment-free fusion equals the coarse arm. Do not substitute a donor when strict matched spectra are absent. Offer one non-stock outsider at rank 2 or 6 on shared support, preserving strong-library rows. Generate blind orders before reading detached labels; use no trained fragment weights.",
+      "protocol_sha256": "291425592e3668c90606fa7fbac353d89ae2ecf075490f07dfb6b40f4fd37f2f",
+      "prediction_sha256": "7f36687db264de419527eb2f80b4d868088d00ba059068655821a22cefedff89",
+      "candidates": 76461,
+      "results": {
+        "all": {
+          "cases": 53,
+          "actions": 52,
+          "terminal": {
+            "stock": {
+              "mrr25": 0.21798442647499253,
+              "top1": 10,
+              "top5": 14,
+              "top25": 17
+            },
+            "coarse_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "fragment_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "real_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "shift_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "coarse_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "fragment_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "real_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "shift_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            }
+          },
+          "deep_top25": {
+            "coarse": 0,
+            "fragment": 2,
+            "real": 1,
+            "shift": 0
+          },
+          "retrieval": {
+            "coarse": {
+              "mrr25": 0.19193953153572774,
+              "top1": 7,
+              "top5": 15,
+              "top25": 22
+            },
+            "fragment": {
+              "mrr25": 0.1279467553300721,
+              "top1": 4,
+              "top5": 10,
+              "top25": 19
+            },
+            "real": {
+              "mrr25": 0.21910636533278044,
+              "top1": 7,
+              "top5": 17,
+              "top25": 26
+            },
+            "shift": {
+              "mrr25": 0.18318691099065434,
+              "top1": 7,
+              "top5": 13,
+              "top25": 22
+            }
+          },
+          "comparisons": {
+            "real_at2_vs_stock": {
+              "delta_mrr25": 0.0026627102347062627,
+              "scaffold_ci95": [
+                -0.012847419255686386,
+                0.025154432555748348
+              ],
+              "gained_top25": 1,
+              "lost_top25": 0
+            },
+            "real_at2_vs_coarse_at2": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.02830188679245283,
+                0.02830188679245283
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at2_vs_shift_at2": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.02830188679245283,
+                0.02830188679245283
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at6_vs_stock": {
+              "delta_mrr25": 0.0026627102347062627,
+              "scaffold_ci95": [
+                -0.0010659510411248241,
+                0.009418814759372033
+              ],
+              "gained_top25": 1,
+              "lost_top25": 0
+            },
+            "real_at6_vs_coarse_at6": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.009433962264150943,
+                0.009433962264150943
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at6_vs_shift_at6": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.009433962264150943,
+                0.009433962264150943
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            }
+          }
+        },
+        "stock_misses": {
+          "cases": 36,
+          "actions": 35,
+          "terminal": {
+            "stock": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top5": 0,
+              "top25": 0
+            },
+            "coarse_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "fragment_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "real_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "shift_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top5": 1,
+              "top25": 1
+            },
+            "coarse_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top5": 0,
+              "top25": 1
+            },
+            "fragment_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top5": 0,
+              "top25": 1
+            },
+            "real_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top5": 0,
+              "top25": 1
+            },
+            "shift_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top5": 0,
+              "top25": 1
+            }
+          },
+          "deep_top25": {
+            "coarse": 0,
+            "fragment": 2,
+            "real": 1,
+            "shift": 0
+          },
+          "retrieval": {
+            "coarse": {
+              "mrr25": 0.04250613014199971,
+              "top1": 1,
+              "top5": 2,
+              "top25": 5
+            },
+            "fragment": {
+              "mrr25": 0.06117149176359703,
+              "top1": 1,
+              "top5": 3,
+              "top25": 9
+            },
+            "real": {
+              "mrr25": 0.09051858635191969,
+              "top1": 1,
+              "top5": 6,
+              "top25": 11
+            },
+            "shift": {
+              "mrr25": 0.04250613014199971,
+              "top1": 1,
+              "top5": 2,
+              "top25": 5
+            }
+          },
+          "comparisons": {
+            "real_at2_vs_stock": {
+              "delta_mrr25": 0.013888888888888888,
+              "scaffold_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "gained_top25": 1,
+              "lost_top25": 0
+            },
+            "real_at2_vs_coarse_at2": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.041666666666666664,
+                0.041666666666666664
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at2_vs_shift_at2": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.041666666666666664,
+                0.041666666666666664
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at6_vs_stock": {
+              "delta_mrr25": 0.004629629629629629,
+              "scaffold_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "gained_top25": 1,
+              "lost_top25": 0
+            },
+            "real_at6_vs_coarse_at6": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.013888888888888888,
+                0.013888888888888888
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at6_vs_shift_at6": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.013888888888888888,
+                0.013888888888888888
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            }
+          }
+        },
+        "offers": {
+          "cases": 52,
+          "actions": 52,
+          "terminal": {
+            "stock": {
+              "mrr25": 0.2221764346764347,
+              "top1": 10,
+              "top5": 14,
+              "top25": 17
+            },
+            "coarse_at2": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "fragment_at2": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "real_at2": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "shift_at2": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "coarse_at6": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "fragment_at6": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "real_at6": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            },
+            "shift_at6": {
+              "mrr25": 0.224890350877193,
+              "top1": 10,
+              "top5": 14,
+              "top25": 18
+            }
+          },
+          "deep_top25": {
+            "coarse": 0,
+            "fragment": 1,
+            "real": 1,
+            "shift": 0
+          },
+          "retrieval": {
+            "coarse": {
+              "mrr25": 0.19563067637295328,
+              "top1": 7,
+              "top5": 15,
+              "top25": 22
+            },
+            "fragment": {
+              "mrr25": 0.12912521857359913,
+              "top1": 4,
+              "top5": 10,
+              "top25": 18
+            },
+            "real": {
+              "mrr25": 0.22331994928148774,
+              "top1": 7,
+              "top5": 17,
+              "top25": 26
+            },
+            "shift": {
+              "mrr25": 0.1867097362020131,
+              "top1": 7,
+              "top5": 13,
+              "top25": 22
+            }
+          },
+          "comparisons": {
+            "real_at2_vs_stock": {
+              "delta_mrr25": 0.0027139162007583065,
+              "scaffold_ci95": [
+                -0.013089313829445408,
+                0.025654464649468373
+              ],
+              "gained_top25": 1,
+              "lost_top25": 0
+            },
+            "real_at2_vs_coarse_at2": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.028846153846153848,
+                0.028846153846153848
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at2_vs_shift_at2": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.028846153846153848,
+                0.028846153846153848
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at6_vs_stock": {
+              "delta_mrr25": 0.0027139162007583065,
+              "scaffold_ci95": [
+                -0.0010817809748730797,
+                0.009559154295996401
+              ],
+              "gained_top25": 1,
+              "lost_top25": 0
+            },
+            "real_at6_vs_coarse_at6": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.009615384615384616,
+                0.009615384615384616
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            },
+            "real_at6_vs_shift_at6": {
+              "delta_mrr25": 0.0,
+              "scaffold_ci95": [
+                -0.009615384615384616,
+                0.009615384615384616
+              ],
+              "gained_top25": 1,
+              "lost_top25": 1
+            }
+          }
+        }
+      },
+      "runtime_sha256": "76f5f63535a1887e4caa8528b9742cd3c735e69a63f795b54e5e89ddf08cbed6"
+    },
+    "result_sha256": "996601b01fdb37c4bb14029be80d19100468bfc1ef931f636911e36155b4adc7",
+    "readback_source_matches": true
+  },
+  "previous_grade_transport": {
+    "type": "RuntimeError",
+    "message": "HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))"
+  },
+  "grade_recovery": "VERIFIED_EXACT_GRADE",
+  "transport_recheck": "SSLError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by SSLError(SSLEOFError(8, '[SSL: "
 }

@@ -1,0 +1,3348 @@
+{
+  "status": "VERIFIED_SCORE",
+  "competition_submission": false,
+  "blind": {
+    "status": "VERIFIED",
+    "ref": "jiyujia/enveda-075-mb110-jestr-shortlist-blind/1",
+    "runtime_sha256": "17d50dfd7f57bc33f5d9b9e350dbb98495e9466dc6de2a82ec9bc68cf774aff2",
+    "metadata_sha256": "a860d2b03c2ccda17b88269abe6c238f49ac998b8984a139c57b9f23e9181d7f",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-mb110-fragment-inverse-blind/2",
+      "jiyujia/enveda-075-mb110-mist-aug-preflight/1",
+      "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+      "jiyujia/enveda-075-mb110-native-ce-query/1"
+    ],
+    "stage": "blind",
+    "device": "CPU",
+    "output": "mb110_jestr_shortlist_seal.json",
+    "graph_sha256": "7f36687db264de419527eb2f80b4d868088d00ba059068655821a22cefedff89",
+    "labels_mounted": false,
+    "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-jestr-shortlist-blind",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "cases": 53,
+      "competition_submission": false,
+      "counts": {
+        "scored_cases": 53,
+        "scored_positions": 2021,
+        "shifted_bins_changed": 53,
+        "union_positions": 2021
+      },
+      "graph_sha256": "7f36687db264de419527eb2f80b4d868088d00ba059068655821a22cefedff89",
+      "labels_mounted": false,
+      "order_sha256": "fa3ac57e1f987d75db69c70b387e7460c73d467ab4fcbd90ca7432788a2691e7",
+      "policy": "Keep the exact three equal-width graph /2 shortlists. Encode each union candidate once and score it on the frozen measured and precursor-only scans and the signed 1.1 Da nonprecursor shift. Use the same official JESTR training checkpoints and author 999 intensity scale. Rerank each unchanged shortlist by equal reciprocal-rank fusion, offset 60, using each score or measured minus precursor. Use original shortlist order for ties. Protect original library-guarded rows and require a non-stock outsider in every arm for any one-entry rank-2 or rank-6 comparison. Grade separately; no labels in blind.",
+      "runtime_sha256": "17d50dfd7f57bc33f5d9b9e350dbb98495e9466dc6de2a82ec9bc68cf774aff2",
+      "status": "sealed",
+      "weights_sha256": {
+        "inter": "84ddcef96312b4fd1fb3175c99b6db3cb7f8431665681a848323060f9fffc82d",
+        "mol_enc": "195375270ee530752f29cff2a0cfeb6b2567861b37458aa23a8c01d6ceb8dea4",
+        "spec_enc": "b9f2ccc25ae7710d17d30bfa7cc5ca6e3065962fd0bf24d57af9527d804972fa"
+      }
+    },
+    "result_sha256": "88a8ffa16da100623abbce22b3a218733f88e50267cd1471c04f1415380b480c",
+    "readback_source_matches": true
+  },
+  "checked_utc": "2026-12-01T05:28:25.365868+00:00",
+  "grade": {
+    "status": "VERIFIED",
+    "ref": "jiyujia/enveda-075-mb110-jestr-shortlist-grade/1",
+    "runtime_sha256": "0c7b6baf61634071e67371668f4c7b955a239ceff0e9120d18031d5b2cdeed60",
+    "metadata_sha256": "ea137f015ca324df96d01c2c45f00a7ccad3246884ec3458a6b40b91a05f1442",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-mb110-fragment-inverse-blind/2",
+      "jiyujia/enveda-075-mb110-mist-aug-preflight/1",
+      "jiyujia/enveda-075-mb110-c34-normalized-reservoir/1",
+      "jiyujia/enveda-075-mb110-jestr-shortlist-blind/1",
+      "ccjjllt/enveda-075-0511-mb110-native-top5/1",
+      "jiyujia/enveda-075b-external-massbank-202611/1"
+    ],
+    "stage": "grade",
+    "device": "CPU",
+    "output": "mb110_jestr_shortlist_grade.json",
+    "graph_sha256": "7f36687db264de419527eb2f80b4d868088d00ba059068655821a22cefedff89",
+    "labels_mounted": true,
+    "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mb110-jestr-shortlist-grade",
+    "kaggle_status": "COMPLETE",
+    "result": {
+      "competition_submission": false,
+      "graph_sha256": "7f36687db264de419527eb2f80b4d868088d00ba059068655821a22cefedff89",
+      "individual_rows_exported": false,
+      "jestr_folds": {
+        "author_commit": "a5619c18a85a49171d60ead079684ae667cc0dd0",
+        "author_split_sha256": "a1650f4baf575aadfe7885123fa415eddd401df3acfc4d13de8533f458657a3d",
+        "fold_rows": {
+          "test": 3170,
+          "train": 25046,
+          "valid": 3386
+        },
+        "scope": "Author-bundled positive and validation SMILES roster",
+        "unparseable_training_literals": 0
+      },
+      "policy": "Keep the exact three equal-width graph /2 shortlists. Encode each union candidate once and score it on the frozen measured and precursor-only scans and the signed 1.1 Da nonprecursor shift. Use the same official JESTR training checkpoints and author 999 intensity scale. Rerank each unchanged shortlist by equal reciprocal-rank fusion, offset 60, using each score or measured minus precursor. Use original shortlist order for ties. Protect original library-guarded rows and require a non-stock outsider in every arm for any one-entry rank-2 or rank-6 comparison. Grade separately; no labels in blind.",
+      "prediction_sha256": "88a8ffa16da100623abbce22b3a218733f88e50267cd1471c04f1415380b480c",
+      "runtime_sha256": "0c7b6baf61634071e67371668f4c7b955a239ceff0e9120d18031d5b2cdeed60",
+      "scopes": {
+        "all": {
+          "actions": 52,
+          "cases": 53,
+          "paired": {
+            "coarse_measured_vs_coarse_base": {
+              "delta_mrr25": -0.07643306242215539,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.14338215945452132,
+                -0.02090323951293826
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_precursor": {
+              "delta_mrr25": 0.02349667073584943,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.031326625313474854,
+                0.07928286024982138
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_shifted": {
+              "delta_mrr25": 0.02527019458689584,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.027587484292790513,
+                0.08706190989366565
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_base_vs_coarse_base": {
+              "delta_mrr25": 0.027166833797052696,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.037324315216486104,
+                0.08926557177475267
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_base_vs_shift_base": {
+              "delta_mrr25": 0.03591945434212607,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.03336280516150104,
+                0.10620598149407055
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_measured_at2_vs_coarse_measured_at2": {
+              "delta_mrr25": 0.009433962264150943,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.029411764705882353
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at2_vs_real_base_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.027777777777777776,
+                0.02830188679245283
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05555555555555555,
+                0.05660377358490566
+              ]
+            },
+            "real_measured_at2_vs_real_precursor_at2": {
+              "delta_mrr25": -0.009433962264150943,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.029411764705882353,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.058823529411764705,
+                0.0
+              ]
+            },
+            "real_measured_at2_vs_real_residual_at2": {
+              "delta_mrr25": 0.009433962264150943,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.029411764705882353
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at2_vs_real_shifted_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.02830188679245283,
+                0.028846153846153848
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05660377358490566,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at2_vs_stock": {
+              "delta_mrr25": 0.002662710234706264,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.013101523097868129,
+                0.026040878532810015
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at6_vs_coarse_measured_at6": {
+              "delta_mrr25": 0.003144654088050314,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.00980392156862745
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at6_vs_real_base_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.009259259259259259,
+                0.009433962264150943
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05555555555555555,
+                0.05660377358490566
+              ]
+            },
+            "real_measured_at6_vs_real_precursor_at6": {
+              "delta_mrr25": -0.003144654088050314,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.00980392156862745,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.058823529411764705,
+                0.0
+              ]
+            },
+            "real_measured_at6_vs_real_residual_at6": {
+              "delta_mrr25": 0.003144654088050314,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.00980392156862745
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at6_vs_real_shifted_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.009433962264150943,
+                0.009615384615384616
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05660377358490566,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at6_vs_stock": {
+              "delta_mrr25": 0.0026627102347062627,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.0010462112070299201,
+                0.009459058027169481
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_vs_coarse_measured": {
+              "delta_mrr25": 0.04074508660787065,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.008587194791893392,
+                0.10102390205790943
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_measured_vs_real_base": {
+              "delta_mrr25": -0.06285480961133745,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.14583091473833001,
+                0.013366288672944404
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_precursor": {
+              "delta_mrr25": -0.012751820357404799,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.09096628584502682,
+                0.06405437312945052
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_shifted": {
+              "delta_mrr25": 0.0005293090447012986,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.08499377597547031,
+                0.08477847985127303
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_shift_measured": {
+              "delta_mrr25": 0.04257021917662142,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.006714386437584267,
+                0.1032974928594625
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_residual_vs_real_base": {
+              "delta_mrr25": -0.08121774369291748,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.15912853029623764,
+                -0.015676772338762794
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_base": {
+              "delta_mrr25": -0.06950557444583279,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.1361904429157356,
+                -0.015051793068425688
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_precursor": {
+              "delta_mrr25": 0.024935988601360416,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.029309339584779975,
+                0.08090023294422999
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_shifted": {
+              "delta_mrr25": 0.012230280992043286,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.05000566135731392,
+                0.07723312832928357
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "retrieval": {
+            "coarse_base": {
+              "mrr25": 0.19193953153572774,
+              "top1": 7,
+              "top25": 22,
+              "top5": 15
+            },
+            "coarse_measured": {
+              "mrr25": 0.11550646911357233,
+              "top1": 3,
+              "top25": 22,
+              "top5": 9
+            },
+            "coarse_precursor": {
+              "mrr25": 0.0920097983777229,
+              "top1": 1,
+              "top25": 22,
+              "top5": 7
+            },
+            "coarse_residual": {
+              "mrr25": 0.12059087108476677,
+              "top1": 3,
+              "top25": 22,
+              "top5": 12
+            },
+            "coarse_shifted": {
+              "mrr25": 0.0902362745266765,
+              "top1": 1,
+              "top25": 22,
+              "top5": 9
+            },
+            "real_base": {
+              "mrr25": 0.21910636533278044,
+              "top1": 7,
+              "top25": 26,
+              "top5": 17
+            },
+            "real_measured": {
+              "mrr25": 0.156251555721443,
+              "top1": 3,
+              "top25": 26,
+              "top5": 18
+            },
+            "real_precursor": {
+              "mrr25": 0.16900337607884777,
+              "top1": 5,
+              "top25": 26,
+              "top5": 13
+            },
+            "real_residual": {
+              "mrr25": 0.13788862163986296,
+              "top1": 2,
+              "top25": 26,
+              "top5": 13
+            },
+            "real_shifted": {
+              "mrr25": 0.1557222466767417,
+              "top1": 5,
+              "top25": 26,
+              "top5": 9
+            },
+            "shift_base": {
+              "mrr25": 0.18318691099065434,
+              "top1": 7,
+              "top25": 22,
+              "top5": 13
+            },
+            "shift_measured": {
+              "mrr25": 0.11368133654482156,
+              "top1": 3,
+              "top25": 22,
+              "top5": 9
+            },
+            "shift_precursor": {
+              "mrr25": 0.08874534794346116,
+              "top1": 1,
+              "top25": 22,
+              "top5": 7
+            },
+            "shift_residual": {
+              "mrr25": 0.11844515793738879,
+              "top1": 3,
+              "top25": 22,
+              "top5": 11
+            },
+            "shift_shifted": {
+              "mrr25": 0.10145105555277827,
+              "top1": 2,
+              "top25": 22,
+              "top5": 9
+            }
+          },
+          "terminal": {
+            "coarse_base_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "coarse_base_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "coarse_measured_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_measured_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "coarse_precursor_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_precursor_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "coarse_residual_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_residual_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "coarse_shifted_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_shifted_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "real_base_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_base_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_measured_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_measured_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_precursor_at2": {
+              "mrr25": 0.23008109897384973,
+              "top1": 10,
+              "top25": 19,
+              "top5": 15
+            },
+            "real_precursor_at6": {
+              "mrr25": 0.22379179079774908,
+              "top1": 10,
+              "top25": 19,
+              "top5": 14
+            },
+            "real_residual_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_residual_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "real_shifted_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_shifted_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "shift_base_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "shift_base_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "shift_measured_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_measured_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "shift_precursor_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_precursor_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "shift_residual_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_residual_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "shift_shifted_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_shifted_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "stock": {
+              "mrr25": 0.21798442647499253,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            }
+          }
+        },
+        "jestr_identity_held": {
+          "actions": 52,
+          "cases": 53,
+          "paired": {
+            "coarse_measured_vs_coarse_base": {
+              "delta_mrr25": -0.07643306242215539,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.14338215945452132,
+                -0.02090323951293826
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_precursor": {
+              "delta_mrr25": 0.02349667073584943,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.031326625313474854,
+                0.07928286024982138
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_shifted": {
+              "delta_mrr25": 0.02527019458689584,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.027587484292790513,
+                0.08706190989366565
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_base_vs_coarse_base": {
+              "delta_mrr25": 0.027166833797052696,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.037324315216486104,
+                0.08926557177475267
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_base_vs_shift_base": {
+              "delta_mrr25": 0.03591945434212607,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.03336280516150104,
+                0.10620598149407055
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_measured_at2_vs_coarse_measured_at2": {
+              "delta_mrr25": 0.009433962264150943,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.029411764705882353
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at2_vs_real_base_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.027777777777777776,
+                0.02830188679245283
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05555555555555555,
+                0.05660377358490566
+              ]
+            },
+            "real_measured_at2_vs_real_precursor_at2": {
+              "delta_mrr25": -0.009433962264150943,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.029411764705882353,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.058823529411764705,
+                0.0
+              ]
+            },
+            "real_measured_at2_vs_real_residual_at2": {
+              "delta_mrr25": 0.009433962264150943,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.029411764705882353
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at2_vs_real_shifted_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.02830188679245283,
+                0.028846153846153848
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05660377358490566,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at2_vs_stock": {
+              "delta_mrr25": 0.002662710234706264,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.013101523097868129,
+                0.026040878532810015
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at6_vs_coarse_measured_at6": {
+              "delta_mrr25": 0.003144654088050314,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.00980392156862745
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at6_vs_real_base_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.009259259259259259,
+                0.009433962264150943
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05555555555555555,
+                0.05660377358490566
+              ]
+            },
+            "real_measured_at6_vs_real_precursor_at6": {
+              "delta_mrr25": -0.003144654088050314,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.00980392156862745,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.058823529411764705,
+                0.0
+              ]
+            },
+            "real_measured_at6_vs_real_residual_at6": {
+              "delta_mrr25": 0.003144654088050314,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.00980392156862745
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_at6_vs_real_shifted_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.009433962264150943,
+                0.009615384615384616
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.05660377358490566,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at6_vs_stock": {
+              "delta_mrr25": 0.0026627102347062627,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.0010462112070299201,
+                0.009459058027169481
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.058823529411764705
+              ]
+            },
+            "real_measured_vs_coarse_measured": {
+              "delta_mrr25": 0.04074508660787065,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.008587194791893392,
+                0.10102390205790943
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_measured_vs_real_base": {
+              "delta_mrr25": -0.06285480961133745,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.14583091473833001,
+                0.013366288672944404
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_precursor": {
+              "delta_mrr25": -0.012751820357404799,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.09096628584502682,
+                0.06405437312945052
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_shifted": {
+              "delta_mrr25": 0.0005293090447012986,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.08499377597547031,
+                0.08477847985127303
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_shift_measured": {
+              "delta_mrr25": 0.04257021917662142,
+              "gained_top25": 7,
+              "lost_top25": 3,
+              "mrr_ci95": [
+                -0.006714386437584267,
+                0.1032974928594625
+              ],
+              "paired_top25_exact_p": 0.34375,
+              "recall_ci95": [
+                -0.038461538461538464,
+                0.19230769230769232
+              ]
+            },
+            "real_residual_vs_real_base": {
+              "delta_mrr25": -0.08121774369291748,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.15912853029623764,
+                -0.015676772338762794
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_base": {
+              "delta_mrr25": -0.06950557444583279,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.1361904429157356,
+                -0.015051793068425688
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_precursor": {
+              "delta_mrr25": 0.024935988601360416,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.029309339584779975,
+                0.08090023294422999
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_shifted": {
+              "delta_mrr25": 0.012230280992043286,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.05000566135731392,
+                0.07723312832928357
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "retrieval": {
+            "coarse_base": {
+              "mrr25": 0.19193953153572774,
+              "top1": 7,
+              "top25": 22,
+              "top5": 15
+            },
+            "coarse_measured": {
+              "mrr25": 0.11550646911357233,
+              "top1": 3,
+              "top25": 22,
+              "top5": 9
+            },
+            "coarse_precursor": {
+              "mrr25": 0.0920097983777229,
+              "top1": 1,
+              "top25": 22,
+              "top5": 7
+            },
+            "coarse_residual": {
+              "mrr25": 0.12059087108476677,
+              "top1": 3,
+              "top25": 22,
+              "top5": 12
+            },
+            "coarse_shifted": {
+              "mrr25": 0.0902362745266765,
+              "top1": 1,
+              "top25": 22,
+              "top5": 9
+            },
+            "real_base": {
+              "mrr25": 0.21910636533278044,
+              "top1": 7,
+              "top25": 26,
+              "top5": 17
+            },
+            "real_measured": {
+              "mrr25": 0.156251555721443,
+              "top1": 3,
+              "top25": 26,
+              "top5": 18
+            },
+            "real_precursor": {
+              "mrr25": 0.16900337607884777,
+              "top1": 5,
+              "top25": 26,
+              "top5": 13
+            },
+            "real_residual": {
+              "mrr25": 0.13788862163986296,
+              "top1": 2,
+              "top25": 26,
+              "top5": 13
+            },
+            "real_shifted": {
+              "mrr25": 0.1557222466767417,
+              "top1": 5,
+              "top25": 26,
+              "top5": 9
+            },
+            "shift_base": {
+              "mrr25": 0.18318691099065434,
+              "top1": 7,
+              "top25": 22,
+              "top5": 13
+            },
+            "shift_measured": {
+              "mrr25": 0.11368133654482156,
+              "top1": 3,
+              "top25": 22,
+              "top5": 9
+            },
+            "shift_precursor": {
+              "mrr25": 0.08874534794346116,
+              "top1": 1,
+              "top25": 22,
+              "top5": 7
+            },
+            "shift_residual": {
+              "mrr25": 0.11844515793738879,
+              "top1": 3,
+              "top25": 22,
+              "top5": 11
+            },
+            "shift_shifted": {
+              "mrr25": 0.10145105555277827,
+              "top1": 2,
+              "top25": 22,
+              "top5": 9
+            }
+          },
+          "terminal": {
+            "coarse_base_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "coarse_base_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "coarse_measured_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_measured_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "coarse_precursor_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_precursor_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "coarse_residual_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_residual_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "coarse_shifted_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_shifted_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "real_base_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_base_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_measured_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_measured_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_precursor_at2": {
+              "mrr25": 0.23008109897384973,
+              "top1": 10,
+              "top25": 19,
+              "top5": 15
+            },
+            "real_precursor_at6": {
+              "mrr25": 0.22379179079774908,
+              "top1": 10,
+              "top25": 19,
+              "top5": 14
+            },
+            "real_residual_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_residual_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "real_shifted_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_shifted_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "shift_base_at2": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "shift_base_at6": {
+              "mrr25": 0.2206471367096988,
+              "top1": 10,
+              "top25": 18,
+              "top5": 14
+            },
+            "shift_measured_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_measured_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "shift_precursor_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_precursor_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "shift_residual_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_residual_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "shift_shifted_at2": {
+              "mrr25": 0.21121317444554785,
+              "top1": 10,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_shifted_at6": {
+              "mrr25": 0.21750248262164845,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            },
+            "stock": {
+              "mrr25": 0.21798442647499253,
+              "top1": 10,
+              "top25": 17,
+              "top5": 14
+            }
+          }
+        },
+        "jestr_scaffold_held": {
+          "actions": 51,
+          "cases": 52,
+          "paired": {
+            "coarse_measured_vs_coarse_base": {
+              "delta_mrr25": -0.07580502690929475,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.14485958219979,
+                -0.019605459967589382
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_precursor": {
+              "delta_mrr25": 0.023802842142774276,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.03278913728188718,
+                0.0833572890991731
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_shifted": {
+              "delta_mrr25": 0.02881560042685363,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.025317224145290376,
+                0.09328030430370338
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_base_vs_coarse_base": {
+              "delta_mrr25": 0.03153542675468833,
+              "gained_top25": 7,
+              "lost_top25": 2,
+              "mrr_ci95": [
+                -0.0370349059717862,
+                0.09306962296386193
+              ],
+              "paired_top25_exact_p": 0.1796875,
+              "recall_ci95": [
+                -0.019230769230769232,
+                0.21153846153846154
+              ]
+            },
+            "real_base_vs_shift_base": {
+              "delta_mrr25": 0.0404563669256285,
+              "gained_top25": 7,
+              "lost_top25": 2,
+              "mrr_ci95": [
+                -0.03106849435525065,
+                0.10908820877927458
+              ],
+              "paired_top25_exact_p": 0.1796875,
+              "recall_ci95": [
+                -0.019230769230769232,
+                0.21153846153846154
+              ]
+            },
+            "real_measured_at2_vs_coarse_measured_at2": {
+              "delta_mrr25": 0.009615384615384616,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.03
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.06
+              ]
+            },
+            "real_measured_at2_vs_real_base_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.028846153846153848,
+                0.028846153846153848
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.057692307692307696,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at2_vs_real_precursor_at2": {
+              "delta_mrr25": -0.009615384615384616,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.029411764705882353,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.058823529411764705,
+                0.0
+              ]
+            },
+            "real_measured_at2_vs_real_residual_at2": {
+              "delta_mrr25": 0.009615384615384616,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.03
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.06
+              ]
+            },
+            "real_measured_at2_vs_real_shifted_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.028846153846153848,
+                0.028846153846153848
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.057692307692307696,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at2_vs_stock": {
+              "delta_mrr25": 0.002713916200758307,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.013433714494569756,
+                0.026527520449250323
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.06
+              ]
+            },
+            "real_measured_at6_vs_coarse_measured_at6": {
+              "delta_mrr25": 0.003205128205128205,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.01
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.06
+              ]
+            },
+            "real_measured_at6_vs_real_base_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.009615384615384616,
+                0.009615384615384616
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.057692307692307696,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at6_vs_real_precursor_at6": {
+              "delta_mrr25": -0.003205128205128205,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.00980392156862745,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.058823529411764705,
+                0.0
+              ]
+            },
+            "real_measured_at6_vs_real_residual_at6": {
+              "delta_mrr25": 0.003205128205128205,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.01
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.06
+              ]
+            },
+            "real_measured_at6_vs_real_shifted_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.009615384615384616,
+                0.009615384615384616
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.057692307692307696,
+                0.057692307692307696
+              ]
+            },
+            "real_measured_at6_vs_stock": {
+              "delta_mrr25": 0.0027139162007583065,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.0010864500996079938,
+                0.009616506859153917
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.06
+              ]
+            },
+            "real_measured_vs_coarse_measured": {
+              "delta_mrr25": 0.04327689771396606,
+              "gained_top25": 7,
+              "lost_top25": 2,
+              "mrr_ci95": [
+                -0.00691916535342141,
+                0.10076819596713642
+              ],
+              "paired_top25_exact_p": 0.1796875,
+              "recall_ci95": [
+                -0.019230769230769232,
+                0.21153846153846154
+              ]
+            },
+            "real_measured_vs_real_base": {
+              "delta_mrr25": -0.06406355595001702,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.14798236786433377,
+                0.015368954498808502
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_precursor": {
+              "delta_mrr25": -0.01299704767197028,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.09103315414221791,
+                0.06837259391212387
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_shifted": {
+              "delta_mrr25": 0.0005394880647917002,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.08350330547505472,
+                0.08380052042926837
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_shift_measured": {
+              "delta_mrr25": 0.04513712898596203,
+              "gained_top25": 7,
+              "lost_top25": 2,
+              "mrr_ci95": [
+                -0.005024028036200045,
+                0.102376164393503
+              ],
+              "paired_top25_exact_p": 0.1796875,
+              "recall_ci95": [
+                -0.019230769230769232,
+                0.21153846153846154
+              ]
+            },
+            "real_residual_vs_real_base": {
+              "delta_mrr25": -0.08277962337931974,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.16167495358327624,
+                -0.014755394155065207
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_base": {
+              "delta_mrr25": -0.06874431801035055,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.1381394583727075,
+                -0.013589755569433119
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_precursor": {
+              "delta_mrr25": 0.02526983919800662,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.03062271793691477,
+                0.08456259175716191
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_shifted": {
+              "delta_mrr25": 0.015524919262869292,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.04611385172794278,
+                0.08163048668659212
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "retrieval": {
+            "coarse_base": {
+              "mrr25": 0.1917845225267994,
+              "top1": 7,
+              "top25": 21,
+              "top5": 14
+            },
+            "coarse_measured": {
+              "mrr25": 0.11597949561750466,
+              "top1": 3,
+              "top25": 21,
+              "top5": 9
+            },
+            "coarse_precursor": {
+              "mrr25": 0.09217665347473039,
+              "top1": 1,
+              "top25": 21,
+              "top5": 7
+            },
+            "coarse_residual": {
+              "mrr25": 0.11970479809280714,
+              "top1": 3,
+              "top25": 21,
+              "top5": 12
+            },
+            "coarse_shifted": {
+              "mrr25": 0.08716389519065104,
+              "top1": 1,
+              "top25": 21,
+              "top5": 8
+            },
+            "real_base": {
+              "mrr25": 0.22331994928148774,
+              "top1": 7,
+              "top25": 26,
+              "top5": 17
+            },
+            "real_measured": {
+              "mrr25": 0.15925639333147074,
+              "top1": 3,
+              "top25": 26,
+              "top5": 18
+            },
+            "real_precursor": {
+              "mrr25": 0.172253441003441,
+              "top1": 5,
+              "top25": 26,
+              "top5": 13
+            },
+            "real_residual": {
+              "mrr25": 0.140540325902168,
+              "top1": 2,
+              "top25": 26,
+              "top5": 13
+            },
+            "real_shifted": {
+              "mrr25": 0.15871690526667903,
+              "top1": 5,
+              "top25": 26,
+              "top5": 9
+            },
+            "shift_base": {
+              "mrr25": 0.18286358235585926,
+              "top1": 7,
+              "top25": 21,
+              "top5": 12
+            },
+            "shift_measured": {
+              "mrr25": 0.11411926434550869,
+              "top1": 3,
+              "top25": 21,
+              "top5": 9
+            },
+            "shift_precursor": {
+              "mrr25": 0.08884942514750206,
+              "top1": 1,
+              "top25": 21,
+              "top5": 7
+            },
+            "shift_residual": {
+              "mrr25": 0.11751782123105653,
+              "top1": 3,
+              "top25": 21,
+              "top5": 11
+            },
+            "shift_shifted": {
+              "mrr25": 0.0985943450826394,
+              "top1": 2,
+              "top25": 21,
+              "top5": 8
+            }
+          },
+          "terminal": {
+            "coarse_base_at2": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_base_at6": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "coarse_measured_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "coarse_measured_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "coarse_precursor_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "coarse_precursor_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "coarse_residual_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "coarse_residual_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "coarse_shifted_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "coarse_shifted_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "real_base_at2": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_base_at6": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_measured_at2": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_measured_at6": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_precursor_at2": {
+              "mrr25": 0.21527496626180836,
+              "top1": 9,
+              "top25": 18,
+              "top5": 14
+            },
+            "real_precursor_at6": {
+              "mrr25": 0.20886470985155195,
+              "top1": 9,
+              "top25": 18,
+              "top5": 13
+            },
+            "real_residual_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "real_residual_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "real_shifted_at2": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "real_shifted_at6": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_base_at2": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_base_at6": {
+              "mrr25": 0.20565958164642376,
+              "top1": 9,
+              "top25": 17,
+              "top5": 13
+            },
+            "shift_measured_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "shift_measured_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "shift_precursor_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "shift_precursor_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "shift_residual_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "shift_residual_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "shift_shifted_at2": {
+              "mrr25": 0.19604419703103915,
+              "top1": 9,
+              "top25": 16,
+              "top5": 12
+            },
+            "shift_shifted_at6": {
+              "mrr25": 0.20245445344129553,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            },
+            "stock": {
+              "mrr25": 0.20294566544566545,
+              "top1": 9,
+              "top25": 16,
+              "top5": 13
+            }
+          }
+        },
+        "jestr_scaffold_held_misses": {
+          "actions": 35,
+          "cases": 36,
+          "paired": {
+            "coarse_measured_vs_coarse_base": {
+              "delta_mrr25": -0.023637294729046646,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.07471271907972676,
+                0.008937290331152224
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_precursor": {
+              "delta_mrr25": 0.0005283795724972202,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.009206349206349206,
+                0.009699404965949086
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_shifted": {
+              "delta_mrr25": -0.003974987430869784,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.017958328436269606,
+                0.005743711626064568
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_base_vs_coarse_base": {
+              "delta_mrr25": 0.04801245620991998,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.01779299500653668,
+                0.11513000952636047
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_base_vs_shift_base": {
+              "delta_mrr25": 0.04801245620991998,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.01779299500653668,
+                0.11513000952636047
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_measured_at2_vs_coarse_measured_at2": {
+              "delta_mrr25": 0.013888888888888888,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at2_vs_real_base_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.041666666666666664,
+                0.041666666666666664
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at2_vs_real_precursor_at2": {
+              "delta_mrr25": -0.013888888888888888,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.04285714285714286,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08571428571428572,
+                0.0
+              ]
+            },
+            "real_measured_at2_vs_real_residual_at2": {
+              "delta_mrr25": 0.013888888888888888,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at2_vs_real_shifted_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.041666666666666664,
+                0.041666666666666664
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at2_vs_stock": {
+              "delta_mrr25": 0.013888888888888888,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at6_vs_coarse_measured_at6": {
+              "delta_mrr25": 0.004629629629629629,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at6_vs_real_base_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.013888888888888888,
+                0.013888888888888888
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at6_vs_real_precursor_at6": {
+              "delta_mrr25": -0.004629629629629629,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.014285714285714285,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08571428571428572,
+                0.0
+              ]
+            },
+            "real_measured_at6_vs_real_residual_at6": {
+              "delta_mrr25": 0.004629629629629629,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at6_vs_real_shifted_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.013888888888888888,
+                0.013888888888888888
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at6_vs_stock": {
+              "delta_mrr25": 0.004629629629629629,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_vs_coarse_measured": {
+              "delta_mrr25": 0.07219010278220804,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                0.016711099644536178,
+                0.14389669274537698
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_measured_vs_real_base": {
+              "delta_mrr25": 0.0005403518432414191,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.06936989286267814,
+                0.0706670837475791
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_precursor": {
+              "delta_mrr25": -0.014707055070832163,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.07488586418419042,
+                0.03522594934770825
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_shifted": {
+              "delta_mrr25": 0.016837970346742274,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.05426051279540702,
+                0.0886096654448455
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_shift_measured": {
+              "delta_mrr25": 0.07219010278220804,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                0.016711099644536178,
+                0.14389669274537698
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_residual_vs_real_base": {
+              "delta_mrr25": -0.028417468658696727,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.08953007834586782,
+                0.019414990974749746
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_base": {
+              "delta_mrr25": -0.023637294729046646,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.07471271907972676,
+                0.008937290331152224
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_precursor": {
+              "delta_mrr25": 0.0005283795724972202,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.009206349206349206,
+                0.009699404965949086
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_shifted": {
+              "delta_mrr25": -0.003974987430869784,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.017958328436269606,
+                0.005743711626064568
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "retrieval": {
+            "coarse_base": {
+              "mrr25": 0.04250613014199971,
+              "top1": 1,
+              "top25": 5,
+              "top5": 2
+            },
+            "coarse_measured": {
+              "mrr25": 0.01886883541295306,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            },
+            "coarse_precursor": {
+              "mrr25": 0.01834045584045584,
+              "top1": 0,
+              "top25": 5,
+              "top5": 1
+            },
+            "coarse_residual": {
+              "mrr25": 0.019411764705882354,
+              "top1": 0,
+              "top25": 5,
+              "top5": 3
+            },
+            "coarse_shifted": {
+              "mrr25": 0.022843822843822845,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            },
+            "real_base": {
+              "mrr25": 0.09051858635191969,
+              "top1": 1,
+              "top25": 11,
+              "top5": 6
+            },
+            "real_measured": {
+              "mrr25": 0.0910589381951611,
+              "top1": 1,
+              "top25": 11,
+              "top5": 9
+            },
+            "real_precursor": {
+              "mrr25": 0.10576599326599327,
+              "top1": 2,
+              "top25": 11,
+              "top5": 6
+            },
+            "real_residual": {
+              "mrr25": 0.062101117693222956,
+              "top1": 0,
+              "top25": 11,
+              "top5": 5
+            },
+            "real_shifted": {
+              "mrr25": 0.07422096784841883,
+              "top1": 1,
+              "top25": 11,
+              "top5": 3
+            },
+            "shift_base": {
+              "mrr25": 0.04250613014199971,
+              "top1": 1,
+              "top25": 5,
+              "top5": 2
+            },
+            "shift_measured": {
+              "mrr25": 0.01886883541295306,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            },
+            "shift_precursor": {
+              "mrr25": 0.01834045584045584,
+              "top1": 0,
+              "top25": 5,
+              "top5": 1
+            },
+            "shift_residual": {
+              "mrr25": 0.019411764705882354,
+              "top1": 0,
+              "top25": 5,
+              "top5": 3
+            },
+            "shift_shifted": {
+              "mrr25": 0.022843822843822845,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            }
+          },
+          "terminal": {
+            "coarse_base_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "coarse_base_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "coarse_measured_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_measured_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_precursor_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_precursor_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_residual_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_residual_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_shifted_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_shifted_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "real_base_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "real_base_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "real_measured_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "real_measured_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "real_precursor_at2": {
+              "mrr25": 0.027777777777777776,
+              "top1": 0,
+              "top25": 2,
+              "top5": 2
+            },
+            "real_precursor_at6": {
+              "mrr25": 0.009259259259259259,
+              "top1": 0,
+              "top25": 2,
+              "top5": 0
+            },
+            "real_residual_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "real_residual_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "real_shifted_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "real_shifted_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "shift_base_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "shift_base_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "shift_measured_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_measured_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_precursor_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_precursor_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_residual_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_residual_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_shifted_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_shifted_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "stock": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            }
+          }
+        },
+        "stock_misses": {
+          "actions": 35,
+          "cases": 36,
+          "paired": {
+            "coarse_measured_vs_coarse_base": {
+              "delta_mrr25": -0.023637294729046646,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.07471271907972676,
+                0.008937290331152224
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_precursor": {
+              "delta_mrr25": 0.0005283795724972202,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.009206349206349206,
+                0.009699404965949086
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "coarse_measured_vs_coarse_shifted": {
+              "delta_mrr25": -0.003974987430869784,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.017958328436269606,
+                0.005743711626064568
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_base_vs_coarse_base": {
+              "delta_mrr25": 0.04801245620991998,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.01779299500653668,
+                0.11513000952636047
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_base_vs_shift_base": {
+              "delta_mrr25": 0.04801245620991998,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.01779299500653668,
+                0.11513000952636047
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_measured_at2_vs_coarse_measured_at2": {
+              "delta_mrr25": 0.013888888888888888,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at2_vs_real_base_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.041666666666666664,
+                0.041666666666666664
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at2_vs_real_precursor_at2": {
+              "delta_mrr25": -0.013888888888888888,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.04285714285714286,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08571428571428572,
+                0.0
+              ]
+            },
+            "real_measured_at2_vs_real_residual_at2": {
+              "delta_mrr25": 0.013888888888888888,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at2_vs_real_shifted_at2": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.041666666666666664,
+                0.041666666666666664
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at2_vs_stock": {
+              "delta_mrr25": 0.013888888888888888,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.04285714285714286
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at6_vs_coarse_measured_at6": {
+              "delta_mrr25": 0.004629629629629629,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at6_vs_real_base_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.013888888888888888,
+                0.013888888888888888
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at6_vs_real_precursor_at6": {
+              "delta_mrr25": -0.004629629629629629,
+              "gained_top25": 0,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.014285714285714285,
+                0.0
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08571428571428572,
+                0.0
+              ]
+            },
+            "real_measured_at6_vs_real_residual_at6": {
+              "delta_mrr25": 0.004629629629629629,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_at6_vs_real_shifted_at6": {
+              "delta_mrr25": 0.0,
+              "gained_top25": 1,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                -0.013888888888888888,
+                0.013888888888888888
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                -0.08333333333333333,
+                0.08333333333333333
+              ]
+            },
+            "real_measured_at6_vs_stock": {
+              "delta_mrr25": 0.004629629629629629,
+              "gained_top25": 1,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                0.0,
+                0.014285714285714285
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.08571428571428572
+              ]
+            },
+            "real_measured_vs_coarse_measured": {
+              "delta_mrr25": 0.07219010278220804,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                0.016711099644536178,
+                0.14389669274537698
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_measured_vs_real_base": {
+              "delta_mrr25": 0.0005403518432414191,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.06936989286267814,
+                0.0706670837475791
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_precursor": {
+              "delta_mrr25": -0.014707055070832163,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.07488586418419042,
+                0.03522594934770825
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_real_shifted": {
+              "delta_mrr25": 0.016837970346742274,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.05426051279540702,
+                0.0886096654448455
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_measured_vs_shift_measured": {
+              "delta_mrr25": 0.07219010278220804,
+              "gained_top25": 7,
+              "lost_top25": 1,
+              "mrr_ci95": [
+                0.016711099644536178,
+                0.14389669274537698
+              ],
+              "paired_top25_exact_p": 0.0703125,
+              "recall_ci95": [
+                0.02857142857142857,
+                0.3142857142857143
+              ]
+            },
+            "real_residual_vs_real_base": {
+              "delta_mrr25": -0.028417468658696727,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.08953007834586782,
+                0.019414990974749746
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_base": {
+              "delta_mrr25": -0.023637294729046646,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.07471271907972676,
+                0.008937290331152224
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_precursor": {
+              "delta_mrr25": 0.0005283795724972202,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.009206349206349206,
+                0.009699404965949086
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "shift_measured_vs_shift_shifted": {
+              "delta_mrr25": -0.003974987430869784,
+              "gained_top25": 0,
+              "lost_top25": 0,
+              "mrr_ci95": [
+                -0.017958328436269606,
+                0.005743711626064568
+              ],
+              "paired_top25_exact_p": 1.0,
+              "recall_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "retrieval": {
+            "coarse_base": {
+              "mrr25": 0.04250613014199971,
+              "top1": 1,
+              "top25": 5,
+              "top5": 2
+            },
+            "coarse_measured": {
+              "mrr25": 0.01886883541295306,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            },
+            "coarse_precursor": {
+              "mrr25": 0.01834045584045584,
+              "top1": 0,
+              "top25": 5,
+              "top5": 1
+            },
+            "coarse_residual": {
+              "mrr25": 0.019411764705882354,
+              "top1": 0,
+              "top25": 5,
+              "top5": 3
+            },
+            "coarse_shifted": {
+              "mrr25": 0.022843822843822845,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            },
+            "real_base": {
+              "mrr25": 0.09051858635191969,
+              "top1": 1,
+              "top25": 11,
+              "top5": 6
+            },
+            "real_measured": {
+              "mrr25": 0.0910589381951611,
+              "top1": 1,
+              "top25": 11,
+              "top5": 9
+            },
+            "real_precursor": {
+              "mrr25": 0.10576599326599327,
+              "top1": 2,
+              "top25": 11,
+              "top5": 6
+            },
+            "real_residual": {
+              "mrr25": 0.062101117693222956,
+              "top1": 0,
+              "top25": 11,
+              "top5": 5
+            },
+            "real_shifted": {
+              "mrr25": 0.07422096784841883,
+              "top1": 1,
+              "top25": 11,
+              "top5": 3
+            },
+            "shift_base": {
+              "mrr25": 0.04250613014199971,
+              "top1": 1,
+              "top25": 5,
+              "top5": 2
+            },
+            "shift_measured": {
+              "mrr25": 0.01886883541295306,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            },
+            "shift_precursor": {
+              "mrr25": 0.01834045584045584,
+              "top1": 0,
+              "top25": 5,
+              "top5": 1
+            },
+            "shift_residual": {
+              "mrr25": 0.019411764705882354,
+              "top1": 0,
+              "top25": 5,
+              "top5": 3
+            },
+            "shift_shifted": {
+              "mrr25": 0.022843822843822845,
+              "top1": 0,
+              "top25": 5,
+              "top5": 2
+            }
+          },
+          "terminal": {
+            "coarse_base_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "coarse_base_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "coarse_measured_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_measured_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_precursor_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_precursor_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_residual_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_residual_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_shifted_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "coarse_shifted_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "real_base_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "real_base_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "real_measured_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "real_measured_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "real_precursor_at2": {
+              "mrr25": 0.027777777777777776,
+              "top1": 0,
+              "top25": 2,
+              "top5": 2
+            },
+            "real_precursor_at6": {
+              "mrr25": 0.009259259259259259,
+              "top1": 0,
+              "top25": 2,
+              "top5": 0
+            },
+            "real_residual_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "real_residual_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "real_shifted_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "real_shifted_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "shift_base_at2": {
+              "mrr25": 0.013888888888888888,
+              "top1": 0,
+              "top25": 1,
+              "top5": 1
+            },
+            "shift_base_at6": {
+              "mrr25": 0.004629629629629629,
+              "top1": 0,
+              "top25": 1,
+              "top5": 0
+            },
+            "shift_measured_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_measured_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_precursor_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_precursor_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_residual_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_residual_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_shifted_at2": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "shift_shifted_at6": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            },
+            "stock": {
+              "mrr25": 0.0,
+              "top1": 0,
+              "top25": 0,
+              "top5": 0
+            }
+          }
+        }
+      },
+      "status": "scored"
+    },
+    "result_sha256": "69031ae1f286812d2d86ade9b470d6d48b8b74297e553400f030f3f6988d4a19",
+    "readback_source_matches": true
+  }
+}
