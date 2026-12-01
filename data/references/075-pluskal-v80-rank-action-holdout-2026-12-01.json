@@ -1,0 +1,530 @@
+{
+  "status": "VERIFIED_SCORE",
+  "phases": {
+    "freeze": {
+      "ref": "qingyu1232/enveda-075-pluskal-action-freeze/1",
+      "runtime_sha256": "7d33cecc5913721c9de4039b3c4c338860b28063a7581d5393c8f4589704330f",
+      "metadata_sha256": "98b30baddbb1aaa93b13f586047292e22b0764079dd59665270cf345536a2d85",
+      "mounts": [
+        "qingyu1232/enveda-075-pluskal-v80-source-held/1"
+      ],
+      "labels_mounted": false,
+      "outputs": [
+        "pluskal_action_freeze.json",
+        "pluskal_action_cases.json"
+      ],
+      "admission": "Kernel version 1 successfully pushed",
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "c41_candidates": 1600,
+        "candidate_sha256": "afe0ef85f8ea6d0711dc94c85bd92984fc5343d6e754b76fb653844d93b68792",
+        "cases": 64,
+        "competition_submission": false,
+        "engine2_candidates": 1450,
+        "individual_structures_exported": false,
+        "labels_mounted": false,
+        "protected": 1,
+        "provenance": {
+          "archive_pin": "808f6c5e7813f8f3bcc888f0a04340c9a8d3f0b570131b77d454a5d8ece5317f",
+          "archive_ref": "qingyu1232/enveda-075-pluskal-v80-source-held/1",
+          "bridge_pin": "bcffa2b0066a15a93fee116cf895ab0fec5267bd4e5d311ca59d075da6ac0798",
+          "c41_pin": "37cafc54c2519a30dbe0da42cbd3de0fbd12d7884a71e97e82395621fb92d9b2",
+          "gpu_pin": "977e600587cf2e8da7907c138adb5e8ea5a2563475af5ac77364cf48e8e88afb",
+          "query_pin": "b88f13a75c55725be9632aea259489d64f66cd915f26e723d607389765c202f7",
+          "stock_pin": "5785e4ec41b2fc16cad12c6e600e5e3babf33d5295484339d9088e3f1f48d04a"
+        },
+        "scans": 128,
+        "status": "sealed"
+      },
+      "aggregate_sha256": "01988c8a7c1fbd339e6bdd03140562d97497c8ff1ffdc5f07d05bdb98f9de90f",
+      "verified_runtime_sha256": "7d33cecc5913721c9de4039b3c4c338860b28063a7581d5393c8f4589704330f"
+    },
+    "predict": {
+      "status": "PACKAGED",
+      "ref": "jiyujia/enveda-075-pluskal-action-predict/1",
+      "runtime_sha256": "c87f87be90e4afc0c8b8bec9649b829c60d0876946694788fff9e548a7d2f9a7",
+      "metadata_sha256": "703374f0f33a90e3a27cc0ad8049924e85f6b4a83a92ab9a2a51ddb4ac1e511f",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-v80-action-freeze/1",
+        "jiyujia/enveda-075-e180121-v80-acquisition-bridge/2"
+      ],
+      "outputs": [
+        "pluskal_action_predict.json",
+        "pluskal_action_plan.json"
+      ],
+      "labels_mounted": false,
+      "device": "CPU",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-pluskal-action-predict",
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "sealed",
+        "source_frozen_sha256": "01988c8a7c1fbd339e6bdd03140562d97497c8ff1ffdc5f07d05bdb98f9de90f",
+        "original_mb_decision_sha256": "ce6e8cf1e2fc5652fda439006c28ffd53b710ae2723cd9e2e8ea88f3ae186f20",
+        "mb_action_parity": 110,
+        "cases": 64,
+        "actions": 45,
+        "protected": 1,
+        "held_truth_mounted": false,
+        "competition_submission": false,
+        "plan_sha256": "eb1ddbbfc89da8b467597408b1c2727903bfa2415a463a453b491eabf0766712"
+      },
+      "aggregate_sha256": "902b70670ec1a66aa1b9246672a4a95da5aaadb59ad64bf954b3d0afb813b6b9",
+      "verified_runtime_sha256": "c87f87be90e4afc0c8b8bec9649b829c60d0876946694788fff9e548a7d2f9a7"
+    },
+    "grade": {
+      "status": "PACKAGED",
+      "ref": "jiyujia/enveda-075-pluskal-action-grade/1",
+      "runtime_sha256": "c1fba9f255a7f0fd6c4f483f78ee4409826261d8630607c10d6e22a4f297b59c",
+      "metadata_sha256": "5bdeedf869f274f8982c23ec9fe3d570f9b9e75016e86cb7f1f21e9e900222b0",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-pluskal-action-predict/1",
+        "jiyujia/enveda-075-native-head-labels-validation/1",
+        "jiyujia/enveda-075-pluskal-v80-c45-ft-score/1"
+      ],
+      "outputs": [
+        "pluskal_action_score.json"
+      ],
+      "labels_mounted": true,
+      "device": "CPU",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-pluskal-action-grade",
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "scored",
+        "source": "pluskal_ms2/Orbitrap",
+        "cases": 64,
+        "prediction_ref": "jiyujia/enveda-075-pluskal-action-predict/1",
+        "predict_sha256": "902b70670ec1a66aa1b9246672a4a95da5aaadb59ad64bf954b3d0afb813b6b9",
+        "stock_rank_parity": 64,
+        "mb_action_parity": 110,
+        "removed_development_overlap": 0,
+        "panels": {
+          "all": {
+            "cases": 64,
+            "head_changes": 45,
+            "pool_truth": 64,
+            "metrics": {
+              "stock": {
+                "queries": 64,
+                "mrr25": 0.8227251405750047,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 51,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "5": {
+                    "count": 54,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 59,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "c41_full": {
+                "queries": 64,
+                "mrr25": 0.015625,
+                "delta_mrr25": -0.8071001405750047,
+                "paired_scaffold_ci95": [
+                  -0.8935381081780538,
+                  -0.7105372803147939
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 1,
+                    "gained": 0,
+                    "lost": 50
+                  },
+                  "5": {
+                    "count": 1,
+                    "gained": 0,
+                    "lost": 53
+                  },
+                  "25": {
+                    "count": 1,
+                    "gained": 0,
+                    "lost": 58
+                  }
+                }
+              },
+              "unguarded_c41": {
+                "queries": 64,
+                "mrr25": 0.0,
+                "delta_mrr25": -0.8227251405750047,
+                "paired_scaffold_ci95": [
+                  -0.904942540334439,
+                  -0.7284498775115282
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 51
+                  },
+                  "5": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 54
+                  },
+                  "25": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 59
+                  }
+                }
+              },
+              "rrf_head": {
+                "queries": 64,
+                "mrr25": 0.8071001405750047,
+                "delta_mrr25": -0.015625,
+                "paired_scaffold_ci95": [
+                  -0.0390625,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 49,
+                    "gained": 0,
+                    "lost": 2
+                  },
+                  "5": {
+                    "count": 54,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 59,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "rank": {
+                "queries": 64,
+                "mrr25": 0.5659357060511951,
+                "delta_mrr25": -0.25678943452380953,
+                "paired_scaffold_ci95": [
+                  -0.31437872023809527,
+                  -0.1978980654761904
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 19,
+                    "gained": 0,
+                    "lost": 32
+                  },
+                  "5": {
+                    "count": 54,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 59,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            }
+          },
+          "disjoint": {
+            "cases": 64,
+            "head_changes": 45,
+            "pool_truth": 64,
+            "metrics": {
+              "stock": {
+                "queries": 64,
+                "mrr25": 0.8227251405750047,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 51,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "5": {
+                    "count": 54,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 59,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "c41_full": {
+                "queries": 64,
+                "mrr25": 0.015625,
+                "delta_mrr25": -0.8071001405750047,
+                "paired_scaffold_ci95": [
+                  -0.8935381081780538,
+                  -0.7105372803147939
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 1,
+                    "gained": 0,
+                    "lost": 50
+                  },
+                  "5": {
+                    "count": 1,
+                    "gained": 0,
+                    "lost": 53
+                  },
+                  "25": {
+                    "count": 1,
+                    "gained": 0,
+                    "lost": 58
+                  }
+                }
+              },
+              "unguarded_c41": {
+                "queries": 64,
+                "mrr25": 0.0,
+                "delta_mrr25": -0.8227251405750047,
+                "paired_scaffold_ci95": [
+                  -0.904942540334439,
+                  -0.7284498775115282
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 51
+                  },
+                  "5": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 54
+                  },
+                  "25": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 59
+                  }
+                }
+              },
+              "rrf_head": {
+                "queries": 64,
+                "mrr25": 0.8071001405750047,
+                "delta_mrr25": -0.015625,
+                "paired_scaffold_ci95": [
+                  -0.0390625,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 49,
+                    "gained": 0,
+                    "lost": 2
+                  },
+                  "5": {
+                    "count": 54,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 59,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "rank": {
+                "queries": 64,
+                "mrr25": 0.5659357060511951,
+                "delta_mrr25": -0.25678943452380953,
+                "paired_scaffold_ci95": [
+                  -0.31437872023809527,
+                  -0.1978980654761904
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 19,
+                    "gained": 0,
+                    "lost": 32
+                  },
+                  "5": {
+                    "count": 54,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 59,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            }
+          },
+          "disjoint_guarded": {
+            "cases": 63,
+            "head_changes": 45,
+            "pool_truth": 63,
+            "metrics": {
+              "stock": {
+                "queries": 63,
+                "mrr25": 0.8199112539174651,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 50,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "5": {
+                    "count": 53,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 58,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "c41_full": {
+                "queries": 63,
+                "mrr25": 0.0,
+                "delta_mrr25": -0.8199112539174651,
+                "paired_scaffold_ci95": [
+                  -0.9043184170901561,
+                  -0.7269357281779643
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 50
+                  },
+                  "5": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 53
+                  },
+                  "25": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 58
+                  }
+                }
+              },
+              "unguarded_c41": {
+                "queries": 63,
+                "mrr25": 0.0,
+                "delta_mrr25": -0.8199112539174651,
+                "paired_scaffold_ci95": [
+                  -0.9043184170901561,
+                  -0.7269357281779643
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 50
+                  },
+                  "5": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 53
+                  },
+                  "25": {
+                    "count": 0,
+                    "gained": 0,
+                    "lost": 58
+                  }
+                }
+              },
+              "rrf_head": {
+                "queries": 63,
+                "mrr25": 0.8040382380444492,
+                "delta_mrr25": -0.015873015873015872,
+                "paired_scaffold_ci95": [
+                  -0.03968253968253968,
+                  0.0
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 48,
+                    "gained": 0,
+                    "lost": 2
+                  },
+                  "5": {
+                    "count": 53,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 58,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              },
+              "rank": {
+                "queries": 63,
+                "mrr25": 0.5590457966234363,
+                "delta_mrr25": -0.2608654572940287,
+                "paired_scaffold_ci95": [
+                  -0.32303476946334087,
+                  -0.2013345616024187
+                ],
+                "cutoffs": {
+                  "1": {
+                    "count": 18,
+                    "gained": 0,
+                    "lost": 32
+                  },
+                  "5": {
+                    "count": 53,
+                    "gained": 0,
+                    "lost": 0
+                  },
+                  "25": {
+                    "count": 58,
+                    "gained": 0,
+                    "lost": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "competition_submission": false,
+        "individual_rows_exported": false
+      },
+      "aggregate_sha256": "7c25071b9b28655ee849032fe8f2a217057d28c2a79f058421bb04ec5c828f38",
+      "verified_runtime_sha256": "c1fba9f255a7f0fd6c4f483f78ee4409826261d8630607c10d6e22a4f297b59c"
+    }
+  },
+  "observer_pid": 24719,
+  "competition_submission": false,
+  "active_role": "grade",
+  "checked_utc": "2026-11-30T23:56:23.139478+00:00"
+}

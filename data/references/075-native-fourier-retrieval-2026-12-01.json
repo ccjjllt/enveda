@@ -1,0 +1,275 @@
+{
+  "status": "VERIFIED_SCORE",
+  "private": true,
+  "competition_submission": false,
+  "device": "CPU",
+  "paper": "https://arxiv.org/html/2602.00547v1#S4.SS4",
+  "procedure": {
+    "arm": "Exact or 0.1 Da rounded fragments and neutral losses",
+    "held": "Shared native candidate decks with molecule means and matched formula/ion/instrument/source/energy/10ppm wrong spectrum",
+    "continue_when": "Exact improves both MRR and first-rank rate on strict pairs, beats its own wrong spectra, and retains general held coverage"
+  },
+  "stages": {
+    "fit": {
+      "status": "VERIFIED",
+      "ref": "jiyujia/enveda-075-native-fourier-fit/1",
+      "runtime_sha256": "5c8686fbd5bbb875a52010da97d3c7dd4a3d9292b49dcf20f21a6dfe7beb0b81",
+      "metadata_sha256": "2a061b81fd08d7ab8bfcb437d47410e37d18b06f96b301c319be54804fd81982",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-native-objective-nonh-train/1"
+      ],
+      "stage": "fit",
+      "device": "CPU",
+      "score_output": "native_fourier_fit.json",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-native-fourier-fit",
+      "kaggle_status": "COMPLETE",
+      "readback_source_matches": true,
+      "result": {
+        "status": "sealed",
+        "stage": "fit",
+        "train_ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+        "train_sha256": "49485748920dfbd4f120258870fffca415cd355473f91e9d662451b9f996e960",
+        "weights": {
+          "rounded.pt": {
+            "bytes": 862537,
+            "sha256": "38dcecbd10e20df2ad1103fd59dc2be0f16f763417484016a95f4ef97063081c"
+          },
+          "exact.pt": {
+            "bytes": 862443,
+            "sha256": "60d59f109a8395d43d5679a914a3821ebb52d3e113a0c75a0b1b53de9175621c"
+          }
+        },
+        "ions": {
+          "[M+CH2O2-H]-": 1,
+          "[M+Cl]-": 2,
+          "[M+K]+": 3,
+          "[M+NH4]+": 4,
+          "[M+Na]+": 5,
+          "[M-2H2O+H]+": 6,
+          "[M-H2O+H]+": 7,
+          "[M-H2O-H]-": 8,
+          "[M-H]-": 9
+        },
+        "losses": {
+          "rounded": [
+            1.3839797598328796,
+            1.2389760918794848,
+            1.1439852563746782,
+            1.0680456034163732,
+            1.0037839209958022,
+            0.9397897954901925,
+            0.8719472704181684,
+            0.809528939253163,
+            0.7364138484587572,
+            0.6700270646739325,
+            0.6028992457869015,
+            0.546219646134849
+          ],
+          "exact": [
+            1.3825728254928107,
+            1.236137919583458,
+            1.1412669575222762,
+            1.063818728513309,
+            0.9996444289314018,
+            0.927267881488599,
+            0.8531992115441629,
+            0.7848950457757238,
+            0.7089388305170806,
+            0.6397880948268437,
+            0.5727319757618371,
+            0.516666833230164
+          ]
+        },
+        "train_scans": 3050,
+        "train_ids": 1423,
+        "elapsed_s": 21.04012646900003,
+        "competition_submission": false,
+        "runtime_sha256": "5c8686fbd5bbb875a52010da97d3c7dd4a3d9292b49dcf20f21a6dfe7beb0b81",
+        "epochs": 12,
+        "fp_size": 1024,
+        "seed": 27191
+      },
+      "result_sha256": "c25333ff53240e9e3becbfac858beaf1f51eccd15a180f77f3a35528c7b2b041"
+    },
+    "score": {
+      "status": "VERIFIED",
+      "ref": "jiyujia/enveda-075-native-fourier-score/1",
+      "runtime_sha256": "e3b2525e77f6b0963e699a1c86990dcd5ad9e7ba02e836f76746dcf241ef93fa",
+      "metadata_sha256": "c7bd275d8f9a87dc578ee29e653d4deca79902367be4ddebb906aed77c5c91a2",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-native-objective-nonh-validation/1",
+        "jiyujia/enveda-075-native-fourier-fit/1"
+      ],
+      "stage": "score",
+      "device": "CPU",
+      "score_output": "native_fourier_score.json",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-native-fourier-score",
+      "kaggle_status": "COMPLETE",
+      "readback_source_matches": true,
+      "result": {
+        "status": "scored",
+        "stage": "score",
+        "scores": {
+          "all_mass": {
+            "rounded": {
+              "real": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.7945719954648526,
+                "expected_top1": 0.6188775510204082
+              },
+              "parent_only": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.7548894557823129,
+                "expected_top1": 0.5459183673469388
+              }
+            },
+            "exact": {
+              "real": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.7814200680272109,
+                "expected_top1": 0.5903061224489796
+              },
+              "parent_only": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.7576530612244898,
+                "expected_top1": 0.5629251700680272
+              }
+            }
+          },
+          "same_formula": {
+            "rounded": {
+              "real": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7629830917874396,
+                "expected_top1": 0.5577294685990338
+              },
+              "parent_only": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7380233494363929,
+                "expected_top1": 0.5072463768115942
+              }
+            },
+            "exact": {
+              "real": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7581924315619968,
+                "expected_top1": 0.5473429951690821
+              },
+              "parent_only": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.750402576489533,
+                "expected_top1": 0.5507246376811594
+              }
+            }
+          },
+          "strict": {
+            "rounded": {
+              "real": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6359649122807017,
+                "expected_top1": 0.34210526315789475
+              },
+              "parent_only": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6359649122807017,
+                "expected_top1": 0.3684210526315789
+              },
+              "wrong": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6812865497076024,
+                "expected_top1": 0.45614035087719296
+              }
+            },
+            "exact": {
+              "real": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6140350877192983,
+                "expected_top1": 0.29824561403508776
+              },
+              "parent_only": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6447368421052632,
+                "expected_top1": 0.42105263157894735
+              },
+              "wrong": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.7178362573099415,
+                "expected_top1": 0.5175438596491229
+              }
+            }
+          }
+        },
+        "strict_contrasts": {
+          "exact_minus_rounded": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": -0.0219298245614035,
+            "formula_cluster_ci95": [
+              -0.09650950292397661,
+              0.05116959064327485
+            ]
+          },
+          "exact_real_minus_wrong": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": -0.10380116959064327,
+            "formula_cluster_ci95": [
+              -0.210562865497076,
+              -0.01899366471734899
+            ]
+          },
+          "exact_real_minus_parent": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": -0.030701754385964907,
+            "formula_cluster_ci95": [
+              -0.1188535575048733,
+              0.05401437621832358
+            ]
+          },
+          "rounded_real_minus_wrong": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": -0.04532163742690058,
+            "formula_cluster_ci95": [
+              -0.10802469135802469,
+              0.0027777777777777775
+            ]
+          }
+        },
+        "fit_ref": "jiyujia/enveda-075-native-fourier-fit/1",
+        "fit_sha256": "c25333ff53240e9e3becbfac858beaf1f51eccd15a180f77f3a35528c7b2b041",
+        "validation_ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+        "validation_sha256": "0e31b78ca44e6fe8414952339342b8d64c98ef9883c108ce7fc6caadfc7fdb43",
+        "elapsed_s": 3.6518342729999915,
+        "competition_submission": false,
+        "runtime_sha256": "e3b2525e77f6b0963e699a1c86990dcd5ad9e7ba02e836f76746dcf241ef93fa",
+        "epochs": 12,
+        "fp_size": 1024,
+        "seed": 27191
+      },
+      "result_sha256": "dc1efd3fcd0c9d117fd726c7bec88b86569608c21325a88d809aac883e3bf155"
+    }
+  },
+  "checked_utc": "2026-12-01T02:53:58.077490+00:00"
+}

@@ -1,0 +1,195 @@
+{
+  "ref": "jiyujia/enveda-075-riken-engine2-adduct-split/1",
+  "status": "VERIFIED_GRADE",
+  "checked_utc": "2026-11-30T19:59:56.062695+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "inference_mounts": [
+    "jiyujia/enveda-075-riken-fp-uniq-freeze/1",
+    "jiyujia/enveda-075-riken-fp-uniq-rank/1"
+  ],
+  "datasets": [
+    "metric/rdkit-2026-3-3-wheel/1",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/9"
+  ],
+  "runtime_sha256": "3d57bfa3108152b23c4a92ae886d5877182927b206241a3c10e7a0d8a8bb2f00",
+  "metadata_sha256": "81d11a18ec830c89f8730e2f228fa4d4f9acf9c436a58901ef9f00830df274b2",
+  "observer_output": "riken_engine2_adduct_split_seal.json",
+  "method": "Exact 0.512 C32 raw logits. RIKEN FT measured bipolar probes and frozen Main candidate slates; no training or test labels mounted in inference. Scope retrospective because model exposure is unresolved.",
+  "admission": "Kernel version 1 successfully pushed.",
+  "kaggle_status": "COMPLETE",
+  "blind_seal_sha256": "eeb2e704069ba2692ac8c90a719ee3fad03f7bcc5428b8938d42cd86a8618e06",
+  "blind_metrics": {
+    "stock_order_sensitive": 208,
+    "stock_order_sensitive_top1": 2,
+    "separated_order_sensitive": 145,
+    "separated_order_sensitive_top1": 1,
+    "separated_changes_stock": 219,
+    "separated_changes_stock_top1": 7,
+    "candidate_slots": 5174,
+    "scoreable_slots": 5174,
+    "paired_scans": 1437,
+    "single_ce_fallback_scans": 2
+  },
+  "elapsed_seconds": 272.718357076,
+  "grade_ref": "jiyujia/enveda-075-riken-engine2-adduct-split-score/1",
+  "grade_runtime_sha256": "cc7dd7cdbf9624f7c4a3035de44f724b5559912f69b8861826ecd5f3e2009658",
+  "grade_kaggle_status": "COMPLETE",
+  "score_sha256": "db1ecb28c14199e328f2c2ef42441a0076a133e9601930f2c5ef859990107616",
+  "result": {
+    "status": "scored",
+    "cases": 254,
+    "policy": "Select the original measured H+/H− RIKEN FT records and their sealed Main top 25. Use exact released Engine2 fingerprint coordinates and model weights without refitting. Both views preserve the original single-scan computation and fixed candidate memberships. The treatment merges only equal mode/adduct and averages the merged-model responses. Reverse all real scans in an independent arm. FT instrument is a family projection. Official training contains these RIKEN cases and Engine2 training exposure is unresolved. This is a conditional raw fingerprint diagnostic, separate from learned fusion and terminal ranks.",
+    "blind_pin": "eeb2e704069ba2692ac8c90a719ee3fad03f7bcc5428b8938d42cd86a8618e06",
+    "models": {
+      "author_ref": "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence/1",
+      "author_sha256": "13b9660a2acce12c39f34fe5b84bed6d6d7ec5d88805343ed4572a165bc1f897",
+      "model_module_sha256": "86a760b10a75f3b527a75fca8533e030783c3fd542daaca4711e051734914bcd",
+      "features_module_sha256": "e461349b37f5097fa2c2e52cedc0716e6fa26567513bab0bb3841cc37e1d5b4f"
+    },
+    "metrics": {
+      "anchor": {
+        "mrr25": 0.9208661417322835,
+        "top1": 227,
+        "top5": 243,
+        "top25": 245
+      },
+      "stock": {
+        "mrr25": 0.8794996956902127,
+        "top1": 212,
+        "top5": 239,
+        "top25": 245
+      },
+      "stock_reverse": {
+        "mrr25": 0.8820991303762615,
+        "top1": 213,
+        "top5": 239,
+        "top25": 245
+      },
+      "separated": {
+        "mrr25": 0.8821899844041233,
+        "top1": 214,
+        "top5": 238,
+        "top25": 245
+      },
+      "separated_reverse": {
+        "mrr25": 0.8844865723306325,
+        "top1": 215,
+        "top5": 238,
+        "top25": 245
+      }
+    },
+    "comparisons": {
+      "separated_vs_stock": {
+        "delta_mrr25": 0.002690288713910761,
+        "paired_scaffold_ci95": [
+          -0.006352616751157637,
+          0.011765099614142847
+        ],
+        "top1": {
+          "gained": 4,
+          "lost": 2
+        },
+        "top5": {
+          "gained": 0,
+          "lost": 1
+        },
+        "top25": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "separated_vs_stock_reverse": {
+        "delta_mrr25": 9.085402786190166e-05,
+        "paired_scaffold_ci95": [
+          -0.00986895966580676,
+          0.009745080588923384
+        ],
+        "top1": {
+          "gained": 4,
+          "lost": 3
+        },
+        "top5": {
+          "gained": 0,
+          "lost": 1
+        },
+        "top25": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "stock_reverse_vs_stock": {
+        "delta_mrr25": 0.002599434686048859,
+        "paired_scaffold_ci95": [
+          -0.0003816008858339534,
+          0.0071649022453683965
+        ],
+        "top1": {
+          "gained": 1,
+          "lost": 0
+        },
+        "top5": {
+          "gained": 0,
+          "lost": 0
+        },
+        "top25": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "separated_reverse_vs_separated": {
+        "delta_mrr25": 0.002296587926509186,
+        "paired_scaffold_ci95": [
+          0.0,
+          0.0068365068265603575
+        ],
+        "top1": {
+          "gained": 1,
+          "lost": 0
+        },
+        "top5": {
+          "gained": 0,
+          "lost": 0
+        },
+        "top25": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "separated_vs_anchor": {
+        "delta_mrr25": -0.038676157328160064,
+        "paired_scaffold_ci95": [
+          -0.06425402039096731,
+          -0.014353694012964
+        ],
+        "top1": {
+          "gained": 5,
+          "lost": 18
+        },
+        "top5": {
+          "gained": 1,
+          "lost": 6
+        },
+        "top25": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "spectrum_order_changes": {
+      "stock_order_sensitive": 208,
+      "stock_order_sensitive_top1": 2,
+      "separated_order_sensitive": 145,
+      "separated_order_sensitive_top1": 1,
+      "separated_changes_stock": 219,
+      "separated_changes_stock_top1": 7,
+      "candidate_slots": 5174,
+      "scoreable_slots": 5174,
+      "paired_scans": 1437,
+      "single_ce_fallback_scans": 2
+    },
+    "competition_submission": false
+  }
+}

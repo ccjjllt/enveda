@@ -1,0 +1,131 @@
+{
+  "status": "VERIFIED_LENGTH",
+  "ref": "jiyujia/enveda-075-frigid-msg-train-length/1",
+  "runtime_sha256": "8ac7e4c508501fcaa873ca4cfdbb4476b14b7689cf85f440c18d76483c5e3ce2",
+  "metadata_sha256": "483342481c12070159f9275d4df3ef71d582b5ceaeccaa303e78723f08163722",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "jiyujia/enveda-075-frigid-revised-assets/1",
+    "jiyujia/enveda-075-frigid-offline-deps/2",
+    "jiyujia/enveda-075-diffms-mist-training-roster/1"
+  ],
+  "output": "frigid_msg_train_length.json",
+  "mode": "train_only_length",
+  "device": "CPU",
+  "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-frigid-msg-train-length",
+  "eligibility": {
+    "FRIGID": {
+      "paper": "https://arxiv.org/html/2604.16648v3#S5.SS2",
+      "MassSpecGym_ground_truth_formula_top1": 0.0905,
+      "MassSpecGym_ground_truth_formula_top10": 0.1223,
+      "full_refinement_rounds": 10,
+      "prior_native_pilot": "075-frigid-e180121-generation-2026-11-29.json",
+      "prior_native_encoder": "CANOPUS 2M-aug",
+      "prior_native_c41_miss_exact_recoveries": [
+        0,
+        13
+      ],
+      "official_token_training_source": "https://github.com/coleygroup/FRIGID/blob/main/token_models/train_opt_msg.py",
+      "official_token_script_partitions": "train fit; val evaluation",
+      "table5_reference_asset_index": "https://github.com/harrylaucngd/msms-models/blob/main/docs/assets.md",
+      "table5_length_manifest_model_resolved": false,
+      "compared_local_to_this_experiment": "Publisher SAFE tokenizer with formula-only eight length hypotheses. One formula count vector per inferred formula. Learned only from author measured train structures. No structure labels from the outside validation panels."
+    },
+    "MS-GPT-v2": {
+      "paper": "https://arxiv.org/html/2607.23607v2#A2.SS1",
+      "MassSpecGym_known_formula_top1_top10": [
+        0.1022,
+        0.1321
+      ],
+      "MassSpecGym_predicted_top5_formula_top1_top10": [
+        0.0683,
+        0.0858
+      ],
+      "MassSpecGym_50m_scratch_base_known_formula_top1_top10": [
+        0.0888,
+        0.1155
+      ],
+      "public_mirror": "https://github.com/VIKI623/MS-GPT/issues/1",
+      "public_release_limitation": "The checked July bundle documents the legacy encoder and adapter plus 100M pretraining; no exact new 4M adapter or 50M scratch decoder was verified."
+    },
+    "LSM-Gen": {
+      "paper": "https://arxiv.org/html/2611.03308#A5",
+      "availability": "Author reports an in-house decoder and withholds architecture; textually OOD does not certify database absence."
+    }
+  },
+  "checked_utc": "2026-12-01T03:20:55.009646+00:00",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "validated_length_only",
+    "train": 22718,
+    "val_identity_disjoint": 3178,
+    "val_discarded_normalized_identity": 0,
+    "rejected": {
+      "train": {
+        "invalid_or_non_neutral": 5
+      },
+      "val": {
+        "invalid_or_non_neutral": 1
+      }
+    },
+    "scores": {
+      "all_identity_disjoint": {
+        "legacy_grid": {
+          "cases": 3178,
+          "exact_length_fraction": 0.10667086217747011,
+          "within_2_length_fraction": 0.5280050346129641,
+          "nearest_length_mae": 2.55569540591567,
+          "covers_range_fraction": 1.0,
+          "average_sample_length": 67.11599276274386,
+          "average_max_sample_length": 104.47765890497168
+        },
+        "train_only_quantile_grid": {
+          "cases": 3178,
+          "exact_length_fraction": 0.3735053492762744,
+          "within_2_length_fraction": 0.9225928256765261,
+          "nearest_length_mae": 1.0632473253618628,
+          "covers_range_fraction": 0.9405286343612335,
+          "average_sample_length": 69.80050346129642,
+          "average_max_sample_length": 79.70956576463185
+        }
+      },
+      "scaffold_disjoint": {
+        "legacy_grid": {
+          "cases": 2303,
+          "exact_length_fraction": 0.10117238384715588,
+          "within_2_length_fraction": 0.5006513243595311,
+          "nearest_length_mae": 2.6621797655232307,
+          "covers_range_fraction": 1.0,
+          "average_sample_length": 70.46857359965263,
+          "average_max_sample_length": 109.75770733825445
+        },
+        "train_only_quantile_grid": {
+          "cases": 2303,
+          "exact_length_fraction": 0.3721233174120712,
+          "within_2_length_fraction": 0.9283543204515848,
+          "nearest_length_mae": 1.0104211897524968,
+          "covers_range_fraction": 0.9552757273122015,
+          "average_sample_length": 73.23420538428137,
+          "average_max_sample_length": 83.59009986973513
+        }
+      }
+    },
+    "model_sha256": "14b523a62cc2d0ef5f71422eece60e129e699c1aa22d7643161651b97133809d",
+    "author_roster_sha256": "4e9b65cbdd6be420bf1e4461797fe3acce64501f150d8390eddf1ea16a73e29c",
+    "width": 8,
+    "train_folds": [
+      "train"
+    ],
+    "validation_folds": [
+      "val"
+    ],
+    "test_folds": [],
+    "structure_generation": false,
+    "competition_submission": false,
+    "elapsed_seconds": 1035.6972243129999
+  },
+  "result_sha256": "5918f2c6da2b8988e0191439df8733e9ec99c45e50f6c22a1db9c57e36e97653",
+  "readback_source_matches": true
+}

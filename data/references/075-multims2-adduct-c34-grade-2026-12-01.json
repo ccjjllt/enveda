@@ -1,0 +1,337 @@
+{
+  "status": "VERIFIED_SCORE",
+  "ref": "qingyu1232/enveda-075-multims2-adduct-c34-grade/3",
+  "refs": {
+    "asset": {
+      "ref": "qingyu1232/enveda-075-multims2-source/1",
+      "pin": "d6ef4a9f0f1f0447652c6f250746df346574720284dac35f4d1328578efeabae"
+    },
+    "freeze": {
+      "ref": "qingyu1232/enveda-075-multims2-adduct-copy-holdout/1",
+      "pin": "0df258ae71daf56a0c6085304b2a1f86471e81dbf508936c52835ae4ab3b88f4",
+      "source": "multims2",
+      "seal": "multims2_adduct_copy_holdout.json",
+      "roster": "multims2_adduct_blind_pairs.json",
+      "pair_sha256": "17c1fbefc87618c380e7d623a0ca030909c8de7627c7adc4a9f4033251c2acb7"
+    },
+    "freeze_mount": {
+      "ref": "qingyu1232/enveda-075-multims2-adduct-copy-holdout/2",
+      "pin": "34105919e8f95ea3b1f3c73155f0aa8652901adf76c255d8b803b658c95137ba"
+    },
+    "rank": {
+      "ref": "qingyu1232/enveda-075-multims2-adduct-c34-rank/1",
+      "pin": "857faae31b269e73ed03366a1b5d079c37948cb8a05bfbba9ee86a3690f58400"
+    }
+  },
+  "runtime_sha256": "d18d0358a9b596b72c60ce898826dd4d9009c2e649a5fcd8a0fb63464e593210",
+  "metadata_sha256": "8453e92b0d546699cbc6dfb102f8f48761ffa896de5adcce51032bc74c4f2622",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "observer_output": "multims2_adduct_c34_grade.json",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T21:02:58.101461+00:00",
+  "grade_attempts": [
+    {
+      "ref": "qingyu1232/enveda-075-multims2-adduct-c34-grade/1",
+      "runtime_sha256": "1e7885fc4bf79a540095f80b146e7a634b4c262cf8b150b25867b1075d0dbbda",
+      "kaggle_status": "ERROR",
+      "errors": [
+        "ValueError: Frozen artifact differs: multims2_adduct_copy_holdout.json"
+      ],
+      "mounted_census_status": "Grade /1 read bytes differing from its original census pin. Grade /2 explicitly mounts the verified corrected census with identical anonymous roster."
+    },
+    {
+      "ref": "qingyu1232/enveda-075-multims2-adduct-c34-grade/2",
+      "runtime_sha256": "f000ddc761f218a036eedd04b52dee43d3f38834a22f613fa9a425d48e627495",
+      "kaggle_status": "ERROR",
+      "errors": [
+        "ValueError: Wrong sodium did not bind one distinct author identity at the stated gap"
+      ]
+    }
+  ],
+  "control_cohort": "Exactly one independently bound donor per paired control. All authentic arms retained.",
+  "result": {
+    "status": "scored",
+    "refs": {
+      "asset": {
+        "ref": "qingyu1232/enveda-075-multims2-source/1",
+        "pin": "d6ef4a9f0f1f0447652c6f250746df346574720284dac35f4d1328578efeabae"
+      },
+      "freeze": {
+        "ref": "qingyu1232/enveda-075-multims2-adduct-copy-holdout/1",
+        "pin": "0df258ae71daf56a0c6085304b2a1f86471e81dbf508936c52835ae4ab3b88f4",
+        "source": "multims2",
+        "seal": "multims2_adduct_copy_holdout.json",
+        "roster": "multims2_adduct_blind_pairs.json",
+        "pair_sha256": "17c1fbefc87618c380e7d623a0ca030909c8de7627c7adc4a9f4033251c2acb7"
+      },
+      "freeze_mount": {
+        "ref": "qingyu1232/enveda-075-multims2-adduct-copy-holdout/2",
+        "pin": "34105919e8f95ea3b1f3c73155f0aa8652901adf76c255d8b803b658c95137ba"
+      },
+      "rank": {
+        "ref": "qingyu1232/enveda-075-multims2-adduct-c34-rank/1",
+        "pin": "857faae31b269e73ed03366a1b5d079c37948cb8a05bfbba9ee86a3690f58400"
+      }
+    },
+    "measured": {
+      "seen_identity_no_peak_copy_detected": {
+        "identities": 32,
+        "truth_in_fixed_pool": 32,
+        "metrics": {
+          "h_only": {
+            "mrr25": 0.7436395202020202,
+            "top1": 20,
+            "top5": 30,
+            "top25": 32
+          },
+          "stock": {
+            "mrr25": 0.6115256892230576,
+            "top1": 15,
+            "top5": 27,
+            "top25": 31
+          },
+          "stock_rev": {
+            "mrr25": 0.577780695611578,
+            "top1": 13,
+            "top5": 24,
+            "top25": 31
+          },
+          "separated": {
+            "mrr25": 0.6966002747252747,
+            "top1": 18,
+            "top5": 27,
+            "top25": 32
+          }
+        },
+        "separated_vs_stock": {
+          "delta_mrr25": 0.08507458550221708,
+          "ci95": [
+            0.0210122662425294,
+            0.1662352997879314
+          ],
+          "top1_gained": 3,
+          "top1_lost": 0,
+          "top5_gained": 1,
+          "top5_lost": 1,
+          "top25_gained": 1,
+          "top25_lost": 0
+        },
+        "separated_vs_reversed_stock": {
+          "delta_mrr25": 0.11881957911369677,
+          "ci95": [
+            0.04708856298929828,
+            0.20505469816131583
+          ],
+          "top1_gained": 5,
+          "top1_lost": 0,
+          "top5_gained": 3,
+          "top5_lost": 0,
+          "top25_gained": 1,
+          "top25_lost": 0
+        },
+        "reversed_stock_vs_stock": {
+          "delta_mrr25": -0.03374499361147968,
+          "ci95": [
+            -0.08963771254115681,
+            0.012812500000000003
+          ],
+          "top1_gained": 0,
+          "top1_lost": 2,
+          "top5_gained": 1,
+          "top5_lost": 4,
+          "top25_gained": 1,
+          "top25_lost": 1
+        },
+        "separated_vs_h_only": {
+          "delta_mrr25": -0.047039245476745484,
+          "ci95": [
+            -0.10782984376734378,
+            0.007575757575757575
+          ],
+          "top1_gained": 0,
+          "top1_lost": 2,
+          "top5_gained": 1,
+          "top5_lost": 4,
+          "top25_gained": 0,
+          "top25_lost": 0
+        }
+      },
+      "seen_identity_no_peak_copy_detected_wrong_paired": {
+        "identities": 27,
+        "truth_in_fixed_pool": 27,
+        "metrics": {
+          "h_only": {
+            "mrr25": 0.8088477366255143,
+            "top1": 19,
+            "top5": 26,
+            "top25": 27
+          },
+          "stock": {
+            "mrr25": 0.6541539032767103,
+            "top1": 14,
+            "top5": 23,
+            "top25": 26
+          },
+          "stock_rev": {
+            "mrr25": 0.6125548985026109,
+            "top1": 12,
+            "top5": 20,
+            "top25": 26
+          },
+          "separated": {
+            "mrr25": 0.7056708723375391,
+            "top1": 16,
+            "top5": 22,
+            "top25": 26
+          },
+          "stock_wrong": {
+            "mrr25": 0.6487082697227625,
+            "top1": 14,
+            "top5": 22,
+            "top25": 25
+          },
+          "separated_wrong": {
+            "mrr25": 0.6044973544973545,
+            "top1": 12,
+            "top5": 22,
+            "top25": 25
+          }
+        },
+        "separated_vs_stock": {
+          "delta_mrr25": 0.05151696906082871,
+          "ci95": [
+            -0.004038586494726847,
+            0.12839506172839507
+          ],
+          "top1_gained": 2,
+          "top1_lost": 0,
+          "top5_gained": 0,
+          "top5_lost": 1,
+          "top25_gained": 0,
+          "top25_lost": 0
+        },
+        "separated_vs_reversed_stock": {
+          "delta_mrr25": 0.09311597383492808,
+          "ci95": [
+            0.017966540842357832,
+            0.17695473251028807
+          ],
+          "top1_gained": 4,
+          "top1_lost": 0,
+          "top5_gained": 2,
+          "top5_lost": 0,
+          "top25_gained": 0,
+          "top25_lost": 0
+        },
+        "reversed_stock_vs_stock": {
+          "delta_mrr25": -0.04159900477409937,
+          "ci95": [
+            -0.10470894010625693,
+            0.00907706812419575
+          ],
+          "top1_gained": 0,
+          "top1_lost": 2,
+          "top5_gained": 0,
+          "top5_lost": 3,
+          "top25_gained": 0,
+          "top25_lost": 0
+        },
+        "separated_vs_h_only": {
+          "delta_mrr25": -0.10317686428797541,
+          "ci95": [
+            -0.19991633880522772,
+            -0.017729389951612176
+          ],
+          "top1_gained": 0,
+          "top1_lost": 3,
+          "top5_gained": 0,
+          "top5_lost": 4,
+          "top25_gained": 0,
+          "top25_lost": 1
+        },
+        "separated_real_vs_wrong": {
+          "delta_mrr25": 0.10117351784018451,
+          "ci95": [
+            0.02204585537918871,
+            0.19773436440103107
+          ],
+          "top1_gained": 4,
+          "top1_lost": 0,
+          "top5_gained": 1,
+          "top5_lost": 1,
+          "top25_gained": 1,
+          "top25_lost": 0
+        },
+        "stock_real_vs_wrong": {
+          "delta_mrr25": 0.005445633553947815,
+          "ci95": [
+            -0.1007936507936508,
+            0.1140272728373415
+          ],
+          "top1_gained": 2,
+          "top1_lost": 2,
+          "top5_gained": 2,
+          "top5_lost": 1,
+          "top25_gained": 2,
+          "top25_lost": 1
+        },
+        "separated_vs_stock_wrong_views": {
+          "delta_mrr25": -0.04421091522540798,
+          "ci95": [
+            -0.11739513840963117,
+            0.02616747181964573
+          ],
+          "top1_gained": 1,
+          "top1_lost": 3,
+          "top5_gained": 1,
+          "top5_lost": 1,
+          "top25_gained": 1,
+          "top25_lost": 1
+        },
+        "real_vs_wrong_change_from_separation": {
+          "delta_mrr25": 0.0957278842862367,
+          "ci95": [
+            0.026337365772911164,
+            0.17977183846749067
+          ]
+        }
+      }
+    },
+    "acquisition_stability": {
+      "separated_vs_stock": {
+        "identities": 32,
+        "acquisition_groups": 50,
+        "delta_mrr25": 0.09122760828352934,
+        "ci95": [
+          0.025706845238095237,
+          0.1713169642857143
+        ]
+      },
+      "real_vs_wrong_change_from_separation": {
+        "identities": 27,
+        "acquisition_groups": 33,
+        "delta_mrr25": 0.08412554629500982,
+        "ci95": [
+          0.01827055335827266,
+          0.1650457296656127
+        ]
+      }
+    },
+    "paired_acquisition_groups": 50,
+    "wrong_sodium_acquisition_groups": 34,
+    "verified_wrong_sodium_acquisition_groups": 33,
+    "wrong_sodium_binding_counts": {
+      "1": 33,
+      "2": 1
+    },
+    "per_query_labels_exported": false,
+    "competition_submission": false,
+    "competition_test_read": false,
+    "estimand": "Pick the lexicographically first sealed alias per identity. The paired analysis requires exactly one distinct author donor identity with the same peak signature, native energy, dataset and recorded precursor gap. The sensitivity analysis averages acquisitions within identity and bootstraps identities.",
+    "scope_note": "Scan-level mechanism diagnostic on training-seen structures. Both authentic arms were screened against measured training and APEX peak copies."
+  },
+  "aggregate_sha256": "62447f5ce780c5a525485342fb0d12df4e4afdf55b8302fb59dbcbbde5bd08f2"
+}

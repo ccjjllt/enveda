@@ -1,0 +1,680 @@
+{
+  "status": "VERIFIED",
+  "phase": "scored",
+  "prediction_ref": "jiyujia/enveda-075-e18057-single-loss-ce-rank/1",
+  "prediction_mounts": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-e180-native-fpnet-head-views/1",
+    "jiyujia/enveda-075-e18057-energy-graph-coverage/1",
+    "jiyujia/enveda-075-0511-e18057-confirmation/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2"
+  ],
+  "prediction_runtime_sha256": "26a787ff362d8f8cd12169d0f8188532cec820f1ea177f380b6dc675f5ad802a",
+  "prediction_metadata_sha256": "7385141cf87717969725ffa16e22a3b17df7022d4fc2482eab710690cf568cb6",
+  "checked_utc": "2026-11-30T19:28:23.030107+00:00",
+  "device": "CPU",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "watcher": "one-time automatic cleanup",
+  "kernel_status": "COMPLETE",
+  "prediction": {
+    "status": "sealed",
+    "cases": 57,
+    "eligible": 16,
+    "matched": 11,
+    "source_rows": 856464,
+    "source_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "scoreable_positions": 217257,
+    "unscoreable_literals": 0,
+    "empty_candidate_routes": 0,
+    "exclusions": {
+      "cached_extreme_differs_or_uses_stepped_scan": 9,
+      "no_exact_measured_pair": 2
+    },
+    "stock_sha256": "cded7ef840fdff13e824f33c4978049a1d6ff5c3772fbacaa767cf50f409f293",
+    "inputs": {
+      "strict_ref": "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "strict_seal": "d6f567ed8738226a31ac28935d672c94c89913251023784ded7dde002783117a",
+      "cache_ref": "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "cache": "db7b3f8e5c0c94717dcc2b000d2e826c0fd04d501a8282ce503a5a0ded375300",
+      "proposal_ref": "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "proposal": "d9a1ae193d27b194844eb917d2fb1a3f36e316d62b89f77684abbb6d830a63e0",
+      "c34": "0f86122dec37ab6778d9f71f25107876cc11a1b7a59e7b95cf2e077f16bb0d26",
+      "coverage_ref": "jiyujia/enveda-075-e18057-energy-graph-coverage/1",
+      "coverage_sha256": "848faf63551bbc98c1593d45809559c5224cfd6eef82b12b495d2962ba71a293",
+      "head_ref": "jiyujia/enveda-075-e180-native-fpnet-head-views/1",
+      "head_sha256": "f86472588973a8273c76fe396799dbc1ad1f1b59101c1a9cf242add372a41ae3"
+    },
+    "outputs_sha256": "d4440ca589875350dd2fafd139e0a0e3a9e7198026670b5b5fc15983f240ebea",
+    "no_labels": true,
+    "competition_submission": false,
+    "seconds": 407.59982401800005,
+    "policy": "Use unchanged strict PubChem CID literals, the union of four frozen blind proposal routes and original neutral 10 ppm gate. Admit anonymous queries with a sealed same-ion single water-loss exact lowest/highest measured CE pair. Use the sealed C34 three-head mean logits for each endpoint. Exclude groups where that archive averaged different CE levels or the selected extremes differ from the sealed ordered acquisition pair. Keep all-scan C34, low, high and linear equal score mean controls. Interleave independently deduplicated low and high orders in equal turns, starting with low. Consensus minimizes the worst of the two view ranks, then their sum, and breaks ties by source CID. The wrong arm keeps the true low view and substitutes distinct same-ion high CE, matching formula-independent measured high CE and scan counts within 10 Da. All arms use the same candidates. No labels or fitting in ranking. The independent scorer also reports the oracle union of two separately budgeted Top25s and the original stock protection."
+  },
+  "prediction_seal_sha256": "03131ad4c48b367343631b61b8fb93a9feca13a93dceddf6f784133fbb90f049",
+  "grade_ref": "jiyujia/enveda-075-e18057-single-loss-ce-rank-score/1",
+  "grade_mounts": [
+    "jiyujia/enveda-075-e18057-single-loss-ce-rank/1",
+    "jiyujia/enveda-075-e180-nonprotonated-select/2"
+  ],
+  "grade_runtime_sha256": "1abfe2bbe4832d7d4473cd1ff7fabc128142e29ee39dd130912d2ac2fc8774a4",
+  "grade_metadata_sha256": "9257a5df4d71282373d6b6aadfaddbb2af1a1988ea71e9089bcd4b560339996d",
+  "result_sha256": "6c6e976949a0d68d8797fba312a3115bc0f3601d45b582b126ab52a93529a6e7",
+  "result": {
+    "status": "scored",
+    "competition_submission": false,
+    "cases": 57,
+    "policy": "Use unchanged strict PubChem CID literals, the union of four frozen blind proposal routes and original neutral 10 ppm gate. Admit anonymous queries with a sealed same-ion single water-loss exact lowest/highest measured CE pair. Use the sealed C34 three-head mean logits for each endpoint. Exclude groups where that archive averaged different CE levels or the selected extremes differ from the sealed ordered acquisition pair. Keep all-scan C34, low, high and linear equal score mean controls. Interleave independently deduplicated low and high orders in equal turns, starting with low. Consensus minimizes the worst of the two view ranks, then their sum, and breaks ties by source CID. The wrong arm keeps the true low view and substitutes distinct same-ion high CE, matching formula-independent measured high CE and scan counts within 10 Da. All arms use the same candidates. No labels or fitting in ranking. The independent scorer also reports the oracle union of two separately budgeted Top25s and the original stock protection.",
+    "prediction_sha256": "03131ad4c48b367343631b61b8fb93a9feca13a93dceddf6f784133fbb90f049",
+    "labels_sha256": "d6229ce63e97928c5fb80ff61af83e90c8704600224ac37ffff92f71b3d04552",
+    "groups": {
+      "all_eligible": {
+        "cases": 16,
+        "direct": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "either_view_oracle": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.0625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.0625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 0,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.008928571428571428,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          }
+        },
+        "hybrid": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.015625,
+            "gained25": 0,
+            "lost25": 0
+          }
+        }
+      },
+      "primary_single_loss": {
+        "cases": 12,
+        "direct": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.041666666666666664,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.041666666666666664,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "either_view_oracle": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.08333333333333333,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.08333333333333333,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.041666666666666664,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 0,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.011904761904761904,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.027777777777777776,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          }
+        },
+        "hybrid": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.020833333333333332,
+            "gained25": 0,
+            "lost25": 0
+          }
+        }
+      },
+      "matched_wrong": {
+        "cases": 11,
+        "direct": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.045454545454545456,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.045454545454545456,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "either_view_oracle": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.09090909090909091,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.09090909090909091,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.045454545454545456,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 0,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.012987012987012986,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.0303030303030303,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_consensus": {
+            "top5": 0,
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0,
+            "gained25": 0,
+            "lost25": 1
+          },
+          "wrong_interleave": {
+            "top5": 0,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.006993006993006993,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_pair_mean": {
+            "top5": 0,
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0,
+            "gained25": 0,
+            "lost25": 1
+          }
+        },
+        "hybrid": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.022727272727272728,
+            "gained25": 0,
+            "lost25": 0
+          }
+        }
+      },
+      "primary_matched_wrong": {
+        "cases": 8,
+        "direct": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.0625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.0625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "either_view_oracle": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.0625,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 0,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.017857142857142856,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.041666666666666664,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_consensus": {
+            "top5": 0,
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0,
+            "gained25": 0,
+            "lost25": 1
+          },
+          "wrong_interleave": {
+            "top5": 0,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.009615384615384616,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_pair_mean": {
+            "top5": 0,
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0,
+            "gained25": 0,
+            "lost25": 1
+          }
+        },
+        "hybrid": {
+          "c34": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "high": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "low": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "stock": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_consensus": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_interleave": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          },
+          "wrong_pair_mean": {
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.03125,
+            "gained25": 0,
+            "lost25": 0
+          }
+        }
+      }
+    }
+  }
+}

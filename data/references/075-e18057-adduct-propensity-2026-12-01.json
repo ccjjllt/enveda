@@ -1,0 +1,271 @@
+{
+  "status": "VERIFIED_SCORE",
+  "ref": "jiyujia/enveda-075-e18057-adduct-propensity/2",
+  "runtime_sha256": "2458ce8003a1d06551b85b60f6d0ebc498102a4ec05168ce5ad2dc9eb32906f5",
+  "metadata_sha256": "621246d1d524d36348c945eda9fc9cd042b236c4a565221090990b3c855339c5",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+    "jiyujia/enveda-075-e18057-c34-query-cache/1",
+    "jiyujia/enveda-075-los-blind-formula-proposals/2",
+    "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+    "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+    "jiyujia/enveda-075-pubchem-e18057-allfp/1"
+  ],
+  "outputs": [
+    "e18057_adduct_propensity_seal.json",
+    "e18057_adduct_propensity_orders.json"
+  ],
+  "observer_output": "e18057_adduct_propensity_seal.json",
+  "device": "CPU",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T21:24:48.812390+00:00",
+  "superseded_attempt": {
+    "status": "BLIND_TERMINAL_UNVERIFIED",
+    "ref": "jiyujia/enveda-075-e18057-adduct-propensity/1",
+    "runtime_sha256": "29aad6c60afd819cf66d4c0bc21c30146990217dd20be618f533f25d52825d7f",
+    "metadata_sha256": "621246d1d524d36348c945eda9fc9cd042b236c4a565221090990b3c855339c5",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-pubchem-e18057-direct-resolve/1",
+      "jiyujia/enveda-075-e18057-c34-query-cache/1",
+      "jiyujia/enveda-075-los-blind-formula-proposals/2",
+      "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+      "jiyujia/enveda-075-e180-nonprotonated-blind/2",
+      "jiyujia/enveda-075-pubchem-e18057-allfp/1"
+    ],
+    "outputs": [
+      "e18057_adduct_propensity_seal.json",
+      "e18057_adduct_propensity_orders.json"
+    ],
+    "observer_output": "e18057_adduct_propensity_seal.json",
+    "device": "CPU",
+    "kaggle_status": "ADMITTED",
+    "checked_utc": "2026-11-30T21:03:52.635540+00:00",
+    "checked_candidate_policy": "Whole strict fixed native 10 ppm formula union with identical CID ties and one weight per training identity.",
+    "validation_controls": [
+      "formula-only",
+      "identity-level adduct sets permuted within acquisition scope and 20 Da",
+      "exact C34 native rank"
+    ],
+    "blind_kaggle_status": "ERROR",
+    "errors": [
+      "NameError: name 'io' is not defined. Did you mean: 'id'? Or did you forget to import 'io'?"
+    ]
+  },
+  "validation_controls": [
+    "formula-only",
+    "identity-level adduct sets permuted within acquisition scope and 20 Da",
+    "exact C34 native rank"
+  ],
+  "checked_candidate_policy": "Whole strict fixed native 10 ppm formula union with identical CID ties and one weight per training identity.",
+  "blind_kaggle_status": "COMPLETE",
+  "result": {
+    "status": "sealed",
+    "policy": "Estimate the distribution of recorded ions conditional on membership in the three supported positive adducts and the same July Enveda-180 timsTOF acquisition regime. Fit on the already sealed identity- and generic-scaffold-separated inventory, omitting every formula proposed on the blind 57 and the reserved validation formulas. Remove repeated acquisitions: each compound has weight one split equally among its recorded ions. Compare identical ridge models using composition only, composition and explicit graph motifs, and the latter with identity-level adduct sets reassigned inside deterministic 20 Da neutral mass bins. Rank the same complete strict 10 ppm PubChem formula union, retaining 100 unique author-metric identities in each arm, with identical CID ties. Recover the exact union C34 head from sealed per-route heads. Grade primary recorded adduct strata separately and report MRR@25 and Top5 against formula, shuffled and C34 controls. The propensity arm receives no fragment peaks or held structure labels. This models recorded acquisitions, not universal adduct chemistry.",
+    "fit": {
+      "training_identities": 403,
+      "validation_identities": 161,
+      "training_adducts": {
+        "[M-2H2O+H]+": 94,
+        "[M-H2O+H]+": 235,
+        "[M+NH4]+": 76
+      },
+      "validation_adducts": {
+        "[M-H2O+H]+": 97,
+        "[M-2H2O+H]+": 30,
+        "[M+NH4]+": 35
+      },
+      "singleton_sham_bins": 0,
+      "changed_sham_adduct_set": 228,
+      "blocked_blind_formulas": 286,
+      "validation_formula_count": 135,
+      "status": "fitted",
+      "validation_log_loss": {
+        "structure": 0.8844371615750498,
+        "formula": 0.8659370641207715,
+        "shuffled": 1.0311840035151392
+      }
+    },
+    "source_rows": 856464,
+    "cases": 57,
+    "eligible_cases": 51,
+    "ion_groups": 51,
+    "candidate_literal_scores": 745058,
+    "examined": 690106,
+    "strict_sha256": "13ebf38c7c46aec77620deff3c2a8af17c267350947e55d42e954a16c73ee840",
+    "ranks_sha256": "79ccb80eed215dff2e8f89983fc718ae4e33ae1c4a866d2753c53ddab4cb4c44",
+    "evaluation_labels_mounted": false,
+    "propensity_uses_fragment_peaks": false,
+    "competition_submission": false,
+    "seconds": 988.289590155
+  },
+  "aggregate_sha256": "253797730ebe520de98e3a374978d3fd0653f06ae6a8cf7270b82b390a43c5c2",
+  "grade_package": {
+    "status": "PACKAGED",
+    "ref": "jiyujia/enveda-075-e18057-adduct-propensity-score/1",
+    "runtime_sha256": "35af534835423e95a1b9be1e6ce02f0dede4766d07997352bd478912b00f73de",
+    "metadata_sha256": "18f62d3d48d9e7afbb1c188a677fc02944482a215ceccb5cf1f450bc2fadc4c4",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [
+      "jiyujia/enveda-075-e18057-adduct-propensity/2",
+      "jiyujia/enveda-075-e180-nonprotonated-select/2",
+      "jiyujia/enveda-075-0511-e18057-score/1"
+    ],
+    "outputs": [
+      "e18057_adduct_propensity_score.json"
+    ],
+    "observer_output": "e18057_adduct_propensity_score.json",
+    "device": "CPU"
+  },
+  "grade_ref": "jiyujia/enveda-075-e18057-adduct-propensity-score/1",
+  "grade_kaggle_status": "COMPLETE",
+  "grade_result": {
+    "status": "scored",
+    "blind_pin": "253797730ebe520de98e3a374978d3fd0653f06ae6a8cf7270b82b390a43c5c2",
+    "groups": {
+      "[M-H2O+H]+": {
+        "cases": 21,
+        "metrics": {
+          "c34": {
+            "top1": 0,
+            "top5": 1,
+            "top25": 1,
+            "top100": 1,
+            "mrr25": 0.023809523809523808
+          },
+          "structure": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "formula": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "shuffled": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          }
+        }
+      },
+      "combined": {
+        "cases": 45,
+        "metrics": {
+          "c34": {
+            "top1": 0,
+            "top5": 1,
+            "top25": 1,
+            "top100": 2,
+            "mrr25": 0.011111111111111112
+          },
+          "structure": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "formula": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "shuffled": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          }
+        }
+      },
+      "[M+NH4]+": {
+        "cases": 15,
+        "metrics": {
+          "c34": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 1,
+            "mrr25": 0.0
+          },
+          "structure": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "formula": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "shuffled": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          }
+        }
+      },
+      "[M-2H2O+H]+": {
+        "cases": 9,
+        "metrics": {
+          "c34": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "structure": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "formula": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          },
+          "shuffled": {
+            "top1": 0,
+            "top5": 0,
+            "top25": 0,
+            "top100": 0,
+            "mrr25": 0.0
+          }
+        }
+      }
+    },
+    "competition_submission": false,
+    "individual_rows_exported": false,
+    "policy": "Estimate the distribution of recorded ions conditional on membership in the three supported positive adducts and the same July Enveda-180 timsTOF acquisition regime. Fit on the already sealed identity- and generic-scaffold-separated inventory, omitting every formula proposed on the blind 57 and the reserved validation formulas. Remove repeated acquisitions: each compound has weight one split equally among its recorded ions. Compare identical ridge models using composition only, composition and explicit graph motifs, and the latter with identity-level adduct sets reassigned inside deterministic 20 Da neutral mass bins. Rank the same complete strict 10 ppm PubChem formula union, retaining 100 unique author-metric identities in each arm, with identical CID ties. Recover the exact union C34 head from sealed per-route heads. Grade primary recorded adduct strata separately and report MRR@25 and Top5 against formula, shuffled and C34 controls. The propensity arm receives no fragment peaks or held structure labels. This models recorded acquisitions, not universal adduct chemistry."
+  },
+  "grade_aggregate_sha256": "5778a0f80d252fc378f0d2e74644bc0ecb2a7d2a6a36feeeeb043615a8b5c8b0"
+}

@@ -1,0 +1,135 @@
+{
+  "status": "VERIFIED_TERMINAL",
+  "ref": "zhuating/enveda-075-multims2-v80-c34-terminal-stock/1",
+  "runtime_sha256": "ab94af6a8a1a442029d9d1aaf41d1971b5ed37da76e82ba9f81584e1fa8ded4d",
+  "metadata_sha256": "18a2c5541039d33f624dbb02a70684f8e548a77f8d45b21bf17a052de02a72c4",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "popwenman/casmi26-scorer-train-v80/1",
+    "zhuating/enveda-075-multims2-v80-acquisition-relay/1"
+  ],
+  "base_ref": "qingyu1232/enveda-075-v80-parent-parallel/1",
+  "base_sha256": "c68119ce14908cea76f2c82acbb06ae63cce9fb85a1b0dee4e7db8adac07542d",
+  "bridge_ref": "zhuating/enveda-075-multims2-v80-acquisition-relay/1",
+  "bridge_sha256": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177",
+  "recipe": "stock",
+  "blocked_sources": [
+    "multims2",
+    "zamboni",
+    "msv000099369",
+    "nist"
+  ],
+  "cases": 32,
+  "spectra": 64,
+  "device": "NvidiaTeslaT4",
+  "official_test_read": false,
+  "outputs": [
+    "multims2_v80_c34_terminal_seal.json",
+    "submission.csv",
+    "submission_before_vt.csv",
+    "multims2_v80_c34_counts.json"
+  ],
+  "arm": "stock",
+  "remote_timeout_seconds": 10800,
+  "relay": {
+    "status": "VERIFIED_RELAY",
+    "ref": "zhuating/enveda-075-multims2-v80-acquisition-relay/1",
+    "runtime_sha256": "8567cd9a78c1695c867606ded3e8bcc47154dac40cc9957e0ce5650fbefd5f0f",
+    "metadata_sha256": "7e0992c9b41079322f33f85cf5bf42c7d77d248623b24c08eedfcc7262076e67",
+    "private": true,
+    "internet": false,
+    "competition_submission": false,
+    "mounts": [],
+    "bridge_sha256": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177",
+    "device": "CPU",
+    "output_sha256": {
+      "test.parquet": "9a6139e5704405e21e2ad113d7f07d5f4a5c38f14022a6c8d3d29d084547eb5a",
+      "sample_submission.csv": "19b9a7c06aaf2a28eea7e71d0f3872dffd0b23fa0c6e16613202aab85150c421",
+      "acquisition_bridge_seal.json": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177"
+    },
+    "labels_mounted": false,
+    "cases": 32,
+    "spectra": 64,
+    "kaggle_status": "COMPLETE",
+    "checked_utc": "2026-11-30T21:25:36.918690+00:00",
+    "source_ref": "qingyu1232/enveda-075-multims2-v80-acquisition-bridge/1",
+    "source_access_from_relay_owner": 403
+  },
+  "static_arm_delta": {
+    "outer_cell": 5,
+    "inner_cell": 34,
+    "seal_cell_recipe_label": 31
+  },
+  "verified_owner_custody": {
+    "owner": "zhuating",
+    "gpu_seconds_available": 79323.068319,
+    "qingyu1232_gpu_seconds_available": 38713.66,
+    "qingyu1232_gpu_used_by_replay": false,
+    "qingyu1232_formal_reset_utc": "2026-12-01T00:00:00Z",
+    "owner_readback_403_from_origin": true
+  },
+  "evaluation_scope": "32 canonical seen-identity groups, 64 authentic H/Na spectra, no truth labels",
+  "checked_utc": "2026-11-30T22:29:26.263126+00:00",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "complete_terminal",
+    "recipe": "stock",
+    "bridge_ref": "zhuating/enveda-075-multims2-v80-acquisition-relay/1",
+    "bridge_sha256": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177",
+    "observed_hashes": {
+      "submission.csv": "0b8c59c77ce000746ace89c5bfd707e79bcb2d7bb3bcc7791f93511ff0eb3e0f",
+      "submission_before_vt.csv": "33c9506c1f88aee496d8ae9ebdf0a4632c12e412033ded0eacac3c999683d010",
+      "pc_lists.json": "29a8c269e17288a11b70b952e89b93217f617b759bef274d1c93936e51d44b6c",
+      "multims2_v80_c34_counts.json": "08ad1cb899b2af00bcc8707bb06638ea187128818ea6cf6175d55f6a7f9af4fb",
+      "acquisition_bridge_seal.json": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177",
+      "four_reference_audit.json": "6d68c01d137fbb612f369d7c508d5e9e7e5562356e042611714d6c0f6e0890e1",
+      "four_inner_reference.json": "cbdb9d23544d88492a3a944ad3d9f78242ca84bc49973ce0de4924c44c965915",
+      "multims2_v80_apex_mask.json": "3c793ae9fe38edb1430fcb13181b294ef3c5dc93c9bb18889cca80d2ace158c2",
+      "vt_parent_multirebuilt.json": "6e54e62b26d12d0a940aeba8091be2d0849ac6435d63d81d25105c0381425a79",
+      "execution_receipt.json": "628227428881b1a02e137be0028fb1114a6d3f6e905adc14161bf8a8db558f29",
+      "v43_execution_receipt.json": "af3369551c25e34507d04dd79dc9ee4f5020ce0e9dc33187b567ee0466b4304b"
+    },
+    "missing": [],
+    "rows": {
+      "submission.csv": 32,
+      "submission_before_vt.csv": 32
+    },
+    "c34_counts": {
+      "attempted": 32,
+      "candidate_lists": 32,
+      "nonempty_candidate_lists": 32,
+      "paired_attempted": 32,
+      "paired_scored": 32,
+      "scored": 32
+    },
+    "blocked_sources": [
+      "multims2",
+      "zamboni",
+      "msv000099369",
+      "nist"
+    ],
+    "cases": 32,
+    "spectra": 64,
+    "processed_molecules": 32,
+    "placeholder_rows": 0,
+    "main_errors": 0,
+    "scoring_path": true,
+    "competition_submission": false,
+    "official_test_read": false,
+    "labels_mounted": false
+  },
+  "output_sha256": {
+    "multims2_v80_c34_terminal_seal.json": "7699a5bf2b1b924417bf5e15302c89b0fbbe698805fd755246f08c65bc97e2f4",
+    "submission.csv": "0b8c59c77ce000746ace89c5bfd707e79bcb2d7bb3bcc7791f93511ff0eb3e0f",
+    "submission_before_vt.csv": "33c9506c1f88aee496d8ae9ebdf0a4632c12e412033ded0eacac3c999683d010",
+    "multims2_v80_c34_counts.json": "08ad1cb899b2af00bcc8707bb06638ea187128818ea6cf6175d55f6a7f9af4fb",
+    "acquisition_bridge_seal.json": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177",
+    "four_reference_audit.json": "6d68c01d137fbb612f369d7c508d5e9e7e5562356e042611714d6c0f6e0890e1",
+    "four_inner_reference.json": "cbdb9d23544d88492a3a944ad3d9f78242ca84bc49973ce0de4924c44c965915",
+    "multims2_v80_apex_mask.json": "3c793ae9fe38edb1430fcb13181b294ef3c5dc93c9bb18889cca80d2ace158c2",
+    "vt_parent_multirebuilt.json": "6e54e62b26d12d0a940aeba8091be2d0849ac6435d63d81d25105c0381425a79"
+  },
+  "aggregate_sha256": "7699a5bf2b1b924417bf5e15302c89b0fbbe698805fd755246f08c65bc97e2f4"
+}

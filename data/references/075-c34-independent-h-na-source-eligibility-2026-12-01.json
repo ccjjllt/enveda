@@ -1,0 +1,105 @@
+{
+  "status": "NO_ELIGIBLE_INDEPENDENT_C34_COHORT",
+  "checked_utc": "2026-11-30T21:21:32Z",
+  "scope": "公开作者原始或导出数据的许可、来源、采集元数据与 H/Na 配对核查。可见谱仅按元数据计数。",
+  "competition_test_read": false,
+  "kaggle_run": false,
+  "scoring_run": false,
+  "training_overlap_and_apex_eligibility": "not_measured",
+  "sources": {
+    "MTBLS9587": {
+      "status": "NO_PUBLIC_DEPOSIT_BYTES_VERIFIED",
+      "publication": "https://doi.org/10.1002/ansa.70038",
+      "repository": "https://www.ebi.ac.uk/metabolights/MTBLS9587",
+      "ftp_directory": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9587/",
+      "publication_license": "CC BY 4.0",
+      "deposit_license": null,
+      "standards_reported": 31,
+      "fixed_collision_energies_eV_reported": [10, 20, 30, 40],
+      "anonymous_checks": {
+        "study_api_files_and_metadata_http": 401,
+        "public_study_api_http": 404,
+        "published_ftp_directory_http": 404,
+        "published_ftp_investigation_http": 404,
+        "published_ftp_controls_http": {"MTBLS1": 200, "MTBLS3097": 200}
+      },
+      "sha256": null,
+      "missing": ["公开可取的原始谱或作者导出", "数据许可", "逐扫描的结构、原始文件、批次和实际碰撞能量"],
+      "note": "论文报告了两组标准品中的真实 H/Na 采集与固定能量。数据可用性声明要求向作者提出合理请求。"
+    },
+    "MSV000084118": {
+      "status": "AUTHENTIC_ION_PAIR_WITNESSES_WITHOUT_STRUCTURAL_GROUND_TRUTH",
+      "publication": "https://doi.org/10.1038/s41467-021-23953-9",
+      "dataset": "https://doi.org/10.25345/C52M1Q",
+      "manifest": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=a13ac7b7be10421c8a168176752cc586",
+      "license": "CC0 1.0",
+      "instrument": "Thermo Q Exactive Orbitrap",
+      "acquisition": "300 种 NIH NCGC 标准的混合物，水对照、柱后乙酸铵与乙酸钠条件各三次技术重复。DDA 正离子阶梯式 20/30/40% NCE。",
+      "download_endpoint": "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile",
+      "download_query": {"file_prefix": "f.MSV000084118/other/", "forceDownload": true},
+      "files": {
+        "Salt_addition_GNPS_output.mgf": {"bytes": 377064, "sha256": "bae3d3dd0cff705b2f7e7be5d12e40150df22669e19391311d6bf659f92680ee"},
+        "Salt_addition_GNPS_output_quant.csv": {"bytes": 415583, "sha256": "8d649fe254bda6b057e4287bbb128628f71cc1998041227dfbd7768e814893da"},
+        "Salt_addition_GNPS_output_edges_msannotation.csv": {"bytes": 19412, "sha256": "f9d925830f50cf5768e250539afdc043ad7234debed8303e092ce7607f44cb67"},
+        "Salt_addition_SIRIUS_output.mgf": {"bytes": 7342824, "sha256": "729896e0a8b0ded6fe5e90d48c64afba42657edca2cf57cc30e80b83608a017b"},
+        "Meta_Data_1_Salt-addition.txt": {"bytes": 514, "sha256": "e93822d513ed2f8b663882ff3055b36b9ce3cade62a20cd89ab9f23e8d260ddb"},
+        "ProteoSAFe-FEATURE-BASED-MOLECULAR-NETWORKING-e6f2e4e2-download_cytoscape_data/DB_result/bdc1e4ef54424877937a1db7b99e996e.tsv": {"bytes": 62787, "sha256": "b23085b943e27a7a507db1639cb3cc28a6363f167ccff40a7a8162e656e32c7d"}
+      },
+      "observed": {
+        "gnps_export_features": 2198,
+        "h_na_direct_feature_edges": 102,
+        "ion_network_ids_with_h_and_na": 98,
+        "sirius_all_ms_level_records": 17982,
+        "sirius_available_fields": ["FILENAME", "SCANS", "MSLEVEL", "FEATURE_ID", "ION", "COMPOUND_ID", "COMPOUND_MASS"]
+      },
+      "missing": ["从标准品到特征或原始扫描的可验证结构映射", "独立结构真值", "逐扫描实际碰撞能量", "单一能量的碎裂谱"],
+      "note": "SIRIUS 为逐运行谱保留文件名和扫描字段。GNPS 导出将特征号放在 SCANS 中，定量表仅保留各运行峰面积。COMPOUND_ID 是离子网络内部编号，结构表来自谱库相似匹配。柱后加盐条件须单列。"
+    },
+    "EMBL-MCF-2.0": {
+      "status": "SMALL_STEPPED_ENERGY_WITNESS_SET",
+      "publication": "https://doi.org/10.1007/s11306-024-02176-1",
+      "license_source": "https://www.embl.org/groups/metabolomics/instrumentation-and-software/",
+      "license": "CC BY 4.0",
+      "positive_msp": {
+        "url": "https://drive.usercontent.google.com/download?id=1WyUWoKDoAsJp13hSeLkjkWOOCPfGO3cL&export=download&confirm=t",
+        "bytes": 111013,
+        "sha256": "2e8be7f5169acd192a4211246434bd8b05093640f025487864ba1bebcb175a92"
+      },
+      "instrument": "Thermo Orbitrap Exploris 240",
+      "acquisition": "标准品混合物，低吸附 HILIC，阶梯式 30/50/70% NCE。",
+      "observed": {"h_headers": 165, "na_headers": 11, "matched_connectivity_same_reported_stepped_setting": 9},
+      "missing": ["逐谱原始文件、注射和扫描号", "H/Na 同批证明", "单一能量的碎裂谱"]
+    },
+    "LibGen-HCD": {
+      "status": "FIXED_NCE_WITNESSES_WITHOUT_RUN_BINDING",
+      "publication": "https://doi.org/10.1021/acs.analchem.3c02263",
+      "library": "https://mona.fiehnlab.ucdavis.edu/spectra/browse?query=tags.text%3A%27HCD_natural_product_library%27",
+      "license_source": "https://pubchem.ncbi.nlm.nih.gov/source/22043",
+      "license": "CC BY 4.0",
+      "author_submission_example": "https://mona.fiehnlab.ucdavis.edu/rest/spectra/Bruker_HCD_library000791",
+      "submitter": "Fanzhou Kong, UC Davis",
+      "author_origin": "hcd_lib.msp",
+      "instrument_reported": "Thermo Orbitrap IQ-X",
+      "acquisition": "标准按每组 25 种非同分异构物配制，论文 HCD 方法使用固定 30 NCE。配套 EAD-CID 和 UVPD 库未计入。",
+      "public_api_pages": [
+        {"page": 0, "size": 1000, "records": 1000, "bytes": 10721535, "sha256": "da7b530244343b26cf224e08ca1b85af85e9386f7e604b0f9950eb000f51b341"},
+        {"page": 1, "size": 1000, "records": 947, "bytes": 10350586, "sha256": "9a9c1e8e42c2eedd189f54c30de9181ffda56ddd945f14dbd7f3dfbeda974c49"}
+      ],
+      "public_api": "https://mona.fiehnlab.ucdavis.edu/rest/spectra/search",
+      "public_api_query": "tags.text:'HCD_natural_product_library'",
+      "observed": {
+        "records": 1947,
+        "h_headers": 461,
+        "na_headers": 100,
+        "h_or_na_precursor_mass_delta_over_5ppm": 0,
+        "paired_full_inchikeys": 27,
+        "paired_connectivity": 26,
+        "paired_within_0_02_min": {"full_inchikey": 16, "connectivity": 15},
+        "paired_within_0_05_min": {"full_inchikey": 21, "connectivity": 20},
+        "paired_within_0_1_min": {"full_inchikey": 25, "connectivity": 24}
+      },
+      "missing": ["逐谱原始文件、注射批次、扫描号和实际碰撞能量", "H/Na 同批证明"],
+      "note": "原始采集文件需向作者申请。以完整 InChIKey 和两个离子的原始 RT 计数，每个连接结构最多计一次。"
+    }
+  }
+}

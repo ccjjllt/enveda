@@ -1,0 +1,83 @@
+{
+  "ref": "qingyu1232/enveda-075-multims2-v80-acquisition-bridge/1",
+  "runtime_sha256": "d20801b068befd5a1d15628c4beb8c898e907b2077aaa566339bce909a170ab8",
+  "metadata_sha256": "48b6908261c5f832b5ba4a7c31026b6d7c4a84f57f262b049f33eb1360bb676e",
+  "observer_output": "acquisition_bridge_seal.json",
+  "device": "CPU",
+  "internet": false,
+  "private": true,
+  "competition_submission": false,
+  "labels_exported": false,
+  "mounts": [
+    "qingyu1232/enveda-075-multims2-adduct-copy-holdout/2",
+    "qingyu1232/enveda-075-multims2-source/1"
+  ],
+  "status": "VERIFIED_BRIDGE",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T21:19:38.266036+00:00",
+  "cases_expected": 32,
+  "scans_expected": 64,
+  "source_paper": "https://doi.org/10.1093/gigascience/giag069",
+  "borrowed_identity_scope": "One authentic H/Na pair per normalized identity. Truth used only for deduplication and excluded from outputs.",
+  "result": {
+    "status": "BRIDGED",
+    "cases": 32,
+    "scans": 64,
+    "input_fields": [
+      "molecule_id",
+      "spectrum_id",
+      "precursor_mz",
+      "adduct",
+      "ionization_mode",
+      "collision_energy_ev",
+      "ms2_mzs",
+      "ms2_normalized_intensities",
+      "instrument_type",
+      "collision_energy_orig",
+      "collision_energy_orig_units",
+      "base_peak_intensity"
+    ],
+    "native_instrument": "SCIEX ZenoTOF 7600",
+    "instrument_mapping": "QTOF",
+    "source_paper": "https://doi.org/10.1093/gigascience/giag069",
+    "scan_eV": {
+      "40.0": 20,
+      "60.0": 32,
+      "20.0": 12
+    },
+    "adducts": {
+      "[M+H]+": 32,
+      "[M+Na]+": 32
+    },
+    "source_holdout": [
+      "multims2",
+      "zamboni",
+      "msv000099369",
+      "nist"
+    ],
+    "selection": "Lexicographically first sealed authentic pair per normalized identity. Matches the core C34 comparison.",
+    "scope": "seen_identity_no_peak_copy_detected",
+    "source_pins": {
+      "freeze": {
+        "ref": "qingyu1232/enveda-075-multims2-adduct-copy-holdout/2",
+        "pin": "34105919e8f95ea3b1f3c73155f0aa8652901adf76c255d8b803b658c95137ba",
+        "roster_pin": "17c1fbefc87618c380e7d623a0ca030909c8de7627c7adc4a9f4033251c2acb7",
+        "file": "multims2_adduct_copy_holdout.json",
+        "roster": "multims2_adduct_blind_pairs.json"
+      },
+      "asset": {
+        "ref": "qingyu1232/enveda-075-multims2-source/1",
+        "pin": "d6ef4a9f0f1f0447652c6f250746df346574720284dac35f4d1328578efeabae"
+      }
+    },
+    "labels_exported": false,
+    "wrong_spectra_exported": false,
+    "competition_submission": false,
+    "competition_test_read": false,
+    "output_sha256": {
+      "test.parquet": "9a6139e5704405e21e2ad113d7f07d5f4a5c38f14022a6c8d3d29d084547eb5a",
+      "sample_submission.csv": "19b9a7c06aaf2a28eea7e71d0f3872dffd0b23fa0c6e16613202aab85150c421"
+    }
+  },
+  "aggregate_sha256": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177"
+}

@@ -1,0 +1,398 @@
+{
+  "status": "VERIFIED_SCORE",
+  "competition_submission": false,
+  "stages": {
+    "blind": {
+      "ref": "zhuating/enveda-075-msg-peak-intensity-null-blind/1",
+      "outputs": [
+        "msg_intensity_null_candidates.json",
+        "msg_intensity_null_seal.json"
+      ],
+      "mounts": [
+        "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+        "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-blind/1"
+      ],
+      "private": true,
+      "internet": false,
+      "device": "CPU",
+      "competition_submission": false,
+      "runtime_sha256": "644271c44348a8a758505ed9565e6b8d466cd8eca3551aaea7f652e5b336af0f",
+      "metadata_sha256": "cfc18aab0926e4a36f83b37c1a89fdaf70666f51c135cb90fa4ede27eaac0969",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-msg-peak-intensity-null-blind",
+      "status": "VERIFIED",
+      "kaggle_status": "COMPLETE",
+      "last_status_detail": "SSLError",
+      "aggregate_sha256": "04f42718ad6c8011676f590fde3bbc3312e0d3cb94447356a823990048f7ea44",
+      "result": {
+        "candidates_sha256": "b9960145c4787304f4f415b1d4e65a179e142eb16f3c3ac6d701564b39b5622b",
+        "cases": 1335,
+        "competition_submission": false,
+        "counts": {
+          "adjusted_candidate_scores": 431,
+          "conditioned_query_views": 288,
+          "public_physical_references": 5436,
+          "public_query_reference_pairs": 5389,
+          "public_unusable_core": 167,
+          "reference_best_not_significant_at_05": 231,
+          "selected_references": 2116
+        },
+        "exact": {
+          "inputs": {
+            "asset": {
+              "ref": "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+              "sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8"
+            },
+            "ft": {
+              "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+              "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+            },
+            "held": {
+              "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+              "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+            }
+          },
+          "ref": "zhuating/enveda-075-harmonized-msg-peaks-blind/1",
+          "sha256": "96cc4d514f86e89173cc1166def69cce707329572ae660ddd433480ae79bd66e"
+        },
+        "full_original_parity": true,
+        "inputs": {
+          "asset": {
+            "ref": "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+            "sha256": "141ceb53e8afb648f0a2a8ef3e46f552c852d0b96dc2f7110c9d506d8ff1e8c8"
+          },
+          "ft": {
+            "ref": "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+            "sha256": "eeca037e97b2ff84b735dc6c04a5b1bd74e9fef5881918bbc7ee944648519378"
+          },
+          "held": {
+            "ref": "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+            "sha256": "57076979ec3912809f4b0de29ee86d48fbb645497bf5e493efc0057e39842c75"
+          }
+        },
+        "labels_projected": false,
+        "policy": "Use the same actual peak alignment, public references, top-25 public candidate set, four-reference cap and protected 25-slot library merge as the exact source-held MassSpecGym replay. For each spectrum condition on all measured peak m/z values and retain their per-50-Da intensity multisets, including fixed precursor-envelope intensities. Generate 96 query intensity permutations and compute the maximum cosine under the same selected references and minimum four aligned peaks. Subtract 0.10 times the empirical upper-tail probability from each published cosine, floored at zero. With fewer than 32 unique non-observed permutations, retain the original cosine. The candidate-level calibration control shuffles the same adjustments across candidate identities within each query. Replay both measured acquisitions and the pre-existing source, instrument, adduct and 10-ppm matched wrong spectra. All grading is detached and exports no per-query rows.",
+        "status": "sealed"
+      },
+      "readback_source_matches": true
+    },
+    "grade": {
+      "ref": "zhuating/enveda-075-msg-peak-intensity-null-grade/1",
+      "outputs": [
+        "msg_intensity_null_grade.json"
+      ],
+      "mounts": [
+        "zhuating/enveda-075-library-peak-pairs-prep-blind/2",
+        "zhuating/enveda-075-library-peak-pairs-held-ft-recall-blind/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-assets/1",
+        "zhuating/enveda-075-harmonized-msg-peaks-blind/1",
+        "zhuating/enveda-075-msg-peak-intensity-null-blind/1"
+      ],
+      "private": true,
+      "internet": false,
+      "device": "CPU",
+      "competition_submission": false,
+      "runtime_sha256": "815ba0b014796ef8072913a83290a8e101b06524192959dba9601ac4713199c2",
+      "metadata_sha256": "f722155c033818a3270588d8e62e4bbc215a248ac0eb677065d04a2e1c23738c",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/zhuating/enveda-075-msg-peak-intensity-null-grade",
+      "status": "VERIFIED",
+      "kaggle_status": "COMPLETE",
+      "last_status_detail": "SSLError",
+      "aggregate_sha256": "5c5886455041118d69c2d9fe81425ad37867d0a8b8ff218c6d96c755a1683696",
+      "result": {
+        "blind": {
+          "ref": "zhuating/enveda-075-msg-peak-intensity-null-blind/1",
+          "sha256": "04f42718ad6c8011676f590fde3bbc3312e0d3cb94447356a823990048f7ea44"
+        },
+        "cases": 1335,
+        "comparisons": {
+          "all": {
+            "real_cal_vs_real": {
+              "delta_mrr25": -0.00024968789013732833,
+              "mrr25": 0.3029409666488318,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                -0.0012097262754703216,
+                0.00031588601304843655
+              ],
+              "top1": 389,
+              "top1_gain": 0,
+              "top1_loss": 1,
+              "top25": 424
+            },
+            "real_cal_vs_real_shuffled": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.3029409666488318,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 389,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 424
+            },
+            "real_shuffled_vs_real": {
+              "delta_mrr25": -0.00024968789013732833,
+              "mrr25": 0.3029409666488318,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                -0.0012097262754703216,
+                0.00031588601304843655
+              ],
+              "top1": 389,
+              "top1_gain": 0,
+              "top1_loss": 1,
+              "top25": 424
+            },
+            "real_vs_current": {
+              "delta_mrr25": 0.05287141073657927,
+              "mrr25": 0.30319065453896915,
+              "n": 1335,
+              "paired_scaffold_ci95": [
+                0.03949685978326402,
+                0.06884729235102648
+              ],
+              "top1": 390,
+              "top1_gain": 73,
+              "top1_loss": 1,
+              "top25": 424
+            }
+          },
+          "paired": {
+            "real_cal_vs_real": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.2389823717948718,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 97,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 103
+            },
+            "real_cal_vs_real_shuffled": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.2389823717948718,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 97,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 103
+            },
+            "real_cal_vs_wrong_cal": {
+              "delta_mrr25": 0.019831730769230768,
+              "mrr25": 0.2389823717948718,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                0.00790706275246262,
+                0.033784177534177534
+              ],
+              "top1": 97,
+              "top1_gain": 9,
+              "top1_loss": 0,
+              "top25": 103
+            },
+            "real_shuffled_vs_real": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.2389823717948718,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 97,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 103
+            },
+            "real_vs_current": {
+              "delta_mrr25": 0.019831730769230768,
+              "mrr25": 0.2389823717948718,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                0.007773543683349528,
+                0.033909859390693
+              ],
+              "top1": 97,
+              "top1_gain": 8,
+              "top1_loss": 0,
+              "top25": 103
+            },
+            "wrong_cal_vs_wrong": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.21915064102564102,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 88,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 95
+            },
+            "wrong_cal_vs_wrong_shuffled": {
+              "delta_mrr25": -0.001201923076923077,
+              "mrr25": 0.21915064102564102,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                -0.003989627659574468,
+                0.0
+              ],
+              "top1": 88,
+              "top1_gain": 0,
+              "top1_loss": 1,
+              "top25": 95
+            },
+            "wrong_vs_current": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.21915064102564102,
+              "n": 416,
+              "paired_scaffold_ci95": [
+                -0.005208333333333333,
+                0.006635971786833831
+              ],
+              "top1": 88,
+              "top1_gain": 1,
+              "top1_loss": 2,
+              "top25": 95
+            }
+          },
+          "pluskal_ms2": {
+            "real_cal_vs_real": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.27559523809523806,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 181,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 190
+            },
+            "real_cal_vs_real_shuffled": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.27559523809523806,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 181,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 190
+            },
+            "real_shuffled_vs_real": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.27559523809523806,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 181,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 190
+            },
+            "real_vs_current": {
+              "delta_mrr25": 0.001488095238095238,
+              "mrr25": 0.27559523809523806,
+              "n": 672,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.005089600374526962
+              ],
+              "top1": 181,
+              "top1_gain": 1,
+              "top1_loss": 0,
+              "top25": 190
+            }
+          },
+          "riken": {
+            "real_cal_vs_real": {
+              "delta_mrr25": -0.0005027652086475615,
+              "mrr25": 0.33065790418731594,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                -0.0023698560173049626,
+                0.000617360536715375
+              ],
+              "top1": 208,
+              "top1_gain": 0,
+              "top1_loss": 1,
+              "top25": 234
+            },
+            "real_cal_vs_real_shuffled": {
+              "delta_mrr25": 0.0,
+              "mrr25": 0.33065790418731594,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ],
+              "top1": 208,
+              "top1_gain": 0,
+              "top1_loss": 0,
+              "top25": 234
+            },
+            "real_shuffled_vs_real": {
+              "delta_mrr25": -0.0005027652086475615,
+              "mrr25": 0.33065790418731594,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                -0.0023698560173049626,
+                0.000617360536715375
+              ],
+              "top1": 208,
+              "top1_gain": 0,
+              "top1_loss": 1,
+              "top25": 234
+            },
+            "real_vs_current": {
+              "delta_mrr25": 0.10495223730517847,
+              "mrr25": 0.3311606693959635,
+              "n": 663,
+              "paired_scaffold_ci95": [
+                0.07644962443698092,
+                0.13617905950460282
+              ],
+              "top1": 209,
+              "top1_gain": 72,
+              "top1_loss": 1,
+              "top25": 234
+            }
+          }
+        },
+        "competition_submission": false,
+        "counts": {
+          "adjusted_candidate_scores": 431,
+          "conditioned_query_views": 288,
+          "public_physical_references": 5436,
+          "public_query_reference_pairs": 5389,
+          "public_unusable_core": 167,
+          "reference_best_not_significant_at_05": 231,
+          "selected_references": 2116
+        },
+        "individual_rows_exported": false,
+        "paired_cases": 416,
+        "policy": "Use the same actual peak alignment, public references, top-25 public candidate set, four-reference cap and protected 25-slot library merge as the exact source-held MassSpecGym replay. For each spectrum condition on all measured peak m/z values and retain their per-50-Da intensity multisets, including fixed precursor-envelope intensities. Generate 96 query intensity permutations and compute the maximum cosine under the same selected references and minimum four aligned peaks. Subtract 0.10 times the empirical upper-tail probability from each published cosine, floored at zero. With fewer than 32 unique non-observed permutations, retain the original cosine. The candidate-level calibration control shuffles the same adjustments across candidate identities within each query. Replay both measured acquisitions and the pre-existing source, instrument, adduct and 10-ppm matched wrong spectra. All grading is detached and exports no per-query rows.",
+        "status": "scored"
+      },
+      "readback_source_matches": true
+    }
+  },
+  "checked_utc": "2026-12-01T02:44:33.201079+00:00"
+}

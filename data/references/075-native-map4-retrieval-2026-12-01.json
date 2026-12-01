@@ -1,0 +1,289 @@
+{
+  "status": "VERIFIED_SCORE",
+  "competition_submission": false,
+  "private": true,
+  "internet": false,
+  "paper": "https://arxiv.org/html/2602.16507v2#S4",
+  "implementation": "https://github.com/reymond-group/map4/tree/v1.0",
+  "preregistered": {
+    "primary": "strict_same_formula_paired molecule macro MRR@25",
+    "width": "identical 4096 bits, candidate draws, CPU 8 epochs",
+    "go": "at least 8 independent paired identities, MAP4 real above MAP4 wrong and precursor-only, MAP4 real gain exceeds Morgan real by >=0.02",
+    "no_go": "short or tied control set warrants aggregate geometry and attribution only"
+  },
+  "stages": {
+    "fit": {
+      "status": "VERIFIED",
+      "ref": "jiyujia/enveda-075-native-map4-fit/1",
+      "runtime_sha256": "030019222c4c126d001890400b560616458d992e40f7a920a1d1977b5ff8141a",
+      "metadata_sha256": "e1d52e4db84c01b64305676974cd2f0392d310cf3de6dd9766bbc7bde91926ec",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-native-objective-nonh-train/1"
+      ],
+      "stage": "fit",
+      "device": "CPU",
+      "score_output": "native_map4_fit.json",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-native-map4-fit",
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "sealed",
+        "scope": "train_only",
+        "arm_stats": {
+          "morgan_r2": {
+            "mean_active_bits": 49.10753631591797,
+            "epoch_losses": [
+              1.4169099838567802,
+              1.2879209458115901,
+              1.1565205767719324,
+              1.040711032280349,
+              0.9390864382306204,
+              0.8399800523769998,
+              0.7354063253878542,
+              0.6453570428233036
+            ]
+          },
+          "map4": {
+            "mean_active_bits": 525.0687255859375,
+            "epoch_losses": [
+              1.4476927598429161,
+              1.3178624001005044,
+              1.1823718003295127,
+              1.0860797978586825,
+              1.0163692144633847,
+              0.9477477740504251,
+              0.8773045208114013,
+              0.8060722069596206
+            ]
+          }
+        },
+        "ion_map": {
+          "[M+CH2O2-H]-": 1,
+          "[M+Cl]-": 2,
+          "[M+K]+": 3,
+          "[M+NH4]+": 4,
+          "[M+Na]+": 5,
+          "[M-2H2O+H]+": 6,
+          "[M-H2O+H]+": 7,
+          "[M-H2O-H]-": 8,
+          "[M-H]-": 9
+        },
+        "train_ref": "jiyujia/enveda-075-native-objective-nonh-train/1",
+        "train_seal_sha256": "49485748920dfbd4f120258870fffca415cd355473f91e9d662451b9f996e960",
+        "train_structures": 7114,
+        "train_identities": 1423,
+        "train_scans": 3050,
+        "device": "CPU",
+        "elapsed_s": 72.31990806900001,
+        "weights": {
+          "morgan_r2.pt": {
+            "bytes": 20067241,
+            "sha256": "6f1f417e354ad319e0b8b7c0a2ca4848d99950db8773fe1f3d46321025be2497"
+          },
+          "map4.pt": {
+            "bytes": 20066659,
+            "sha256": "b1c39dfeb20c6ddd4577a891b66a0a309fc1d64c81ba456b70b9cead6e316233"
+          }
+        },
+        "competition_submission": false,
+        "runtime_sha256": "030019222c4c126d001890400b560616458d992e40f7a920a1d1977b5ff8141a",
+        "epochs": 8,
+        "fp_size": 4096,
+        "seed": 27191
+      },
+      "result_sha256": "23e0e09a5f2a55bf0bcb4ea7cd094e8194e58c51cd1f94fafaddc7772b9dd0a6",
+      "readback_source_matches": true
+    },
+    "score": {
+      "status": "VERIFIED",
+      "ref": "jiyujia/enveda-075-native-map4-score/1",
+      "runtime_sha256": "7e4fc2275fe86482411e844fa2cfc2dfd67e7feb1c005276c2004f6d4c879f2c",
+      "metadata_sha256": "3c62ed51b200a5bbc6c6620b0493a898bc22e0e268c41c227d59a98e7ec46fda",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-native-objective-nonh-validation/1",
+        "jiyujia/enveda-075-native-map4-fit/1"
+      ],
+      "stage": "score",
+      "device": "CPU",
+      "score_output": "native_map4_score.json",
+      "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-native-map4-score",
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "scored",
+        "scope": "frozen measured candidate panels",
+        "fit_ref": "jiyujia/enveda-075-native-map4-fit/1",
+        "fit_sha256": "23e0e09a5f2a55bf0bcb4ea7cd094e8194e58c51cd1f94fafaddc7772b9dd0a6",
+        "validation_ref": "jiyujia/enveda-075-native-objective-nonh-validation/1",
+        "validation_sha256": "0e31b78ca44e6fe8414952339342b8d64c98ef9883c108ce7fc6caadfc7fdb43",
+        "geometry": {
+          "morgan_r2": {
+            "cases": 69,
+            "exact_alias_pairs": 0,
+            "cases_with_no_alias": 69,
+            "mean_max_similarity": 0.31722313014493475
+          },
+          "map4": {
+            "cases": 69,
+            "exact_alias_pairs": 0,
+            "cases_with_no_alias": 69,
+            "mean_max_similarity": 0.18930355912965277
+          }
+        },
+        "scores": {
+          "all_mass": {
+            "morgan_r2": {
+              "real": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.807468820861678,
+                "expected_top1": 0.6428571428571429
+              },
+              "parent_only": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.7876275510204082,
+                "expected_top1": 0.6020408163265306
+              }
+            },
+            "map4": {
+              "real": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.7134637188208616,
+                "expected_top1": 0.4666666666666667
+              },
+              "parent_only": {
+                "scans": 223,
+                "cases": 98,
+                "mrr25": 0.710204081632653,
+                "expected_top1": 0.45986394557823135
+              }
+            }
+          },
+          "same_formula": {
+            "morgan_r2": {
+              "real": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7676127214170693,
+                "expected_top1": 0.570048309178744
+              },
+              "parent_only": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7515096618357487,
+                "expected_top1": 0.5362318840579711
+              }
+            },
+            "map4": {
+              "real": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7047504025764896,
+                "expected_top1": 0.4599033816425121
+              },
+              "parent_only": {
+                "scans": 166,
+                "cases": 69,
+                "mrr25": 0.7043478260869566,
+                "expected_top1": 0.457487922705314
+              }
+            }
+          },
+          "strict_same_formula_paired": {
+            "morgan_r2": {
+              "real": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6798245614035088,
+                "expected_top1": 0.45614035087719296
+              },
+              "parent_only": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6885964912280702,
+                "expected_top1": 0.47368421052631576
+              },
+              "wrong_same_formula": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.6973684210526315,
+                "expected_top1": 0.47368421052631576
+              }
+            },
+            "map4": {
+              "real": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.5891812865497076,
+                "expected_top1": 0.2631578947368421
+              },
+              "parent_only": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.5833333333333334,
+                "expected_top1": 0.2631578947368421
+              },
+              "wrong_same_formula": {
+                "scans": 41,
+                "cases": 19,
+                "mrr25": 0.577485380116959,
+                "expected_top1": 0.2631578947368421
+              }
+            }
+          }
+        },
+        "same_formula_control_pairs": 41,
+        "strict_paired_contrasts": {
+          "map4_real_vs_wrong": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": 0.01169590643274854,
+            "formula_cluster_ci95": [
+              -0.015873015873015876,
+              0.05555555555555555
+            ]
+          },
+          "map4_real_vs_parent": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": 0.00584795321637427,
+            "formula_cluster_ci95": [
+              -0.007936507936507938,
+              0.027777777777777776
+            ]
+          },
+          "map4_real_vs_morgan": {
+            "identities": 19,
+            "formulas": 9,
+            "delta_mrr25": -0.09064327485380116,
+            "formula_cluster_ci95": [
+              -0.17462406015037593,
+              -0.011695906432748537
+            ]
+          }
+        },
+        "device": "CPU",
+        "elapsed_s": 7.948970906999989,
+        "competition_submission": false,
+        "runtime_sha256": "7e4fc2275fe86482411e844fa2cfc2dfd67e7feb1c005276c2004f6d4c879f2c",
+        "epochs": 8,
+        "fp_size": 4096,
+        "seed": 27191
+      },
+      "result_sha256": "9ca1f9973629d435f801799f918c92aba1b177eb2371f9778e385f6c37fccfcc",
+      "readback_source_matches": true
+    }
+  },
+  "checked_utc": "2026-12-01T02:41:25.205026+00:00",
+  "decision": {
+    "continue_to_external_full_pool": false,
+    "reason": "Strict paired MAP4 real scores below the matched 4096-bit Morgan arm. Both real-versus-control cluster intervals span zero. Lower maximum structural cosine did not eliminate any collisions because Morgan already had no exact aliases.",
+    "note": "Small fixed candidate decks and nine paired formula clusters. This result does not measure competition leaderboard performance."
+  }
+}

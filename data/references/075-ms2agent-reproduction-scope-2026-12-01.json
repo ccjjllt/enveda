@@ -1,0 +1,49 @@
+{
+  "status": "AUDITED_RESEARCH_ONLY",
+  "paper": "https://doi.org/10.1021/acs.analchem.6c04516",
+  "repository": "https://github.com/JYresearch-group/MS2Agent",
+  "repository_commit": "e285c62af1f916ddb321de793ce9b0c65657a376",
+  "code_license": "MIT",
+  "author_supplement": {
+    "path": "docs/ac-2026-04516z_SI.pdf",
+    "sha256": "f8aa02f2fce5941266391b6214e01f682172096b120bc3a442f1fe49743e4734"
+  },
+  "authors_reported": {
+    "casmi_2022": {
+      "query_spectra": 500,
+      "fixed_candidate_structures": 497,
+      "candidate_construction": "Deduplicate the benchmark truth structures into one fixed candidate library. No precursor filter.",
+      "top1_grpo_pipeline": 0.784,
+      "mrr_all_ranks_grpo_pipeline": 0.8012,
+      "tables": "S26–S27"
+    },
+    "experimental_standards": {
+      "cases": 20,
+      "top1_paper_library": 0.90,
+      "top1_pubchem": 0.65,
+      "tables": "S42–S43"
+    }
+  },
+  "released_weights": {
+    "textualizer": {
+      "repository": "monaaaaaa/Qwen3.5-0.8B-grpo-ms2agent",
+      "revision": "051b73e33793797f74a7e57d7b50ea7e94b60c35",
+      "bytes": 1706030528,
+      "sha256": "4bc9175c6200ca35432cace13b17884d107885f1a6e4794e10962d207ea13642"
+    },
+    "bert_similarity": {
+      "repository": "monaaaaaa/bert-ms2agent",
+      "revision": "afe6c82a827a1356f645f34d0df771cbe6c84baa",
+      "bytes": 437958640,
+      "sha256": "a1d44b41002c4238e8177052322eef800abf1a208ee4edc28fa649b080c36b65"
+    }
+  },
+  "limitations": {
+    "candidate_scope": "Oracle coverage of the benchmark targets and reciprocal rank over all candidate positions.",
+    "offline_execution": "Released small weights provide textualization and similarity. The reported full reranker calls GPT-5.4-mini.",
+    "weight_license": "No standalone license was found on either public weight repository.",
+    "training_provenance": "The supplement lists GNPS, MassBank, Spectraverse, the CSU-MS2 SSFDB, and supplementary spectra. The per-row roster, producer checkpoints and NIST provenance remain unresolved."
+  },
+  "weights_executed": false,
+  "competition_submission": false
+}

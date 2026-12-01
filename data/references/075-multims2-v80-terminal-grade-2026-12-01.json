@@ -1,0 +1,201 @@
+{
+  "ref": "qingyu1232/enveda-075-multims2-v80-terminal-grade/1",
+  "runtime_sha256": "797e8c98ff76302ed5cf8a5982e46d3e83cf560e02ad19a3074a9f7962ebd427",
+  "metadata_sha256": "4f98e2563351e55f676bf1695cc380c5f200e3e9880f25de75d8512b53fdedbc",
+  "observer_output": "multims2_v80_terminal_grade.json",
+  "private": true,
+  "device": "CPU",
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "qingyu1232/enveda-075-multims2-v80-acquisition-bridge/1",
+    "qingyu1232/enveda-075-multims2-source/1",
+    "qingyu1232/enveda-075-multims2-adduct-copy-holdout/2",
+    "qingyu1232/enveda-075-multims2-v80-terminal-prediction-relay/1"
+  ],
+  "status": "VERIFIED_SCORE",
+  "previous_attempt": {
+    "status": "OBSERVER_ERROR",
+    "source_refs": {
+      "stock": "zhuating/enveda-075-multims2-v80-c34-terminal-stock/1",
+      "proton_only": "zhuating/enveda-075-multims2-v80-c34-terminal-proton-only/1"
+    },
+    "observer_pid": 1283,
+    "ref": "qingyu1232/enveda-075-multims2-v80-terminal-grade/1",
+    "private": true,
+    "internet": false,
+    "device": "CPU",
+    "competition_submission": false,
+    "existing_gpu_observer": "enveda.watch-multims2-c34-terminal-1201f",
+    "checked_utc": "2026-11-30T22:40:09.990475+00:00",
+    "relay": "qingyu1232/enveda-075-multims2-v80-terminal-prediction-relay/1",
+    "reason": "IndentationError: unexpected indent (enveda-075-multims2-v80-terminal-grade, line 222)"
+  },
+  "independent_truth": true,
+  "checked_utc": "2026-11-30T22:46:02.015337+00:00",
+  "kaggle_status": "COMPLETE",
+  "result": {
+    "status": "scored",
+    "cases": 32,
+    "pinned_inputs": {
+      "bridge": {
+        "ref": "qingyu1232/enveda-075-multims2-v80-acquisition-bridge/1",
+        "pin": "61f718678e18ec3a25126604d344309e7d82c3266eefca750fa8466c879a2177"
+      },
+      "asset": {
+        "ref": "qingyu1232/enveda-075-multims2-source/1",
+        "pin": "d6ef4a9f0f1f0447652c6f250746df346574720284dac35f4d1328578efeabae"
+      },
+      "freeze": {
+        "ref": "qingyu1232/enveda-075-multims2-adduct-copy-holdout/2",
+        "pin": "34105919e8f95ea3b1f3c73155f0aa8652901adf76c255d8b803b658c95137ba",
+        "seal": "multims2_adduct_copy_holdout.json",
+        "roster": "multims2_adduct_blind_pairs.json",
+        "roster_pin": "17c1fbefc87618c380e7d623a0ca030909c8de7627c7adc4a9f4033251c2acb7"
+      },
+      "arms": {
+        "stock": {
+          "ref": "zhuating/enveda-075-multims2-v80-c34-terminal-stock/1",
+          "files": {
+            "submission_before_vt.csv": "33c9506c1f88aee496d8ae9ebdf0a4632c12e412033ded0eacac3c999683d010",
+            "submission.csv": "0b8c59c77ce000746ace89c5bfd707e79bcb2d7bb3bcc7791f93511ff0eb3e0f"
+          }
+        },
+        "proton_only": {
+          "ref": "zhuating/enveda-075-multims2-v80-c34-terminal-proton-only/1",
+          "files": {
+            "submission_before_vt.csv": "6443d80bb68bda9b89ad83cf739c016fa751092eba69129f85532124d0bce6f2",
+            "submission.csv": "601f59971e978a577e18a31028a48f74bb11346ee2562b59b6acc29411cb1d68"
+          }
+        }
+      },
+      "relay": {
+        "ref": "qingyu1232/enveda-075-multims2-v80-terminal-prediction-relay/1",
+        "pin": "595d6c29993fa0f123cec87b4e52163a07a43d1e4f66b4dbe0c82a2dbb1da97e"
+      }
+    },
+    "metrics": {
+      "submission_before_vt.csv": {
+        "stock": {
+          "queries": 32,
+          "mrr25": 0.8898809523809523,
+          "delta_mrr25": 0.0,
+          "cutoffs": {
+            "1": {
+              "count": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 31,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "paired_identity_ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_slates": 0,
+          "changed_heads": 0
+        },
+        "proton_only": {
+          "queries": 32,
+          "mrr25": 0.8898809523809523,
+          "delta_mrr25": 0.0,
+          "cutoffs": {
+            "1": {
+              "count": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 31,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "paired_identity_ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_slates": 29,
+          "changed_heads": 1
+        }
+      },
+      "submission.csv": {
+        "stock": {
+          "queries": 32,
+          "mrr25": 0.8898809523809523,
+          "delta_mrr25": 0.0,
+          "cutoffs": {
+            "1": {
+              "count": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 31,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "paired_identity_ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_slates": 0,
+          "changed_heads": 0
+        },
+        "proton_only": {
+          "queries": 32,
+          "mrr25": 0.8898809523809523,
+          "delta_mrr25": 0.0,
+          "cutoffs": {
+            "1": {
+              "count": 27,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 30,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 31,
+              "gained": 0,
+              "lost": 0
+            }
+          },
+          "paired_identity_ci95": [
+            0.0,
+            0.0
+          ],
+          "changed_slates": 29,
+          "changed_heads": 1
+        }
+      }
+    },
+    "unit": "One independently rebound H/Na acquisition pair per normalized, training-seen structure.",
+    "per_query_labels_exported": false,
+    "competition_submission": false,
+    "competition_test_read": false
+  },
+  "aggregate_sha256": "ecd1478e9d76f3a3807f209b779eea7b6926a5459ca1e3d55f3f7a3d5545e563"
+}

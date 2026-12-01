@@ -1,0 +1,360 @@
+{
+  "status": "VERIFIED_SCORE",
+  "ref": "jiyujia/enveda-075-unige-adduct-propensity-transfer/1",
+  "runtime_sha256": "7110bb8140e2da357271815fb89ae8fc06000a181bd44ddfc08f80e6ee8449fe",
+  "metadata_sha256": "c5a682f14b6931cce2807a4b7c4b7f7108aa290f4e061c153f0a3e3095934fd8",
+  "private": true,
+  "internet": false,
+  "competition_submission": false,
+  "mounts": [
+    "jiyujia/enveda-075-unige-adduct-assay/1",
+    "jiyujia/enveda-075-e180-native-adduct-train-inventory/1"
+  ],
+  "outputs": [
+    "unige_adduct_propensity_transfer.json"
+  ],
+  "observer_output": "unige_adduct_propensity_transfer.json",
+  "device": "CPU",
+  "assay_pin": "8824020bf07b3f39b3200e05236d0083466293137c444d4665501f2e053b0d19",
+  "fit_pin": "834eda2f8c124d82aa9df51847f1ae0f27ef3b0050c3ef5cd84c29312df46ee8",
+  "kaggle_status": "COMPLETE",
+  "checked_utc": "2026-11-30T21:16:13.539105+00:00",
+  "assay_scope": "52 measured UNIGE LC-SWATH MS1 standards at author reporting threshold",
+  "assay_channels": "Ammonium and single water loss",
+  "calibration": "Conditional July MS2 score ranks; independent binary MS1 transfer only; no calibration claim",
+  "result": {
+    "status": "scored",
+    "policy": "Fit the same conditional three-ion July Enveda timsTOF models as E18057. Before fitting, remove every July component whose metric identity, raw connectivity aliases or nonempty generic scaffolds overlap the frozen UNIGE standards. Repeat with all external formulas reserved. Evaluate two binary detection rankings on the independent standards at the published LC positive full-scan reporting threshold. Fit labels describe recorded MS2 acquisition ions; assessment labels describe thresholded MS1 detection under a different laboratory protocol. Compare ranks and report prevalence, AUROC and average precision. Keep compound identities, measurements and per-compound predictions out of the result.",
+    "assay_ref": "jiyujia/enveda-075-unige-adduct-assay/1",
+    "assay_seal_pin": "8824020bf07b3f39b3200e05236d0083466293137c444d4665501f2e053b0d19",
+    "assay_pin": "20a9406a497a5b748189a65ae17318c35255b06d582a5e7adf75872f74700128",
+    "assay_protocol": {
+      "identity": "Exact registry name, author formula and 1 mDa rounded mass, unique standardized graph.",
+      "instrument": "TripleTOF 6600, positive SWATH",
+      "manual_annotations_considered": "PeakView background-subtracted FWHM, correct retention time",
+      "mobile_phase": "5 mM ammonium formate in water, pH 3 (mobile phase A)",
+      "reported_peak_threshold": "Above both 1% relative intensity and 500 cps",
+      "source": "UNIGE-LC-MS standards mixture",
+      "train_overlap": "Unchecked at intake. Use as a separate assay and exclude matched structures and scaffolds before training.",
+      "zero": "Left-censored within this positive full-scan opportunity. Absence at this threshold only."
+    },
+    "assay_standards": 52,
+    "assay_ion_counts": {
+      "[M+NH4]+": {
+        "above_report_threshold": 4,
+        "below_report_threshold": 48
+      },
+      "[M-H2O+H]+": {
+        "above_report_threshold": 8,
+        "below_report_threshold": 44
+      }
+    },
+    "fit_ref": "jiyujia/enveda-075-e180-native-adduct-train-inventory/1",
+    "fit_pin": "834eda2f8c124d82aa9df51847f1ae0f27ef3b0050c3ef5cd84c29312df46ee8",
+    "original_fit_source_sha256": "cff1659f492bc78b0a11e0f70e3d664a31cab1dd402587ee5c8c2c5d124ebf58",
+    "conditions": {
+      "identity_scaffold_held": {
+        "fit": {
+          "external_exclusion": {
+            "direct_inventory_overlaps": {
+              "metric_identity": 0,
+              "raw_connectivity": 0,
+              "nonempty_generic_scaffold": 0
+            },
+            "excluded_components": 0,
+            "inventory_rows_removed": 0,
+            "eligible_july_rows_before": 820,
+            "eligible_july_rows_after": 820,
+            "remaining_direct_overlap": 0
+          },
+          "training_identities": 434,
+          "validation_identities": 181,
+          "training_adducts": {
+            "[M-H2O+H]+": 249,
+            "[M-2H2O+H]+": 105,
+            "[M+NH4]+": 82
+          },
+          "validation_adducts": {
+            "[M-H2O+H]+": 109,
+            "[M-2H2O+H]+": 33,
+            "[M+NH4]+": 40
+          },
+          "singleton_sham_bins": 0,
+          "changed_sham_adduct_set": 249,
+          "blocked_blind_formulas": 0,
+          "validation_formula_count": 151,
+          "status": "fitted",
+          "validation_log_loss": {
+            "structure": 0.8735344598469134,
+            "formula": 0.8637430341949649,
+            "shuffled": 1.0227354196198915
+          }
+        },
+        "ion_scores": {
+          "[M+NH4]+": {
+            "standards": 52,
+            "positives": 4,
+            "negatives": 48,
+            "prevalence": 0.07692307692307693,
+            "metrics": {
+              "structure": {
+                "auroc": 0.10937500000000003,
+                "average_precision": 0.05276818419675562
+              },
+              "formula": {
+                "auroc": 0.14583333333333337,
+                "average_precision": 0.055304416080813594
+              },
+              "shuffled": {
+                "auroc": 0.0625,
+                "average_precision": 0.05069340834046717
+              }
+            },
+            "graph_minus": {
+              "formula": {
+                "auroc": {
+                  "delta": -0.03645833333333334,
+                  "bootstrap_95pct": [
+                    -0.135546875,
+                    0.020963541666666585
+                  ]
+                },
+                "average_precision": {
+                  "delta": -0.0025362318840579726,
+                  "bootstrap_95pct": [
+                    -0.023460081769776875,
+                    0.001276863005840633
+                  ]
+                }
+              },
+              "shuffled": {
+                "auroc": {
+                  "delta": 0.04687500000000003,
+                  "bootstrap_95pct": [
+                    0.0,
+                    0.13541666666666663
+                  ]
+                },
+                "average_precision": {
+                  "delta": 0.002074775856288451,
+                  "bootstrap_95pct": [
+                    0.0,
+                    0.012824780432121896
+                  ]
+                }
+              }
+            }
+          },
+          "[M-H2O+H]+": {
+            "standards": 52,
+            "positives": 8,
+            "negatives": 44,
+            "prevalence": 0.15384615384615385,
+            "metrics": {
+              "structure": {
+                "auroc": 0.28125,
+                "average_precision": 0.14426805850768984
+              },
+              "formula": {
+                "auroc": 0.19886363636363635,
+                "average_precision": 0.10495202933910508
+              },
+              "shuffled": {
+                "auroc": 0.5738636363636364,
+                "average_precision": 0.23717115372794886
+              }
+            },
+            "graph_minus": {
+              "formula": {
+                "auroc": {
+                  "delta": 0.08238636363636365,
+                  "bootstrap_95pct": [
+                    -0.08806818181818177,
+                    0.34950284090909084
+                  ]
+                },
+                "average_precision": {
+                  "delta": 0.03931602916858476,
+                  "bootstrap_95pct": [
+                    -0.015118540076998175,
+                    0.2625317162271236
+                  ]
+                }
+              },
+              "shuffled": {
+                "auroc": {
+                  "delta": -0.29261363636363635,
+                  "bootstrap_95pct": [
+                    -0.6165482954545455,
+                    0.042613636363636354
+                  ]
+                },
+                "average_precision": {
+                  "delta": -0.09290309522025902,
+                  "bootstrap_95pct": [
+                    -0.38634159010498065,
+                    0.1733635609286112
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "identity_scaffold_formula_held": {
+        "fit": {
+          "external_exclusion": {
+            "direct_inventory_overlaps": {
+              "metric_identity": 0,
+              "raw_connectivity": 0,
+              "nonempty_generic_scaffold": 0
+            },
+            "excluded_components": 0,
+            "inventory_rows_removed": 0,
+            "eligible_july_rows_before": 820,
+            "eligible_july_rows_after": 820,
+            "remaining_direct_overlap": 0
+          },
+          "training_identities": 434,
+          "validation_identities": 181,
+          "training_adducts": {
+            "[M-H2O+H]+": 249,
+            "[M-2H2O+H]+": 105,
+            "[M+NH4]+": 82
+          },
+          "validation_adducts": {
+            "[M-H2O+H]+": 109,
+            "[M-2H2O+H]+": 33,
+            "[M+NH4]+": 40
+          },
+          "singleton_sham_bins": 0,
+          "changed_sham_adduct_set": 249,
+          "blocked_blind_formulas": 51,
+          "validation_formula_count": 151,
+          "status": "fitted",
+          "validation_log_loss": {
+            "structure": 0.8735344598469134,
+            "formula": 0.8637430341949649,
+            "shuffled": 1.0227354196198915
+          }
+        },
+        "ion_scores": {
+          "[M+NH4]+": {
+            "standards": 52,
+            "positives": 4,
+            "negatives": 48,
+            "prevalence": 0.07692307692307693,
+            "metrics": {
+              "structure": {
+                "auroc": 0.10937500000000003,
+                "average_precision": 0.05276818419675562
+              },
+              "formula": {
+                "auroc": 0.14583333333333337,
+                "average_precision": 0.055304416080813594
+              },
+              "shuffled": {
+                "auroc": 0.0625,
+                "average_precision": 0.05069340834046717
+              }
+            },
+            "graph_minus": {
+              "formula": {
+                "auroc": {
+                  "delta": -0.03645833333333334,
+                  "bootstrap_95pct": [
+                    -0.135546875,
+                    0.020963541666666585
+                  ]
+                },
+                "average_precision": {
+                  "delta": -0.0025362318840579726,
+                  "bootstrap_95pct": [
+                    -0.023460081769776875,
+                    0.001276863005840633
+                  ]
+                }
+              },
+              "shuffled": {
+                "auroc": {
+                  "delta": 0.04687500000000003,
+                  "bootstrap_95pct": [
+                    0.0,
+                    0.13541666666666663
+                  ]
+                },
+                "average_precision": {
+                  "delta": 0.002074775856288451,
+                  "bootstrap_95pct": [
+                    0.0,
+                    0.012824780432121896
+                  ]
+                }
+              }
+            }
+          },
+          "[M-H2O+H]+": {
+            "standards": 52,
+            "positives": 8,
+            "negatives": 44,
+            "prevalence": 0.15384615384615385,
+            "metrics": {
+              "structure": {
+                "auroc": 0.28125,
+                "average_precision": 0.14426805850768984
+              },
+              "formula": {
+                "auroc": 0.19886363636363635,
+                "average_precision": 0.10495202933910508
+              },
+              "shuffled": {
+                "auroc": 0.5738636363636364,
+                "average_precision": 0.23717115372794886
+              }
+            },
+            "graph_minus": {
+              "formula": {
+                "auroc": {
+                  "delta": 0.08238636363636365,
+                  "bootstrap_95pct": [
+                    -0.08806818181818177,
+                    0.34950284090909084
+                  ]
+                },
+                "average_precision": {
+                  "delta": 0.03931602916858476,
+                  "bootstrap_95pct": [
+                    -0.015118540076998175,
+                    0.2625317162271236
+                  ]
+                }
+              },
+              "shuffled": {
+                "auroc": {
+                  "delta": -0.29261363636363635,
+                  "bootstrap_95pct": [
+                    -0.6165482954545455,
+                    0.042613636363636354
+                  ]
+                },
+                "average_precision": {
+                  "delta": -0.09290309522025902,
+                  "bootstrap_95pct": [
+                    -0.38634159010498065,
+                    0.1733635609286112
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparison_bootstrap": "1000 paired resamples stratified by observed class",
+    "competition_data_read": false,
+    "competition_submission": false,
+    "individual_rows_exported": false,
+    "seconds": 39.38529185199991
+  },
+  "aggregate_sha256": "76b0c7177c7e4b5b105c50098a7d9e89f4b861332467bdbad050291a41c0eed2"
+}

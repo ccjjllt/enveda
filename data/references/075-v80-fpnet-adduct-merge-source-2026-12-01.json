@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-11-30T19:32:00Z",
+  "status": "VERIFIED_SOURCE",
+  "author_ref": "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence/1",
+  "author_source_sha256": "13b9660a2acce12c39f34fe5b84bed6d6d7ec5d88805343ed4572a165bc1f897",
+  "frozen_inner_notebook_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+  "position_indexing": "Notebook cell index is zero-based; source line is one-based within the decoded module.",
+  "sites": {
+    "engine2": {
+      "cell_path": [5, 32],
+      "module_sha256": "86a760b10a75f3b527a75fca8533e030783c3fd542daaca4711e051734914bcd",
+      "function_line": 167,
+      "merged_input": "All scans use one median precursor, the first adduct and the mean polarity. The individual-scan branch retains each scan's metadata."
+    },
+    "c34": {
+      "cell_path": [5, 34],
+      "module_sha256": "f0dc873834ba800b59512374e7717d1ab1e82c3d10a002d13de9424683e29271",
+      "function_line": 30,
+      "runner_sha256": "4b4b8ca36ab9cc868bfe263895b490aa35c95ff90d83ba652577edd0aec9f53d",
+      "call_line": 55,
+      "merged_input": "One merge per sign uses the group median precursor and modal adduct. This vector drives Main-pool scores and the PubChem search."
+    },
+    "uniq_fingerprint_fallback": {
+      "cell_path": [20],
+      "module_sha256": "472a3b47f58f15c18c4785e84be4c7454f5d869e3fc35d51d6ee2f12020cb20f",
+      "function_line": 11,
+      "call_line": 106,
+      "merged_input": "One merge per sign uses the group median precursor and modal adduct. Reached only when duplicate claimants need fingerprint evidence."
+    },
+    "virtual_tier": {
+      "cell_path": [30],
+      "module_sha256": "7f1c1b640dd676eb3bb99f667e337b1695dfdd455bf2ae4ea765b10eb6b73b31",
+      "function_line": 92,
+      "runner_sha256": "0e55f149172fc395c41e50e7d61691631c5c0119d36964d1ee4a0c62181f7014",
+      "call_line": 131,
+      "merged_input": "One merge per sign uses the group median precursor and modal adduct. The rerun scores the virtual tier with this vector."
+    }
+  },
+  "interpretation": "Mixing protonated and sodiated scans before tokenization assigns an artificial precursor and a single adduct. For one H scan plus one Na scan of the same neutral mass, the merged precursor is about 10.991 Da from either measured ion.",
+  "shared_c34_function_equivalence": {
+    "method": "SHA-256 of Python ast.dump of molecule_logits without attributes or the optional docstring. Comments and formatting do not enter the comparison.",
+    "sha256": "e7d7d205a7b4c933fc9fde69bd1f81f1fe332c6cc35826364bf71405b2418432",
+    "matching_implementations": ["0.512 C34", "0.512 UNIQ", "0.512 virtual tier", "0.511 UNIQ"]
+  },
+  "next_frozen_comparison": "On source- and scaffold-separated measured pairs, hold candidates fixed and compare the stock merger, grouping by polarity plus actual adduct, H-only and matched wrong Na spectra. Keep the individual-scan branch unchanged when testing the merger itself.",
+  "score_measured": false,
+  "competition_submission": false
+}

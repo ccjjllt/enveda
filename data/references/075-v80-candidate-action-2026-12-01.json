@@ -1,0 +1,1092 @@
+{
+  "status": "VERIFIED_SCORE",
+  "competition_submission": false,
+  "phases": {
+    "freeze": {
+      "status": "PACKAGED",
+      "ref": "jiyujia/enveda-075-v80-action-freeze/1",
+      "runtime_sha256": "6bbd71fd22a5346be37d1251e2e5f1e97c75014bed0ec3882b6fb49ccd9bd95b",
+      "metadata_sha256": "3abd0a42d9f230c2ced9aee6b6c7bf6489b3391a2209cfba1b0cb6f8bb90e815",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "zhuating/enveda-075-e180121-v80-source-held/1",
+        "jiyujia/enveda-075-e180121-v80-acquisition-bridge/2",
+        "jiyujia/enveda-075-0511-np60-native-top5/1",
+        "jiyujia/enveda-075-mb110-native-ce-query/1"
+      ],
+      "outputs": [
+        "v80_action_freeze.json",
+        "v80_action_cases.json"
+      ],
+      "role": "freeze",
+      "device": "CPU",
+      "holdout_truth_mounted": false,
+      "admission": "VERSION_1",
+      "admitted_version": 1,
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "sealed",
+        "policy": "Evaluate one identity insertion at rank 1 or 5 against the exact original v80 incumbent. All learned arms score the same union of terminal stock and the first 25 real C41 and Engine2 identities and return exactly the original stock width. Compare candidate membership and ranks, add keyed C41 popularity, then add keyed raw FZ spectrum-to-candidate scores. The wrong-score control permutes only alternative raw scores within consecutive four-candidate C41 blocks, retaining the incumbent, candidate availability and all rank and popularity features. Fit reciprocal-rank change with a fixed ridge model, including absent truth and harmful actions. Enveda and non-MassBank NP60 are development panels. MassBank110 truth only enters the detached grade. Preserve strong, unknown and APEX cases. Primary scoring excludes fit identities and generic scaffolds.",
+        "frozen_sha256": "ba281f56a18eab7a39d40c03bcd8ce1d1c287f5239f0e8dbd510c31d6073d4db",
+        "panels": {
+          "e180121": {
+            "queries": 121,
+            "eligible": 121,
+            "with_scores": 121,
+            "candidate_scores": 3025
+          },
+          "np60": {
+            "queries": 60,
+            "eligible": 60,
+            "with_scores": 59,
+            "candidate_scores": 1475
+          },
+          "mb110": {
+            "queries": 110,
+            "eligible": 110,
+            "with_scores": 110,
+            "candidate_scores": 2750
+          }
+        },
+        "no_labels": true,
+        "competition_submission": false
+      },
+      "aggregate_sha256": "ce638bbe03dc8f99cc76cb84d465d0eade3a59a97dfb1880f09f200be45b2cb5",
+      "verified_runtime_sha256": "6bbd71fd22a5346be37d1251e2e5f1e97c75014bed0ec3882b6fb49ccd9bd95b"
+    },
+    "fit": {
+      "status": "PACKAGED",
+      "ref": "jiyujia/enveda-075-v80-action-fit/1",
+      "runtime_sha256": "63c60beea345c979bf008c0a00af910781184814c6422b4e439fd89f07679823",
+      "metadata_sha256": "243a988860bb0de1a2e953e5e2691a1edb99c160ed56d84f3ea3f77f34d79213",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-v80-action-freeze/1",
+        "jiyujia/enveda-075-e180121-v80-acquisition-bridge/2"
+      ],
+      "outputs": [
+        "v80_action_fit.json",
+        "v80_action_decisions.json"
+      ],
+      "role": "fit",
+      "device": "CPU",
+      "holdout_truth_mounted": false,
+      "admission": "VERSION_1",
+      "admitted_version": 1,
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "sealed",
+        "policy": "Evaluate one identity insertion at rank 1 or 5 against the exact original v80 incumbent. All learned arms score the same union of terminal stock and the first 25 real C41 and Engine2 identities and return exactly the original stock width. Compare candidate membership and ranks, add keyed C41 popularity, then add keyed raw FZ spectrum-to-candidate scores. The wrong-score control permutes only alternative raw scores within consecutive four-candidate C41 blocks, retaining the incumbent, candidate availability and all rank and popularity features. Fit reciprocal-rank change with a fixed ridge model, including absent truth and harmful actions. Enveda and non-MassBank NP60 are development panels. MassBank110 truth only enters the detached grade. Preserve strong, unknown and APEX cases. Primary scoring excludes fit identities and generic scaffolds.",
+        "freeze_ref": "jiyujia/enveda-075-v80-action-freeze/1",
+        "freeze_sha256": "ce638bbe03dc8f99cc76cb84d465d0eade3a59a97dfb1880f09f200be45b2cb5",
+        "decision_sha256": "ce6e8cf1e2fc5652fda439006c28ffd53b710ae2723cd9e2e8ea88f3ae186f20",
+        "development": {
+          "e180121": 121,
+          "np60": 47
+        },
+        "changes": {
+          "stock": 0,
+          "c41_full": 110,
+          "rrf_head": 26,
+          "rank": 67,
+          "popularity": 66,
+          "raw_spectrum": 59,
+          "wrong_spectrum": 68
+        },
+        "cases": 110,
+        "holdout_truth_mounted": false,
+        "competition_submission": false
+      },
+      "aggregate_sha256": "91d14cd0aeea2b17c4858f43c3e703d15d9bac19ae955eb4e4bac99aa607fab0",
+      "verified_runtime_sha256": "63c60beea345c979bf008c0a00af910781184814c6422b4e439fd89f07679823"
+    },
+    "grade": {
+      "status": "PACKAGED",
+      "ref": "jiyujia/enveda-075-v80-action-grade/1",
+      "runtime_sha256": "fe1c8eb573f78a8c67070c766f460c85cc39fb9c3b90bbb2f95eb6787e809c67",
+      "metadata_sha256": "8e7bd3b766e8bb02f09465ab7da51ed18f34a003d031f490f4a1f080b6c04bb9",
+      "private": true,
+      "internet": false,
+      "competition_submission": false,
+      "mounts": [
+        "jiyujia/enveda-075-v80-action-fit/1",
+        "jiyujia/enveda-075b-external-massbank-202611/1"
+      ],
+      "outputs": [
+        "v80_action_score.json"
+      ],
+      "role": "grade",
+      "device": "CPU",
+      "holdout_truth_mounted": true,
+      "admission": "VERSION_1",
+      "admitted_version": 1,
+      "kaggle_status": "COMPLETE",
+      "result": {
+        "status": "scored",
+        "policy": "Evaluate one identity insertion at rank 1 or 5 against the exact original v80 incumbent. All learned arms score the same union of terminal stock and the first 25 real C41 and Engine2 identities and return exactly the original stock width. Compare candidate membership and ranks, add keyed C41 popularity, then add keyed raw FZ spectrum-to-candidate scores. The wrong-score control permutes only alternative raw scores within consecutive four-candidate C41 blocks, retaining the incumbent, candidate availability and all rank and popularity features. Fit reciprocal-rank change with a fixed ridge model, including absent truth and harmful actions. Enveda and non-MassBank NP60 are development panels. MassBank110 truth only enters the detached grade. Preserve strong, unknown and APEX cases. Primary scoring excludes fit identities and generic scaffolds.",
+        "fit_ref": "jiyujia/enveda-075-v80-action-fit/1",
+        "fit_sha256": "91d14cd0aeea2b17c4858f43c3e703d15d9bac19ae955eb4e4bac99aa607fab0",
+        "panels": {
+          "disjoint": {
+            "cases": 85,
+            "scaffold_groups": 80,
+            "pool_truth": 42,
+            "action_oracle_gains": 25,
+            "arms": {
+              "stock": {
+                "mrr25": 0.24002801120448178,
+                "top1": 17,
+                "top5": 26,
+                "top25": 31,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "c41_full": {
+                "mrr25": 0.3053282761068228,
+                "top1": 20,
+                "top5": 32,
+                "top25": 39,
+                "head_changed": 63,
+                "discovered": 10,
+                "evicted": 2,
+                "gained_top1": 7,
+                "lost_top1": 4,
+                "delta_mrr25": 0.06530026490234102,
+                "paired_scaffold_ci95": [
+                  0.00282887005376864,
+                  0.1317121848739496
+                ]
+              },
+              "rrf_head": {
+                "mrr25": 0.24002801120448178,
+                "top1": 17,
+                "top5": 26,
+                "top25": 31,
+                "head_changed": 23,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rank": {
+                "mrr25": 0.2886554621848739,
+                "top1": 22,
+                "top5": 28,
+                "top25": 33,
+                "head_changed": 56,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 2,
+                "delta_mrr25": 0.04862745098039216,
+                "paired_scaffold_ci95": [
+                  0.0019379844961240312,
+                  0.103013907481779
+                ]
+              },
+              "popularity": {
+                "mrr25": 0.2827731092436975,
+                "top1": 21,
+                "top5": 28,
+                "top25": 33,
+                "head_changed": 56,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 3,
+                "delta_mrr25": 0.04274509803921569,
+                "paired_scaffold_ci95": [
+                  -0.004901960784313724,
+                  0.09898404593985699
+                ]
+              },
+              "raw_spectrum": {
+                "mrr25": 0.24611577964519138,
+                "top1": 17,
+                "top5": 27,
+                "top25": 32,
+                "head_changed": 45,
+                "discovered": 1,
+                "evicted": 0,
+                "gained_top1": 4,
+                "lost_top1": 4,
+                "delta_mrr25": 0.006087768440709619,
+                "paired_scaffold_ci95": [
+                  -0.030843080910525126,
+                  0.05033512356303521
+                ]
+              },
+              "wrong_spectrum": {
+                "mrr25": 0.2887955182072829,
+                "top1": 21,
+                "top5": 29,
+                "top25": 33,
+                "head_changed": 53,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 8,
+                "lost_top1": 4,
+                "delta_mrr25": 0.04876750700280112,
+                "paired_scaffold_ci95": [
+                  -0.00642926385344333,
+                  0.11036721151875387
+                ]
+              },
+              "oracle": {
+                "mrr25": 0.49411764705882355,
+                "top1": 42,
+                "top5": 42,
+                "top25": 42,
+                "head_changed": 0,
+                "discovered": 11,
+                "evicted": 0,
+                "gained_top1": 25,
+                "lost_top1": 0,
+                "delta_mrr25": 0.25408963585434174,
+                "paired_scaffold_ci95": [
+                  0.17150510204081634,
+                  0.3507123007426329
+                ]
+              }
+            },
+            "raw_over_rank": {
+              "delta_mrr25": -0.042539682539682544,
+              "paired_scaffold_ci95": [
+                -0.08597329980842912,
+                -0.009813913370226138
+              ]
+            },
+            "raw_over_popularity": {
+              "delta_mrr25": -0.03665732959850607,
+              "paired_scaffold_ci95": [
+                -0.07802360338074624,
+                -0.006069094304388421
+              ]
+            },
+            "raw_over_wrong": {
+              "delta_mrr25": -0.0426797385620915,
+              "paired_scaffold_ci95": [
+                -0.09444775132275132,
+                0.0032211991907022085
+              ]
+            }
+          },
+          "all_descriptive": {
+            "cases": 110,
+            "scaffold_groups": 88,
+            "pool_truth": 65,
+            "action_oracle_gains": 36,
+            "arms": {
+              "stock": {
+                "mrr25": 0.3063341204250295,
+                "top1": 29,
+                "top5": 41,
+                "top25": 53,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "c41_full": {
+                "mrr25": 0.36714760729466617,
+                "top1": 32,
+                "top5": 50,
+                "top25": 59,
+                "head_changed": 73,
+                "discovered": 11,
+                "evicted": 5,
+                "gained_top1": 9,
+                "lost_top1": 6,
+                "delta_mrr25": 0.060813486869636606,
+                "paired_scaffold_ci95": [
+                  0.004983908472297846,
+                  0.11868920902141468
+                ]
+              },
+              "rrf_head": {
+                "mrr25": 0.3123947264856356,
+                "top1": 30,
+                "top5": 41,
+                "top25": 53,
+                "head_changed": 26,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 1,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0060606060606060615,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.01770306573957018
+                ]
+              },
+              "rank": {
+                "mrr25": 0.34907516725698545,
+                "top1": 34,
+                "top5": 44,
+                "top25": 55,
+                "head_changed": 66,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 9,
+                "lost_top1": 4,
+                "delta_mrr25": 0.042741046831955926,
+                "paired_scaffold_ci95": [
+                  0.003313159332576814,
+                  0.09098415613416441
+                ]
+              },
+              "popularity": {
+                "mrr25": 0.3445297127115309,
+                "top1": 33,
+                "top5": 44,
+                "top25": 55,
+                "head_changed": 66,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 9,
+                "lost_top1": 5,
+                "delta_mrr25": 0.038195592286501386,
+                "paired_scaffold_ci95": [
+                  -0.0024336853895340106,
+                  0.08744625354241983
+                ]
+              },
+              "raw_spectrum": {
+                "mrr25": 0.31241571559753384,
+                "top1": 29,
+                "top5": 42,
+                "top25": 54,
+                "head_changed": 54,
+                "discovered": 1,
+                "evicted": 0,
+                "gained_top1": 5,
+                "lost_top1": 5,
+                "delta_mrr25": 0.006081595172504266,
+                "paired_scaffold_ci95": [
+                  -0.02680221549730863,
+                  0.04091648365442225
+                ]
+              },
+              "wrong_spectrum": {
+                "mrr25": 0.34546438410074776,
+                "top1": 33,
+                "top5": 44,
+                "top25": 55,
+                "head_changed": 62,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 9,
+                "lost_top1": 5,
+                "delta_mrr25": 0.03913026367571822,
+                "paired_scaffold_ci95": [
+                  -0.0035677723177723144,
+                  0.08919347106085626
+                ]
+              },
+              "oracle": {
+                "mrr25": 0.5909090909090909,
+                "top1": 65,
+                "top5": 65,
+                "top25": 65,
+                "head_changed": 0,
+                "discovered": 12,
+                "evicted": 0,
+                "gained_top1": 36,
+                "lost_top1": 0,
+                "delta_mrr25": 0.28457497048406144,
+                "paired_scaffold_ci95": [
+                  0.19481642698491577,
+                  0.3799235118641978
+                ]
+              }
+            },
+            "raw_over_rank": {
+              "delta_mrr25": -0.036659451659451656,
+              "paired_scaffold_ci95": [
+                -0.07847889556812825,
+                -0.004544398435702781
+              ]
+            },
+            "raw_over_popularity": {
+              "delta_mrr25": -0.032113997113997116,
+              "paired_scaffold_ci95": [
+                -0.07276003313696612,
+                -0.0013770317936984452
+              ]
+            },
+            "raw_over_wrong": {
+              "delta_mrr25": -0.03304866850321395,
+              "paired_scaffold_ci95": [
+                -0.0745259557744955,
+                0.002433327705808882
+              ]
+            }
+          },
+          "disjoint_permutable": {
+            "cases": 85,
+            "scaffold_groups": 80,
+            "pool_truth": 42,
+            "action_oracle_gains": 25,
+            "arms": {
+              "stock": {
+                "mrr25": 0.24002801120448178,
+                "top1": 17,
+                "top5": 26,
+                "top25": 31,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "c41_full": {
+                "mrr25": 0.3053282761068228,
+                "top1": 20,
+                "top5": 32,
+                "top25": 39,
+                "head_changed": 63,
+                "discovered": 10,
+                "evicted": 2,
+                "gained_top1": 7,
+                "lost_top1": 4,
+                "delta_mrr25": 0.06530026490234102,
+                "paired_scaffold_ci95": [
+                  0.00282887005376864,
+                  0.1317121848739496
+                ]
+              },
+              "rrf_head": {
+                "mrr25": 0.24002801120448178,
+                "top1": 17,
+                "top5": 26,
+                "top25": 31,
+                "head_changed": 23,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rank": {
+                "mrr25": 0.2886554621848739,
+                "top1": 22,
+                "top5": 28,
+                "top25": 33,
+                "head_changed": 56,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 2,
+                "delta_mrr25": 0.04862745098039216,
+                "paired_scaffold_ci95": [
+                  0.0019379844961240312,
+                  0.103013907481779
+                ]
+              },
+              "popularity": {
+                "mrr25": 0.2827731092436975,
+                "top1": 21,
+                "top5": 28,
+                "top25": 33,
+                "head_changed": 56,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 3,
+                "delta_mrr25": 0.04274509803921569,
+                "paired_scaffold_ci95": [
+                  -0.004901960784313724,
+                  0.09898404593985699
+                ]
+              },
+              "raw_spectrum": {
+                "mrr25": 0.24611577964519138,
+                "top1": 17,
+                "top5": 27,
+                "top25": 32,
+                "head_changed": 45,
+                "discovered": 1,
+                "evicted": 0,
+                "gained_top1": 4,
+                "lost_top1": 4,
+                "delta_mrr25": 0.006087768440709619,
+                "paired_scaffold_ci95": [
+                  -0.030843080910525126,
+                  0.05033512356303521
+                ]
+              },
+              "wrong_spectrum": {
+                "mrr25": 0.2887955182072829,
+                "top1": 21,
+                "top5": 29,
+                "top25": 33,
+                "head_changed": 53,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 8,
+                "lost_top1": 4,
+                "delta_mrr25": 0.04876750700280112,
+                "paired_scaffold_ci95": [
+                  -0.00642926385344333,
+                  0.11036721151875387
+                ]
+              },
+              "oracle": {
+                "mrr25": 0.49411764705882355,
+                "top1": 42,
+                "top5": 42,
+                "top25": 42,
+                "head_changed": 0,
+                "discovered": 11,
+                "evicted": 0,
+                "gained_top1": 25,
+                "lost_top1": 0,
+                "delta_mrr25": 0.25408963585434174,
+                "paired_scaffold_ci95": [
+                  0.17150510204081634,
+                  0.3507123007426329
+                ]
+              }
+            },
+            "raw_over_rank": {
+              "delta_mrr25": -0.042539682539682544,
+              "paired_scaffold_ci95": [
+                -0.08597329980842912,
+                -0.009813913370226138
+              ]
+            },
+            "raw_over_popularity": {
+              "delta_mrr25": -0.03665732959850607,
+              "paired_scaffold_ci95": [
+                -0.07802360338074624,
+                -0.006069094304388421
+              ]
+            },
+            "raw_over_wrong": {
+              "delta_mrr25": -0.0426797385620915,
+              "paired_scaffold_ci95": [
+                -0.09444775132275132,
+                0.0032211991907022085
+              ]
+            }
+          }
+        },
+        "by_source": {
+          "Eawag": {
+            "cases": 75,
+            "scaffold_groups": 71,
+            "pool_truth": 32,
+            "action_oracle_gains": 24,
+            "arms": {
+              "stock": {
+                "mrr25": 0.15203174603174602,
+                "top1": 8,
+                "top5": 17,
+                "top25": 22,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "c41_full": {
+                "mrr25": 0.25103871292106583,
+                "top1": 13,
+                "top5": 25,
+                "top25": 31,
+                "head_changed": 61,
+                "discovered": 9,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 2,
+                "delta_mrr25": 0.09900696688931983,
+                "paired_scaffold_ci95": [
+                  0.04012165981302977,
+                  0.16423191700656872
+                ]
+              },
+              "rrf_head": {
+                "mrr25": 0.15203174603174602,
+                "top1": 8,
+                "top5": 17,
+                "top25": 22,
+                "head_changed": 23,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rank": {
+                "mrr25": 0.21380952380952378,
+                "top1": 14,
+                "top5": 19,
+                "top25": 24,
+                "head_changed": 55,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 1,
+                "delta_mrr25": 0.061777777777777786,
+                "paired_scaffold_ci95": [
+                  0.013288947339580255,
+                  0.11842163742690058
+                ]
+              },
+              "popularity": {
+                "mrr25": 0.20714285714285713,
+                "top1": 13,
+                "top5": 19,
+                "top25": 24,
+                "head_changed": 55,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 7,
+                "lost_top1": 2,
+                "delta_mrr25": 0.05511111111111112,
+                "paired_scaffold_ci95": [
+                  0.004444444444444446,
+                  0.11324316611131681
+                ]
+              },
+              "raw_spectrum": {
+                "mrr25": 0.17226455026455026,
+                "top1": 10,
+                "top5": 18,
+                "top25": 23,
+                "head_changed": 43,
+                "discovered": 1,
+                "evicted": 0,
+                "gained_top1": 4,
+                "lost_top1": 2,
+                "delta_mrr25": 0.020232804232804234,
+                "paired_scaffold_ci95": [
+                  -0.01901632740673836,
+                  0.06712854366107791
+                ]
+              },
+              "wrong_spectrum": {
+                "mrr25": 0.2273015873015873,
+                "top1": 15,
+                "top5": 20,
+                "top25": 24,
+                "head_changed": 50,
+                "discovered": 2,
+                "evicted": 0,
+                "gained_top1": 8,
+                "lost_top1": 1,
+                "delta_mrr25": 0.07526984126984128,
+                "paired_scaffold_ci95": [
+                  0.020830577601410934,
+                  0.13939491105587
+                ]
+              },
+              "oracle": {
+                "mrr25": 0.4266666666666667,
+                "top1": 32,
+                "top5": 32,
+                "top25": 32,
+                "head_changed": 0,
+                "discovered": 10,
+                "evicted": 0,
+                "gained_top1": 24,
+                "lost_top1": 0,
+                "delta_mrr25": 0.2746349206349206,
+                "paired_scaffold_ci95": [
+                  0.18246655875800613,
+                  0.373579395197546
+                ]
+              }
+            },
+            "raw_over_rank": {
+              "delta_mrr25": -0.04154497354497354,
+              "paired_scaffold_ci95": [
+                -0.08556327547398976,
+                -0.007518201754385947
+              ]
+            },
+            "raw_over_popularity": {
+              "delta_mrr25": -0.034878306878306876,
+              "paired_scaffold_ci95": [
+                -0.07650384156792607,
+                -0.00029629629629629597
+              ]
+            },
+            "raw_over_wrong": {
+              "delta_mrr25": -0.055037037037037044,
+              "paired_scaffold_ci95": [
+                -0.11330698906356801,
+                -0.006135243931747156
+              ]
+            }
+          },
+          "MSSJ": {
+            "cases": 1,
+            "scaffold_groups": 1,
+            "pool_truth": 1,
+            "action_oracle_gains": 0,
+            "arms": {
+              "stock": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "c41_full": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rrf_head": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rank": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "popularity": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "raw_spectrum": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "wrong_spectrum": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "oracle": {
+                "mrr25": 1.0,
+                "top1": 1,
+                "top5": 1,
+                "top25": 1,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "raw_over_rank": {
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "raw_over_popularity": {
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "raw_over_wrong": {
+              "delta_mrr25": 0.0,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "MUI": {
+            "cases": 9,
+            "scaffold_groups": 9,
+            "pool_truth": 9,
+            "action_oracle_gains": 1,
+            "arms": {
+              "stock": {
+                "mrr25": 0.8888888888888888,
+                "top1": 8,
+                "top5": 8,
+                "top25": 8,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "c41_full": {
+                "mrr25": 0.6805555555555556,
+                "top1": 6,
+                "top5": 6,
+                "top25": 7,
+                "head_changed": 2,
+                "discovered": 1,
+                "evicted": 2,
+                "gained_top1": 0,
+                "lost_top1": 2,
+                "delta_mrr25": -0.20833333333333334,
+                "paired_scaffold_ci95": [
+                  -0.5416666666666666,
+                  0.027777777777777776
+                ]
+              },
+              "rrf_head": {
+                "mrr25": 0.8888888888888888,
+                "top1": 8,
+                "top5": 8,
+                "top25": 8,
+                "head_changed": 0,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 0,
+                "delta_mrr25": 0.0,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "rank": {
+                "mrr25": 0.8333333333333334,
+                "top1": 7,
+                "top5": 8,
+                "top25": 8,
+                "head_changed": 1,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 1,
+                "delta_mrr25": -0.05555555555555555,
+                "paired_scaffold_ci95": [
+                  -0.16666666666666666,
+                  0.0
+                ]
+              },
+              "popularity": {
+                "mrr25": 0.8333333333333334,
+                "top1": 7,
+                "top5": 8,
+                "top25": 8,
+                "head_changed": 1,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 1,
+                "delta_mrr25": -0.05555555555555555,
+                "paired_scaffold_ci95": [
+                  -0.16666666666666666,
+                  0.0
+                ]
+              },
+              "raw_spectrum": {
+                "mrr25": 0.7777777777777778,
+                "top1": 6,
+                "top5": 8,
+                "top25": 8,
+                "head_changed": 2,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 2,
+                "delta_mrr25": -0.1111111111111111,
+                "paired_scaffold_ci95": [
+                  -0.2777777777777778,
+                  0.0
+                ]
+              },
+              "wrong_spectrum": {
+                "mrr25": 0.7222222222222222,
+                "top1": 5,
+                "top5": 8,
+                "top25": 8,
+                "head_changed": 3,
+                "discovered": 0,
+                "evicted": 0,
+                "gained_top1": 0,
+                "lost_top1": 3,
+                "delta_mrr25": -0.16666666666666666,
+                "paired_scaffold_ci95": [
+                  -0.3333333333333333,
+                  -0.05555555555555555
+                ]
+              },
+              "oracle": {
+                "mrr25": 1.0,
+                "top1": 9,
+                "top5": 9,
+                "top25": 9,
+                "head_changed": 0,
+                "discovered": 1,
+                "evicted": 0,
+                "gained_top1": 1,
+                "lost_top1": 0,
+                "delta_mrr25": 0.1111111111111111,
+                "paired_scaffold_ci95": [
+                  0.0,
+                  0.3333333333333333
+                ]
+              }
+            },
+            "raw_over_rank": {
+              "delta_mrr25": -0.05555555555555555,
+              "paired_scaffold_ci95": [
+                -0.16666666666666666,
+                0.0
+              ]
+            },
+            "raw_over_popularity": {
+              "delta_mrr25": -0.05555555555555555,
+              "paired_scaffold_ci95": [
+                -0.16666666666666666,
+                0.0
+              ]
+            },
+            "raw_over_wrong": {
+              "delta_mrr25": 0.05555555555555555,
+              "paired_scaffold_ci95": [
+                0.0,
+                0.16666666666666666
+              ]
+            }
+          }
+        },
+        "removed_development_overlap": 25,
+        "exact_stock_rank_parity": 110,
+        "competition_submission": false,
+        "individual_rows_exported": false,
+        "new_model_requests": 0
+      },
+      "aggregate_sha256": "8f1c2aaf2c6ed0c637a189a6e56a440dd68e8010974047fec847f9490745988e",
+      "verified_runtime_sha256": "fe1c8eb573f78a8c67070c766f460c85cc39fb9c3b90bbb2f95eb6787e809c67"
+    }
+  },
+  "observer_pid": 22975,
+  "checked_utc": "2026-11-30T23:47:48.023433+00:00",
+  "active_role": "grade"
+}
