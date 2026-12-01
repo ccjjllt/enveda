@@ -1,5 +1,5 @@
 {
-  "status": "OVERLAP_ADMITTED",
+  "status": "OVERLAP_COMPLETE",
   "competition_submission": false,
   "asset": {
     "status": "PACKAGED",
@@ -38,12 +38,12 @@
       "runtime_sha256": "8e13eefff77435ee02ccc5e315a1a2a7265eb9007299b5211a5a6f478ac2085f"
     }
   },
-  "checked_utc": "2026-12-01T06:29:17.913795+00:00",
+  "checked_utc": "2026-12-01T09:47:00+00:00",
   "overlap": {
-    "status": "ADMITTED",
-    "ref": "jiyujia/enveda-075-mist-aug-catalog-overlap/2",
-    "runtime_sha256": "f70b34cd33914d3f73219b7e86fb9dd506caf9261dde24f447d7b065acf17fa7",
-    "metadata_sha256": "946568396b13f9293b5509a81d14cfb87e4d57b9a3cc5eab2e07b07a70f237a9",
+    "status": "COMPLETE",
+    "ref": "jiyujia/enveda-075-subd-mist-4m-overlap/2",
+    "source_script": "rounds/075-frontier/multi_adduct/d1_fast_4m_catalog_overlap.py",
+    "runtime_sha256": "b1ec2e440d97d68b9d7797d769466bc1783e9241758399491e5f309510087bcb",
     "private": true,
     "internet": false,
     "competition_submission": false,
@@ -54,36 +54,88 @@
       "jiyujia/enveda-075-e18057-mist-noaug-overlap/1",
       "jiyujia/enveda-075-e180-nonprotonated-select/2"
     ],
-    "stage": "overlap",
-    "device": "CPU",
+    "stage": "overlap_4core_parallel",
+    "device": "CPU (4 workers)",
     "output": "mist_aug_4m_overlap.json",
-    "admission": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mist-aug-catalog-overlap",
-    "kaggle_status": "RUNNING"
-  },
-  "prior_overlap": {
-    "status": "PACKAGED",
-    "ref": "jiyujia/enveda-075-mist-aug-catalog-overlap/1",
-    "runtime_sha256": "f97b9cb3bfac60db4fa955919c2f1e48c8682382d073b01b97408403d42ba4bd",
-    "metadata_sha256": "946568396b13f9293b5509a81d14cfb87e4d57b9a3cc5eab2e07b07a70f237a9",
-    "private": true,
-    "internet": false,
-    "competition_submission": false,
-    "mounts": [
-      "jiyujia/enveda-075-mist-aug-catalog-asset/1",
-      "jiyujia/enveda-075-diffms-mb110-mist-overlap/1",
-      "jiyujia/enveda-075b-external-massbank-202611/1",
-      "jiyujia/enveda-075-e18057-mist-noaug-overlap/1",
-      "jiyujia/enveda-075-e180-nonprotonated-select/2"
-    ],
-    "stage": "overlap",
-    "device": "CPU",
-    "output": "mist_aug_4m_overlap.json",
-    "admission": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/jiyujia/enveda-075-mist-aug-catalog-overlap",
-    "kaggle_status": "RUNNING",
-    "authoritative_terminal": "CANCEL_ACKNOWLEDGED",
-    "observer_detail": {
-      "type": "TimeoutError",
-      "message": "Observer reached the end of the window before a verified terminal result"
+    "eligible_output": "mist_aug_4m_eligible.json",
+    "kaggle_status": "COMPLETE",
+    "result_sha256": "a5d175f2cfb5b29d59c0a272a860d1d2a91c1e8e231e7d2ff8e0c98c05c240ce",
+    "eligible_sha256": "ec5baf736b7eeec8de8d513a00f4bd758efa8db97014810e95b14f5545e9fb7c",
+    "result": {
+      "status": "scored",
+      "competition_submission": false,
+      "report_scope": "author-listed 4M augmentation corpus (exact composition+ring-size+core-degree prefilter; unresolved conservatively excluded)",
+      "weight_sha256": "9f251d772f68315ba6fe2dc75a3b2e1ec477d3f41ffbeaf5143749157b67b177",
+      "catalog_sha256": "6f9e07acde10a1b37ddc2e605ab1c0f69a613f0f244389bfa774c81c6bf4e740",
+      "counts": {
+        "rows": 3922527,
+        "comp_hits": 115641,
+        "potential_overlap_rows": 171248,
+        "core_hits": 57473
+      },
+      "panels": {
+        "mb110": {
+          "real_train_val_isolated": 53,
+          "synthetic_identity_overlap": 6,
+          "synthetic_scaffold_only": 26,
+          "no_catalog_match": 21,
+          "acyclic_no_catalog_match": 0
+        },
+        "e18057": {
+          "real_train_val_isolated": 49,
+          "synthetic_identity_overlap": 0,
+          "synthetic_scaffold_only": 11,
+          "no_catalog_match": 38,
+          "acyclic_no_catalog_match": 0
+        }
+      },
+      "workers": 4,
+      "partition_coverage": [
+        {
+          "start": 15,
+          "stop": 312091043,
+          "rows": 979819
+        },
+        {
+          "start": 312091043,
+          "stop": 624182162,
+          "rows": 980544
+        },
+        {
+          "start": 624182162,
+          "stop": 936273133,
+          "rows": 981265
+        },
+        {
+          "start": 936273133,
+          "stop": 1248364012,
+          "rows": 980899
+        }
+      ],
+      "strict_eligibility_exported": true,
+      "conservative_unresolved_exclusion": true,
+      "eligible_sha256": "ec5baf736b7eeec8de8d513a00f4bd758efa8db97014810e95b14f5545e9fb7c",
+      "held_labels_exported": false,
+      "elapsed_seconds": 1281.3
     }
-  }
+  },
+  "superseded_overlaps": [
+    {
+      "status": "CANCEL_ACKNOWLEDGED",
+      "ref": "jiyujia/enveda-075-mist-aug-catalog-overlap/2",
+      "runtime_sha256": "f70b34cd33914d3f73219b7e86fb9dd506caf9261dde24f447d7b065acf17fa7",
+      "metadata_sha256": "946568396b13f9293b5509a81d14cfb87e4d57b9a3cc5eab2e07b07a70f237a9",
+      "note": "Superseded by 4-core parallel prefilter jiyujia/enveda-075-subd-mist-4m-overlap/2 (1281.3s)"
+    },
+    {
+      "status": "CANCEL_ACKNOWLEDGED",
+      "ref": "jiyujia/enveda-075-mist-aug-catalog-overlap/1",
+      "runtime_sha256": "f97b9cb3bfac60db4fa955919c2f1e48c8682382d073b01b97408403d42ba4bd",
+      "metadata_sha256": "946568396b13f9293b5509a81d14cfb87e4d57b9a3cc5eab2e07b07a70f237a9",
+      "observer_detail": {
+        "type": "TimeoutError",
+        "message": "Observer reached the end of the window before a verified terminal result"
+      }
+    }
+  ]
 }
