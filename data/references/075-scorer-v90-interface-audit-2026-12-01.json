@@ -1,0 +1,1023 @@
+{
+  "status": "VERIFIED_AUDIT",
+  "task": "C1",
+  "created_utc": "2026-12-01T07:35:09.490074+00:00",
+  "audit_kernel": {
+    "ref": "qingyu1232/enveda-075-scorer-v90-c1-audit/1",
+    "device": "CPU",
+    "private": true,
+    "internet": false,
+    "elapsed_s": 17.3,
+    "env": {
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "torch": "2.11.0+cpu",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3"
+    },
+    "mounts": {
+      "kernel_sources": [
+        "popwenman/casmi26-scorer-train-v80/1"
+      ],
+      "dataset_sources": [
+        "ishankarnick/casmi-scorer-x1full/1",
+        "sanpier/casmi-spectrum-model-v1/1"
+      ],
+      "competition_sources": [
+        "enveda-CASMI26-molecule-id-mass-spectra"
+      ]
+    }
+  },
+  "scorer_comparison": {
+    "sanpier_v1": {
+      "ref": "sanpier/casmi-spectrum-model-v1/1",
+      "params": 2963850,
+      "config": {
+        "seed": 20261023,
+        "fp_bits": 2048,
+        "max_peaks": 96,
+        "min_peaks": 3,
+        "width": 192,
+        "heads": 6,
+        "layers": 3,
+        "embedding": 192,
+        "dropout": 0.1,
+        "temperature": 0.1,
+        "aux_weight": 0.5,
+        "fp_score_weight": 2.0,
+        "batch_size": 96,
+        "hard_negatives": 16,
+        "negative_pool": 128,
+        "epochs": 16,
+        "steps_per_epoch": 500,
+        "patience": 4,
+        "lr": 0.0002,
+        "weight_decay": 0.01,
+        "val_fraction": 0.1,
+        "val_candidates": 256,
+        "max_validation_molecules": 1000,
+        "holdout_hours": 3.0,
+        "refit_hours": 3.0,
+        "refit_full": true,
+        "require_gpu": true,
+        "output": "/kaggle/working/casmi_spectrum_model_v1",
+        "work": "/kaggle/working/casmi_training_cache_v1",
+        "train_path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+        "external_paths": []
+      },
+      "training_result": {
+        "best_epoch": 16,
+        "best_diagnostic_mrr25": 0.48440741342338733,
+        "completed_epochs": 16,
+        "time_budget_exhausted": false,
+        "refit": {
+          "best_epoch": 0,
+          "best_diagnostic_mrr25": null,
+          "completed_epochs": 16,
+          "time_budget_exhausted": false
+        },
+        "final_model_training": "full data, including former validation identities; DO NOT evaluate this model on that holdout"
+      },
+      "data_audit": {
+        "sources": [
+          {
+            "path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+            "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+            "input_rows": 2539608,
+            "accepted": 2430327,
+            "columns": [
+              "ingest_lib",
+              "normalized_smiles",
+              "inchikey",
+              "inchikey14",
+              "molecular_formula",
+              "ionization_mode",
+              "instrument_type",
+              "adduct",
+              "adduct_orig",
+              "precursor_mz",
+              "precursor_error_ppm",
+              "ms2_mzs",
+              "ms2_normalized_intensities",
+              "num_peaks",
+              "base_peak_intensity",
+              "collision_energy_ev",
+              "collision_energy_orig",
+              "collision_energy_orig_units"
+            ]
+          }
+        ],
+        "rejected": {
+          "duplicate_model_input": 10242,
+          "too_few_peaks": 99039
+        },
+        "spectra": 2430327,
+        "molecules": 273833,
+        "competition_identities": 273833,
+        "validation_identities": 27383,
+        "excluded_external_validation_spectra": 0,
+        "unique_external_only_identities": 0,
+        "identity": "stereo-stripped tautomer-canonical InChIKey14; no salt stripping or uncharging",
+        "limitation": "Random molecular holdout, not scaffold-disjoint; no hidden test data read."
+      },
+      "same_as_v80_kit": {
+        "features.py": true,
+        "model.py": true,
+        "prepare.py": false,
+        "train.py": true,
+        "inference.py": true,
+        "config.json": true
+      }
+    },
+    "popwenman_v80": {
+      "ref": "popwenman/casmi26-scorer-train-v80/1",
+      "params": 2963850,
+      "config_used": {
+        "seed": 20261023,
+        "fp_bits": 2048,
+        "max_peaks": 96,
+        "min_peaks": 3,
+        "width": 192,
+        "heads": 6,
+        "layers": 3,
+        "embedding": 192,
+        "dropout": 0.1,
+        "temperature": 0.1,
+        "aux_weight": 0.5,
+        "fp_score_weight": 2.0,
+        "batch_size": 96,
+        "hard_negatives": 16,
+        "negative_pool": 128,
+        "epochs": 80,
+        "steps_per_epoch": 500,
+        "patience": 4,
+        "lr": 0.0002,
+        "weight_decay": 0.01,
+        "val_fraction": 0.1,
+        "val_candidates": 256,
+        "max_validation_molecules": 1000,
+        "holdout_hours": 5.0,
+        "refit_hours": 6.0,
+        "refit_full": true,
+        "require_gpu": true,
+        "output": "/kaggle/working/casmi_spectrum_model_ours_v80",
+        "work": "/kaggle/working/cache_v80",
+        "train_path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+        "external_paths": []
+      },
+      "training_result": {
+        "best_epoch": 52,
+        "best_diagnostic_mrr25": 0.6602795453044211,
+        "completed_epochs": 56,
+        "time_budget_exhausted": false,
+        "refit": {
+          "best_epoch": 0,
+          "best_diagnostic_mrr25": null,
+          "completed_epochs": 52,
+          "time_budget_exhausted": false
+        },
+        "final_model_training": "full data, including former validation identities; DO NOT evaluate this model on that holdout"
+      },
+      "data_audit": {
+        "sources": [
+          {
+            "path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+            "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+            "input_rows": 2539608,
+            "accepted": 2430327,
+            "columns": [
+              "ingest_lib",
+              "normalized_smiles",
+              "inchikey",
+              "inchikey14",
+              "molecular_formula",
+              "ionization_mode",
+              "instrument_type",
+              "adduct",
+              "adduct_orig",
+              "precursor_mz",
+              "precursor_error_ppm",
+              "ms2_mzs",
+              "ms2_normalized_intensities",
+              "num_peaks",
+              "base_peak_intensity",
+              "collision_energy_ev",
+              "collision_energy_orig",
+              "collision_energy_orig_units"
+            ]
+          }
+        ],
+        "rejected": {
+          "duplicate_model_input": 10242,
+          "too_few_peaks": 99039
+        },
+        "spectra": 2430327,
+        "molecules": 273833,
+        "competition_identities": 273833,
+        "validation_identities": 27383,
+        "excluded_external_validation_spectra": 0,
+        "unique_external_only_identities": 0,
+        "identity": "stereo-stripped tautomer-canonical InChIKey14; no salt stripping or uncharging",
+        "limitation": "Random molecular holdout, not scaffold-disjoint; no hidden test data read."
+      },
+      "training_history_summary": {
+        "length": 56,
+        "first": [
+          {
+            "epoch": 1,
+            "loss": 4.269800784111023,
+            "steps": 500,
+            "seconds": 18.309949370999675,
+            "partial_epoch": false,
+            "diagnostic_mrr25": 0.13037950905767032,
+            "top1": 0.055
+          },
+          {
+            "epoch": 2,
+            "loss": 3.6374110202789307,
+            "steps": 500,
+            "seconds": 16.441540085999804,
+            "partial_epoch": false,
+            "diagnostic_mrr25": 0.2014661339609748,
+            "top1": 0.106
+          },
+          {
+            "epoch": 3,
+            "loss": 3.358409546852112,
+            "steps": 500,
+            "seconds": 16.417407359000208,
+            "partial_epoch": false,
+            "diagnostic_mrr25": 0.2505490978039026,
+            "top1": 0.139
+          }
+        ],
+        "last": [
+          {
+            "epoch": 54,
+            "loss": 1.8253857052326203,
+            "steps": 500,
+            "seconds": 16.429262644999653,
+            "partial_epoch": false,
+            "diagnostic_mrr25": 0.6570472361215159,
+            "top1": 0.536
+          },
+          {
+            "epoch": 55,
+            "loss": 1.816898734331131,
+            "steps": 500,
+            "seconds": 16.480919814000117,
+            "partial_epoch": false,
+            "diagnostic_mrr25": 0.6580721662771728,
+            "top1": 0.534
+          },
+          {
+            "epoch": 56,
+            "loss": 1.8147446599006654,
+            "steps": 500,
+            "seconds": 16.321130420999907,
+            "partial_epoch": false,
+            "diagnostic_mrr25": 0.6583287484389723,
+            "top1": 0.529
+          }
+        ]
+      },
+      "refit_history_summary": {
+        "length": 52,
+        "first": [
+          {
+            "epoch": 1,
+            "loss": 4.268819183349609,
+            "steps": 500,
+            "seconds": 16.587603967000177,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 2,
+            "loss": 3.6456204023361205,
+            "steps": 500,
+            "seconds": 16.48922366199986,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 3,
+            "loss": 3.385485276222229,
+            "steps": 500,
+            "seconds": 16.40493319699999,
+            "partial_epoch": false
+          }
+        ],
+        "last": [
+          {
+            "epoch": 50,
+            "loss": 1.8861980402469636,
+            "steps": 500,
+            "seconds": 16.589093368998874,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 51,
+            "loss": 1.8716140143871307,
+            "steps": 500,
+            "seconds": 16.92228860099931,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 52,
+            "loss": 1.8650506193637848,
+            "steps": 500,
+            "seconds": 16.777069755999037,
+            "partial_epoch": false
+          }
+        ]
+      },
+      "seconds_per_epoch_t4": 16.45
+    },
+    "ishankarnick_x1full": {
+      "ref": "ishankarnick/casmi-scorer-x1full/1",
+      "params": 2963850,
+      "config_used": {
+        "seed": 20261023,
+        "fp_bits": 2048,
+        "max_peaks": 96,
+        "min_peaks": 3,
+        "width": 192,
+        "heads": 6,
+        "layers": 3,
+        "embedding": 192,
+        "dropout": 0.1,
+        "temperature": 0.1,
+        "aux_weight": 0.5,
+        "fp_score_weight": 2.0,
+        "batch_size": 96,
+        "hard_negatives": 16,
+        "negative_pool": 128,
+        "epochs": 1000,
+        "steps_per_epoch": 500,
+        "patience": 1000,
+        "lr": 0.0002,
+        "weight_decay": 0.01,
+        "val_fraction": 0.1,
+        "val_candidates": 256,
+        "max_validation_molecules": 2000,
+        "holdout_hours": 3.0,
+        "refit_hours": 3.0,
+        "refit_full": false,
+        "require_gpu": false,
+        "output": "../work/scorer/runs/x1full",
+        "work": "/Users/Ishan/dev/casmi/work/scorer/cache",
+        "train_path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+        "external_paths": [],
+        "val_every": 5,
+        "model_seed": 1,
+        "refit_epochs": 210
+      },
+      "training_result": {
+        "best_epoch": 0,
+        "best_diagnostic_mrr25": null,
+        "completed_epochs": 210,
+        "time_budget_exhausted": false,
+        "final_model_training": "full data refit"
+      },
+      "refit_history_summary": {
+        "length": 210,
+        "first": [
+          {
+            "epoch": 1,
+            "loss": 4.246798065185547,
+            "steps": 500,
+            "seconds": 37.564949250081554,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 2,
+            "loss": 3.6313614010810853,
+            "steps": 500,
+            "seconds": 34.25443212501705,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 3,
+            "loss": 3.3678271026611326,
+            "steps": 500,
+            "seconds": 33.905408791964874,
+            "partial_epoch": false
+          }
+        ],
+        "last": [
+          {
+            "epoch": 208,
+            "loss": 1.329117068052292,
+            "steps": 500,
+            "seconds": 30.350052707944997,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 209,
+            "loss": 1.3303869757652282,
+            "steps": 500,
+            "seconds": 30.208927457919344,
+            "partial_epoch": false
+          },
+          {
+            "epoch": 210,
+            "loss": 1.32945028591156,
+            "steps": 500,
+            "seconds": 30.332519332994707,
+            "partial_epoch": false
+          }
+        ]
+      },
+      "note": "Identical 2,963,850-param SpectrumCandidateModel architecture trained for 210 refit epochs (500 steps/ep, batch 96, loss 4.25->1.33)."
+    }
+  },
+  "checkpoint_schema": {
+    "top_keys": [
+      "epoch",
+      "stage",
+      "state_dict"
+    ],
+    "total_params": 2963850,
+    "state_dict_shapes": {
+      "cls": {
+        "shape": [
+          1,
+          1,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "freq": {
+        "shape": [
+          10
+        ],
+        "dtype": "torch.float32"
+      },
+      "peak.weight": {
+        "shape": [
+          192,
+          44
+        ],
+        "dtype": "torch.float32"
+      },
+      "peak.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "meta.0.weight": {
+        "shape": [
+          192,
+          4
+        ],
+        "dtype": "torch.float32"
+      },
+      "meta.0.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "meta.2.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "meta.2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "adduct.weight": {
+        "shape": [
+          11,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.self_attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.self_attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.self_attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.self_attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.linear1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.linear1.bias": {
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.linear2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.linear2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.norm1.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.norm1.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.norm2.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.0.norm2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.self_attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.self_attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.self_attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.self_attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.linear1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.linear1.bias": {
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.linear2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.linear2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.norm1.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.norm1.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.norm2.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.1.norm2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.self_attn.in_proj_weight": {
+        "shape": [
+          576,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.self_attn.in_proj_bias": {
+        "shape": [
+          576
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.self_attn.out_proj.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.self_attn.out_proj.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.linear1.weight": {
+        "shape": [
+          768,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.linear1.bias": {
+        "shape": [
+          768
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.linear2.weight": {
+        "shape": [
+          192,
+          768
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.linear2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.norm1.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.norm1.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.norm2.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "transformer.layers.2.norm2.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "norm.weight": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "norm.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "spec_projection.weight": {
+        "shape": [
+          192,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "spec_projection.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "fp_head.weight": {
+        "shape": [
+          2048,
+          192
+        ],
+        "dtype": "torch.float32"
+      },
+      "fp_head.bias": {
+        "shape": [
+          2048
+        ],
+        "dtype": "torch.float32"
+      },
+      "molecule.0.weight": {
+        "shape": [
+          512,
+          2048
+        ],
+        "dtype": "torch.float32"
+      },
+      "molecule.0.bias": {
+        "shape": [
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      "molecule.3.weight": {
+        "shape": [
+          192,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      "molecule.3.bias": {
+        "shape": [
+          192
+        ],
+        "dtype": "torch.float32"
+      }
+    }
+  },
+  "kit_sources_exact": {
+    "features_py": "\"\"\"Shared training/inference features. No notebook globals required.\"\"\"\nimport ast, json\nimport numpy as np\nADDUCTS = ['[M+H]+','[M-H]-','[M+Na]+','[M+K]+','[M+NH4]+','[M+Cl]-','[M+FA-H]-','[M+H-H2O]+','[M+2H]2+','[M-2H]2-']\ndef array_value(x):\n    if isinstance(x,str):\n        try: x=json.loads(x)\n        except (ValueError,TypeError):\n            try:x=ast.literal_eval(x)\n            except (ValueError,SyntaxError):x=x.replace(',',' ').split()\n    return np.asarray(x,dtype=np.float32).reshape(-1)\ndef peaks(mzs,intensities,precursor,max_peaks=96):\n    mz,it=array_value(mzs),array_value(intensities)\n    if len(mz)!=len(it): raise ValueError('Peak and intensity lengths differ')\n    keep=np.isfinite(mz)&np.isfinite(it)&(mz>0)&(it>0)\n    mz,it=mz[keep],it[keep]\n    if not len(mz):raise ValueError('No valid peaks')\n    ix=np.argsort(-it,kind='stable')[:max_peaks];ix=ix[np.argsort(mz[ix],kind='stable')]\n    mz,it=mz[ix],it[ix];it=it/it.max()\n    out=np.zeros((max_peaks,4),np.float32)\n    out[:len(mz)]=np.stack([mz/1000,np.sqrt(it),np.log1p(100*it)/np.log(101), (float(precursor)-mz)/1000],1)\n    return out,len(mz)\ndef metadata(precursor,adduct,mode,ce):\n    try:\n        a=array_value(ce);a=a[np.isfinite(a)];ev=float(a.mean()) if len(a) else 0.;known=float(len(a)>0)\n    except (ValueError,TypeError):ev,known=0.,0.\n    mode=str(mode).lower();pol=1. if mode in ('positive','pos','1','+') else -1. if mode in ('negative','neg','-1','-') else (1. if str(adduct).endswith('+') else -1. if str(adduct).endswith('-') else 0.)\n    return np.array([float(precursor)/1000,np.clip(ev,0,500)/100,known,pol],np.float32),ADDUCTS.index(adduct)+1 if adduct in ADDUCTS else 0\n\ndef structure(smiles,nbits=2048):\n    from rdkit import Chem\n    from rdkit.Chem import rdFingerprintGenerator,rdMolDescriptors\n    from rdkit.Chem.MolStandardize import rdMolStandardize\n    mol=Chem.MolFromSmiles(str(smiles))\n    if mol is None:raise ValueError('Invalid structure')\n    Chem.RemoveStereochemistry(mol)\n    mol=rdMolStandardize.TautomerEnumerator().Canonicalize(mol)\n    key=Chem.MolToInchiKey(mol)[:14]\n    if not key:raise ValueError('No InChIKey')\n    fp=rdFingerprintGenerator.GetMorganGenerator(radius=2,fpSize=nbits).GetFingerprintAsNumPy(mol)\n    return key,Chem.MolToSmiles(mol),rdMolDescriptors.CalcMolFormula(mol),rdMolDescriptors.CalcExactMolWt(mol),fp\n",
+    "model_py": "import torch\nfrom torch import nn\nfrom torch.nn import functional as F\nclass SpectrumCandidateModel(nn.Module):\n    def __init__(self,cfg):\n        super().__init__();d=cfg['width'];self.cfg=cfg\n        self.register_buffer('freq',2.**torch.arange(10).float())\n        self.peak=nn.Linear(44,d)\n        self.meta=nn.Sequential(nn.Linear(4,d),nn.GELU(),nn.Linear(d,d))\n        self.adduct=nn.Embedding(11,d);self.cls=nn.Parameter(torch.zeros(1,1,d))\n        layer=nn.TransformerEncoderLayer(d,cfg['heads'],d*4,cfg['dropout'],batch_first=True,norm_first=True)\n        self.transformer=nn.TransformerEncoder(layer,cfg['layers'],enable_nested_tensor=False)\n        self.norm=nn.LayerNorm(d)\n        self.spec_projection=nn.Linear(d,cfg['embedding'])\n        self.fp_head=nn.Linear(d,cfg['fp_bits'])\n        self.molecule=nn.Sequential(nn.Linear(cfg['fp_bits'],512),nn.GELU(),nn.Dropout(cfg['dropout']),nn.Linear(512,cfg['embedding']))\n    def encode_spectra(self,x,lengths,meta,adduct):\n        a=x[:,:,[0,3]].unsqueeze(-1)*self.freq*torch.pi\n        p=torch.cat([x,a.sin().flatten(2),a.cos().flatten(2)],-1)\n        tokens=self.peak(p)\n        cls=self.cls.expand(len(x),-1,-1)+self.meta(meta)[:,None]+self.adduct(adduct)[:,None]\n        tokens=torch.cat([cls,tokens],1)\n        mask=torch.arange(x.shape[1]+1,device=x.device)[None]>lengths[:,None]\n        h=self.norm(self.transformer(tokens,src_key_padding_mask=mask)[:,0])\n        return F.normalize(self.spec_projection(h),dim=-1),self.fp_head(h)\n    def encode_molecules(self,fp):return F.normalize(self.molecule(fp),dim=-1)\n",
+    "prepare_py": "\"\"\"Prepare competition parquet plus explicitly configured external parquet/TSV files.\"\"\"\nimport hashlib,json,collections\nfrom pathlib import Path\nimport numpy as np\nimport pandas as pd\nimport pyarrow.parquet as pq\nfrom features import peaks,metadata,structure\nALIASES={'smiles':['smiles','canonical_smiles','normalized_smiles'],'mzs':['ms2_mzs','mzs'],\n'intensities':['ms2_normalized_intensities','intensities'], 'precursor':['precursor_mz'],\n'adduct':['adduct'],'mode':['ionization_mode','ion_mode'],'ce':['collision_energy_ev','collision_energy']}\ndef batches(path):\n    if str(path).endswith('.parquet'):\n        for b in pq.ParquetFile(path).iter_batches(batch_size=8192):yield b.to_pandas()\n    elif str(path).endswith(('.tsv','.tsv.gz')):\n        yield from pd.read_csv(path,sep='\\t',chunksize=8192)\n    else:raise ValueError('Supported inputs: .parquet, .tsv, .tsv.gz; convert raw MSP/MGF first: '+str(path))\ndef prepare(cfg):\n    root=Path(cfg['work']);root.mkdir(parents=True,exist_ok=True)\n    cache={};molecules={};rows=[];reject=collections.Counter();stats=[];seen=set()\n    # Binary spools avoid holding all peak tensors in RAM.\n    px=open(root/'peaks.bin','wb');mx=open(root/'metadata.bin','wb')\n    try:\n        for source_index,path in enumerate([cfg['train_path']]+cfg['external_paths']):\n            path=Path(path);assert path.is_file(),path\n            accepted=0;total=0;columns=None\n            for frame in batches(path):\n                mapping={k:next((c for c in names if c in frame.columns),None) for k,names in ALIASES.items()}\n                assert all(mapping[k] for k in ['smiles','mzs','intensities','precursor']), ('Missing columns',path,list(frame.columns))\n                columns=list(frame.columns)\n                for row in frame.to_dict('records'):\n                    total+=1;s=str(row[mapping['smiles']])\n                    try:\n                        if s not in cache:\n                            try:cache[s]=structure(s,cfg['fp_bits'])\n                            except (ValueError,RuntimeError):cache[s]=None\n                        st=cache[s]\n                        if st is None:reject['invalid_structure']+=1;continue\n                        key,canonical,formula,mass,fp=st\n                        precursor=float(row[mapping['precursor']])\n                        if not np.isfinite(precursor) or precursor<=0:reject['invalid_precursor']+=1;continue\n                        pk,length=peaks(row[mapping['mzs']],row[mapping['intensities']],precursor,cfg['max_peaks'])\n                        if length<cfg['min_peaks']:reject['too_few_peaks']+=1;continue\n                        ad=row.get(mapping['adduct'],'');mo=row.get(mapping['mode'],'');ce=row.get(mapping['ce'],None)\n                        mt,ai=metadata(precursor,ad,mo,ce)\n                        # Deduplication after model preprocessing, including acquisition metadata.\n                        digest=hashlib.sha256(key.encode()+pk.astype('<f2').tobytes()+mt.astype('<f4').tobytes()+bytes([ai])).digest()\n                        if digest in seen:reject['duplicate_model_input']+=1;continue\n                        seen.add(digest)\n                        if key not in molecules:molecules[key]=(canonical,formula,mass,fp)\n                        pk.astype('<f2').tofile(px);mt.astype('<f4').tofile(mx)\n                        rows.append((key,length,ai,source_index,str(row.get('molecule_id','')),str(row.get('spectrum_id',row.get('identifier','')))))\n                        accepted+=1\n                    except (ValueError,TypeError,OverflowError):reject['invalid_spectrum']+=1\n            digest=hashlib.sha256()\n            with path.open('rb') as handle:\n                for chunk in iter(lambda:handle.read(8*1024*1024),b''):digest.update(chunk)\n            stats.append(dict(path=str(path),sha256=digest.hexdigest(),input_rows=total,accepted=accepted,columns=columns))\n            print('PREPARED',stats[-1]['path'],accepted,'/',total,flush=True)\n    finally:px.close();mx.close()\n    assert rows,'No valid paired spectra found'\n    keys=sorted(molecules);lookup={k:i for i,k in enumerate(keys)}\n    mol=pd.DataFrame([(k,*molecules[k][:3]) for k in keys],columns=['key','smiles','formula','mass'])\n    fps=np.stack([molecules[k][3] for k in keys]).astype(np.uint8);np.save(root/'fingerprints.npy',fps)\n    spec=pd.DataFrame(rows,columns=['key','length','adduct_id','source','original_molecule_id','original_spectrum_id'])\n    spec['mol_idx']=spec.key.map(lookup)\n    # Choose validation identities from competition only; exclude ALL their external spectra from training.\n    comp=sorted(spec.loc[spec.source.eq(0),'key'].unique())\n    assert len(comp)>=20,'Need at least 20 competition identities for meaningful holdout'\n    order=sorted(comp,key=lambda k:hashlib.sha256((str(cfg['seed'])+k).encode()).hexdigest())\n    nv=max(2,int(len(comp)*cfg['val_fraction']));holdout=set(order[:nv])\n    mol['split']=['validation' if k in holdout else 'train' for k in keys]\n    spec['split']=spec.key.map(dict(zip(mol.key,mol.split)))\n    mol.to_parquet(root/'molecules.parquet',index=False);spec.to_parquet(root/'spectra.parquet',index=False)\n    report=dict(sources=stats,rejected=dict(reject),spectra=len(spec),molecules=len(mol),\n        competition_identities=len(comp),validation_identities=len(holdout),\n        excluded_external_validation_spectra=int(((spec.source>0)&spec.split.eq('validation')).sum()),\n        unique_external_only_identities=len(set(keys)-set(comp)),\n        identity='stereo-stripped tautomer-canonical InChIKey14; no salt stripping or uncharging',\n        limitation='Random molecular holdout, not scaffold-disjoint; no hidden test data read.')\n    (root/'data_audit.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))\n    return report\n",
+    "train_py": "import os,time,json,random,collections\nfrom pathlib import Path\nimport numpy as np\nimport pandas as pd\nimport torch\nfrom torch.nn import functional as F\nfrom model import SpectrumCandidateModel\n\ndef seed_all(seed):\n    random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)\n    if torch.cuda.is_available():torch.cuda.manual_seed_all(seed)\n\ndef atomic_save(obj,path):\n    path=Path(path);tmp=path.with_suffix('.tmp');torch.save(obj,tmp);os.replace(tmp,path)\n\ndef hard_pools(mol,allowed,count):\n    \"\"\"Only allowed training identities appear in each training negative pool.\"\"\"\n    allowed=np.asarray(allowed);groups=collections.defaultdict(list)\n    formulas=mol.formula.values;mass_values=mol.mass.values\n    for i in allowed:groups[formulas[i]].append(int(i))\n    order=allowed[np.argsort(mass_values[allowed],kind='stable')];masses=mass_values[order];pools={}\n    for i in allowed:\n        same=[j for j in groups[formulas[i]] if j!=i]\n        pos=int(np.searchsorted(masses,mass_values[i]))\n        nearby=order[max(0,pos-count):min(len(order),pos+count+1)].tolist()\n        # closest mass first, then same-formula candidates prioritized.\n        nearby.sort(key=lambda j:(abs(mass_values[j]-mass_values[i]),j))\n        seen={int(i)};out=[]\n        for j in same+nearby:\n            if j not in seen:seen.add(j);out.append(j)\n            if len(out)>=count:break\n        assert out,'Need at least two distinct training molecules'\n        pools[int(i)]=np.asarray(out,np.int64)\n    return pools\n\nclass Data:\n    def __init__(self,cfg):\n        root=Path(cfg['work']);self.cfg=cfg\n        self.mol=pd.read_parquet(root/'molecules.parquet');self.spec=pd.read_parquet(root/'spectra.parquet')\n        n=len(self.spec)\n        self.x=np.memmap(root/'peaks.bin',mode='r',dtype='<f2',shape=(n,cfg['max_peaks'],4))\n        self.meta=np.memmap(root/'metadata.bin',mode='r',dtype='<f4',shape=(n,4))\n        self.fp=np.load(root/'fingerprints.npy',mmap_mode='r')\n        self.lengths=self.spec.length.values;self.adduct=self.spec.adduct_id.values\n        self.by_mol={int(i):g.index.to_numpy() for i,g in self.spec.groupby('mol_idx',sort=False)}\n        self.train=np.where(self.mol.split.eq('train'))[0]\n        self.val=np.where(self.mol.split.eq('validation'))[0]\n        assert not set(self.train)&set(self.val)\n    def batch(self,rows,device,augment=False):\n        x=torch.tensor(np.asarray(self.x[rows]),device=device,dtype=torch.float32)\n        if augment:\n            # Intensity jitter only; retain peak positions and padding masks.\n            it=(x[:,:,1].square()*torch.exp(.08*torch.randn_like(x[:,:,1]))).clamp_min(0)\n            it=it/it.max(dim=1,keepdim=True).values.clamp_min(1e-8)\n            x[:,:,1]=it.sqrt();x[:,:,2]=torch.log1p(100*it)/np.log(101)\n        return (x,torch.tensor(self.lengths[rows],device=device,dtype=torch.long),\n            torch.tensor(np.asarray(self.meta[rows]),device=device),torch.tensor(self.adduct[rows],device=device,dtype=torch.long))\n\ndef candidate_sets(data,cfg):\n    # Fixed, deliberately artificial retrieval diagnostic; never advertised as competition MRR.\n    # True structure + same-formula decoys first, then nearby-mass known structures.\n    all_ids=np.arange(len(data.mol));pools=hard_pools(data.mol,all_ids,cfg['val_candidates']-1)\n    return {int(i):np.r_[i,pools[int(i)]] for i in data.val[:cfg['max_validation_molecules']]}\n\n@torch.inference_mode()\ndef validate(model,data,candidates,device,cfg):\n    model.eval();rows=[]\n    for i,ids in candidates.items():\n        # Only held-out COMPETITION spectra score validation; external replicas never improve the measured query.\n        sr=data.by_mol[i];sr=sr[data.spec.source.values[sr]==0]\n        if not len(sr):continue\n        zsum=0;psum=0;n=0\n        for start in range(0,len(sr),cfg['batch_size']):\n            batch=sr[start:start+cfg['batch_size']]\n            z,p=model.encode_spectra(*data.batch(batch,device));zsum=zsum+z.sum(0);psum=psum+p.sum(0);n+=len(batch)\n        fp=torch.tensor(np.asarray(data.fp[ids]),device=device,dtype=torch.float32)\n        scores=((model.encode_molecules(fp)@(zsum/n))/cfg['temperature']+cfg['fp_score_weight']*(fp@(psum/n))/cfg['fp_bits']).cpu().numpy()\n        # Pessimistic ties: target must strictly beat other candidates (gold is at index zero).\n        rank=1+int(np.sum(scores[1:]>=scores[0]))\n        rows.append(dict(key=data.mol.key.iloc[i],rank=rank,mrr25=1/rank if rank<=25 else 0.,top1=int(rank==1),\n            recall25=int(rank<=25),candidate_count=len(ids),spectra=n,\n            same_formula_decoys=int(np.sum(data.mol.formula.values[ids[1:]]==data.mol.formula.values[i]))))\n    frame=pd.DataFrame(rows);assert len(frame)\n    return float(frame.mrr25.mean()),frame\n\ndef train_stage(data,cfg,out,device,*,refit=False,epochs=None,deadline=None):\n    seed_all(cfg['seed']+(1 if refit else 0));rng=np.random.default_rng(cfg['seed']+(1 if refit else 0))\n    ids=np.arange(len(data.mol)) if refit else data.train\n    assert len(ids)>=2\n    pools=hard_pools(data.mol,ids,cfg['negative_pool'])\n    model=SpectrumCandidateModel(cfg).to(device)\n    opt=torch.optim.AdamW(model.parameters(),lr=cfg['lr'],weight_decay=cfg['weight_decay'])\n    use_amp=device.type=='cuda';scaler=torch.amp.GradScaler('cuda',enabled=use_amp)\n    # Training-only statistics, so holdout fingerprints do not influence the auxiliary loss.\n    counts=np.zeros(cfg['fp_bits'],np.float64)\n    for st in range(0,len(ids),4096):counts+=np.asarray(data.fp[ids[st:st+4096]]).sum(0)\n    pos_weight=torch.tensor(np.clip((len(ids)-counts)/(counts+1),1,20),device=device,dtype=torch.float32)\n    candidates=None if refit else candidate_sets(data,cfg)\n    if not refit:\n        np.savez_compressed(out/'validation_candidates.npz',**{str(i):v for i,v in candidates.items()})\n    best=-1.;best_epoch=0;bad=0;history=[];max_epochs=epochs or cfg['epochs'];stopped=False\n    for ep in range(1,max_epochs+1):\n        model.train();losses=[];start=time.monotonic()\n        # Balanced by molecule, not by number of spectra; one randomly selected spectrum per molecule.\n        for step in range(cfg['steps_per_epoch']):\n            if deadline is not None and time.monotonic()>deadline:stopped=True;break\n            batch_ids=rng.choice(ids,min(cfg['batch_size'],len(ids)),replace=False)\n            sr=np.array([rng.choice(data.by_mol[int(i)]) for i in batch_ids])\n            neg=np.stack([rng.choice(pools[int(i)],cfg['hard_negatives'],replace=len(pools[int(i)])<cfg['hard_negatives']) for i in batch_ids])\n            # Candidate columns are all in-batch positives plus per-query hard negatives.\n            fp=torch.tensor(np.asarray(data.fp[batch_ids]),device=device,dtype=torch.float32)\n            negfp=torch.tensor(np.asarray(data.fp[neg.reshape(-1)]),device=device,dtype=torch.float32)\n            opt.zero_grad(set_to_none=True)\n            with torch.autocast(device_type=device.type,dtype=torch.float16,enabled=use_amp):\n                z,pred=model.encode_spectra(*data.batch(sr,device,augment=True))\n                m=model.encode_molecules(fp);nm=model.encode_molecules(negfp).reshape(len(batch_ids),cfg['hard_negatives'],-1)\n                positive=z@m.T/cfg['temperature'];negative=torch.einsum('bd,bkd->bk',z,nm)/cfg['temperature']\n                # Mask repeated candidates: each identity gets one vote in the softmax denominator.\n                dup=np.isin(neg,batch_ids)\n                for r in range(len(neg)):\n                    seen=set()\n                    for j,k in enumerate(neg[r]):\n                        if int(k) in seen:dup[r,j]=True\n                        seen.add(int(k))\n                negative=negative.masked_fill(torch.tensor(dup,device=device),float('-inf'))\n                retrieval=F.cross_entropy(torch.cat([positive,negative],1),torch.arange(len(batch_ids),device=device))\n                auxiliary=F.binary_cross_entropy_with_logits(pred,fp,pos_weight=pos_weight)\n                loss=retrieval+cfg['aux_weight']*auxiliary\n            if not torch.isfinite(loss):raise RuntimeError('Nonfinite loss')\n            scaler.scale(loss).backward();scaler.unscale_(opt);torch.nn.utils.clip_grad_norm_(model.parameters(),1.)\n            scaler.step(opt);scaler.update();losses.append(float(loss.detach()))\n        if not losses:break\n        checkpoint=dict(state_dict={k:v.detach().cpu() for k,v in model.state_dict().items()},epoch=ep,stage='full_refit' if refit else 'holdout')\n        record=dict(epoch=ep,loss=float(np.mean(losses)),steps=len(losses),seconds=time.monotonic()-start,partial_epoch=stopped)\n        if refit:\n            atomic_save(checkpoint,out/'final_model.pt')\n        else:\n            score,frame=validate(model,data,candidates,device,cfg);record.update(diagnostic_mrr25=score,top1=float(frame.top1.mean()))\n            atomic_save(checkpoint,out/'last_validation_model.pt')\n            if score>best:\n                best=score;best_epoch=ep;bad=0\n                atomic_save(checkpoint,out/'best_validation_model.pt');frame.to_csv(out/'validation_predictions.csv',index=False)\n            else:bad+=1\n        history.append(record)\n        (out/('refit_history.json' if refit else 'training_history.json')).write_text(json.dumps(history,indent=2))\n        print('REFIT' if refit else 'HOLDOUT',record,flush=True)\n        if stopped or (not refit and bad>=cfg['patience']):break\n    del model,opt,scaler\n    if device.type=='cuda':torch.cuda.empty_cache()\n    return dict(best_epoch=best_epoch,best_diagnostic_mrr25=best if not refit else None,completed_epochs=len(history),time_budget_exhausted=stopped)\n\ndef run(cfg):\n    root=Path(cfg['output']);root.mkdir(parents=True,exist_ok=True)\n    assert not list(root.glob('*.pt')), 'Existing checkpoints found; choose a new OUTPUT directory to avoid mixing runs'\n    device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n    if cfg['require_gpu'] and device.type!='cuda':raise RuntimeError('Enable a Kaggle GPU accelerator before training')\n    torch.set_num_threads(min(4,os.cpu_count() or 1));data=Data(cfg)\n    # Training budgets separate holdout selection from full-data refit. Final epoch may be partial if budget expires.\n    result=train_stage(data,cfg,root,device,deadline=time.monotonic()+cfg['holdout_hours']*3600)\n    assert (root/'best_validation_model.pt').exists(),'No completed validation; increase time budget'\n    if cfg['refit_full']:\n        result['refit']=train_stage(data,cfg,root,device,refit=True,epochs=result['best_epoch'],deadline=time.monotonic()+cfg['refit_hours']*3600)\n    if not (root/'final_model.pt').exists():\n        import shutil;shutil.copy2(root/'best_validation_model.pt',root/'final_model.pt')\n        result['final_model_training']='holdout training only (no successful full refit)'\n    else:result['final_model_training']='full data, including former validation identities; DO NOT evaluate this model on that holdout'\n    (root/'training_result.json').write_text(json.dumps(result,indent=2));return result\n",
+    "inference_py": "\"\"\"Example: scorer=Scorer(bundle); scorer.score_candidates(spectra, smiles).\nSpectra keys: mzs, intensities, precursor_mz, adduct, ionization_mode, collision_energy.\nReturns candidate-aligned scores (larger is better); invalid candidates receive -inf.\nThis scores supplied candidates; it does not retrieve a database or create a submission.\n\"\"\"\nimport json\nfrom pathlib import Path\nimport numpy as np\nimport torch\nfrom features import peaks,metadata,structure\nfrom model import SpectrumCandidateModel\nclass Scorer:\n    def __init__(self,bundle,checkpoint='final_model.pt',device=None):\n        root=Path(bundle);self.cfg=json.loads((root/'config.json').read_text())\n        self.device=device or ('cuda' if torch.cuda.is_available() else 'cpu')\n        self.model=SpectrumCandidateModel(self.cfg).to(self.device)\n        obj=torch.load(root/checkpoint,map_location=self.device,weights_only=True)\n        self.model.load_state_dict(obj['state_dict']);self.model.eval();self.cache={}\n    @torch.inference_mode()\n    def score_candidates(self,spectra,candidates):\n        if not spectra:raise ValueError('At least one spectrum required')\n        records=[]\n        for s in spectra:\n            p,n=peaks(s['mzs'],s['intensities'],s['precursor_mz'],self.cfg['max_peaks'])\n            m,a=metadata(s['precursor_mz'],s.get('adduct',''),s.get('ionization_mode',''),s.get('collision_energy'))\n            records.append((p,n,m,a))\n        zs=[];ps=[]\n        for start in range(0,len(records),64):\n            b=records[start:start+64]\n            tensors=[torch.as_tensor(np.array([r[j] for r in b]),device=self.device) for j in range(4)]\n            z,p=self.model.encode_spectra(tensors[0].float(),tensors[1].long(),tensors[2].float(),tensors[3].long());zs.append(z);ps.append(p)\n        z=torch.cat(zs).mean(0);p=torch.cat(ps).mean(0)\n        out=np.full(len(candidates),-np.inf,np.float32)\n        for start in range(0,len(candidates),512):\n            valid=[];fps=[]\n            for i,s in enumerate(candidates[start:start+512],start):\n                if s not in self.cache:\n                    try:self.cache[s]=structure(s,self.cfg['fp_bits'])[-1]\n                    except (ValueError,RuntimeError):self.cache[s]=None\n                if self.cache[s] is not None:valid.append(i);fps.append(self.cache[s])\n            if not valid:continue\n            fp=torch.as_tensor(np.array(fps),device=self.device,dtype=torch.float32)\n            # Equal to averaged per-spectrum score, as in validation.\n            score=(self.model.encode_molecules(fp)@z)/self.cfg['temperature']+self.cfg['fp_score_weight']*(fp@p)/self.cfg['fp_bits']\n            out[valid]=score.cpu().numpy()\n        return out\n"
+  },
+  "staged_split_summary": {
+    "molecules_parquet": {
+      "rows": 273833,
+      "columns": {
+        "key": "object",
+        "smiles": "object",
+        "formula": "object",
+        "mass": "float64",
+        "split": "object"
+      },
+      "split_counts": {
+        "train": 246450,
+        "validation": 27383
+      }
+    },
+    "manifest_parquet": {
+      "rows": 2430327,
+      "columns": {
+        "key": "object",
+        "source": "int64",
+        "original_molecule_id": "object",
+        "original_spectrum_id": "object",
+        "split": "object"
+      },
+      "split_counts": {
+        "train": 2182893,
+        "validation": 247434
+      },
+      "source_counts": {
+        "0": 2430327
+      }
+    },
+    "split_logic": "Random 10% InChIKey14 holdout (sha256(seed+key)) — NOT scaffold-disjoint and does NOT exclude E180121/E18096/E18057/Pluskal64/RIKEN80/MB110. Final model refits on 100% of competition train.parquet."
+  },
+  "competition_train_summary": {
+    "num_rows": 2539608,
+    "num_row_groups": 21,
+    "schema": {
+      "ingest_lib": "string",
+      "normalized_smiles": "string",
+      "inchikey": "string",
+      "inchikey14": "string",
+      "molecular_formula": "string",
+      "ionization_mode": "string",
+      "instrument_type": "string",
+      "adduct": "string",
+      "adduct_orig": "string",
+      "precursor_mz": "double",
+      "precursor_error_ppm": "double",
+      "ms2_mzs": "list<element: double>",
+      "ms2_normalized_intensities": "list<element: double>",
+      "num_peaks": "int64",
+      "base_peak_intensity": "double",
+      "collision_energy_ev": "list<element: double>",
+      "collision_energy_orig": "string",
+      "collision_energy_orig_units": "string"
+    },
+    "unique_inchikey14": 275810,
+    "unique_molecular_formula": 51291,
+    "ingest_lib_counts": {
+      "enveda-180": 1153785,
+      "pluskal_ms2": 527581,
+      "riken": 347171,
+      "gnps": 220849,
+      "massbank": 101727,
+      "mona": 92416,
+      "spectraverse": 50933,
+      "msdial": 40765,
+      "drug_plus": 2545,
+      "enveda-np-examples": 1184,
+      "masaryk": 652
+    },
+    "ingest_lib_unique_ik14": {
+      "drug_plus": 2539,
+      "enveda-180": 182941,
+      "enveda-np-examples": 250,
+      "gnps": 45750,
+      "masaryk": 416,
+      "massbank": 9180,
+      "mona": 11681,
+      "msdial": 9127,
+      "pluskal_ms2": 46821,
+      "riken": 15892,
+      "spectraverse": 9631
+    },
+    "adduct_counts": {
+      "[M+H]+": 1324585,
+      "[M-H]-": 465688,
+      "[2M+Na]+": 190033,
+      "[M+Na]+": 178092,
+      "[2M+H]+": 92041,
+      "[M+CH2O2-H]-": 83188,
+      "[2M-H]-": 56172,
+      "[M+NH4]+": 53452,
+      "[M+Cl]-": 27511,
+      "[M-H2O+H]+": 21682,
+      "[M+K]+": 18955,
+      "[M]+": 8818,
+      "[M+C2H4O2-H]-": 7436,
+      "[M-2H2O+H]+": 3439,
+      "[M+2H]2+": 1717,
+      "[2M+Na-2H]-": 1431,
+      "[2M+CH2O2-H]-": 665,
+      "[M-H2O]+": 624,
+      "[M-CH3]-": 619,
+      "[M-2H]-": 454,
+      "[M]-": 446,
+      "[2M+NH4]+": 378,
+      "[M-H2O-H]-": 285,
+      "[M-H5O3]+": 230,
+      "[2M+C2H4O2-H]-": 187,
+      "[M+C2H4N]+": 158,
+      "[M+3H]3+": 138,
+      "[M+2Na-H]+": 110,
+      "[2M+K]+": 109,
+      "[M-H2]2-": 103
+    },
+    "ionization_mode_counts": {
+      "positive": 1899640,
+      "negative": 639968
+    },
+    "instrument_type_counts": {
+      "timsTOF": 1154969,
+      "Orbitrap": 745562,
+      "QTOF": 125936,
+      "LC-ESI-QTOF": 104482,
+      "ESI-QFT": 77342,
+      "LC-ESI-QFT": 55024,
+      "LC-ESI-ITFT": 45109,
+      "qTof": 33777,
+      "None": 33053,
+      "ToF": 26535,
+      "qtof": 26111,
+      "LC-ESI-QQ": 19283,
+      "orbitrap": 15361,
+      "Linear Ion Trap": 10241,
+      "Hybrid FT": 9137,
+      "Flow-injection QqQ/MS": 8721,
+      "iontrap": 8595,
+      "Maxis II HD Q-TOF Bruker": 7589,
+      "ESI-QTOF": 5708,
+      "LC-ESI-QQQ": 3097,
+      "qToF": 2853,
+      "Ion Trap": 1958,
+      "LC-ESI-IT": 1714,
+      "LC-ESI-TOF": 1321,
+      "QQQ": 1281,
+      "QIT": 1261,
+      "ESI-TOF": 1219,
+      "LC-Q-TOF/MS": 1006,
+      "LC-APPI-QQ": 986,
+      "nan": 972
+    },
+    "precursor_mz_quantiles": {
+      "0.0": 2.0,
+      "0.01": 137.071,
+      "0.1": 257.2475,
+      "0.5": 350.1088,
+      "0.9": 699.4725600000014,
+      "0.99": 976.3292,
+      "1.0": 2430333.0
+    },
+    "ce_nonnull_rows": 2202165,
+    "spectra_per_ik14_quantiles": {
+      "0.0": 1.0,
+      "0.25": 4.0,
+      "0.5": 6.0,
+      "0.75": 9.0,
+      "0.9": 14.0,
+      "0.99": 79.0,
+      "1.0": 1468.0
+    }
+  },
+  "exp355_interface_contract": {
+    "source_ref": "adityaraj0612/casmi26-exp355-0511-icegl-only/1",
+    "source_sha256": "9326d69adc78f1693b1581c0e99a4a2d050fb21d5cd5de971b82afc975137e77",
+    "site_1_main_rerank": {
+      "module": "Cell 7 MODULES['neural_scores.py'] + Cell 10 _swap_to_ours + consensus.py (V2 preset w_top=0.25, w_mid=0.50, offset=3.0)",
+      "bundle_loading": "Dynamically loads bundle/features.py and bundle/model.py into private namespace _casmi_own, reads bundle/config.json, instantiates SpectrumCandidateModel(cfg), loads ck['state_dict'] with weights_only=True. Note: Cell 10 _swap_to_ours currently copies model.py/features.py from base_bundle unless updated to copy from scorer's own bundle.",
+      "feature_signatures": {
+        "peaks": "peaks(mzs, intensities, precursor_mz, max_peaks) -> (ndarray[max_peaks, C], int n_valid)",
+        "metadata": "metadata(precursor_mz, adduct, ionization_mode, collision_energy_ev) -> (ndarray[M], int adduct_id)",
+        "structure": "structure(smiles, fp_bits) -> (key, canonical_smiles, formula, exact_mass, fp_ndarray)"
+      },
+      "model_signatures": {
+        "encode_spectra": "encode_spectra(x, lengths, meta, adduct) -> (Z_norm[B, D], P_logits[B, F])",
+        "encode_molecules": "encode_molecules(F) -> M_norm[N, D]",
+        "score_formula": "combined = (Z @ M.T) / cfg['temperature'] + cfg['fp_score_weight'] * (P @ F.T / cfg['fp_bits']); averaged across observed spectra per molecule"
+      },
+      "ensemble_rule_cell10": "0.5 * z_per_mol(pub_v1) + 0.5 * z_per_mol(ours_v80); feeds into consensus.py leader_safe_order(w_top=0.25, w_mid=0.50, offset=3.0)",
+      "candidate_workload": "~400 molecules x 25 main candidates (+ up to 12 outsiders) = ~10,000-14,800 candidates; runs on GPU in <15s."
+    },
+    "site_2_vt_rerank": {
+      "module": "Cell 27 vt_runner.py + vt_core.py (VT_CFG['NEURAL'])",
+      "current_vt_cfg_neural": [
+        [
+          "casmi26-scorer-v2-model/**/final_model.pt",
+          0.125
+        ],
+        [
+          "casmi-scorer-x1full/**/final_model.pt",
+          0.375
+        ],
+        [
+          "OURS_BUNDLE/final_model.pt (v80)",
+          0.15
+        ]
+      ],
+      "total_neural_weight": 0.65,
+      "rerank_depth": "NEURAL_K = 40 top FPNet+LP survivors per molecule (out of K=50 kept from 47.7M VT mass window)",
+      "bundle_loading": "Currently imports embedded vt_kit_features.py & vt_kit_model.py (hardcoded to v1 architecture) and runs on CPU (dev='cpu'). For v90 integration, vt_runner dynamically loads cdir/model.py + cdir/features.py when present (or dispatches by model_version in config_used.json) while keeping v80/x1full path unchanged.",
+      "score_combination": "vt_core.neural_rerank: comb = s[:40] + sum_m w_m * zs(scores[m][:40]); candidate keeps its original s for VT_RULE score merge while rerank order decides which candidates enter rank-1/fill slots.",
+      "candidate_workload": "~400 molecules x 40 VT survivors = 16,000 candidates; must run fast on CPU (<60s total) or GPU (<10s total)."
+    }
+  },
+  "critical_findings_for_v90": [
+    "1. Broken adduct vocabulary in v80/x1full: ~485k spectra (~19% of train.parquet!) including [2M+Na]+ (190k), [2M+H]+ (92k), [M+CH2O2-H]- (83k; v80 wrote [M+FA-H]-), [2M-H]- (56k), [M-H2O+H]+ (22k; v80 wrote [M+H-H2O]+), [M]+ (8.8k), [M+C2H4O2-H]- (7.4k) were silently collapsed to adduct_id=0 (unknown), and dimer precursor_mz (~2*M) corrupted neutral-loss calculation.",
+    "2. Fourier frequency under-resolution: v80 max frequency 2^9*pi/1000 = 1.61 rad/Da (wavelength ~3.9 Da) cannot resolve 1 Da, 0.1 Da, or exact mass defects (0.01 Da) on high-res timsTOF/Orbitrap spectra.",
+    "3. Impoverished molecule tower: 1-hidden-layer MLP (2048->512->192) on binary Morgan r=2 only — loses substructure counts, multi-radius r=1/3 regioisomer geometry, MACCS/RDKit/AtomPair features, and element/ring/functional-group/ionization descriptors.",
+    "4. Missing instrument_type & multi-spectrum aggregation: v80 ignores instrument_type (timsTOF vs Orbitrap vs QTOF) and trains on 1 random spectrum per molecule while evaluating by unweighted mean across 1-16 multi-energy/multi-adduct spectra.",
+    "5. Uncalibrated fp_head scoring & weak hard-negative contrast: BCE pos_weight up to 20 biases fp@p dot product; 85% of training softmax negatives (95/111) are random wrong-mass in-batch molecules rather than same-formula / 10 ppm hard isomers; no LR schedule/EMA/SWA; enveda-180 comprises 66.3% of unique molecules."
+  ]
+}

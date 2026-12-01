@@ -1,0 +1,1454 @@
+{
+  "status": "VERIFIED_4PANEL_AND_SMOKE",
+  "checked_utc": "2026-12-01T11:27:41Z",
+  "competition_submission": false,
+  "smoke_ref": "qingyu1232/enveda-075-unified-ps-vtchk-exp355-smoke/1",
+  "smoke_report": {
+    "status": "verified_unified",
+    "commit_mode_configured": "smoke",
+    "gate_mode_configured": "all",
+    "ps_mode_configured": "rebuilt",
+    "is_rerun": false,
+    "rdkit_main_version": "2026.03.3",
+    "submission": {
+      "rows": 400,
+      "sha256": "5496e478f0b2323c65f789d047d82124c0129e6da2537bb9f3aee39b8570b40d",
+      "min_candidates": 1,
+      "max_candidates": 25,
+      "bad_width_rows": 0,
+      "invalid_smiles": 0,
+      "pre_audit_rows_with_dup_ik14": 0,
+      "post_audit_dedup_fixed_rows": 0
+    },
+    "meta": {
+      "producer_checkpoint_sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+      "producer_checkpoint_bytes": 11872818,
+      "ps_mode": "rebuilt",
+      "ps_nonzero_log": "parent-spectrum evidence non-zero for 12/12 molecules, on the first candidate for 11",
+      "vt_queries_scored": 12,
+      "vt_ps_positive_queries": 12,
+      "vt_checkpoint_source": "submission_pre_npx.csv",
+      "vt_available_checkpoints": [
+        "submission_pre_npx.csv",
+        "submission_pre_e180x.csv"
+      ],
+      "vt_routed_total": 130,
+      "vt_routed_scored": 12,
+      "vt_changed": 12,
+      "icegl_gate_mode": "all",
+      "terminal_parent_requests": 12,
+      "terminal_eligible_requests": 12,
+      "terminal_rejected_reasons": {},
+      "terminal_gate_audit": {
+        "timstof_h_na_eligible": 5,
+        "timstof_h_na_rejected": {
+          "energy": 6,
+          "no_parent_covered_scans": 1
+        },
+        "timstof_mh_eligible": 5,
+        "timstof_mh_rejected": {
+          "energy": 6,
+          "no_parent_covered_scans": 1
+        }
+      },
+      "terminal_reranked": 11,
+      "terminal_r1_swaps": 0,
+      "terminal_ice_scored_mids": 12,
+      "terminal_gl_scored_mids": 12
+    },
+    "timing": {
+      "pre_vt_elapsed_s": 2118.76,
+      "vt_runner_s": 140.38,
+      "vt_overlay_total_s": 142.31,
+      "ice_preseed_s": 0.0,
+      "ice_s": 33.86,
+      "gl_s": 26.51,
+      "terminal_cell_s": 61.73,
+      "audit_s": 4.81,
+      "total_session_s": 2327.8
+    },
+    "extrapolation_400": {
+      "observed_smoke_mols": 12,
+      "ice_s_per_mol": 2.872,
+      "gl_s_per_mol": 2.199,
+      "extrap_400_ice_gl_min": 33.81,
+      "extrap_400_vt_ps_min": 77.99,
+      "historical_v80_base_400_hours": 4.8,
+      "extrap_400_total_hours": 6.66
+    },
+    "vt_parent_multirebuilt": {
+      "active_windows": 12,
+      "candidate_release": "ishankarnick/casmi26-vt0/1",
+      "transform_order_sha256": "8fc2d1f723321e2e7770a3bf7bb93d3fb0573af0f364c170bf5cc046c4b8c386",
+      "pool_sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+      "union_rows": 35531,
+      "singleton_rows": 35254,
+      "multiple_parent_rows": 277,
+      "matched_rows": 28380,
+      "ambiguous_training_parent_rows": 0,
+      "status": "reconstructed",
+      "seconds": 18.808,
+      "time_budget_seconds": 900.0,
+      "published_parent_index_used": false,
+      "isolated_reconstruction": true,
+      "multiple_status": "reconstructed",
+      "multiple": {
+        "multiple_parent_rows": 277,
+        "multiple_recovered": 276,
+        "multiple_training_linked": 176,
+        "multiple_unresolved": 1,
+        "workers": 4,
+        "seconds": 13.251
+      },
+      "multiple_time_budget_seconds": 877.9844425730003,
+      "deterministic_multiple_rule": "minimum literal PID across the full pool"
+    },
+    "ice_meta": {
+      "status": "ok",
+      "n_mols": 12,
+      "n_mols_scored": 11,
+      "n_mols_covered": 11,
+      "n_cands": 289,
+      "n_scored": 270,
+      "errors": [],
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cu130",
+      "device": "cuda",
+      "t_load": 13.34,
+      "n_pred": 541,
+      "n_pred_fail": 0,
+      "t_pred": 13.66,
+      "n_bad_smiles": 0,
+      "pred_per_s": 39.59,
+      "max_mem_gb": 3.09,
+      "seconds": 31.59,
+      "log_tail": [
+        "[ice     0.1s] stubbed (absent) modules: ['pygmtools']",
+        "[ice    12.9s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache",
+        "[ice    13.3s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True)",
+        "[ice    31.6s] chunk: 11 mols 541 jobs 14.0s (11/11 covered mols scored)"
+      ]
+    },
+    "gl_meta": {
+      "model": "glacier",
+      "status": "ok",
+      "n_mols": 12,
+      "n_mols_scored": 11,
+      "n_mols_covered": 11,
+      "n_cands": 289,
+      "n_scored": 270,
+      "errors": [],
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cu130",
+      "device": "cuda",
+      "t_load": 13.55,
+      "n_pred": 541,
+      "n_pred_fail": 0,
+      "n_feat_fail": 0,
+      "t_pred": 6.56,
+      "n_bad_smiles": 0,
+      "pred_per_s": 82.49,
+      "bs_final": 32,
+      "max_mem_gb": 0.33,
+      "seconds": 24.19,
+      "log_tail": [
+        "[gl     0.2s] site ready (marker matches): /kaggle/working/ice_site",
+        "[gl     0.2s] stubbed (absent) modules: ['pygmtools']",
+        "[gl    13.5s] GLACIER loaded: 15,108,154 params ",
+        "[gl    13.5s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True, threads 2)",
+        "[gl    24.2s] chunk: 11 mols 541 jobs 6.9s (11/11 covered mols scored)"
+      ]
+    },
+    "execution_receipt": {
+      "source_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+      "mode": "submission",
+      "source_adaptations": [],
+      "candidate_promotion_fix": true,
+      "is_full_run": false,
+      "processed_molecules": 12
+    }
+  },
+  "total_cases": 361,
+  "macro_mrr25_4panel": {
+    "stock": 0.742376618245904,
+    "pre_vt": 0.7512723791694348,
+    "vtchk": 0.7495574066419624,
+    "ps": 0.742376618245904,
+    "ps_vtchk": 0.7495574066419624,
+    "exp355_all": 0.7415779694878487,
+    "exp355_timstof_h_na": 0.7464405336551303,
+    "vtchk_exp355_all": 0.7464653569920378,
+    "vtchk_exp355_timstof_h_na": 0.7505834976800962,
+    "unified_all": 0.7464825273217081,
+    "unified_timstof_h_na": 0.7505834976800962
+  },
+  "pooled_mrr25_4panel": {
+    "stock": 0.731290950301974,
+    "pre_vt": 0.7409129924567115,
+    "vtchk": 0.7393927952024424,
+    "ps": 0.731290950301974,
+    "ps_vtchk": 0.7393927952024424,
+    "exp355_all": 0.7321743466839852,
+    "exp355_timstof_h_na": 0.73637657991506,
+    "vtchk_exp355_all": 0.7368897745777825,
+    "vtchk_exp355_timstof_h_na": 0.7405641063942281,
+    "unified_all": 0.7369049948146095,
+    "unified_timstof_h_na": 0.7405641063942281
+  },
+  "delta_vs_stock_4panel_macro": {
+    "stock": 0.0,
+    "pre_vt": 0.008895760923530838,
+    "vtchk": 0.007180788396058402,
+    "ps": 0.0,
+    "ps_vtchk": 0.007180788396058402,
+    "exp355_all": -0.0007986487580552426,
+    "exp355_timstof_h_na": 0.0040639154092263485,
+    "vtchk_exp355_all": 0.004088738746133802,
+    "vtchk_exp355_timstof_h_na": 0.008206879434192293,
+    "unified_all": 0.004105909075804104,
+    "unified_timstof_h_na": 0.008206879434192293
+  },
+  "delta_vs_stock_4panel_pooled": {
+    "stock": 0.0,
+    "pre_vt": 0.009622042154737498,
+    "vtchk": 0.008101844900468391,
+    "ps": 0.0,
+    "ps_vtchk": 0.008101844900468391,
+    "exp355_all": 0.0008833963820111812,
+    "exp355_timstof_h_na": 0.005085629613086007,
+    "vtchk_exp355_all": 0.005598824275808489,
+    "vtchk_exp355_timstof_h_na": 0.009273156092254098,
+    "unified_all": 0.005614044512635474,
+    "unified_timstof_h_na": 0.009273156092254098
+  },
+  "panels": {
+    "pluskal64": {
+      "blind_ref": "qingyu1232/enveda-075-unified-pluskal64-cpu-blind/1",
+      "grade_sha256": "c378390858e6ae6e4dc360f93d118f497171af5c13a1258a93786e0e160d8663",
+      "cases": 64,
+      "exact_stock_parity": true,
+      "mrr25": {
+        "stock": 0.8227251405750047,
+        "pre_vt": 0.8277407120732528,
+        "vtchk": 0.8277407120732528,
+        "ps": 0.8227251405750047,
+        "ps_vtchk": 0.8277407120732528,
+        "exp355_all": 0.8202867445054945,
+        "exp355_timstof_h_na": 0.8227251405750047,
+        "vtchk_exp355_all": 0.8282800099206349,
+        "vtchk_exp355_timstof_h_na": 0.8277407120732528,
+        "unified_all": 0.8282800099206349,
+        "unified_timstof_h_na": 0.8277407120732528
+      },
+      "vs_stock": {
+        "stock": {
+          "queries": 64,
+          "mrr25": 0.8227251405750047,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 59,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_vt": {
+          "queries": 64,
+          "mrr25": 0.8277407120732528,
+          "delta_mrr25": 0.0050155714982481284,
+          "paired_scaffold_ci95": [
+            0.0021135602678571427,
+            0.008511484764669208
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk": {
+          "queries": 64,
+          "mrr25": 0.8277407120732528,
+          "delta_mrr25": 0.0050155714982481284,
+          "paired_scaffold_ci95": [
+            0.0021135602678571427,
+            0.008511484764669208
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        },
+        "ps": {
+          "queries": 64,
+          "mrr25": 0.8227251405750047,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 59,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps_vtchk": {
+          "queries": 64,
+          "mrr25": 0.8277407120732528,
+          "delta_mrr25": 0.0050155714982481284,
+          "paired_scaffold_ci95": [
+            0.0021135602678571427,
+            0.008511484764669208
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_all": {
+          "queries": 64,
+          "mrr25": 0.8202867445054945,
+          "delta_mrr25": -0.0024383960695102003,
+          "paired_scaffold_ci95": [
+            -0.03862709061206004,
+            0.02667623576038998
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 50,
+              "gained": 0,
+              "lost": 1
+            },
+            "5": {
+              "count": 56,
+              "gained": 3,
+              "lost": 1
+            },
+            "25": {
+              "count": 59,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_timstof_h_na": {
+          "queries": 64,
+          "mrr25": 0.8227251405750047,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 59,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_all": {
+          "queries": 64,
+          "mrr25": 0.8282800099206349,
+          "delta_mrr25": 0.005554869345630215,
+          "paired_scaffold_ci95": [
+            -0.03137088935747224,
+            0.035547682522037154
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 50,
+              "gained": 0,
+              "lost": 1
+            },
+            "5": {
+              "count": 57,
+              "gained": 4,
+              "lost": 1
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_timstof_h_na": {
+          "queries": 64,
+          "mrr25": 0.8277407120732528,
+          "delta_mrr25": 0.0050155714982481284,
+          "paired_scaffold_ci95": [
+            0.0021135602678571427,
+            0.008511484764669208
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        },
+        "unified_all": {
+          "queries": 64,
+          "mrr25": 0.8282800099206349,
+          "delta_mrr25": 0.005554869345630215,
+          "paired_scaffold_ci95": [
+            -0.03137088935747224,
+            0.035547682522037154
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 50,
+              "gained": 0,
+              "lost": 1
+            },
+            "5": {
+              "count": 57,
+              "gained": 4,
+              "lost": 1
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        },
+        "unified_timstof_h_na": {
+          "queries": 64,
+          "mrr25": 0.8277407120732528,
+          "delta_mrr25": 0.0050155714982481284,
+          "paired_scaffold_ci95": [
+            0.0021135602678571427,
+            0.008511484764669208
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 54,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 64,
+              "gained": 5,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    "e180121": {
+      "blind_ref": "ccjjllt/enveda-075-unified-e180121-cpu-blind/1",
+      "grade_sha256": "3662740934275847b1dd08dd97c5acd7899a2f264cc1d4a3cd3974bc445e2e39",
+      "cases": 121,
+      "exact_stock_parity": true,
+      "mrr25": {
+        "stock": 0.6984893813041602,
+        "pre_vt": 0.7116030434212252,
+        "vtchk": 0.7116030434212252,
+        "ps": 0.6984893813041602,
+        "ps_vtchk": 0.7116030434212252,
+        "exp355_all": 0.709504132231405,
+        "exp355_timstof_h_na": 0.709504132231405,
+        "vtchk_exp355_all": 0.7127560186848725,
+        "vtchk_exp355_timstof_h_na": 0.7127560186848725,
+        "unified_all": 0.7127560186848725,
+        "unified_timstof_h_na": 0.7127560186848725
+      },
+      "vs_stock": {
+        "stock": {
+          "queries": 121,
+          "mrr25": 0.6984893813041602,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 97,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_vt": {
+          "queries": 121,
+          "mrr25": 0.7116030434212252,
+          "delta_mrr25": 0.01311366211706513,
+          "paired_scaffold_ci95": [
+            0.004853828267521614,
+            0.02260530057529304
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 104,
+              "gained": 7,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk": {
+          "queries": 121,
+          "mrr25": 0.7116030434212252,
+          "delta_mrr25": 0.01311366211706513,
+          "paired_scaffold_ci95": [
+            0.004853828267521614,
+            0.02260530057529304
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 104,
+              "gained": 7,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps": {
+          "queries": 121,
+          "mrr25": 0.6984893813041602,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 97,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps_vtchk": {
+          "queries": 121,
+          "mrr25": 0.7116030434212252,
+          "delta_mrr25": 0.01311366211706513,
+          "paired_scaffold_ci95": [
+            0.004853828267521614,
+            0.02260530057529304
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 104,
+              "gained": 7,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_all": {
+          "queries": 121,
+          "mrr25": 0.709504132231405,
+          "delta_mrr25": 0.01101475092724485,
+          "paired_scaffold_ci95": [
+            0.002750695746949754,
+            0.020425190622050126
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 102,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_timstof_h_na": {
+          "queries": 121,
+          "mrr25": 0.709504132231405,
+          "delta_mrr25": 0.01101475092724485,
+          "paired_scaffold_ci95": [
+            0.002750695746949754,
+            0.020425190622050126
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 102,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_all": {
+          "queries": 121,
+          "mrr25": 0.7127560186848725,
+          "delta_mrr25": 0.01426663738071233,
+          "paired_scaffold_ci95": [
+            0.0045468925329046495,
+            0.02489498670393399
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 103,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_timstof_h_na": {
+          "queries": 121,
+          "mrr25": 0.7127560186848725,
+          "delta_mrr25": 0.01426663738071233,
+          "paired_scaffold_ci95": [
+            0.0045468925329046495,
+            0.02489498670393399
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 103,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "unified_all": {
+          "queries": 121,
+          "mrr25": 0.7127560186848725,
+          "delta_mrr25": 0.01426663738071233,
+          "paired_scaffold_ci95": [
+            0.0045468925329046495,
+            0.02489498670393399
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 103,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "unified_timstof_h_na": {
+          "queries": 121,
+          "mrr25": 0.7127560186848725,
+          "delta_mrr25": 0.01426663738071233,
+          "paired_scaffold_ci95": [
+            0.0045468925329046495,
+            0.02489498670393399
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 74,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 103,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 106,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    "e18096": {
+      "blind_ref": "ccjjllt/enveda-075-unified-e18096-cpu-blind/1",
+      "grade_sha256": "9b40596e1cf0feca616fa023d64534eb18da070d55605459a5f56d824f37b3d4",
+      "cases": 96,
+      "exact_stock_parity": true,
+      "mrr25": {
+        "stock": 0.6850658022533023,
+        "pre_vt": 0.6956597222222222,
+        "vtchk": 0.6956597222222222,
+        "ps": 0.6850658022533023,
+        "ps_vtchk": 0.6956597222222222,
+        "exp355_all": 0.690306712962963,
+        "exp355_timstof_h_na": 0.690306712962963,
+        "vtchk_exp355_all": 0.6986111111111111,
+        "vtchk_exp355_timstof_h_na": 0.6986111111111111,
+        "unified_all": 0.6986111111111111,
+        "unified_timstof_h_na": 0.6986111111111111
+      },
+      "vs_stock": {
+        "stock": {
+          "queries": 96,
+          "mrr25": 0.6850658022533023,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 76,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_vt": {
+          "queries": 96,
+          "mrr25": 0.6956597222222222,
+          "delta_mrr25": 0.010593919968919967,
+          "paired_scaffold_ci95": [
+            0.002499218994064355,
+            0.0210843742723442
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 81,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk": {
+          "queries": 96,
+          "mrr25": 0.6956597222222222,
+          "delta_mrr25": 0.010593919968919967,
+          "paired_scaffold_ci95": [
+            0.002499218994064355,
+            0.0210843742723442
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 81,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps": {
+          "queries": 96,
+          "mrr25": 0.6850658022533023,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 76,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps_vtchk": {
+          "queries": 96,
+          "mrr25": 0.6956597222222222,
+          "delta_mrr25": 0.010593919968919967,
+          "paired_scaffold_ci95": [
+            0.002499218994064355,
+            0.0210843742723442
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 81,
+              "gained": 5,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_all": {
+          "queries": 96,
+          "mrr25": 0.690306712962963,
+          "delta_mrr25": 0.00524091070966071,
+          "paired_scaffold_ci95": [
+            -0.00016154263802640063,
+            0.01159367108585859
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 79,
+              "gained": 3,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_timstof_h_na": {
+          "queries": 96,
+          "mrr25": 0.690306712962963,
+          "delta_mrr25": 0.00524091070966071,
+          "paired_scaffold_ci95": [
+            -0.00016154263802640063,
+            0.01159367108585859
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 79,
+              "gained": 3,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_all": {
+          "queries": 96,
+          "mrr25": 0.6986111111111111,
+          "delta_mrr25": 0.013545308857808858,
+          "paired_scaffold_ci95": [
+            0.0030172697368421055,
+            0.026810198097649774
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 82,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_timstof_h_na": {
+          "queries": 96,
+          "mrr25": 0.6986111111111111,
+          "delta_mrr25": 0.013545308857808858,
+          "paired_scaffold_ci95": [
+            0.0030172697368421055,
+            0.026810198097649774
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 82,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "unified_all": {
+          "queries": 96,
+          "mrr25": 0.6986111111111111,
+          "delta_mrr25": 0.013545308857808858,
+          "paired_scaffold_ci95": [
+            0.0030172697368421055,
+            0.026810198097649774
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 82,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "unified_timstof_h_na": {
+          "queries": 96,
+          "mrr25": 0.6986111111111111,
+          "delta_mrr25": 0.013545308857808858,
+          "paired_scaffold_ci95": [
+            0.0030172697368421055,
+            0.026810198097649774
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 56,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 82,
+              "gained": 6,
+              "lost": 0
+            },
+            "25": {
+              "count": 82,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    "riken80": {
+      "blind_ref": "ccjjllt/enveda-075-unified-riken80-cpu-blind/2",
+      "grade_sha256": "4650c3a2ab2283048a1b4dfb024814320ed299c6bdfc0a4d683dbc77c067d016",
+      "cases": 80,
+      "exact_stock_parity": true,
+      "mrr25": {
+        "stock": 0.7632261488511489,
+        "pre_vt": 0.770086038961039,
+        "vtchk": 0.7632261488511489,
+        "ps": 0.7632261488511489,
+        "ps_vtchk": 0.7632261488511489,
+        "exp355_all": 0.7462142882515325,
+        "exp355_timstof_h_na": 0.7632261488511489,
+        "vtchk_exp355_all": 0.7462142882515325,
+        "vtchk_exp355_timstof_h_na": 0.7632261488511489,
+        "unified_all": 0.7462829695702138,
+        "unified_timstof_h_na": 0.7632261488511489
+      },
+      "vs_stock": {
+        "stock": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "pre_vt": {
+          "queries": 80,
+          "mrr25": 0.770086038961039,
+          "delta_mrr25": 0.00685989010989011,
+          "paired_scaffold_ci95": [
+            0.0017118746232670284,
+            0.013500905730072397
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 72,
+              "gained": 1,
+              "lost": 0
+            },
+            "25": {
+              "count": 79,
+              "gained": 2,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "ps_vtchk": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_all": {
+          "queries": 80,
+          "mrr25": 0.7462142882515325,
+          "delta_mrr25": -0.017011860599616353,
+          "paired_scaffold_ci95": [
+            -0.03503284169607537,
+            -0.0011034477652389469
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 2,
+              "lost": 2
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "exp355_timstof_h_na": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_all": {
+          "queries": 80,
+          "mrr25": 0.7462142882515325,
+          "delta_mrr25": -0.017011860599616353,
+          "paired_scaffold_ci95": [
+            -0.03503284169607537,
+            -0.0011034477652389469
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 2,
+              "lost": 2
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "vtchk_exp355_timstof_h_na": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "unified_all": {
+          "queries": 80,
+          "mrr25": 0.7462829695702138,
+          "delta_mrr25": -0.016943179280935035,
+          "paired_scaffold_ci95": [
+            -0.034952318467700756,
+            -0.0009982697529452589
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 2,
+              "lost": 2
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        },
+        "unified_timstof_h_na": {
+          "queries": 80,
+          "mrr25": 0.7632261488511489,
+          "delta_mrr25": 0.0,
+          "paired_scaffold_ci95": [
+            0.0,
+            0.0
+          ],
+          "cutoffs": {
+            "1": {
+              "count": 51,
+              "gained": 0,
+              "lost": 0
+            },
+            "5": {
+              "count": 71,
+              "gained": 0,
+              "lost": 0
+            },
+            "25": {
+              "count": 77,
+              "gained": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
