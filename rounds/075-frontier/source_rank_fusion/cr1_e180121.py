@@ -1,8 +1,10 @@
 """Blind replay of the published CR1 model on fixed E180121 PubChem candidates."""
 
 import argparse
+import csv
 from hashlib import sha256
 from inspect import getsource
+from io import StringIO
 import json
 from pathlib import Path
 from runpy import run_path
@@ -31,6 +33,31 @@ POLICY = ('Author CR1 mean of normalized spectrum embeddings and published stand
           'the exact C41 slots of the first archived C34 neutral formula. Wrong-spectra controls swap only '
           'MS2 peak lists from another identity with the same adduct and measured eV multiset, within 10 Da '
           'for every aligned scan, keeping the recipient precursor and polarity unchanged.')
+
+
+def stock_control():
+    reference = HERE.parents[2] / 'data/references/075-cr1-e180121-paired-2026-11-29'
+    receipt = json.loads(reference.with_suffix('.json').read_bytes())
+    raw = reference.with_suffix('.csv').read_bytes()
+    result = receipt['result']
+    if (receipt['status'] != 'SCORED' or receipt['grade_status'] != 'COMPLETE'
+            or result['status'] != 'scored' or result['cases'] != 121
+            or sha256(raw).hexdigest() != result['rows_sha256']):
+        raise ValueError('The independently scored C41 control CSV differs from its archive')
+    rows = list(csv.DictReader(StringIO(raw.decode())))
+    values = {
+        row['molecule_id']: (
+            int(row['stock']), row['scaffold'], row['scaffold_disjoint'] == 'True',
+            int(row['scans']), row['donor'] or None, row['donor_same_scaffold'] == 'True',
+        )
+        for row in rows
+    }
+    if (len(rows) != len(values) or len(rows) != 121
+            or sum(row[0] > 0 for row in values.values()) != 108
+            or sum(row[2] for row in values.values()) != 115
+            or sum(row[4] is not None for row in values.values()) != 112):
+        raise ValueError('Unexpected independently scored E180121 control roster')
+    return values, result['rows_sha256']
 
 
 def read_scans():

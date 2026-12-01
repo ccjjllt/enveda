@@ -1,0 +1,45 @@
+{
+  "status": "AUTHOR_RELEASE_METADATA_VERIFIED",
+  "checked_utc": "2026-12-01",
+  "competition_submission": false,
+  "license_as_published": "MIT",
+  "sources": {
+    "release": "https://zenodo.org/records/23303289",
+    "artifact_catalog": "https://raw.githubusercontent.com/coleygroup/MIST/main/src/mist/artifacts.json",
+    "data_layout": "https://github.com/coleygroup/MIST/blob/main/docs/data.md",
+    "recipe": "https://raw.githubusercontent.com/coleygroup/MIST/main/configs/aug/msg.yaml",
+    "paper": "https://arxiv.org/html/2606.19624v2#S6.SS1"
+  },
+  "released_checkpoint": {
+    "file": "mist_msg_aug.ckpt",
+    "sha256": "9f251d772f68315ba6fe2dc75a3b2e1ec477d3f41ffbeaf5143749157b67b177",
+    "equals_staged_kaggle_checkpoint_sha256": true,
+    "kaggle_ref": "jiyujia/enveda-075-mist-msg-paired-assets/3",
+    "recipe_training_split": "MSG train",
+    "recipe_selection_split": "MSG validation"
+  },
+  "released_compact_synthetic_cache": {
+    "file": "msg_synthetic.tar.gz",
+    "sha256": "24986a4964cd7f1eba93fc6f040de860dbd8e0dbae12fb795786874deb331acb",
+    "md5": "18414289155f67e4a44eb9a2dfecdd81",
+    "published_size": "12.1 GB",
+    "published_prepared_rows": 78450500,
+    "published_removed_unrepresentable_formula_rows": 40,
+    "cache_bytes_audited": false,
+    "documented_fingerprint_encoding": "Packed 4096-bit Morgan targets in little-endian bit order",
+    "documented_connectivity_ids": "Real caches only"
+  },
+  "staged_molecule_catalog": {
+    "kaggle_ref": "jiyujia/enveda-075-mist-aug-catalog-asset/1",
+    "sha256": "6f9e07acde10a1b37ddc2e605ab1c0f69a613f0f244389bfa774c81c6bf4e740",
+    "verified_rows": 3922527,
+    "released_pre_filter_acquisitions_per_catalog_row_arithmetic": 20,
+    "row_order_or_molecule_mapping_verified": false
+  },
+  "interpretation": {
+    "binding": "The publisher's artifact manifest matches the digest of the staged EMA weight, and its training recipe links real training data with the prepared synthetic cache.",
+    "coverage": "The published rows plus 40 omissions equal 20 times the exact staged catalogue row count. This count does not establish row-level mapping or source-cache equivalence.",
+    "cache_audit": "A streamed check of exact released packed target fingerprints can flag exposure for review. A fingerprint collision cannot establish chemical identity or generic-scaffold disjointness.",
+    "rare_ion_follow_up": "Use the completed graph experiment as a negative control. The prior exact 10-ppm source union contained 50 of 56 missed structures, with 48 below Top100. A separate spectrum-to-fingerprint approach needs to improve same-formula Top100 before any terminal ranking change. The existing 4M augmented chain tests this on its exposure-filtered subset."
+  }
+}

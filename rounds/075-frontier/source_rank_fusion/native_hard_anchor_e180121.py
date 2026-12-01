@@ -246,11 +246,10 @@ def grade(out, pins, prediction_pin, labels):
 
 
 def build(out, prediction_pin, candidate_dir):
-    sys.path[:0] = [str(FRONTIER / p) for p in ('formula_fiddle', 'ultrams')]
+    sys.path.insert(0, str(FRONTIER / 'formula_fiddle'))
     import catalog_e180121_pubchem as prior
     import cr1_e180121 as e180
     import cr1_official_train_inventory as inventory
-    from e180121_score import stock_control
 
     receipt = json.loads((REFS / '075-native-hard-energy-kernel-2026-11-29.json').read_bytes())
     training = json.loads((REFS / '075-native-hard-pairs-m060-2026-11-29.json').read_bytes())['data']['train']
@@ -300,7 +299,7 @@ def build(out, prediction_pin, candidate_dir):
     else:
         if not re.fullmatch('[a-f0-9]{64}', prediction_pin):
             raise ValueError('Pass the exact anonymous prediction seal SHA256')
-        const['CONTROL'], _ = stock_control()
+        const['CONTROL'], _ = e180.stock_control()
         extras += [functions(HERE / 'npx_head_protection.py', ('summary',)), getsource(grade)]
         slug, mounts = SLUG + '-score', [f'jiyujia/{SLUG}/1', labels['ref']]
         call, outputs = f'grade(out, {pins!r}, {prediction_pin!r}, {labels!r})', [RESULT, ROWS]

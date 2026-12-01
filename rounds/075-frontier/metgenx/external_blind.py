@@ -368,11 +368,10 @@ def build(out, assets_ref, assets_seal, reference_ref, reference_seal, predictio
     from base64 import b64encode
     import zlib
 
-    sys.path[:0] = [str(FRONTIER / p) for p in ('formula_fiddle', 'source_rank_fusion', 'ultrams')]
+    sys.path[:0] = [str(FRONTIER / p) for p in ('formula_fiddle', 'source_rank_fusion')]
     import acquire as acquisition
     import catalog_e180121_pubchem as prior
     import cr1_e180121 as pairs
-    from e180121_score import stock_control
     from real_trace_build import functions
 
     pins = dict(assets_ref=assets_ref, assets_seal=assets_seal, reference_ref=reference_ref,
@@ -428,7 +427,7 @@ def build(out, assets_ref, assets_seal, reference_ref, reference_seal, predictio
             raise ValueError('Independent E180121 labels differ from the frozen query roster')
         labels = dict(ref=label['scorer'], seal=label['result']['score_only_label_seal_sha256'],
                       table=label['label_seal']['label_sha256'])
-        constants['CONTROL'], constants['CONTROL_PIN'] = stock_control()
+        constants['CONTROL'], constants['CONTROL_PIN'] = pairs.stock_control()
         mounts = [prediction_ref, prior.BLIND, labels['ref']]
         slug = SLUG + '-score'
         parts += [functions(FRONTIER / 'source_rank_fusion/npx_head_protection.py', ['summary']),

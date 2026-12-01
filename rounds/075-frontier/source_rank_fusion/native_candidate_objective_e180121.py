@@ -297,12 +297,11 @@ def build(out, fit_ref, fit_seal, train_seal, prediction_ref=None, prediction_se
     from base64 import b64encode
     import zlib
 
-    sys.path[:0] = [str(FRONTIER / p) for p in ('formula_fiddle', 'source_rank_fusion', 'ultrams')]
+    sys.path[:0] = [str(FRONTIER / p) for p in ('formula_fiddle', 'source_rank_fusion')]
     import catalog_e180121_pubchem as prior
     import cr1_e180121 as pairs
     import cr1_official_train_inventory as inventory
     import native_candidate_objective_fit as fit
-    from e180121_score import stock_control
     from real_trace_build import functions
 
     def pinned(ref, slug, pin):
@@ -346,7 +345,7 @@ def build(out, fit_ref, fit_seal, train_seal, prediction_ref=None, prediction_se
             raise ValueError('Stock E180121 score-only label provenance changed')
         labels = dict(ref=label['scorer'], seal=label['result']['score_only_label_seal_sha256'],
                       table=label['label_seal']['label_sha256'])
-        const['CONTROL'], const['CONTROL_PIN'] = stock_control()
+        const['CONTROL'], const['CONTROL_PIN'] = pairs.stock_control()
         parts += [functions(HERE / 'npx_head_protection.py', ('summary',)), getsource(group_report), getsource(grade)]
         mounts, slug = [prediction_ref, labels['ref']], SLUG+'-score'
         prediction = dict(ref=prediction_ref, pin=prediction_seal)

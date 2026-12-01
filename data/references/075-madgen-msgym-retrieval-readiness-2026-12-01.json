@@ -1,0 +1,63 @@
+{
+  "checked_utc": "2026-12-01",
+  "source": {
+    "paper": "https://proceedings.iclr.cc/paper_files/paper/2025/file/369b98cf81d9ee544f64f1784049e44f-Paper-Conference.pdf",
+    "repository": "https://github.com/HassounLab/MADGEN/tree/0099dcbd34cb177b493b177537bf41f6e3f3b41c",
+    "repository_license": "MIT",
+    "record": "https://zenodo.org/records/17115068",
+    "record_license": "CC-BY-4.0",
+    "provenance_scope": "仅作者发布的 MassSpecGym 文件，未使用 CANOPUS 或 NIST 版本。"
+  },
+  "scaffold_retrieval": {
+    "status": "EXACT_AUTHOR_WEIGHTS_UNAVAILABLE_IN_V4",
+    "required_state_dicts": ["mol_enc", "spec_enc", "inter"],
+    "zip_md5": "2860c951f62e338663c5fe7fa7de295a",
+    "central_directory_range": "bytes=292924979-292990536",
+    "central_directory_range_sha256": "7c16fae57a58a5e8767f09fcecce4f07846532eeb349fdc8f2bad7b77aaa4019",
+    "members": [
+      "massspecgym/",
+      "massspecgym/cand_dict_large.pkl",
+      "massspecgym/data_dict.pkl",
+      "massspecgym/inchi_to_id_dict.pkl",
+      "massspecgym/inchi_to_id_dict_wneg.pkl",
+      "massspecgym/molgraph_dict.pkl",
+      "massspecgym/split.pkl",
+      "massspecgym/cand_dict_large_form.pkl"
+    ],
+    "precomputed_ranks_md5": "1c91e10b9f9233346c89628842f08318",
+    "reason": "训练和重排代码开放，归档只有候选、图、谱、划分和离线排名。作者的 256 个同式候选协议还移除了目标分子，结果衡量骨架召回。"
+  },
+  "graph_generator": {
+    "checkpoint_md5": "734a3bbf0ce452d8b0ffc1eda7132215",
+    "checkpoint_header_range": "bytes=0-65535",
+    "checkpoint_header_sha256": "156109f3df2a86357d9fb0670ed0573d73ac7e738d37e840bb1d05c5f01ef0dc",
+    "observed_state_prefixes": [
+      "sampling_metrics.node_target_dist",
+      "sampling_metrics.edge_target_dist",
+      "model.tf_layers.",
+      "model.ctx_proj_edge_layers.",
+      "model.spectrum_embedding.",
+      "model.spectrum_encoder."
+    ],
+    "processed_data_md5": "22f1ef6b01dbec3735781b46810130c0",
+    "processed_split_source": "作者预处理文件 msgym.pkl 的 source 字段。作者训练/验证/测试分别读取 train、val、test。",
+    "public_assay": {
+      "status": "ADMITTED",
+      "ref": "jiyujia/enveda-075-madgen-shared-scaffold/2",
+      "runtime_sha256": "a7747f3ed47a07968177a47dc8ae954157786bc83ca950b11cb1ca0d543280bb",
+      "metadata_sha256": "da2dba67fd72f72af2b13375a8f86c0724a6568d56efd57b60b45c12c295f17f",
+      "output": "madgen_shared_scaffold.json",
+      "device": "CPU",
+      "private": true,
+      "internet": true,
+      "uses_competition_data": false,
+      "competition_submission": false,
+      "prior_version": {
+        "ref": "jiyujia/enveda-075-madgen-shared-scaffold/1",
+        "status": "ERROR",
+        "error": "Kaggle CPU 镜像未预装 RDKit。"
+      },
+      "scope": "MassSpecGym 作者公开测试折中同式同骨架、同加合物同仪器的两种未见结构。共同骨架与分子式固定，候选结构只用于读模型边分类输出，比较实谱、互换实谱与零谱。"
+    }
+  }
+}
