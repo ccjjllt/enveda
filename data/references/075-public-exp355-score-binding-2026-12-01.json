@@ -1,6 +1,6 @@
 {
   "checked_utc": "2026-12-01T03:20:00Z",
-  "status": "official_public_score_bound_license_unresolved",
+  "status": "official_public_score_bound",
   "competition": "enveda-CASMI26-molecule-id-mass-spectra",
   "exp355": {
     "ref": "adityaraj0612/casmi26-exp355-0511-icegl-only/1",
@@ -37,15 +37,28 @@
     {"ref": "jtheyogi/enveda-casmi26-apex-grand-ensemble-0525/1", "script_version_id": 376327916, "submission_id": null, "public_score": null}
   ],
   "license_and_eligibility": {
+    "checked_utc": "2026-12-01T05:11:58Z",
+    "host_reproducibility": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330#3558024",
     "massspecgym_forward_models": {
       "datasets": ["ahmedberatozer/casmi26-iceberg/1", "ahmedberatozer/casmi26-glacier/1"],
       "upstream": "https://github.com/coleygroup/ms-pred",
       "source_commit": "708148c2a8eb",
-      "packaging": "Kaggle 标为 other。重打包说明指向 MIT 上游源码与作者发布的 MassSpecGym 权重，未另列权重许可证。未独立对齐重打包张量字节。",
-      "host_thread": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/761105"
+      "packaging": "两份 /1 的 LICENSE-NOTICE.txt 声明权重来自 ms-pred 官方 ICEBERG msg_all 与 GLACIER MassSpecGym，只保留 hyper_parameters 和 state_dict，自述张量逐位一致。GLACIER 列出原文件 SHA 前缀 5a47cecca707d3ab。训练代码采用 MIT，作者确认公开 MSG checkpoint 无 NIST 模型参与，权重无独立具名许可。镜像张量逐位一致仍待独立核验。",
+      "upstream_provenance_and_license": "https://github.com/coleygroup/ms-pred/issues/47",
+      "host_thread": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/761105#3558579",
+      "host_decision": "主办方明确允许 MassSpecGym 训练的 ICEBERG 和 GLACIER。公开 checkpoint 须能用公开训练代码和许可数据复现，允许合理随机波动。"
     },
-    "scorer_v2": {"dataset": "bgunshui/casmi26-scorer-v2-model", "kaggle_license": "unknown", "eligibility": "unresolved", "host_question": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/763617"},
-    "gnps_mount_filtering": {"eligibility": "unresolved", "host_question": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/763616"}
+    "scorer_v2": {"dataset": "bgunshui/casmi26-scorer-v2-model", "kaggle_license": "unknown", "original_release_eligibility": "unresolved", "host_question": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/763617", "producer_alias_receipt": "075-exp355-producer-vt-visible-2026-12-01.json"},
+    "gnps_mount_filtering": {
+      "dataset": "https://www.kaggle.com/datasets/taeyangg4/casmi26-extlib-gnps-full/versions/1",
+      "license": "CC BY-NC-SA 4.0 compilation; licence per record",
+      "runtime_filter": "可见 Exp355 匹配前排除全部 117 条 gnps2:GNPS-NIST14-MATCHES，保留 198464 条。远端审计复核固定挂载中所有记录都有来源标签。",
+      "runtime_audit": "075-extlib-a-provenance-2026-11-30.json",
+      "host_gnps_exception": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745832#3536140",
+      "host_external_artifacts": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/760376#3557917",
+      "exact_mount_thread_unanswered": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/763616",
+      "provenance_limit": "主办方允许保留该 GNPS 子库用于匹配和训练。固定挂载有逐记录 ID、许可说明及 SHA256SUMS。已读 BUILD.json 的内容为计数、主要来源和数组格式，未含编译脚本及原始版本。"
+    }
   },
   "binding_method": "Kaggle 公开 notebook 版本详情中的 scriptVersionId、submission.id 和 submission.scoreFormatted，与可见运行日志分别核对。",
   "attribution_limit": "作者实分 0.514 已绑定。可见运行的物理重排失败并回退，无法由此确认隐藏提交中的物理分支状态，也无法把 0.514 归因于 ICEBERG 和 GLACIER。"
