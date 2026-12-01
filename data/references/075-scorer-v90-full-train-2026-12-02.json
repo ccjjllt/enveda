@@ -1,0 +1,284 @@
+{
+  "status": "COMPLETE_BOTH_FULL_MODELS",
+  "checked_utc": "2026-12-01T18:10:39.461005+00:00",
+  "competition_submission": false,
+  "compliance": "100% competition train.parquet only (zero NIST, zero external dumps)",
+  "v90_full": {
+    "kernel_ref": "zhuating/enveda-075-scorer-v90-full-train/1",
+    "training_result": {
+      "status": "COMPLETE",
+      "model_version": "v90",
+      "variant_name": "v90-full",
+      "n_params": 20423805,
+      "zero_leak_exclude": false,
+      "elapsed_total_s": 23422.9,
+      "final_model_scope": "full_train_parquet_100pct (100% competition train.parquet only, zero NIST, zero external sources)",
+      "data_audit_summary": {
+        "train_parquet_rows": 2539608,
+        "accepted_spectra": 2437522,
+        "kept_molecules_with_spectra": 273833,
+        "train_molecules_with_spectra": 246448,
+        "val_molecules_with_spectra": 27385,
+        "adduct_known_rate_v80": 0.8094064381777888,
+        "adduct_known_rate_v90": 0.9993472879424268
+      },
+      "holdout": {
+        "best_epoch": 52,
+        "best_val_mrr25": 0.7782579163644757,
+        "best_metrics": {
+          "overall": {
+            "n": 2000,
+            "mrr25": 0.7782579163644757,
+            "top1": 0.6705,
+            "top5": 0.918,
+            "recall25": 0.988
+          },
+          "natural_product": {
+            "n": 1000,
+            "mrr25": 0.711841026046761,
+            "top1": 0.586,
+            "top5": 0.878,
+            "recall25": 0.987
+          },
+          "enveda180": {
+            "n": 1000,
+            "mrr25": 0.8446748066821904,
+            "top1": 0.755,
+            "top5": 0.958,
+            "recall25": 0.989
+          },
+          "isomer_heavy_ge5": {
+            "n": 1333,
+            "mrr25": 0.7890207178218576,
+            "top1": 0.6841710427606902,
+            "top5": 0.9249812453113279,
+            "recall25": 0.986496624156039
+          },
+          "non_mh_adducts": {
+            "n": 1258,
+            "mrr25": 0.7751744188246112,
+            "top1": 0.6661367249602543,
+            "top5": 0.9181240063593005,
+            "recall25": 0.9872813990461049
+          }
+        },
+        "completed_epochs": 52,
+        "time_budget_exhausted": true
+      },
+      "refit": {
+        "best_epoch": 80,
+        "best_val_mrr25": null,
+        "best_metrics": null,
+        "completed_epochs": 80,
+        "time_budget_exhausted": false
+      },
+      "inference_latency": {
+        "cuda": {
+          "seconds_per_100_mols_x40_cands": 1.401,
+          "projected_400_mols_seconds": 5.6
+        },
+        "cpu": {
+          "seconds_per_100_mols_x40_cands": 12.299,
+          "projected_400_mols_seconds": 49.2
+        }
+      }
+    },
+    "sha256_manifest": {
+      "best_validation_model.pt": {
+        "bytes": 81773083,
+        "sha256": "24bcde232400e62e7f0c951b2f8729924e5af9fbbc9e3c4452a182d9ab914880"
+      },
+      "config.json": {
+        "bytes": 995,
+        "sha256": "86b77ebc59548cb3a91a5bdb9c62d88fc68c9ddcdd786b9db173d9da5957702a"
+      },
+      "config_used.json": {
+        "bytes": 995,
+        "sha256": "86b77ebc59548cb3a91a5bdb9c62d88fc68c9ddcdd786b9db173d9da5957702a"
+      },
+      "data_audit.json": {
+        "bytes": 925,
+        "sha256": "2449e4d51f6e915b4873a5b83ac56240763809348918d59de7191714de9e5be4"
+      },
+      "features.py": {
+        "bytes": 18232,
+        "sha256": "7e4fe32b70df363a30f5fd9d104f26e156957831b634978060cd68539708d7cc"
+      },
+      "features_v90.py": {
+        "bytes": 18232,
+        "sha256": "7e4fe32b70df363a30f5fd9d104f26e156957831b634978060cd68539708d7cc"
+      },
+      "final_model.pt": {
+        "bytes": 81770531,
+        "sha256": "b87add079f9584e76ed971ba09abf3f964412c9c84adf079da33aefd5cf2de5a"
+      },
+      "inference.py": {
+        "bytes": 5939,
+        "sha256": "06cc201fddfa067dd7f74039d806790ff5a3b71327c4ed4a24d25b2dab490020"
+      },
+      "inference_v90.py": {
+        "bytes": 5939,
+        "sha256": "06cc201fddfa067dd7f74039d806790ff5a3b71327c4ed4a24d25b2dab490020"
+      },
+      "model.py": {
+        "bytes": 24523,
+        "sha256": "340022515f16266fec2a52c4c2116bfa9a6b85c17a8364c8a5bec1123e864ef9"
+      },
+      "model_v90.py": {
+        "bytes": 24523,
+        "sha256": "340022515f16266fec2a52c4c2116bfa9a6b85c17a8364c8a5bec1123e864ef9"
+      },
+      "refit_history.json": {
+        "bytes": 22074,
+        "sha256": "bdfb975dce9c5cc035af59e66298abff34871ca95544d48eadad36af5b4e1cc1"
+      },
+      "training_history.json": {
+        "bytes": 16041,
+        "sha256": "48e66a3ce2efb31070f0ac72596e9c657f0d5a84a06f3700bb9533f6412d124b"
+      },
+      "training_result.json": {
+        "bytes": 2075,
+        "sha256": "3fc6eff16460d599fd9c8cdd5411ef3cf2899d26b3c36e1eb8e65da554dd026e"
+      }
+    }
+  },
+  "v90b_wide_deep": {
+    "kernel_ref": "qingyu1232/enveda-075-scorer-v90b-full-train/1",
+    "training_result": {
+      "status": "COMPLETE",
+      "model_version": "v90",
+      "variant_name": "v90b-wide-deep-isomer",
+      "n_params": 28942749,
+      "zero_leak_exclude": false,
+      "elapsed_total_s": 23424.96,
+      "final_model_scope": "full_train_parquet_100pct (100% competition train.parquet only, zero NIST, zero external sources)",
+      "data_audit_summary": {
+        "train_parquet_rows": 2539608,
+        "accepted_spectra": 2437621,
+        "kept_molecules_with_spectra": 273833,
+        "train_molecules_with_spectra": 245307,
+        "val_molecules_with_spectra": 28526,
+        "adduct_known_rate_v80": 0.8094141788243537,
+        "adduct_known_rate_v90": 0.9993473144512621
+      },
+      "holdout": {
+        "best_epoch": 32,
+        "best_val_mrr25": 0.7822505490029593,
+        "best_metrics": {
+          "overall": {
+            "n": 2000,
+            "mrr25": 0.7822505490029593,
+            "top1": 0.6755,
+            "top5": 0.921,
+            "recall25": 0.9855
+          },
+          "natural_product": {
+            "n": 1000,
+            "mrr25": 0.7461334957410338,
+            "top1": 0.632,
+            "top5": 0.894,
+            "recall25": 0.985
+          },
+          "enveda180": {
+            "n": 1000,
+            "mrr25": 0.8183676022648849,
+            "top1": 0.719,
+            "top5": 0.948,
+            "recall25": 0.986
+          },
+          "isomer_heavy_ge5": {
+            "n": 1371,
+            "mrr25": 0.7813994224140988,
+            "top1": 0.6761487964989059,
+            "top5": 0.9204959883296864,
+            "recall25": 0.9832239241429613
+          },
+          "non_mh_adducts": {
+            "n": 1236,
+            "mrr25": 0.7789285617833207,
+            "top1": 0.6731391585760518,
+            "top5": 0.919093851132686,
+            "recall25": 0.9846278317152104
+          }
+        },
+        "completed_epochs": 32,
+        "time_budget_exhausted": true
+      },
+      "refit": {
+        "best_epoch": 75,
+        "best_val_mrr25": null,
+        "best_metrics": null,
+        "completed_epochs": 57,
+        "time_budget_exhausted": true
+      },
+      "inference_latency": {
+        "cuda": {
+          "seconds_per_100_mols_x40_cands": 1.428,
+          "projected_400_mols_seconds": 5.71
+        },
+        "cpu": {
+          "seconds_per_100_mols_x40_cands": 22.125,
+          "projected_400_mols_seconds": 88.5
+        }
+      }
+    },
+    "sha256_manifest": {
+      "best_validation_model.pt": {
+        "bytes": 115852779,
+        "sha256": "7d3bf8a7d503f147384fd7a0fa68c122ca70071dd38a4d88501c677cd65ca5cb"
+      },
+      "config.json": {
+        "bytes": 1010,
+        "sha256": "5bd5a64340a348823755b98d2755ed14431d2d48a576b653cc7cc08e2eb6234a"
+      },
+      "config_used.json": {
+        "bytes": 1010,
+        "sha256": "5bd5a64340a348823755b98d2755ed14431d2d48a576b653cc7cc08e2eb6234a"
+      },
+      "data_audit.json": {
+        "bytes": 925,
+        "sha256": "f6f211f9e53ef148fcbb61ef1ce573655b3abb190f8e9ce29a805fed199b2fdf"
+      },
+      "features.py": {
+        "bytes": 18232,
+        "sha256": "7e4fe32b70df363a30f5fd9d104f26e156957831b634978060cd68539708d7cc"
+      },
+      "features_v90.py": {
+        "bytes": 18232,
+        "sha256": "7e4fe32b70df363a30f5fd9d104f26e156957831b634978060cd68539708d7cc"
+      },
+      "final_model.pt": {
+        "bytes": 115850107,
+        "sha256": "c18c241bacf5638e9b516211cdf93f040cef2255880262381d998aff81b8d178"
+      },
+      "inference.py": {
+        "bytes": 5939,
+        "sha256": "06cc201fddfa067dd7f74039d806790ff5a3b71327c4ed4a24d25b2dab490020"
+      },
+      "inference_v90.py": {
+        "bytes": 5939,
+        "sha256": "06cc201fddfa067dd7f74039d806790ff5a3b71327c4ed4a24d25b2dab490020"
+      },
+      "model.py": {
+        "bytes": 24523,
+        "sha256": "340022515f16266fec2a52c4c2116bfa9a6b85c17a8364c8a5bec1123e864ef9"
+      },
+      "model_v90.py": {
+        "bytes": 24523,
+        "sha256": "340022515f16266fec2a52c4c2116bfa9a6b85c17a8364c8a5bec1123e864ef9"
+      },
+      "refit_history.json": {
+        "bytes": 15756,
+        "sha256": "7770397e550475be8c1e77b0100962c47c62855597f80bbfbed73157b997e579"
+      },
+      "training_history.json": {
+        "bytes": 9973,
+        "sha256": "19f5e5b8ab909fafdb5ec22cfbfac90540d2173aa7a06723b2520a11df978f7e"
+      },
+      "training_result.json": {
+        "bytes": 2091,
+        "sha256": "7b5627efbb30b26e64ddf8f48c9d73bbb23fd6292dca6d416af5c3aef5a3d2eb"
+      }
+    }
+  }
+}
