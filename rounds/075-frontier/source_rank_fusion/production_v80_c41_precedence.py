@@ -189,14 +189,16 @@ def finish_c41_precedence(work, comp, sample_ids, started, full, native, observe
 
 
 def verified_panel(panel):
+    version = 1 if panel == 'e180121' else 2
+    score_stage = 'score' if version == 1 else 'score-v2'
     blind, grade = (json.loads((REFS / f'075-{panel}-c41-precedence-{stage}-2026-11-30.json').read_bytes())
-                    for stage in ('blind', 'score'))
+                    for stage in ('blind', score_stage))
     cases, scans = (121, 299) if panel == 'e180121' else (96, 241)
     owner = OWNER if panel == 'e180121' else 'ccjjllt'
     stem = f'{owner}/enveda-075-{panel}-c41-precedence'
     observed, scored = blind['result'], grade['result']
     if ((blind['ref'], blind['status'], blind['kaggle_status'], grade['ref'], grade['status'], grade['kaggle_status'])
-            != (stem + '/1', 'VERIFIED_BLIND', 'COMPLETE', stem + '-score/1', 'VERIFIED_SCORE', 'COMPLETE')
+            != (stem + '/1', 'VERIFIED_BLIND', 'COMPLETE', f'{stem}-score/{version}', 'VERIFIED_SCORE', 'COMPLETE')
             or (observed['status'], observed['panel'], observed['cases'], observed['scans'], observed['no_labels'],
                 observed['new_model_requests'], observed['competition_submission'])
             != ('sealed', panel, cases, scans, True, 0, False)

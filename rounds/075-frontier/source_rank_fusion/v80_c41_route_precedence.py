@@ -195,7 +195,7 @@ def e96_public_acquisitions(inputs, bridge_ref, bridge_pin):
     by_alias = defaultdict(list)
     query = checked(path.with_name('test.parquet'), CONFIG['query'])
     fields = ['precursor_mz', 'ms2_mzs', 'ms2_normalized_intensities']
-    for row in pq.read_table(BytesIO(query), columns=['molecule_id', *fields]).to_pylist():
+    for row in pq.read_table(query, columns=['molecule_id', *fields]).to_pylist():
         by_alias[row['molecule_id']].append({k: row[k] for k in fields})
     if len(by_alias) != CASES or sum(map(len, by_alias.values())) != SCANS:
         raise ValueError('The detached E18096 roster changed')
@@ -300,7 +300,7 @@ def config(panel):
     return owner, cfg
 
 
-def build(panel, stage, out, blind_pin):
+def build(panel, stage, out, blind_pin, version=1):
     owner, cfg = config(panel)
     common = run_path(str(FRONTIER / 'virtual_np/build.py'))
     prelude = ('import csv,json,subprocess,sys\nfrom collections import Counter,defaultdict\n'
@@ -315,6 +315,11 @@ def build(panel, stage, out, blind_pin):
     kernels = []
     (datasets if panel == 'e18096' else kernels).append(cfg['bridge'])
     stem = f'enveda-075-{panel}-c41-precedence'
+    if version == 2:
+        failed = json.loads((REFS / '075-e18096-c41-precedence-score-2026-11-30.json').read_bytes())
+        if (panel, stage, failed['ref'], failed['status'], failed['kaggle_status']) != (
+                'e18096', 'grade', f'{owner}/{stem}-score/1', 'REMOTE_ERROR', 'ERROR'):
+            raise ValueError('Version 2 repairs the exact failed E18096 score only')
     if stage == 'blind':
         runtime = (prelude, common['METRIC_BOOTSTRAP'], e121.declarations(constants), *shared,
                    functions(files, ('file_for', 'checked', 'original_slates')),
@@ -372,7 +377,8 @@ def build(panel, stage, out, blind_pin):
                 is_private=True, enable_gpu=False, enable_internet=False, competition_sources=[],
                 kernel_sources=kernels, dataset_sources=datasets, docker_image=common['IMAGE'])
     return write_package(out, meta, code.encode(), dict(outputs=outputs, labels_mounted=stage == 'grade',
-                                                        new_model_requests=0, device='CPU', timeout_seconds=1800))
+                                                        new_model_requests=0, device='CPU', timeout_seconds=1800),
+                         version=version)
 
 
 if __name__ == '__main__':
@@ -381,4 +387,5 @@ if __name__ == '__main__':
     parser.add_argument('stage', choices=('blind', 'grade'))
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--blind-pin')
+    parser.add_argument('--version', type=int, choices=(1, 2), default=1)
     print(json.dumps(build(**vars(parser.parse_args())), allow_nan=False))

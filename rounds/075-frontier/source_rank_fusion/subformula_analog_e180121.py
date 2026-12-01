@@ -15,11 +15,14 @@ OWNER = 'jiyujia'
 SLUG = 'enveda-075-khoo-subformula-e180121'
 COMP = 'enveda-CASMI26-molecule-id-mass-spectra'
 QUERY = 'jiyujia/enveda-075-e180-full-blind-input/1'
+BLIND_QUERY = 'jiyujia/enveda-075-e180121-v80-acquisition-bridge/2'
+BLIND_QUERY_SEAL = '3384743acdfa8b09420a352003c5cf691d02a21b6d6ce21e1581ea114455dd92'
 LABELS = 'jiyujia/enveda-075-e180121-catalog-pool-score/1'
 CONTROL = 'jiyujia/enveda-075-first-formula-baseline-e180/2'
 DONORS = SLUG + '-donors'
-DONOR_REF = f'{OWNER}/{DONORS}/2'
+DONOR_REF = f'{OWNER}/{DONORS}/4'
 PREDICT = SLUG + '-blind'
+BLIND_REF = f'{OWNER}/{PREDICT}/2'
 DONOR_REPORT = 'subformula_analog_donors.json'
 DONOR_DATA = 'subformula_analog_donors.json.gz'
 BLIND_REPORT = 'subformula_analog_blind.json'
@@ -104,15 +107,18 @@ def peaks(scan, recipient=None):
     return tuple(sorted(unique.items(), key=lambda pair: (-pair[1], pair[0]))[:100])
 
 
-def query_data(inputs):
+def query_data(inputs, table=None):
     import pyarrow.parquet as pq
 
-    path = find(inputs, QUERY, 'e180_blind_input.json', PINS['query_manifest'])
-    manifest = json.loads(path.read_bytes())
-    table = path.with_name('test.parquet')
-    if (manifest['molecules'], manifest['spectra'], manifest['sha256']['test.parquet'], digest(table)) != (
-            121, 299, PINS['queries'], PINS['queries']):
-        raise ValueError('Anonymous E180121 input or manifest changed')
+    if table is None:
+        path = find(inputs, QUERY, 'e180_blind_input.json', PINS['query_manifest'])
+        manifest = json.loads(path.read_bytes())
+        table = path.with_name('test.parquet')
+        if (manifest['molecules'], manifest['spectra'], manifest['sha256']['test.parquet']) != (
+                121, 299, PINS['queries']):
+            raise ValueError('Anonymous E180121 manifest changed')
+    if digest(table) != PINS['queries']:
+        raise ValueError('Anonymous E180121 acquisition bytes changed')
     groups, counts = defaultdict(list), Counter()
     for row in pq.read_table(table, columns=list(FIELDS)).to_pylist():
         ev = collision(row)
@@ -123,6 +129,18 @@ def query_data(inputs):
     if len(groups) != 121 or counts != {20: 65, 40: 120, 60: 114}:
         raise ValueError('Anonymous acquisition roster changed')
     return dict(groups)
+
+
+def blind_query_table(inputs):
+    seal = find(inputs, BLIND_QUERY, 'acquisition_bridge_seal.json', BLIND_QUERY_SEAL)
+    receipt = json.loads(seal.read_bytes())
+    files = receipt['output_sha256']
+    if (receipt['status'], receipt['cases'], receipt['scans'], receipt['labels_exported'],
+            receipt['competition_submission'], files['test.parquet']) != (
+            'BRIDGED', 121, 299, False, False, PINS['queries']) or set(files) != {
+            'test.parquet', 'sample_submission.csv'}:
+        raise ValueError('Anonymous acquisition bridge or release scope changed')
+    return seal.with_name('test.parquet')
 
 
 def labels_data(inputs):
@@ -253,22 +271,28 @@ def make_donors(inputs, out):
     close_checks.sort()
     masses = [mass for mass, _ in close_checks]
     train = pq.ParquetFile(find(inputs, COMP, 'train.parquet', PINS['train']))
-    source_fields = (*FIELDS, 'normalized_smiles', 'ingest_lib')
+    source_fields = (*(field for field in FIELDS if field not in ('molecule_id', 'spectrum_id')),
+                     'inchikey14', 'normalized_smiles', 'ingest_lib')
+    missing = sorted(set(source_fields) - set(train.schema_arrow.names))
+    if missing:
+        raise ValueError(f'The verified official training metadata is missing columns {missing}')
     best, audit = {}, Counter()
+    row_offset = 0
     for batch in train.iter_batches(batch_size=8192, columns=list(source_fields), use_threads=True):
-        for row in batch.to_pylist():
+        for row_index, row in enumerate(batch.to_pylist(), start=row_offset):
             ev = collision(row)
             if ev is None or (row['ingest_lib'] or '').casefold().replace('-', '') != 'enveda180':
                 continue
             observed = peaks(row)
-            if len(observed) < 4 or not row['normalized_smiles']:
+            source_key = row['inchikey14']
+            if len(observed) < 4 or not row['normalized_smiles'] or not re.fullmatch('[A-Z]{14}', source_key or ''):
                 continue
             audit['eligible_acquisitions'] += 1
-            mid = row['molecule_id']
-            order = (abs(ev - 40), str(row['spectrum_id']))
-            previous = best.get(mid)
+            order = (abs(ev - 40), row_index)
+            previous = best.get(source_key)
             if previous is None or order < previous[0]:
-                best[mid] = (order, row['normalized_smiles'], row['precursor_mz'], ev, observed)
+                best[source_key] = (order, row['normalized_smiles'], row['precursor_mz'], ev, observed)
+        row_offset += batch.num_rows
     donors, seen = [], set()
     for mid in sorted(best, key=lambda key: sha256(('subformula-analog-e180121-donors-v1|' + str(key)).encode()).digest()):
         _, smiles, precursor, ev, observed = best[mid]
@@ -286,7 +310,7 @@ def make_donors(inputs, out):
         if description is None or identity in seen:
             audit['duplicate_or_missing_identity'] += 1
             continue
-        if {raw, identity[0]} & banned_ids or description[3] in banned_scaffolds:
+        if {mid, raw, identity[0]} & banned_ids or description[3] in banned_scaffolds:
             audit['identity_or_scaffold_excluded'] += 1
             continue
         tolerance = precursor * 20e-6
@@ -375,7 +399,7 @@ def predict(inputs, out, donor_pin):
     start = monotonic()
     if any(inputs.rglob('train.parquet')) or any(inputs.rglob('e180121_score_only_labels.json')):
         raise ValueError('Blind inference must not mount labels or the official source train table')
-    groups = query_data(inputs)
+    groups = query_data(inputs, blind_query_table(inputs))
     original, ranks = read_slate(inputs, groups)
     donors_path = find(inputs, DONOR_REF, DONOR_REPORT, donor_pin)
     donor_report = json.loads(donors_path.read_bytes())
@@ -468,7 +492,7 @@ def predict(inputs, out, donor_pin):
 def grade(inputs, out, prediction_pin):
     from c39_request_cache import identity_function
 
-    path = find(inputs, f'{OWNER}/{PREDICT}/1', BLIND_REPORT, prediction_pin)
+    path = find(inputs, BLIND_REF, BLIND_REPORT, prediction_pin)
     seal = json.loads(path.read_bytes())
     data = path.with_name(BLIND_DATA)
     if (seal['status'], seal['cases'], seal['labels_mounted'], seal['policy'], digest(data)) != (
@@ -516,16 +540,20 @@ def build(stage, out, prior):
     if stage == 'donors' and prior is not None:
         raise ValueError('The donor curation uses fixed scope without a previous stage')
     dependency = {'donors': ([QUERY, LABELS], [COMP], DONORS, 'make_donors(inputs,out)'),
-                  'blind': ([QUERY, CONTROL, DONOR_REF], [], PREDICT, f'predict(inputs,out,{prior!r})'),
-                  'grade': ([f'{OWNER}/{PREDICT}/1', LABELS], [], SLUG+'-score', f'grade(inputs,out,{prior!r})')}
+                  'blind': ([BLIND_QUERY, CONTROL, DONOR_REF], [], PREDICT, f'predict(inputs,out,{prior!r})'),
+                  'grade': ([BLIND_REF, LABELS], [], SLUG+'-score', f'grade(inputs,out,{prior!r})')}
     kernels, competitions, slug, command = dependency[stage]
     constants = ('OWNER', 'COMP', 'QUERY', 'LABELS', 'CONTROL', 'DONOR_REF', 'PREDICT', 'DONOR_REPORT', 'DONOR_DATA',
                  'BLIND_REPORT', 'BLIND_DATA', 'GRADE_REPORT', 'PINS', 'ELEMENTS', 'MASS', 'PROTON', 'ELECTRON', 'FIELDS',
                  'DONOR_CAP', 'NEIGHBOURS', 'ARMS', 'POLICY')
+    if stage == 'blind':
+        constants += ('BLIND_QUERY', 'BLIND_QUERY_SEAL')
+    if stage == 'grade':
+        constants += ('BLIND_REF',)
     shared = ('digest', 'find', 'encode', 'emit')
     spectrum = ('collision', 'peaks', 'query_data', 'mass_grid', 'tokens', 'raw_tokens', 'chemistry')
     sections = {'donors': (*spectrum, 'labels_data', 'near_copy', 'make_donors'),
-                'blind': (*spectrum, 'index_tokens', 'matching', 'weighted_fp', 'read_slate', 'predict'),
+                'blind': (*spectrum, 'blind_query_table', 'index_tokens', 'matching', 'weighted_fp', 'read_slate', 'predict'),
                 'grade': ('labels_data', 'grade')}
     prefix = '''from bisect import bisect_left,bisect_right
 from collections import Counter,defaultdict
@@ -563,7 +591,7 @@ import json,re,subprocess,sys
     blob = (json.dumps(metadata, indent=2) + '\n').encode()
     (out / 'kernel-metadata.json').write_bytes(blob)
     report = {'donors': DONOR_REPORT, 'blind': BLIND_REPORT, 'grade': GRADE_REPORT}[stage]
-    ref = DONOR_REF if stage == 'donors' else f'{OWNER}/{slug}/1'
+    ref = {'donors': DONOR_REF, 'blind': BLIND_REF, 'grade': f'{OWNER}/{slug}/1'}[stage]
     print(json.dumps(dict(ref=ref, runtime_sha256=sha256(payload.encode()).hexdigest(),
                           metadata_sha256=sha256(blob).hexdigest(), observer_output=report)))
 
