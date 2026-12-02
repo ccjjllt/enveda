@@ -112,6 +112,10 @@ def run_analog_dump(
     t0 = time.time()
     work_s = str(work)
     comp_p = Path(comp)
+    if (not is_rerun) and (commit_mode == "fast"):
+        audit = {"status": "skipped_fast_commit", "dumped_mols": 0}
+        print("[analog]", json.dumps(audit), flush=True)
+        return audit
     if nb_t0 is not None and (t0 - float(nb_t0)) / 3600.0 > float(max_hours):
         audit = {"status": "skipped_session_guard", "dumped_mols": 0}
         print("[analog]", json.dumps(audit), flush=True)
