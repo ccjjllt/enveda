@@ -29,7 +29,7 @@ SRF = HERE.parent / "source_rank_fusion"
 CPU_IMAGE = "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f"
 GPU_IMAGE = "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
 V90_MODULES = ("features_v90.py", "model_v90.py", "inference_v90.py")
-EXTRA_MODULES = {"post_vt_phys_gate_prod.py": SRF / "post_vt_phys_gate_prod.py"}
+EXTRA_MODULES = {"post_vt_phys_gate_prod.py": SRF / "post_vt_phys_gate_prod.py"} if (SRF / "post_vt_phys_gate_prod.py").is_file() else {}
 
 PANELS = {
     "e180121": {

@@ -469,7 +469,13 @@ def _patch_cell3(src: str, commit_mode: str, mega_cfg: dict, w_top: float | None
     return out
 
 
-def _patch_cell10(src: str, site1_cfg: dict, v90_runtime_z: dict[str, str], enable_v90_site1: bool) -> str:
+def _patch_cell10(
+    src: str,
+    site1_cfg: dict,
+    v90_runtime_z: dict[str, str],
+    enable_v90_site1: bool,
+    site1_preserve_v2: bool = True,
+) -> str:
     # 1) Keep OURS_BUNDLE strictly pinned to v80 (never pick up v90 or v90_benchmark)
     old_guard = "        if 'casmi-spectrum-model-v1' in str(_p) or 'kit_staged' in str(_p):"
     new_guard = "        if 'casmi-spectrum-model-v1' in str(_p) or 'kit_staged' in str(_p) or 'scorer-v90' in str(_p) or 'v90_benchmark' in str(_p):"
@@ -491,31 +497,56 @@ def _patch_cell10(src: str, site1_cfg: dict, v90_runtime_z: dict[str, str], enab
         "    _v90_sp = _iu.spec_from_file_location('_v90_s1_glue', _V90_GP)\n"
         "    _v90_g = _iu.module_from_spec(_v90_sp); _v90_sp.loader.exec_module(_v90_g)\n"
     )
-    if enable_v90_site1:
+    if enable_v90_site1 and not site1_preserve_v2:
         v90_init += (
             "    _t_v90_s1 = time.time()\n"
             "    globals().setdefault('_UNIFIED_META', {})['site1_v90_main'] = _v90_g.blend_site1(ROOT, run_stage, IS_RERUN, _V90_CFG, ROOT / 'frozen_candidate_evidence.parquet', ROOT / 'neural_candidate_features.parquet', 'main')\n"
             "    globals().setdefault('_UNIFIED_TIMING', {})['site1_v90_main_s'] = round(time.time() - _t_v90_s1, 2)\n"
         )
-    out = _replace_once(out, anchor, v90_init, "Cell 10 Site 1 v90 main blend")
+    out = _replace_once(out, anchor, v90_init, "Cell 10 Site 1 v90 init")
 
     if enable_v90_site1:
-        old_out = "    OUTSIDERS_OK = score_outside_candidates(needed=True)\n"
-        new_out = (
-            "    OUTSIDERS_OK = score_outside_candidates(needed=True)\n"
-            "    if OUTSIDERS_OK and (ROOT / 'outsider_neural_features.parquet').is_file():\n"
-            "        _t_v90_out = time.time()\n"
-            "        globals().setdefault('_UNIFIED_META', {})['site1_v90_outsiders'] = _v90_g.blend_site1(ROOT, run_stage, IS_RERUN, _V90_CFG, ROOT / 'outsider_evidence.parquet', ROOT / 'outsider_neural_features.parquet', 'outsiders')\n"
-            "        globals().setdefault('_UNIFIED_TIMING', {})['site1_v90_outsiders_s'] = round(time.time() - _t_v90_out, 2)\n"
-        )
-        out = _replace_once(out, old_out, new_out, "Cell 10 Site 1 v90 outsiders blend")
+        if site1_preserve_v2:
+            # Keep variants/submission_V2.csv 100% original (0.5*v1+0.5*v80) for Cell 11 FRAG_ON_V2;
+            # blend v90 into neural_candidate_features & outsider_neural_features AFTER build_consensus(),
+            # then rebuild ONLY variants/submission_CUSTOM.csv with exact CUSTOM=(w_top=0.25, w_mid=0.75).
+            old_sub = "    SUBMITTED = choose_and_submit()\n"
+            new_sub = (
+                "    _t_v90_s1 = time.time()\n"
+                "    globals().setdefault('_UNIFIED_META', {})['site1_v90_main'] = _v90_g.blend_site1(ROOT, run_stage, IS_RERUN, _V90_CFG, ROOT / 'frozen_candidate_evidence.parquet', ROOT / 'neural_candidate_features.parquet', 'main')\n"
+                "    globals().setdefault('_UNIFIED_TIMING', {})['site1_v90_main_s'] = round(time.time() - _t_v90_s1, 2)\n"
+                "    if OUTSIDERS_OK and (ROOT / 'outsider_neural_features.parquet').is_file():\n"
+                "        _t_v90_out = time.time()\n"
+                "        globals().setdefault('_UNIFIED_META', {})['site1_v90_outsiders'] = _v90_g.blend_site1(ROOT, run_stage, IS_RERUN, _V90_CFG, ROOT / 'outsider_evidence.parquet', ROOT / 'outsider_neural_features.parquet', 'outsiders')\n"
+                "        globals().setdefault('_UNIFIED_TIMING', {})['site1_v90_outsiders_s'] = round(time.time() - _t_v90_out, 2)\n"
+                "    _v90_custom_preset = {'CUSTOM': dict(w_top=float(CUSTOM['w_top']), w_mid=float(CUSTOM['w_mid']), rescue=int(CUSTOM.get('rescue', 0)), label='Custom v90 (V2 preserved)')}\n"
+                "    _v90_creport, _ = consensus.build_variants(ROOT / 'neural_candidate_features.parquet', BASELINE, VARIANTS_DIR, _v90_custom_preset, RRF_OFFSET, ROOT / 'outsider_neural_features.parquet' if OUTSIDERS_OK else None)\n"
+                "    REPORT['CUSTOM'] = _v90_creport['CUSTOM']\n"
+                "    globals().setdefault('_UNIFIED_META', {})['site1_preserve_v2'] = True\n"
+                "    globals().setdefault('_UNIFIED_META', {})['site1_custom_stats'] = _v90_creport['CUSTOM']\n"
+                "    if _V90_CFG.get('lib_gate_enabled', False):\n"
+                "        globals().setdefault('_UNIFIED_META', {})['site1_lib_gated'] = _v90_g.apply_lib_gated_custom(ROOT, _V90_CFG, RRF_OFFSET)\n"
+                "    SUBMITTED = choose_and_submit()\n"
+            )
+            out = _replace_once(out, old_sub, new_sub, "Cell 10 Site 1 V2-preserving CUSTOM rebuild")
+        else:
+            old_out = "    OUTSIDERS_OK = score_outside_candidates(needed=True)\n"
+            new_out = (
+                "    OUTSIDERS_OK = score_outside_candidates(needed=True)\n"
+                "    if OUTSIDERS_OK and (ROOT / 'outsider_neural_features.parquet').is_file():\n"
+                "        _t_v90_out = time.time()\n"
+                "        globals().setdefault('_UNIFIED_META', {})['site1_v90_outsiders'] = _v90_g.blend_site1(ROOT, run_stage, IS_RERUN, _V90_CFG, ROOT / 'outsider_evidence.parquet', ROOT / 'outsider_neural_features.parquet', 'outsiders')\n"
+                "        globals().setdefault('_UNIFIED_TIMING', {})['site1_v90_outsiders_s'] = round(time.time() - _t_v90_out, 2)\n"
+            )
+            out = _replace_once(out, old_out, new_out, "Cell 10 Site 1 v90 outsiders blend")
 
-        old_sub = "    SUBMITTED = choose_and_submit()\n"
-        new_sub = (
-            "    globals().setdefault('_UNIFIED_META', {})['site1_lib_gated'] = _v90_g.apply_lib_gated_custom(ROOT, _V90_CFG, RRF_OFFSET)\n"
-            "    SUBMITTED = choose_and_submit()\n"
-        )
-        out = _replace_once(out, old_sub, new_sub, "Cell 10 Site 1 lib-gated CUSTOM")
+            old_sub = "    SUBMITTED = choose_and_submit()\n"
+            new_sub = (
+                "    if _V90_CFG.get('lib_gate_enabled', False):\n"
+                "        globals().setdefault('_UNIFIED_META', {})['site1_lib_gated'] = _v90_g.apply_lib_gated_custom(ROOT, _V90_CFG, RRF_OFFSET)\n"
+                "    SUBMITTED = choose_and_submit()\n"
+            )
+            out = _replace_once(out, old_sub, new_sub, "Cell 10 Site 1 lib-gated CUSTOM")
 
     compile(out, "patched_cell10", "exec")
     return out
@@ -768,9 +799,12 @@ def _patch_cell29(
         "Cell 29 ICEGL_GATE_MODE",
     )
 
-    b3_src = (SRF / "post_vt_phys_gate_prod.py").read_bytes()
-    compile(b3_src, "post_vt_phys_gate_prod.py", "exec")
-    b3_z = _z_b64(b3_src)
+    if enable_b3_gate:
+        b3_src = (SRF / "post_vt_phys_gate_prod.py").read_bytes()
+        compile(b3_src, "post_vt_phys_gate_prod.py", "exec")
+        b3_z = _z_b64(b3_src)
+    else:
+        b3_z = None
 
     d2c_src = _build_d2c_compact_source().encode("utf-8")
     d2c_z = _z_b64(d2c_src)
@@ -840,9 +874,19 @@ def _patch_cell29(
         "            _UNIFIED_META['b3_union_added_cands'] = int(_b3_added_cands)\n"
         "            print(f'[b3-physslot] pre-truncation union added {_b3_added_cands} cands across {len(_vt_records)} VT-scored mols', flush=True)\n"
         "        _obs_adducts_by_mid = {}\n"
+        "        _all_neg_by_mid = {}\n"
         "        if 'adduct' in _test_df.columns:\n"
+        "            _has_imode = 'ionization_mode' in _test_df.columns\n"
         "            for _m_id, _g_ad in _test_df.groupby(_test_df['molecule_id'].astype(str), sort=False):\n"
-        "                _obs_adducts_by_mid[str(_m_id)] = _g_ad['adduct'].astype(str).tolist()\n"
+        "                _ads_list = [str(a).strip() for a in _g_ad['adduct'].tolist()]\n"
+        "                _obs_adducts_by_mid[str(_m_id)] = _ads_list\n"
+        "                _ads_all_neg = bool(_ads_list) and all(a.endswith('-') for a in _ads_list)\n"
+        "                if _has_imode:\n"
+        "                    _imodes = [str(m).strip().lower() for m in _g_ad['ionization_mode'].tolist()]\n"
+        "                    _modes_all_neg = bool(_imodes) and all(m.startswith('neg') or m == '-1' for m in _imodes)\n"
+        "                else:\n"
+        "                    _modes_all_neg = True\n"
+        "                _all_neg_by_mid[str(_m_id)] = bool(_ads_all_neg and _modes_all_neg)\n"
         "        if _cands_by_mid:\n"
     )
     out = _replace_once(out, old_cands_done, b3_union_block, "Cell 29 B3+D2c prelude")
@@ -997,8 +1041,8 @@ def _patch_cell29(
         "                            if _reordered[0] != _top25[0]: _n_r1_moved += 1\n"
         "                        _top25 = _reordered\n"
         "\n"
-        "                    # Step 29C: D2c Orthogonal Negative-Mode Ionization Compatibility Rerank (uncovered by ICE+GL)\n"
-        "                    elif _d2c_mod is not None and not (_im or _gm):\n"
+        "                    # Step 29C: D2c Orthogonal Negative-Mode Ionization Compatibility Rerank (strictly all-negative & uncovered by ICE+GL)\n"
+        "                    elif _d2c_mod is not None and not (_im or _gm) and _all_neg_by_mid.get(_mid, False):\n"
         "                        _obs_ads = _obs_adducts_by_mid.get(_mid, [])\n"
         "                        if any(_d2c_mod.canon_adduct(_a) in _d2c_mod.VERIFIED_NEG_PHYSCHEM_WEIGHTS for _a in _obs_ads):\n"
         "                            _n_d2c_elig += 1\n"
@@ -1110,7 +1154,8 @@ def build_mega_v90(
     site1_w_v80: float = 0.15,
     site1_w_v90a: float = 0.80,
     site1_w_v90b: float = 0.0,
-    site1_lib_gate: bool = True,
+    site1_preserve_v2: bool = True,
+    site1_lib_gate: bool = False,
     site1_lib_thresh: float = 0.85,
     site1_hi_top: float = 0.25,
     site1_hi_mid: float = 0.50,
@@ -1124,7 +1169,7 @@ def build_mega_v90(
     terminal_w_gl: float = 0.375,
     terminal_w_v90: float = 0.25,
     terminal_prior_offset: float = 1.0,
-    enable_b3_gate: bool = True,
+    enable_b3_gate: bool = False,
     enable_d2c: bool = True,
     d2c_alpha_neg: float = 0.35,
     enable_deep_c34: bool = False,
@@ -1205,6 +1250,7 @@ def build_mega_v90(
         "gate_mode": gate_mode,
         "ps_mode": "rebuilt",
         "enable_v90_site1": enable_v90_site1,
+        "site1_preserve_v2": bool(site1_preserve_v2),
         "enable_v90_site2": enable_v90_site2,
         "v90a_ref": v90a_ref,
         "v90b_ref": v90b_ref,
@@ -1253,7 +1299,7 @@ def build_mega_v90(
 
     # Functional Mega-v90 patches
     cells[3]["source"] = _patch_cell3("".join(cells[3]["source"]), commit_mode, mega_cfg, None, None)
-    cells[10]["source"] = _patch_cell10("".join(cells[10]["source"]), site1_cfg, v90_runtime_z, enable_v90_site1)
+    cells[10]["source"] = _patch_cell10("".join(cells[10]["source"]), site1_cfg, v90_runtime_z, enable_v90_site1, site1_preserve_v2=site1_preserve_v2)
     cells[27]["source"] = _patch_cell27("".join(cells[27]["source"]), site2_neural, enable_b3_gate)
     cells[29]["source"] = _patch_cell29(
         "".join(cells[29]["source"]),
@@ -1363,7 +1409,10 @@ if __name__ == "__main__":
     p.add_argument("--site1-w-v80", type=float, default=0.15)
     p.add_argument("--site1-w-v90a", type=float, default=0.80)
     p.add_argument("--site1-w-v90b", type=float, default=0.0)
-    p.add_argument("--no-lib-gate", action="store_true", default=False)
+    p.add_argument("--site1-preserve-v2", dest="site1_preserve_v2", action="store_true", default=True)
+    p.add_argument("--no-site1-preserve-v2", dest="site1_preserve_v2", action="store_false")
+    p.add_argument("--lib-gate", dest="site1_lib_gate", action="store_true", default=False)
+    p.add_argument("--no-lib-gate", dest="site1_lib_gate", action="store_false")
     p.add_argument("--lib-gate-thresh", type=float, default=0.85)
     p.add_argument("--hi-w-top", type=float, default=0.25)
     p.add_argument("--hi-w-mid", type=float, default=0.50)
@@ -1377,9 +1426,9 @@ if __name__ == "__main__":
     p.add_argument("--terminal-w-gl", type=float, default=0.375)
     p.add_argument("--terminal-w-v90", type=float, default=0.25)
     p.add_argument("--terminal-prior-offset", type=float, default=1.0)
-    p.add_argument("--enable-b3-gate", action="store_true", default=True)
+    p.add_argument("--enable-b3-gate", dest="enable_b3_gate", action="store_true", default=False)
     p.add_argument("--no-b3-gate", dest="enable_b3_gate", action="store_false")
-    p.add_argument("--enable-d2c", action="store_true", default=True)
+    p.add_argument("--enable-d2c", dest="enable_d2c", action="store_true", default=True)
     p.add_argument("--no-d2c", dest="enable_d2c", action="store_false")
     p.add_argument("--d2c-alpha-neg", type=float, default=0.35)
     p.add_argument("--enable-deep-c34", action="store_true", default=False)
@@ -1405,7 +1454,8 @@ if __name__ == "__main__":
         site1_w_v80=a.site1_w_v80,
         site1_w_v90a=a.site1_w_v90a,
         site1_w_v90b=a.site1_w_v90b,
-        site1_lib_gate=not a.no_lib_gate,
+        site1_preserve_v2=a.site1_preserve_v2,
+        site1_lib_gate=a.site1_lib_gate,
         site1_lib_thresh=a.lib_gate_thresh,
         site1_hi_top=a.hi_w_top,
         site1_hi_mid=a.hi_w_mid,
