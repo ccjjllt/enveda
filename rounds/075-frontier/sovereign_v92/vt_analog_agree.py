@@ -255,8 +255,13 @@ def run_vt_agree(
     agree_min_pred: float = AGREE_DEFAULT_MIN_PRED,
     agree_direct_tau: float = AGREE_DEFAULT_DIRECT_TAU,
     agree_tower: bool = False,
+    commit_mode: str = "smoke",
 ) -> dict[str, Any]:
     t0 = time.time()
+    if (not is_rerun) and (commit_mode == "fast"):
+        audit = {"status": "skipped_fast_commit"}
+        print("[agree]", json.dumps(audit), flush=True)
+        return audit
     work_s = str(work)
     vdir = os.path.join(work_s, "vt_channel")
     vt_json = os.path.join(work_s, "vt_lists.json")

@@ -353,6 +353,7 @@ def _patch_cell27_post_vt(
     agree_direct_tau: float,
     enable_tail_restore: bool,
     tail_restore_cutoff: int,
+    commit_mode: str = "smoke",
 ) -> str:
     """Preserve Cell 27 4-core PS + VTchk + popwenman/v80 VT_RULE/VT_CFG 100% verbatim;
     only append optional VT x Analog Agree and/or dennis6886 vt_tail_restore after `_vt_overlay`."""
@@ -391,7 +392,7 @@ def _patch_cell27_post_vt(
         extra.extend([
             "_t_ag = time.time()",
             "try:",
-            f"    _UNIFIED_META['vt_agree_audit'] = _pvt_mod.run_vt_agree(ROOT, VT_RULE, is_rerun=_vt_rerun, agree_w={float(agree_w)!r}, agree_direct_tau={float(agree_direct_tau)!r})",
+            f"    _UNIFIED_META['vt_agree_audit'] = _pvt_mod.run_vt_agree(ROOT, VT_RULE, is_rerun=_vt_rerun, agree_w={float(agree_w)!r}, agree_direct_tau={float(agree_direct_tau)!r}, commit_mode={commit_mode!r})",
             "except Exception:",
             "    traceback.print_exc()",
             "    if not _vt_rerun:",
@@ -796,6 +797,7 @@ def build_sovereign_v92(
         agree_direct_tau=agree_direct_tau,
         enable_tail_restore=enable_tail_restore,
         tail_restore_cutoff=tail_restore_cutoff,
+        commit_mode=commit_mode,
     )
     cell29b_src = _build_cell29b_guarded_icegl_v2(
         commit_mode=commit_mode,

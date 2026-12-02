@@ -361,7 +361,10 @@ def run_guarded_icegl_v2(
                     flush=True,
                 )
 
-            if not cands_by_mid:
+            if (not is_rerun) and (commit_mode == "fast"):
+                fw["status"] = "skipped_fast_commit"
+                fw["molecules"] = 0
+            elif not cands_by_mid:
                 fw["status"] = "no multi-isomer groups: submission unchanged"
             else:
                 t_preseed = time.time()
