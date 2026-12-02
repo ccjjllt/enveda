@@ -1,5 +1,6 @@
 {
-  "status": "PENDING_WAVE1_PAIR",
+  "status": "SCORED_WAVE1_PAIR",
+  "scored_utc": "2026-12-02T12:00:53Z",
   "competition_submission": true,
   "competition": "enveda-CASMI26-molecule-id-mass-spectra",
   "admitted_utc": "2026-12-02T04:07:28.637372+00:00",
@@ -14,8 +15,9 @@
   "slot1_clean_v90_post": {
     "competition_submission_id": 59236223,
     "kernel_ref": "zhuating/enveda-075-clean-v90-post/1",
-    "status": "PENDING",
-    "public_score": null,
+    "status": "COMPLETE",
+    "public_score": 0.511,
+    "wall_hours_approx": 7.77,
     "manifest": {
       "status": "packaged_mega_v90",
       "id": "zhuating/enveda-075-clean-v90-post",
@@ -348,8 +350,9 @@
   "slot2_clean_v90_s1cons_post": {
     "competition_submission_id": 59236230,
     "kernel_ref": "zhuating/enveda-075-clean-v90-s1cons-post/1",
-    "status": "PENDING",
-    "public_score": null,
+    "status": "COMPLETE",
+    "public_score": 0.505,
+    "wall_hours_approx": 7.90,
     "manifest": {
       "status": "packaged_mega_v90",
       "id": "zhuating/enveda-075-clean-v90-s1cons-post",
@@ -722,5 +725,19 @@
         "processed_molecules": 12
       }
     }
+  },
+  "causal_diagnosis": {
+    "team_best_baseline": {
+      "submission_id": 59190641,
+      "public_score": 0.514
+    },
+    "delta_slot1_vs_0514": -0.003,
+    "delta_slot2_vs_slot1": -0.006,
+    "delta_slot2_vs_0514": -0.009,
+    "verified_root_causes": [
+      "Site 1 Dual v90 (-0.006): slashed open-corpus sanpier/casmi-spectrum-model-v1 weight 10x (0.50->0.05) in favor of train.parquet-only unvalidated Stage-2 refits (v90-Full 80ep & v90-B 57ep final_model.pt without validation early stopping), AND overwriting neural_candidate_features.parquet & outsider_neural_features.parquet poisoned downstream Cell 12 (_PUBLIC_RERANKER) and Cell 15 (pxm_merge).",
+      "Site 2 + Terminal Joint Dual v90 (-0.003): slashed casmi-scorer-x1full 3.75x (0.375->0.10) in VT_CFG['NEURAL'], diluted Cell 29 ICE+GL 25% (0.50/0.50 -> 0.375/0.375 + 0.25*v90), and ran unguarded AS355 GLACIER after PS (public goodpjw2008 independently showed PS + unguarded ICE+GL = 0.513 vs Exp375 H1N1-proxy guarded ICE+GL v2 = 0.516).",
+      "Policy decision: retire Stage-2 train.parquet-only v90 direct replacement at Site 1/2/Terminal-Joint; keep Cell 10 neural_candidate_features, VT x1full=0.375, and Cell 29 0.50*ICE+0.50*GL intact; steer open-corpus Scorer v91 to early-stopped EMA only for post-pipeline arm2c_xfm_tanh2_r1m2."
+    ]
   }
 }
