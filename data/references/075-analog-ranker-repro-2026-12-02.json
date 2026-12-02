@@ -1,0 +1,217 @@
+{
+  "receipt_id": "075-analog-ranker-repro-2026-12-02",
+  "created_at": "2026-12-02T14:13:30Z",
+  "status": "READY",
+  "compliance": {
+    "nist_free": true,
+    "bgunshui_free": true,
+    "vtpid_free": true,
+    "unattributed_external_weights": false,
+    "reproducible_end_to_end": true,
+    "training_kernel": "ccjjllt/enveda-075-analog-ranker-train",
+    "training_kernel_version": 1,
+    "training_hardware": "Kaggle 4-core CPU (enable_gpu=false, enable_internet=false)",
+    "training_wall_seconds": 5572.0,
+    "training_sources": [
+      "enveda-CASMI26-molecule-id-mass-spectra (train.parquet, skip enveda-180)",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets (casmi26-v3-models/fpnet_0.pt, fpnet_1.pt, casmi26-v2-pool/fp_bits.npy)",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet (split.parquet, fpnet_fold0.pt, fpnet_fold1.pt, fpnet_fold2.pt)",
+      "metric/rdkit-2026-3-3-wheel (RDKit 2026.03.3)"
+    ],
+    "local_scripts": [
+      "rounds/075-frontier/analog_frontier/train_analog_ranker.py",
+      "rounds/075-frontier/analog_frontier/pack_analog_train_kernel.py",
+      "rounds/075-frontier/analog_frontier/analog_core.py",
+      "rounds/075-frontier/analog_frontier/analog_gen.py",
+      "rounds/075-frontier/analog_frontier/analog_fpnet.py",
+      "rounds/075-frontier/analog_frontier/frag_rescore.py"
+    ]
+  },
+  "dataset_artifact": {
+    "ref": "zhuating/enveda-075-analog-bundle-v1",
+    "version": 1,
+    "is_private": true,
+    "status": "ready",
+    "gpu_consumed_hours": 0.0,
+    "files": {
+      "analog_core.py": {
+        "bytes": 11166,
+        "sha256": "ea75f345732cf410375297706ce54bf1206b7472360af5e9f42347bf02a52f0c"
+      },
+      "analog_fpnet.py": {
+        "bytes": 3771,
+        "sha256": "113f310d7c9e85258eaab6ae92515de664792decb7b0d730f8d43bdcf5d4b420"
+      },
+      "analog_gen.py": {
+        "bytes": 12113,
+        "sha256": "32b323a033f12aec7dff5c04e05927077efa261d617b3ff066e264b6791385d9"
+      },
+      "analog_ranker_ours.txt": {
+        "bytes": 328569,
+        "sha256": "423a50e6470310807f5373e7d14e927224dfcb562c9d4cc6a80646e8afea280a"
+      },
+      "frag_rescore.py": {
+        "bytes": 12857,
+        "sha256": "eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7"
+      },
+      "training_metrics.json": {
+        "bytes": 12393,
+        "sha256": "46f27b19d7ea1d1233b10823242108c5939d3ff27fa117ed9591b9fb86e45bac"
+      }
+    }
+  },
+  "donor_library": {
+    "n_spectra": 1222450,
+    "n_structures": 94550,
+    "build_seconds": 96.7
+  },
+  "data_and_split": {
+    "fold0_exclusion_enforced": true,
+    "scaffold_isolated_split": "85% train / 15% val by RDKit 2026.03.3 generic Murcko scaffold connected components",
+    "self_exclusion": "strict exclude_struct + tautomer-canonical InChIKey14 self exclusion",
+    "val_total_molecules": 358,
+    "val_groups_with_cands": 303,
+    "val_recallable_molecules": 166,
+    "val_positive_coverage_rate": 0.463687,
+    "train_processed_molecules": 607,
+    "train_positive_groups": 299,
+    "train_rows": 45307,
+    "val_rows": 74766,
+    "panel_logit_parity_check": {
+      "n_matched": 244,
+      "median_corr_ab": 0.97285,
+      "median_corr_f0": 0.95268
+    }
+  },
+  "model_selection_and_validation_oof": {
+    "selected_model": "oof_calibrated",
+    "model_file": "analog_ranker_ours.txt",
+    "best_iteration": 94,
+    "num_features": 19,
+    "reload_max_abs_diff": 0.0,
+    "why_oof_calibrated_won": "Public fpnet_0/1 memorized train.parquet fold-0 structures (raw fp_ab_z cond MRR@25=0.6807 vs unseen OOF fp_ab_z=0.2899). Naive raw_ab_f0 collapsed 57.05% gain onto fp_ab and scored 0.549547 on OOF val (0.570414 on true-unseen panel NPs). Calibrating training FP logits to true unseen OOF SNR (exact unseen fold1+fold2 on panel NPs + calibrated OOF perturbation around unseen fold0) boosted OOF scaffold-isolated cond MRR@25 by +0.098538 (0.549547 -> 0.648085) and true-unseen panel-NP cond MRR@25 by +0.160969 (0.570414 -> 0.731383).",
+    "val_oof_full_358_mols_166_recallable": {
+      "analog_ranker_ours_oof_calibrated": {
+        "cond_top1": 0.542169,
+        "cond_top5": 0.813253,
+        "cond_recall25": 0.939759,
+        "cond_recall200": 0.993976,
+        "cond_mrr25": 0.648085,
+        "uncond_top1": 0.251397,
+        "uncond_top5": 0.377095,
+        "uncond_recall25": 0.435754,
+        "uncond_recall200": 0.460894,
+        "uncond_mrr25": 0.300509,
+        "median_rank_cond": 1.0,
+        "pred_dist": {
+          "all_min": -5.1029,
+          "all_p50": -4.773,
+          "all_max": 3.5273,
+          "top1_p10": -1.5401,
+          "top1_p50": 0.4121,
+          "top1_p90": 2.233,
+          "top1_frac_ge_minus1": 0.8218
+        }
+      },
+      "naive_raw_ab_f0_ablation": {
+        "cond_top1": 0.409639,
+        "cond_top5": 0.698795,
+        "cond_recall25": 0.939759,
+        "cond_mrr25": 0.549547,
+        "uncond_mrr25": 0.254818
+      },
+      "no_fp_ablation": {
+        "cond_top1": 0.536145,
+        "cond_top5": 0.789157,
+        "cond_recall25": 0.921687,
+        "cond_mrr25": 0.647383,
+        "uncond_mrr25": 0.300183
+      },
+      "baselines": {
+        "max_sc": {
+          "cond_top1": 0.204819,
+          "cond_top5": 0.373494,
+          "cond_recall25": 0.710843,
+          "cond_mrr25": 0.29068,
+          "uncond_mrr25": 0.134785
+        },
+        "sum_sc": {
+          "cond_top1": 0.415663,
+          "cond_top5": 0.60241,
+          "cond_recall25": 0.831325,
+          "cond_mrr25": 0.504756,
+          "uncond_mrr25": 0.234049
+        },
+        "frag": {
+          "cond_top1": 0.126506,
+          "cond_top5": 0.240964,
+          "cond_recall25": 0.487952,
+          "cond_mrr25": 0.186128,
+          "uncond_mrr25": 0.086305
+        },
+        "fp_f0_z_oof": {
+          "cond_top1": 0.144578,
+          "cond_top5": 0.409639,
+          "cond_recall25": 0.710843,
+          "cond_mrr25": 0.268239,
+          "uncond_mrr25": 0.124379
+        },
+        "fp_ab_z_oof": {
+          "cond_top1": 0.168675,
+          "cond_top5": 0.421687,
+          "cond_recall25": 0.753012,
+          "cond_mrr25": 0.289869,
+          "uncond_mrr25": 0.134408
+        }
+      }
+    },
+    "true_unseen_panel_np_val_subset_63_mols_43_recallable": {
+      "analog_ranker_ours_oof_calibrated": {
+        "cond_top1": 0.651163,
+        "cond_top5": 0.837209,
+        "cond_recall25": 0.953488,
+        "cond_recall200": 1.0,
+        "cond_mrr25": 0.731383,
+        "uncond_top1": 0.444444,
+        "uncond_mrr25": 0.499198
+      },
+      "naive_raw_ab_f0_ablation": {
+        "cond_top1": 0.44186,
+        "cond_top5": 0.674419,
+        "cond_mrr25": 0.570414,
+        "uncond_mrr25": 0.38933
+      },
+      "max_sc": {
+        "cond_top1": 0.325581,
+        "cond_mrr25": 0.389058,
+        "uncond_mrr25": 0.265548
+      },
+      "fp_ab_z_true_oof": {
+        "cond_top1": 0.255814,
+        "cond_mrr25": 0.375949,
+        "uncond_mrr25": 0.2566
+      }
+    },
+    "feature_gain_pct_winner": {
+      "min_steps": 25.61,
+      "fp_f0_z": 10.22,
+      "sum_sc": 8.61,
+      "n_alt": 8.52,
+      "frag_gap": 8.38,
+      "fp_ab_z": 7.71,
+      "fp_f0_rank": 5.2,
+      "frag_rank": 4.07,
+      "sc_gap": 3.87,
+      "fp_ab_rank": 2.97,
+      "n_cands": 2.59,
+      "frag": 2.45,
+      "max_sc": 2.11,
+      "q_best_sc": 1.99,
+      "atoms": 1.94,
+      "min_rank": 1.53,
+      "max_nm": 1.53,
+      "path_code": 0.62,
+      "n_nb": 0.08
+    }
+  }
+}
