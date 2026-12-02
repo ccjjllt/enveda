@@ -310,20 +310,23 @@ def run_xfm_bayes_post(
             post_apex_r1 = {str(m): str(s).split(";")[0] for m, s in zip(cdf.molecule_id, cdf.smiles)}
             break
 
-    # Identify unlocked molecules needing Top-25 scores
+    # Identify unlocked molecules needing Top-25 scores (and up to 2 smoke molecules for self-check)
     unlocked_reqs: dict[str, list[str]] = {}
+    smoke_sample_reqs: dict[str, list[str]] = {}
     apex_hit_map: dict[str, bool] = {}
     for mid_raw, raw in zip(sub.molecule_id, sub[col]):
         mid = str(mid_raw)
         sep = ";" if ";" in raw else " "
         cands = [s for s in raw.split(sep) if s][:25]
+        if len(cands) >= 2 and len(smoke_sample_reqs) < 2:
+            smoke_sample_reqs[mid] = cands
         cur_post_r1 = post_apex_r1.get(mid, cands[0] if cands else "")
         is_apex = bool(mid in pre_apex_r1 and pre_apex_r1[mid] and pre_apex_r1[mid] != cur_post_r1)
         apex_hit_map[mid] = is_apex
         if len(cands) >= 2 and lib_max_map.get(mid, 0.0) < float(tau_lib) and not is_apex:
             unlocked_reqs[mid] = cands
 
-    # 2. Obtain Top-25 neural scores for unlocked molecules
+    # 2. Obtain Top-25 neural scores for unlocked molecules (or non-mutating smoke self-check)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     q_pq = (
         str(root_p / "effective_query_spectra.parquet")
@@ -332,66 +335,103 @@ def run_xfm_bayes_post(
     )
     score_map: dict[str, dict[str, float]] = {}
     scorer_mode = "v1_v80"
+    smoke_selfcheck: dict[str, Any] | None = None
+
+    def _fetch_v90_scores(reqs_dict: dict[str, list[str]], tag: str) -> tuple[dict[str, dict[str, float]], str, str]:
+        assert scorer_ref and scorer_ref != "v1_v80"
+        mount_substr = scorer_ref.split("/")[1] if "/" in scorer_ref else scorer_ref
+        bdir = _find_scorer_bundle(mount_substr, scorer_ckpt)
+        if not bdir:
+            raise FileNotFoundError(f"xfm scorer bundle not found for {scorer_ref}/{scorer_ckpt}")
+        req_p = root_p / f"xfm_{tag}_req.json"
+        out_p = root_p / f"xfm_{tag}_out.json"
+        req_p.write_text(json.dumps(reqs_dict))
+        subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()), "score_v90", bdir, scorer_ckpt, str(req_p), q_pq, str(out_p), dev],
+            check=True,
+        )
+        return json.loads(out_p.read_bytes()), f"{mount_substr}/{scorer_ckpt}", str(bdir)
+
+    def _fetch_v1_v80_scores(reqs_dict: dict[str, list[str]], tag: str) -> dict[str, dict[str, float]]:
+        # Reuse untouched Cell 10 neural_public.parquet + neural_ours.parquet (+ clean GPU backfill if needed)
+        pub_scores: dict[str, dict[str, float]] = {}
+        ours_scores: dict[str, dict[str, float]] = {}
+        for pq_name, target in (("neural_public.parquet", pub_scores), ("neural_ours.parquet", ours_scores)):
+            pq_p = root_p / pq_name
+            if pq_p.is_file():
+                df_n = pd.read_parquet(pq_p, columns=["molecule_id", "smiles", "neural_score", "neural_ok"])
+                for rr in df_n.itertuples(index=False):
+                    if bool(rr.neural_ok) and math.isfinite(float(rr.neural_score)):
+                        target.setdefault(str(rr.molecule_id), {})[str(rr.smiles)] = float(rr.neural_score)
+        for b_label, b_path, target in (("pub", pub_bundle, pub_scores), ("ours", ours_bundle, ours_scores)):
+            if not b_path or not Path(b_path, "final_model.pt").is_file():
+                continue
+            miss = {
+                m: [s for s in cs if s not in target.get(m, {})]
+                for m, cs in reqs_dict.items()
+            }
+            miss = {m: cs for m, cs in miss.items() if cs}
+            if miss:
+                req_p = root_p / f"xfm_{tag}_{b_label}_req.json"
+                out_p = root_p / f"xfm_{tag}_{b_label}_out.json"
+                req_p.write_text(json.dumps(miss))
+                subprocess.run(
+                    [sys.executable, str(Path(__file__).resolve()), "score_legacy", str(b_path), str(req_p), q_pq, str(out_p), dev],
+                    check=True,
+                )
+                add = json.loads(out_p.read_bytes())
+                for m, d in add.items():
+                    target.setdefault(m, {}).update(d)
+        fused: dict[str, dict[str, float]] = {}
+        for m, cs in reqs_dict.items():
+            zp = _zscore_dict(pub_scores.get(m, {}), cs)
+            zo = _zscore_dict(ours_scores.get(m, {}), cs)
+            if zp and zo:
+                fused[m] = {s: 0.5 * zp[s] + 0.5 * zo[s] for s in cs if s in zp and s in zo}
+            elif zo:
+                fused[m] = zo
+            elif zp:
+                fused[m] = zp
+        return fused
 
     if unlocked_reqs:
         if scorer_ref and scorer_ref != "v1_v80":
-            mount_substr = scorer_ref.split("/")[1] if "/" in scorer_ref else scorer_ref
-            bdir = _find_scorer_bundle(mount_substr, scorer_ckpt)
-            if not bdir:
-                msg = f"xfm scorer bundle not found for {scorer_ref}/{scorer_ckpt}"
+            try:
+                score_map, scorer_mode, _ = _fetch_v90_scores(unlocked_reqs, "v90")
+            except FileNotFoundError as exc:
                 if not is_rerun:
-                    raise FileNotFoundError(msg)
-                print("[xfm-bayes] WARNING:", msg, "-> skipping", flush=True)
-            else:
-                scorer_mode = f"{mount_substr}/{scorer_ckpt}"
-                req_p = root_p / "xfm_v90_req.json"
-                out_p = root_p / "xfm_v90_out.json"
-                req_p.write_text(json.dumps(unlocked_reqs))
-                subprocess.run(
-                    [sys.executable, str(Path(__file__).resolve()), "score_v90", bdir, scorer_ckpt, str(req_p), q_pq, str(out_p), dev],
-                    check=True,
-                )
-                score_map = json.loads(out_p.read_bytes())
+                    raise
+                print("[xfm-bayes] WARNING:", exc, "-> skipping", flush=True)
         else:
-            # Reuse untouched Cell 10 neural_public.parquet + neural_ours.parquet (+ outsider_neural_features.parquet)
-            pub_scores: dict[str, dict[str, float]] = {}
-            ours_scores: dict[str, dict[str, float]] = {}
-            for pq_name, target in (("neural_public.parquet", pub_scores), ("neural_ours.parquet", ours_scores)):
-                pq_p = root_p / pq_name
-                if pq_p.is_file():
-                    df_n = pd.read_parquet(pq_p, columns=["molecule_id", "smiles", "neural_score", "neural_ok"])
-                    for rr in df_n.itertuples(index=False):
-                        if bool(rr.neural_ok) and math.isfinite(float(rr.neural_score)):
-                            target.setdefault(str(rr.molecule_id), {})[str(rr.smiles)] = float(rr.neural_score)
-            # Backfill missing candidates (e.g. P5/VT) using PUB_BUNDLE + OURS_BUNDLE in clean GPU subprocesses
-            for b_label, b_path, target in (("pub", pub_bundle, pub_scores), ("ours", ours_bundle, ours_scores)):
-                if not b_path or not Path(b_path, "final_model.pt").is_file():
-                    continue
-                miss = {
-                    m: [s for s in cs if s not in target.get(m, {})]
-                    for m, cs in unlocked_reqs.items()
-                }
-                miss = {m: cs for m, cs in miss.items() if cs}
-                if miss:
-                    req_p = root_p / f"xfm_leg_{b_label}_req.json"
-                    out_p = root_p / f"xfm_leg_{b_label}_out.json"
-                    req_p.write_text(json.dumps(miss))
-                    subprocess.run(
-                        [sys.executable, str(Path(__file__).resolve()), "score_legacy", str(b_path), str(req_p), q_pq, str(out_p), dev],
-                        check=True,
-                    )
-                    add = json.loads(out_p.read_bytes())
-                    for m, d in add.items():
-                        target.setdefault(m, {}).update(d)
-            for m, cs in unlocked_reqs.items():
-                zp = _zscore_dict(pub_scores.get(m, {}), cs)
-                zo = _zscore_dict(ours_scores.get(m, {}), cs)
-                if zp and zo:
-                    score_map[m] = {s: 0.5 * zp[s] + 0.5 * zo[s] for s in cs if s in zp and s in zo}
-                elif zo:
-                    score_map[m] = zo
-                elif zp:
-                    score_map[m] = zp
+            score_map = _fetch_v1_v80_scores(unlocked_reqs, "leg")
+    elif (not is_rerun) and smoke_sample_reqs:
+        # Visible Kaggle test.parquet is a 1:1 copy of train.parquet so library_max == 1.0 on all 12 active smoke
+        # molecules. Exercise the configured scorer read-only on 2 active molecules WITHOUT mutating submission.csv.
+        if scorer_ref and scorer_ref != "v1_v80":
+            sc_check, scorer_mode, bdir_str = _fetch_v90_scores(smoke_sample_reqs, "smoke_v90")
+            ok_counts = {m: len([v for v in sc_check.get(m, {}).values() if math.isfinite(float(v))]) for m in smoke_sample_reqs}
+            assert len(sc_check) == len(smoke_sample_reqs) and all(v >= 2 for v in ok_counts.values()), (
+                f"xfm smoke_selfcheck failed for {scorer_ref}: {ok_counts}"
+            )
+            smoke_selfcheck = {
+                "status": "ok",
+                "mode": "score_v90",
+                "bundle": bdir_str,
+                "n_mols": len(smoke_sample_reqs),
+                "n_cands": int(sum(ok_counts.values())),
+            }
+        else:
+            sc_check = _fetch_v1_v80_scores(smoke_sample_reqs, "smoke_leg")
+            ok_counts = {m: len([v for v in sc_check.get(m, {}).values() if math.isfinite(float(v))]) for m in smoke_sample_reqs}
+            assert len(sc_check) == len(smoke_sample_reqs) and all(v >= 2 for v in ok_counts.values()), (
+                f"xfm v1_v80 smoke_selfcheck failed: {ok_counts}"
+            )
+            smoke_selfcheck = {
+                "status": "ok",
+                "mode": "v1_v80",
+                "n_mols": len(smoke_sample_reqs),
+                "n_cands": int(sum(ok_counts.values())),
+            }
 
     # 3. Apply arm2c_xfm_tanh2_r1m2 across submission
     fm_cache: dict[str, str] = {}
@@ -459,6 +499,7 @@ def run_xfm_bayes_post(
         "skipped_unlocked_mols": int(n_skipped),
         "changed_mols": int(n_changed),
         "r1_changes": int(n_r1),
+        "smoke_selfcheck": smoke_selfcheck,
         "seconds": round(time.time() - t0, 2),
     }
     (root_p / "xfm_bayes_audit.json").write_text(json.dumps(audit, indent=2) + "\n")

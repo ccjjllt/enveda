@@ -582,7 +582,12 @@ def _patch_cell30(
     if cfg["enable_sdr"]:
         extra_checks.append("    assert (_meta.get('sdr_audit') or {}).get('status') == 'success' and (_meta.get('sdr_audit') or {}).get('rank1_changes') == 0, _meta.get('sdr_audit')")
     if cfg["enable_xfm_bayes"]:
-        extra_checks.append("    assert (_meta.get('xfm_bayes_audit') or {}).get('status') == 'applied', _meta.get('xfm_bayes_audit')")
+        extra_checks.append(
+            "    assert (_meta.get('xfm_bayes_audit') or {}).get('status') == 'applied' and "
+            "((_meta.get('xfm_bayes_audit') or {}).get('scored_unlocked_mols', 0) >= 1 or "
+            "((_meta.get('xfm_bayes_audit') or {}).get('smoke_selfcheck') or {}).get('status') == 'ok'), "
+            "_meta.get('xfm_bayes_audit')"
+        )
     if cfg["enable_d2c"]:
         extra_checks.append("    assert _meta.get('d2c_selfcheck_ok') is True, 'Expected D2c negative-mode selfcheck OK'")
 
