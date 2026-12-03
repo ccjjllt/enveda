@@ -489,6 +489,92 @@ DELTAS = all_deltas()
 _DELTAS_ARR = np.asarray(DELTAS, dtype=np.float64)
 
 
+@numba.njit(cache=True)
+def _scan_adduct_numba(
+    rows,
+    precs,
+    lib_prec,
+    lib_struct,
+    lib_off,
+    lib_mz,
+    lib_it,
+    smass,
+    deltas_arr,
+    p,
+    mt,
+    mass_tol,
+    prec_tol,
+    frag_tol,
+    min_match,
+    min_score,
+    qm,
+    qi,
+    exclude_struct,
+    exclude_arr,
+):
+    n_d = len(deltas_arr)
+    n_ex = len(exclude_arr)
+    cap = 256
+    out_s = np.empty(cap, np.int64)
+    out_sc = np.empty(cap, np.float64)
+    out_nm = np.empty(cap, np.int64)
+    cnt = 0
+    for idx_d in range(n_d):
+        d = deltas_arr[idx_d]
+        lo = np.searchsorted(precs, p - d - prec_tol)
+        hi = np.searchsorted(precs, p - d + prec_tol)
+        for pos in range(lo, hi):
+            ri = rows[pos]
+            s = lib_struct[ri]
+            if s == exclude_struct:
+                continue
+            if n_ex > 0:
+                skip = False
+                for ei in range(n_ex):
+                    if exclude_arr[ei] == s:
+                        skip = True
+                        break
+                if skip:
+                    continue
+            sm = smass[s]
+            if abs((mt - sm) - d) > mass_tol:
+                continue
+            o0 = lib_off[ri]
+            o1 = lib_off[ri + 1]
+            sc, nm = modcos(qm, qi, lib_mz[o0:o1], lib_it[o0:o1], p - lib_prec[ri], frag_tol)
+            if nm >= min_match and sc >= min_score:
+                if cnt == cap:
+                    new_cap = cap * 2
+                    ns = np.empty(new_cap, np.int64)
+                    nsc = np.empty(new_cap, np.float64)
+                    nnm = np.empty(new_cap, np.int64)
+                    ns[:cap] = out_s
+                    nsc[:cap] = out_sc
+                    nnm[:cap] = out_nm
+                    out_s, out_sc, out_nm = ns, nsc, nnm
+                    cap = new_cap
+                out_s[cnt] = s
+                out_sc[cnt] = sc
+                out_nm[cnt] = nm
+                cnt += 1
+    return out_s[:cnt], out_sc[:cnt], out_nm[:cnt]
+
+
+def warmup_numba():
+    """Precompile modcos & _scan_adduct_numba once before forking workers."""
+    z_f32 = np.array([100.0, 150.0, 200.0], dtype=np.float32)
+    z_i32 = np.array([0], dtype=np.int32)
+    z_i64 = np.array([0], dtype=np.int64)
+    z_off = np.array([0, 3], dtype=np.int64)
+    z_f64 = np.array([250.0], dtype=np.float64)
+    z_d = np.array([0.0], dtype=np.float64)
+    z_ex = np.empty(0, dtype=np.int64)
+    _scan_adduct_numba(
+        z_i64, z_f64, z_f64, z_i32, z_off, z_f32, z_f32, z_f64, z_d,
+        250.0, 249.0, 0.01, 0.012, 0.02, 4, 0.5, z_f32, z_f32, -1, z_ex,
+    )
+
+
 def neighbours(
     lib: Library,
     qspecs,
@@ -504,39 +590,47 @@ def neighbours(
         deltas_arr = _DELTAS_ARR
     else:
         deltas_arr = np.asarray(deltas, dtype=np.float64)
+    exclude_arr = (
+        np.array(sorted(exclude_structs), dtype=np.int64)
+        if exclude_structs
+        else np.empty(0, dtype=np.int64)
+    )
     smass = lib.structs.mass.to_numpy()
     best: dict[int, tuple[float, int, float]] = {}
     for adduct, p, qm, qi in qspecs[:MAX_QUERY_SPECTRA]:
         a = lib.add_codes.get(adduct)
         if adduct not in ADDUCT_MASS or a not in lib.by_adduct:
             continue
-        mt = p - ADDUCT_MASS[adduct]
+        mt = float(p) - ADDUCT_MASS[adduct]
         mass_tol = max(0.006, 1e-5 * mt)
         rows, precs = lib.by_adduct[a]
-        los = np.searchsorted(precs, p - deltas_arr - PREC_TOL)
-        his = np.searchsorted(precs, p - deltas_arr + PREC_TOL)
-        spec_cache: dict[int, tuple[float, int]] = {}
-        for idx_d in range(len(deltas_arr)):
-            lo = int(los[idx_d])
-            hi = int(his[idx_d])
-            if lo >= hi:
-                continue
-            d = float(deltas_arr[idx_d])
-            for r in rows[lo:hi]:
-                ri = int(r)
-                s = int(lib.struct[ri])
-                if s == exclude_struct or (exclude_structs is not None and s in exclude_structs):
-                    continue
-                if abs((mt - smass[s]) - d) > mass_tol:
-                    continue
-                cached = spec_cache.get(ri)
-                if cached is None:
-                    lm, li = lib.peaks(ri)
-                    cached = modcos(qm, qi, lm, li, p - lib.prec[ri], FRAG_TOL)
-                    spec_cache[ri] = cached
-                sc, nm = cached
-                if nm >= MIN_MATCH and sc >= MIN_SCORE and sc > best.get(s, (0, 0, 0))[0]:
-                    best[s] = (sc, nm, mt - smass[s])
+        hs, hsc, hnm = _scan_adduct_numba(
+            rows,
+            precs,
+            lib.prec,
+            lib.struct,
+            lib.off,
+            lib.mz,
+            lib.it,
+            smass,
+            deltas_arr,
+            float(p),
+            mt,
+            mass_tol,
+            PREC_TOL,
+            FRAG_TOL,
+            MIN_MATCH,
+            MIN_SCORE,
+            qm,
+            qi,
+            int(exclude_struct),
+            exclude_arr,
+        )
+        for i_h in range(len(hs)):
+            s = int(hs[i_h])
+            sc = float(hsc[i_h])
+            if sc > best.get(s, (0.0, 0, 0.0))[0]:
+                best[s] = (sc, int(hnm[i_h]), mt - float(smass[s]))
     return [(s, *v) for s, v in sorted(best.items(), key=lambda kv: -kv[1][0])[:TOP_NEIGHBOURS]]
 
 

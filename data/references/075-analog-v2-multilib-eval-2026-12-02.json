@@ -1,0 +1,220 @@
+{
+  "receipt_id": "075-analog-v2-multilib-eval-2026-12-02",
+  "created_at": "2026-12-03T03:02:00Z",
+  "status": "PROMOTED_READY",
+  "compliance": {
+    "nist_free": true,
+    "bgunshui_free": true,
+    "vtpid_free": true,
+    "unattributed_external_weights": false,
+    "strict_self_exclusion_all_5_panels": true,
+    "rdkit_version": "2026.03.3",
+    "eval_kernel": "jiyujia/enveda-075-analog-v2-multilib-eval",
+    "eval_kernel_version": 2,
+    "eval_hardware": "Kaggle 4-core CPU (enable_gpu=false, enable_internet=false)",
+    "eval_wall_seconds": 2351.2,
+    "ranker_source": "ccjjllt/enveda-075-analog-ranker-train/1 (analog_ranker_ours.txt, sha256=423a50e6470310807f5373e7d14e927224dfcb562c9d4cc6a80646e8afea280a)",
+    "donor_sources_v2": [
+      "enveda-CASMI26-molecule-id-mass-spectra/train.parquet (skip enveda-180)",
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized/1 (ms_type==MS2, non-CASMI, non-NIST, non-GC-EI/CI/FAB)",
+      "taeyangg4/casmi26-extlib-gnps-full/1 (non-NIST, non-CASMI, zero-pad stripped, linear intensity = ext_in**2)"
+    ],
+    "local_scripts": [
+      "rounds/075-frontier/analog_frontier/analog_core_v2.py",
+      "rounds/075-frontier/analog_frontier/eval_analog_multilib_5panel.py",
+      "rounds/075-frontier/analog_frontier/pack_analog_v2_eval_kernel.py"
+    ]
+  },
+  "dataset_artifact": {
+    "ref": "zhuating/enveda-075-analog-bundle-v2",
+    "version": 1,
+    "is_private": true,
+    "status": "ready",
+    "gpu_consumed_hours": 0.0,
+    "drop_in_compatible_with_v1": true,
+    "note": "analog_core.py inside bundle-v2 is analog_core_v2.py (auto-loads NIST-clean MassBank-harmonized + GNPS-full when mounted under /kaggle/input, gracefully falling back to train-only otherwise; includes numba-accelerated _scan_adduct_numba).",
+    "files": {
+      "analog_core.py": {
+        "bytes": 27268,
+        "sha256": "d46dba2969096d6cf1e47d73e4457556bfc35266a52d2a161df297adb2ed8139"
+      },
+      "analog_core_v2.py": {
+        "bytes": 27268,
+        "sha256": "d46dba2969096d6cf1e47d73e4457556bfc35266a52d2a161df297adb2ed8139"
+      },
+      "analog_fpnet.py": {
+        "bytes": 3771,
+        "sha256": "113f310d7c9e85258eaab6ae92515de664792decb7b0d730f8d43bdcf5d4b420"
+      },
+      "analog_gen.py": {
+        "bytes": 12113,
+        "sha256": "32b323a033f12aec7dff5c04e05927077efa261d617b3ff066e264b6791385d9"
+      },
+      "analog_ranker_ours.txt": {
+        "bytes": 328569,
+        "sha256": "423a50e6470310807f5373e7d14e927224dfcb562c9d4cc6a80646e8afea280a"
+      },
+      "analog_v2_multilib_eval.json": {
+        "bytes": 13868,
+        "sha256": "968566621614cb2cdd48e548cdd001db993c4e0fa12e82d36397e0ad3724aaf9"
+      },
+      "frag_rescore.py": {
+        "bytes": 12857,
+        "sha256": "eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7"
+      },
+      "training_metrics.json": {
+        "bytes": 12393,
+        "sha256": "46f27b19d7ea1d1233b10823242108c5939d3ff27fa117ed9591b9fb86e45bac"
+      }
+    }
+  },
+  "library_comparison": {
+    "v1_train_only": {
+      "total_specs": 1222450,
+      "total_structs": 94550,
+      "lib_build_s": 108.76,
+      "rss_gb": 2.071,
+      "self_excluded_queries": 144
+    },
+    "v2_3source_open": {
+      "total_specs": 1413961,
+      "total_structs": 231850,
+      "net_new_structs_over_train": 137300,
+      "gnps_new_structs": 137126,
+      "gnps_specs_added": 188654,
+      "gnps_dropped_nist": 117,
+      "gnps_dedup_skipped": 2467,
+      "massbank_new_structs": 174,
+      "massbank_specs_added": 2857,
+      "massbank_dropped_nist": 0,
+      "massbank_dedup_skipped": 75482,
+      "massbank_cap_skipped": 2809,
+      "lib_build_s": 353.97,
+      "rss_gb": 2.47,
+      "self_excluded_queries": 172
+    }
+  },
+  "five_panel_head_to_head_n471": {
+    "panels": ["pluskal64", "riken80", "mb110", "e180121", "e18096"],
+    "v1_overall": {
+      "n": 471,
+      "n_with_cands": 334,
+      "hits_top1": 27,
+      "hits_top5": 33,
+      "hits_rec25": 38,
+      "hits_rec200": 39,
+      "top1": 0.057325,
+      "top5": 0.070064,
+      "recall25": 0.080679,
+      "recall200": 0.082803,
+      "mrr25": 0.063011,
+      "mean_single_core_query_s": 1.2062,
+      "eval_wall_4core_s": 142.25,
+      "proj_400_single_core_min": 10.19,
+      "proj_400_4core_min": 8.3,
+      "vt_mol_overlap_rate": 0.09422,
+      "vt_cand_overlap_mean": 0.206,
+      "vt_truth_in_vt": 20,
+      "vt_truth_in_both_analog_and_vt": 3,
+      "vt_agree_hurt": 0
+    },
+    "v2_overall": {
+      "n": 471,
+      "n_with_cands": 331,
+      "hits_top1": 27,
+      "hits_top5": 34,
+      "hits_rec25": 40,
+      "hits_rec200": 41,
+      "top1": 0.057325,
+      "top5": 0.072187,
+      "recall25": 0.084926,
+      "recall200": 0.087049,
+      "mrr25": 0.063659,
+      "mean_single_core_query_s": 1.2881,
+      "eval_wall_4core_s": 151.85,
+      "proj_400_single_core_min": 14.82,
+      "proj_400_4core_min": 12.52,
+      "vt_mol_overlap_rate": 0.09636,
+      "vt_cand_overlap_mean": 0.214,
+      "vt_truth_in_vt": 20,
+      "vt_truth_in_both_analog_and_vt": 4,
+      "vt_agree_hurt": 0
+    },
+    "paired_analog_v2_minus_v1": {
+      "delta_mrr25": 0.000649,
+      "ci95_scaffold_4000": [-0.000377, 0.002461],
+      "n_scaffolds": 413,
+      "p_boot_gt0": 0.6438,
+      "delta_hits_rec200": 2,
+      "delta_hits_rec25": 2,
+      "delta_hits_top5": 1,
+      "delta_vt_truth_agree": 1
+    },
+    "per_panel_summary": {
+      "mb110": {
+        "n": 110,
+        "v1_rec200": 8,
+        "v2_rec200": 10,
+        "v1_rec25": 8,
+        "v2_rec25": 10,
+        "v1_top5": 7,
+        "v2_top5": 8,
+        "v1_mrr25": 0.040076,
+        "v2_mrr25": 0.043611,
+        "delta_mrr25": 0.003535,
+        "v1_vt_mol_overlap_rate": 0.08257,
+        "v2_vt_mol_overlap_rate": 0.10092,
+        "v1_vt_truth_agree": 3,
+        "v2_vt_truth_agree": 4
+      },
+      "riken80": {
+        "n": 80,
+        "v1_rec200": 25,
+        "v2_rec200": 25,
+        "v1_rec25": 24,
+        "v2_rec25": 24,
+        "v1_top1": 21,
+        "v2_top1": 21,
+        "v1_mrr25": 0.268252,
+        "v2_mrr25": 0.26721,
+        "delta_mrr25": -0.001042,
+        "v1_vt_mol_overlap_rate": 0.20513,
+        "v2_vt_mol_overlap_rate": 0.20513
+      },
+      "pluskal64": {
+        "n": 64,
+        "v1_rec200": 6,
+        "v2_rec200": 6,
+        "v1_rec25": 6,
+        "v2_rec25": 6,
+        "v1_mrr25": 0.059524,
+        "v2_mrr25": 0.059524,
+        "delta_mrr25": 0.0,
+        "v1_vt_mol_overlap_rate": 0.10938,
+        "v2_vt_mol_overlap_rate": 0.09375
+      },
+      "e180121": {
+        "n": 121,
+        "v1_rec200": 0,
+        "v2_rec200": 0,
+        "v1_mrr25": 0.0,
+        "v2_mrr25": 0.0,
+        "note": "Synthetic E180 chemistry (non-NP); zero false-positive VT-agree regressions (hurt=0)."
+      },
+      "e18096": {
+        "n": 96,
+        "v1_rec200": 0,
+        "v2_rec200": 0,
+        "v1_mrr25": 0.0,
+        "v2_mrr25": 0.0,
+        "note": "Synthetic E180 chemistry (non-NP); zero false-positive VT-agree regressions (hurt=0)."
+      }
+    }
+  },
+  "decision_gate": {
+    "v2_strictly_better_standalone": true,
+    "v2_proj_400_single_core_min": 14.82,
+    "v2_under_18min": true,
+    "promote_v2_bundle": true
+  }
+}

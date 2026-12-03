@@ -356,45 +356,35 @@ def build_self_exclude_map(lib, cases: list[dict[str, Any]], taut) -> dict[str, 
     return excl
 
 
-# Globals for fork-based 4-core worker evaluation
+# Globals for fork-based 4-core worker evaluation (ZERO lightgbm in workers or before fork!)
 _E_LIB = None
 _E_BITS = None
-_E_MODEL_PATH = ""
 _E_FEATS: list[str] = []
 _E_QSPECS: dict[str, list] = {}
 _E_LOGITS: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 _E_EXCL: dict[str, set[int]] = {}
-_E_TRUTH: dict[str, dict[str, str]] = {}
 
-_EW_MODEL = None
-_EW_TAUT = None
 _EW_CACHE: dict = {}
 
 
 def _eval_worker_init() -> None:
-    global _EW_MODEL, _EW_TAUT, _EW_CACHE
-    import lightgbm as lgb
+    global _EW_CACHE
     from rdkit import RDLogger
-    from rdkit.Chem.MolStandardize import rdMolStandardize
 
     RDLogger.DisableLog("rdApp.*")
-    _EW_MODEL = lgb.Booster(model_file=_E_MODEL_PATH)
-    _EW_TAUT = rdMolStandardize.TautomerEnumerator()
     _EW_CACHE = {}
 
 
-def _eval_one_case(uid: str) -> dict[str, Any]:
+def _eval_one_case_feats(uid: str) -> dict[str, Any]:
+    """Generate analog candidates and 19 features only (LightGBM scoring runs in parent after pool closes)."""
     global _EW_CACHE
     import analog_core_v2 as ac2
-    from rdkit import Chem
-    from rdkit.Chem import rdMolDescriptors
 
     tq0 = time.perf_counter()
     q = _E_QSPECS.get(uid, [])
     excl = _E_EXCL.get(uid, set())
-    tr = _E_TRUTH[uid]
     if not q:
-        return {"uid": uid, "query_s": 0.0, "direct_excl": 0.0, "n_nb": 0, "n_cands": 0, "rank": 0, "top200": {}}
+        return {"uid": uid, "query_s": 0.0, "direct_excl": 0.0, "n_nb": 0, "n_cands": 0, "f": None}
 
     dm_excl, _ = ac2.direct_match(_E_LIB, q, exclude_structs=excl)
     nb = ac2.neighbours(_E_LIB, q, exclude_structs=excl)
@@ -406,8 +396,7 @@ def _eval_one_case(uid: str) -> dict[str, Any]:
             "direct_excl": float(dm_excl),
             "n_nb": len(nb),
             "n_cands": 0,
-            "rank": 0,
-            "top200": {},
+            "f": None,
         }
 
     if len(_EW_CACHE) > 20000:
@@ -415,40 +404,85 @@ def _eval_one_case(uid: str) -> dict[str, Any]:
     f = ac2.features(cands, q, frag_cache=_EW_CACHE)
     z = _E_LOGITS.get(uid)
     f = ac2.add_fp_features(f, z[0] if z else None, z[1] if z else None, _E_BITS)
-    f["pred"] = _EW_MODEL.predict(f[_E_FEATS])
-    f = f.sort_values("pred", ascending=False, kind="mergesort")
-    top = f.drop_duplicates("ik14").head(ANALOG_DUMP_K)
-
-    # Check exact rank of truth (raw_ik14 OR tautomer-canonical ik14 matching truth)
-    hit_rank = 0
-    for r_i, (ck, cs) in enumerate(zip(top["ik14"].tolist(), top["smiles"].tolist()), 1):
-        if ck == tr["raw_ik14"] or ck == tr["canon_ik14"]:
-            hit_rank = r_i
-            break
-        if tr["formula"]:
-            m = Chem.MolFromSmiles(cs)
-            if m is not None and rdMolDescriptors.CalcMolFormula(m) == tr["formula"]:
-                try:
-                    m2 = Chem.Mol(m)
-                    Chem.RemoveStereochemistry(m2)
-                    if Chem.MolToInchiKey(_EW_TAUT.Canonicalize(m2))[:14] == tr["canon_ik14"]:
-                        hit_rank = r_i
-                        break
-                except Exception:
-                    pass
-
-    # Also build canonical+raw ik14 -> pred map for exact VT agreement matching
-    top200 = {str(k): float(p) for k, p in zip(top["ik14"].tolist(), top["pred"].tolist())}
+    keep_cols = ["ik14", "smiles"] + _E_FEATS
     return {
         "uid": uid,
         "query_s": round(time.perf_counter() - tq0, 4),
         "direct_excl": float(dm_excl),
         "n_nb": len(nb),
         "n_cands": int(len(f)),
-        "rank": int(hit_rank),
-        "top_pred": float(top["pred"].iloc[0]),
-        "top200": top200,
+        "f": f[keep_cols],
     }
+
+
+def score_raw_outputs_in_parent(
+    raw_map: dict[str, dict[str, Any]],
+    cases: list[dict[str, Any]],
+    booster,
+    feats: list[str],
+    path_codes: list[str],
+    taut,
+) -> dict[str, dict[str, Any]]:
+    """Run LightGBM Booster.predict strictly in parent process after all forked pools have exited."""
+    from rdkit import Chem
+    from rdkit.Chem import rdMolDescriptors
+
+    truth_by_uid = {c["uid"]: c["truth"] for c in cases}
+    out: dict[str, dict[str, Any]] = {}
+    for uid, rec in raw_map.items():
+        f = rec["f"]
+        if f is None or f.empty:
+            out[uid] = {
+                "uid": uid,
+                "query_s": rec["query_s"],
+                "direct_excl": rec["direct_excl"],
+                "n_nb": rec["n_nb"],
+                "n_cands": 0,
+                "rank": 0,
+                "top200": {},
+            }
+            continue
+        tp0 = time.perf_counter()
+        X = f[feats].copy()
+        X["path_code"] = pd.Categorical(X["path_code"], categories=path_codes)
+        preds = booster.predict(X)
+        pred_s = time.perf_counter() - tp0
+
+        f_s = f[["ik14", "smiles"]].copy()
+        f_s["pred"] = preds
+        f_s = f_s.sort_values("pred", ascending=False, kind="mergesort")
+        top = f_s.drop_duplicates("ik14").head(ANALOG_DUMP_K)
+
+        tr = truth_by_uid[uid]
+        hit_rank = 0
+        for r_i, (ck, cs) in enumerate(zip(top["ik14"].tolist(), top["smiles"].tolist()), 1):
+            if ck == tr["raw_ik14"] or ck == tr["canon_ik14"]:
+                hit_rank = r_i
+                break
+            if tr["formula"]:
+                m = Chem.MolFromSmiles(cs)
+                if m is not None and rdMolDescriptors.CalcMolFormula(m) == tr["formula"]:
+                    try:
+                        m2 = Chem.Mol(m)
+                        Chem.RemoveStereochemistry(m2)
+                        if Chem.MolToInchiKey(taut.Canonicalize(m2))[:14] == tr["canon_ik14"]:
+                            hit_rank = r_i
+                            break
+                    except Exception:
+                        pass
+
+        top200 = {str(k): float(p) for k, p in zip(top["ik14"].tolist(), top["pred"].tolist())}
+        out[uid] = {
+            "uid": uid,
+            "query_s": round(float(rec["query_s"]) + pred_s, 4),
+            "direct_excl": rec["direct_excl"],
+            "n_nb": rec["n_nb"],
+            "n_cands": rec["n_cands"],
+            "rank": int(hit_rank),
+            "top_pred": float(top["pred"].iloc[0]),
+            "top200": top200,
+        }
+    return out
 
 
 def bootstrap_paired_delta(
@@ -649,7 +683,7 @@ def summarize_variant(
 
 
 def main() -> None:
-    global _E_LIB, _E_BITS, _E_MODEL_PATH, _E_FEATS, _E_QSPECS, _E_LOGITS, _E_EXCL, _E_TRUTH
+    global _E_LIB, _E_BITS, _E_FEATS, _E_QSPECS, _E_LOGITS, _E_EXCL
 
     input_root = Path("/kaggle/input")
     work = Path("/tmp/analog_v2_eval_work")
@@ -661,16 +695,16 @@ def main() -> None:
     (work / "numba_cache").mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(src_dir))
 
+    # NOTE: Do NOT import lightgbm until AFTER all fork() worker pools finish (prevents libgomp fork deadlock!)
     from rdkit import RDLogger, rdBase
     from rdkit.Chem.MolStandardize import rdMolStandardize
-    import lightgbm as lgb
     import analog_core_v2 as ac2
     import frag_rescore as fr
 
     RDLogger.DisableLog("rdApp.*")
     assert rdBase.rdkitVersion == "2026.03.3", rdBase.rdkitVersion
     taut = rdMolStandardize.TautomerEnumerator()
-    log(f"ENV RDKit={rdBase.rdkitVersion} | LightGBM={lgb.__version__} | CPUs={os.cpu_count()}")
+    log(f"ENV RDKit={rdBase.rdkitVersion} | CPUs={os.cpu_count()}")
 
     # Locate required inputs
     train_parquet = find_file(input_root, "enveda-casmi26", "train.parquet")
@@ -682,10 +716,9 @@ def main() -> None:
     fold0_pt = find_file(input_root, "fold-safe-fpnet", "fpnet_fold0.pt")
     bits = np.load(find_file(input_root, "casmi26-v2-pool", "fp_bits.npy"))
 
-    booster = lgb.Booster(model_file=str(model_path))
-    feats = booster.feature_name()
+    feats = list(ac2.FEATS) + list(ac2.FP_FEATS)
     assert len(feats) == 19, feats
-    log(f"Loaded our ranker: {model_path} ({model_path.stat().st_size:,} bytes), feats={len(feats)}")
+    log(f"Ranker located (deferred load post-fork): {model_path} ({model_path.stat().st_size:,} bytes), feats={len(feats)}")
 
     # 1. Load all 5 zero-leak panels & bind ground truths
     panel_data: dict[str, dict] = {}
@@ -787,27 +820,20 @@ def main() -> None:
     # Warm up numba before fork
     ac2._FPG.clear()
     _ = fr.warmup()
-    _ = ac2.modcos(
-        np.array([100.0, 150.0, 200.0], dtype=np.float32),
-        np.array([0.5, 0.6, 0.6], dtype=np.float32),
-        np.array([100.0, 150.0, 200.0], dtype=np.float32),
-        np.array([0.5, 0.6, 0.6], dtype=np.float32),
-        0.0,
-        0.02,
-    )
+    ac2.warmup_numba()
 
     _E_BITS = bits
-    _E_MODEL_PATH = str(model_path)
     _E_FEATS = feats
     _E_QSPECS = qspecs_map
     _E_LOGITS = logits
-    _E_TRUTH = {c["uid"]: c["truth"] for c in cases}
 
     os.environ["OMP_NUM_THREADS"] = "1"
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
     os.environ["MKL_NUM_THREADS"] = "1"
 
-    results: dict[str, dict[str, Any]] = {}
+    # Phase A: Run BOTH v1 and v2 candidate generation + 19-feature extraction in 4-core fork pools
+    # (zero LightGBM loaded before fork -> zero libgomp fork deadlock!)
+    raw_arm_runs: dict[str, dict[str, Any]] = {}
     for tag, inc in (("v1_train_only", False), ("v2_3source_open", True)):
         t_b = time.time()
         lib = ac2.library_from_parquet(
@@ -831,31 +857,61 @@ def main() -> None:
         t_ev = time.time()
         ctx = mp.get_context("fork")
         n_workers = min(4, os.cpu_count() or 1)
-        res_map = {}
+        raw_map: dict[str, dict[str, Any]] = {}
         with ctx.Pool(processes=n_workers, initializer=_eval_worker_init) as pool:
-            for done, res in enumerate(pool.imap_unordered(_eval_one_case, uids, chunksize=4), 1):
-                res_map[res["uid"]] = res
-                if done % 100 == 0 or done == len(uids):
-                    log(f"[{tag}] Evaluated {done}/{len(uids)} cases ({time.time() - t_ev:.1f}s)")
+            for done, res in enumerate(pool.imap_unordered(_eval_one_case_feats, uids, chunksize=2), 1):
+                raw_map[res["uid"]] = res
+                if done == 1 or done % 50 == 0 or done == len(uids):
+                    log(f"[{tag}] Featurized {done}/{len(uids)} cases ({time.time() - t_ev:.1f}s)")
         eval_wall_s = round(time.time() - t_ev, 2)
-        summary, analog_mrr, stock_mrr, agree_mrr = summarize_variant(cases, res_map, panel_data, taut)
         rss_gb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 3)
-        mean_q_s = summary["overall"]["mean_single_core_query_s"]
-        proj_400_single_s = lib_build_s + fpnet_s * (400.0 / len(cases)) + mean_q_s * 400.0
-        proj_400_4core_s = lib_build_s + fpnet_s * (400.0 / len(cases)) + eval_wall_s * (400.0 / len(cases))
 
         _E_LIB = None
         del lib
-        results[tag] = {
+        raw_arm_runs[tag] = {
             "include_ext": inc,
             "lib_build_s": lib_build_s,
             "eval_wall_4core_s": eval_wall_s,
-            "proj_400_single_core_min": round(proj_400_single_s / 60.0, 2),
-            "proj_400_4core_min": round(proj_400_4core_s / 60.0, 2),
             "self_excluded_queries": n_excl_nonzero,
             "library_stats": lib_stats,
-            "summary": summary,
             "rss_gb": rss_gb,
+            "raw_map": raw_map,
+        }
+
+    # Phase B: Import LightGBM strictly AFTER all fork() pools have closed and score both arms in parent
+    import lightgbm as lgb
+
+    booster = lgb.Booster(model_file=str(model_path))
+    assert booster.feature_name() == feats, f"Ranker feature mismatch: {booster.feature_name()} != {feats}"
+    log(f"Loaded LightGBM {lgb.__version__} ranker post-fork cleanly; scoring v1 & v2...")
+
+    results: dict[str, dict[str, Any]] = {}
+    for tag, run_rec in raw_arm_runs.items():
+        t_sc = time.time()
+        res_map = score_raw_outputs_in_parent(run_rec["raw_map"], cases, booster, feats, ac2.PATH_CODES, taut)
+        score_s = round(time.time() - t_sc, 2)
+        log(f"[{tag}] Scored {len(res_map)} cases in parent in {score_s}s")
+        summary, analog_mrr, stock_mrr, agree_mrr = summarize_variant(cases, res_map, panel_data, taut)
+        lib_build_s = run_rec["lib_build_s"]
+        eval_wall_s = run_rec["eval_wall_4core_s"]
+        mean_q_s = summary["overall"]["mean_single_core_query_s"]
+        # On production GPU notebook, analog_fpnet runs on CUDA (~20s for 400 mols)
+        proj_400_gpu_nb_single_s = lib_build_s + 20.0 + mean_q_s * 400.0
+        proj_400_full_cpu_single_s = lib_build_s + fpnet_s * (400.0 / len(cases)) + mean_q_s * 400.0
+        proj_400_gpu_nb_4core_s = lib_build_s + 20.0 + (eval_wall_s + score_s) * (400.0 / len(cases))
+
+        results[tag] = {
+            "include_ext": run_rec["include_ext"],
+            "lib_build_s": lib_build_s,
+            "eval_wall_4core_s": eval_wall_s,
+            "lgb_score_parent_s": score_s,
+            "proj_400_single_core_min": round(proj_400_gpu_nb_single_s / 60.0, 2),
+            "proj_400_full_cpu_single_core_min": round(proj_400_full_cpu_single_s / 60.0, 2),
+            "proj_400_4core_min": round(proj_400_gpu_nb_4core_s / 60.0, 2),
+            "self_excluded_queries": run_rec["self_excluded_queries"],
+            "library_stats": run_rec["library_stats"],
+            "summary": summary,
+            "rss_gb": run_rec["rss_gb"],
             "_analog_mrr": analog_mrr,
             "_stock_mrr": stock_mrr,
             "_agree_mrr": agree_mrr,
