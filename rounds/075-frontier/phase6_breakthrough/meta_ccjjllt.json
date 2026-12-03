@@ -1,0 +1,4448 @@
+{
+  "datasets": {
+    "sergiomalv/casmi-open-msms-spectra": {
+      "ok": true,
+      "title": "Open MS/MS spectra: MassBank, GNPS2, MultiMS2",
+      "subtitle": "421k licence-clean MS2 spectra of 60k structures, per-row source and licence",
+      "license": "CC BY-SA 4.0",
+      "total_bytes": 217200723,
+      "current_version": 1,
+      "last_updated": "2026-10-07 20:52:45.173000",
+      "creator_name": "sergiomalv",
+      "description": "# Open-licence LC-ESI MS/MS spectra (MassBank, GNPS2, MultiMS2)\n\n421,671 MS2 spectra of 60,517 structures (InChIKey first block) harvested from three public spectral libraries,\nkeeping only records whose licence allows redistribution (CC0, CC BY 4.0, CC BY-SA 4.0, DL-DE BY 2.0). Built by a\nKaggle notebook with internet access from the original downloads; **no competition data** of any kind (no CASMI 2026\nspectra, ids or labels, and no filtering based on the competition training or test sets) was used or is included.\n\n## Filters and processing\nMS2 only; ESI (GC/EI/APCI/APPI/MALDI records dropped); adducts [M+H]+, [M+NH4]+, [M+Na]+, [M+K]+, [M-H2O+H]+,\n[M-2H2O+H]+, [M-H]-, [M-H2O-H]-, [M+CH2O2-H]- (formate), [M+Cl]-; one neutral organic structure per record\n(standardised with RDKit 2026.03.3); precursor m/z within 20 ppm of formula + adduct mass; intensities normalised to\nmax 1 (float32); exact cross-source duplicates removed (same structure, adduct, precursor and top-5 peaks; priority\nMassBank > MultiMS2 > GNPS). Non-commercial (NC), unknown-licence and GNPS mirrors of libraries with other terms\n(HMDB, ReSpect, MassBank, MoNA, NIST, BMDMS-NP, Drugs-of-abuse, Sumner, PSU-MSMLS) were dropped.\n\n## Columns (`public_spectra.parquet`)\nsource, library, accession (source record id), licence, clean, inchikey14, smiles, formula, exact_mass, adduct,\nionization_mode, instrument_type, precursor_mz, precursor_error_ppm, collision_energy_ev, ms2_mzs,\nms2_normalized_intensities, canon_ik14 (InChIKey14 of the RDKit tautomer-canonical structure).\n`public_summary.json`: counts per source / licence / library / adduct and the harvest filter statistics.\n\n## Sources, licences and attribution\n- **MassBank** (MassBank Europe, release 2026.03, https://github.com/MassBank/MassBank-data): 58,948 spectra, each\n  record under its own licence given in the `licence` column (CC BY 4.0, CC BY-SA 4.0, CC0, or DL-DE BY 2.0\n  https://www.govdata.de/dl-de/by-2-0 for the BAfG records, (c) Bundesanstalt fuer Gewaesserkunde); authors and\n  copyright holders are listed in each MassBank record (look it up by `accession`). Cite: Horai H. et al.,\n  J. Mass Spectrom. 45:703 (2010).\n- **GNPS2 spectral libraries** (ALL_GNPS_NO_PROPOGATED export, https://external.gnps2.org/gnpslibrary, downloaded\n  2026-10-07): 344,179 spectra from the GNPS community libraries, which GNPS distributes under CC0 (the `library`\n  column names the contributing library). Cite: Wang M. et al., Nat. Biotechnol. 34:828 (2016).\n- **MultiMS2** (Zamboni lab, ETH Zurich; Zenodo record 17417089, data CC0 1.0): 18,544 CID spectra.\n\nChanges: records were filtered, re-parsed and standardised as described above. Because part of the collection is\nCC BY-SA 4.0, the dataset as a whole is released under **CC BY-SA 4.0**; CC0 / CC BY / DL-DE BY rows keep their own\nterms (see the `licence` column).\n",
+      "files": [
+        {
+          "name": "public_spectra.parquet",
+          "bytes": 217195782,
+          "description": ""
+        },
+        {
+          "name": "public_summary.json",
+          "bytes": 4941,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "degnonguidi/oz500copy",
+          "title": "oz500copy",
+          "author": "Juste_ME",
+          "votes": 0
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-extr2-t90",
+          "title": "casmi26-0488-extr2-t90",
+          "author": "liuzewen123",
+          "votes": 1
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-exttau90",
+          "title": "casmi26-0488-exttau90",
+          "author": "liuzewen123",
+          "votes": 0
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-extr2",
+          "title": "casmi26-0488-extr2",
+          "author": "liuzewen123",
+          "votes": 0
+        },
+        {
+          "ref": "huichieh/casmi26-lb-0-487-extlib-2-55m-ablation",
+          "title": "CASMI26 LB 0.487 ExtLib 2.55M Ablation",
+          "author": "huichieh ",
+          "votes": 0
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-exttau95",
+          "title": "casmi26-0488-exttau95",
+          "author": "liuzewen123",
+          "votes": 0
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-extmulti",
+          "title": "casmi26-0488-extmulti",
+          "author": "liuzewen123",
+          "votes": 0
+        },
+        {
+          "ref": "xiangqizhang/casmi26-libsearch2",
+          "title": "casmi26 libsearch2",
+          "author": "xiangqi zhang",
+          "votes": 0
+        },
+        {
+          "ref": "bill123987/v589-extlib-extet2k3",
+          "title": "v589 extlib extEt2k3",
+          "author": "bill123987",
+          "votes": 0
+        },
+        {
+          "ref": "bill123987/v589-extlib-extet2t65",
+          "title": "v589 extlib extEt2t65",
+          "author": "bill123987",
+          "votes": 0
+        }
+      ]
+    },
+    "ahmedberatozer/casmi26-mist-msg-v1": {
+      "ok": true,
+      "title": "CASMI26 MIST MassSpecGym v1",
+      "subtitle": "Exact official MSG MIST checkpoint and pinned MIT source for offline inference",
+      "license": "Other (specified in description)",
+      "total_bytes": 103988240,
+      "current_version": 2,
+      "last_updated": "2026-10-03 12:26:29.327000",
+      "creator_name": "Ahmed Berat Özer",
+      "description": "Exact official MSG MIST checkpoint (CC-BY-4.0), pinned MIT source and strict inference adapter. Original notices and attribution preserved; package license Other. Kaggle CPU checkpoint metadata confirms MSG training paths; complete external training roster is not independently published. GPU smoke/pilot pending. No new runtime wheels were required.",
+      "files": [
+        {
+          "name": "INTEGRATION_MANIFEST.json",
+          "bytes": 1074,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 19146,
+          "description": ""
+        },
+        {
+          "name": "WEIGHTS_LICENSE_AND_ATTRIBUTION.md",
+          "bytes": 714,
+          "description": ""
+        },
+        {
+          "name": "provenance/CC-BY-4.0-LEGALCODE.txt",
+          "bytes": 18657,
+          "description": ""
+        },
+        {
+          "name": "provenance/GITHUB_COMMIT.json",
+          "bytes": 1292,
+          "description": ""
+        },
+        {
+          "name": "provenance/GITHUB_TREE.json",
+          "bytes": 60509,
+          "description": ""
+        },
+        {
+          "name": "provenance/ZENODO_RECORD_11580401.json",
+          "bytes": 4640,
+          "description": ""
+        },
+        {
+          "name": "provenance/mist_checkpoint_inventory.json",
+          "bytes": 15665,
+          "description": ""
+        },
+        {
+          "name": "scorer/STATIC_REVIEW.md",
+          "bytes": 4250,
+          "description": ""
+        },
+        {
+          "name": "scorer/build_static.py",
+          "bytes": 1005,
+          "description": ""
+        },
+        {
+          "name": "scorer/mist_adapter.py",
+          "bytes": 12954,
+          "description": ""
+        },
+        {
+          "name": "scorer/mist_launch.py",
+          "bytes": 2306,
+          "description": ""
+        },
+        {
+          "name": "scorer/mist_runner.py",
+          "bytes": 8271,
+          "description": ""
+        },
+        {
+          "name": "scorer/mist_smoke.py",
+          "bytes": 3940,
+          "description": ""
+        },
+        {
+          "name": "scorer/pinned_source_hashes.json",
+          "bytes": 862,
+          "description": ""
+        },
+        {
+          "name": "source/LICENSE.md",
+          "bytes": 1071,
+          "description": ""
+        },
+        {
+          "name": "source/README.md",
+          "bytes": 21493,
+          "description": ""
+        },
+        {
+          "name": "source/environment.yml",
+          "bytes": 433,
+          "description": ""
+        },
+        {
+          "name": "source/mist/data/data.py",
+          "bytes": 5909,
+          "description": ""
+        },
+        {
+          "name": "source/mist/data/data_utils.py",
+          "bytes": 1002,
+          "description": ""
+        },
+        {
+          "name": "source/mist/data/datasets.py",
+          "bytes": 27998,
+          "description": ""
+        },
+        {
+          "name": "source/mist/data/featurizers.py",
+          "bytes": 31925,
+          "description": ""
+        },
+        {
+          "name": "source/mist/data/splitter.py",
+          "bytes": 2957,
+          "description": ""
+        },
+        {
+          "name": "source/mist/embed_contrast.py",
+          "bytes": 5915,
+          "description": ""
+        },
+        {
+          "name": "source/mist/embed_smis.py",
+          "bytes": 4208,
+          "description": ""
+        },
+        {
+          "name": "source/mist/hyperopt_contrastive.py",
+          "bytes": 4617,
+          "description": ""
+        },
+        {
+          "name": "source/mist/hyperopt_ffn_binned.py",
+          "bytes": 4358,
+          "description": ""
+        },
+        {
+          "name": "source/mist/hyperopt_mist.py",
+          "bytes": 4951,
+          "description": ""
+        },
+        {
+          "name": "source/mist/hyperopt_xformer.py",
+          "bytes": 4162,
+          "description": ""
+        },
+        {
+          "name": "source/mist/magma/frag_fp.py",
+          "bytes": 3030,
+          "description": ""
+        },
+        {
+          "name": "source/mist/magma/fragmentation.py",
+          "bytes": 26214,
+          "description": ""
+        },
+        {
+          "name": "source/mist/magma/run_magma.py",
+          "bytes": 9273,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/__init__.py",
+          "bytes": 135,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/base.py",
+          "bytes": 10781,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/binned_ffn_model.py",
+          "bytes": 6741,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/contrastive_model.py",
+          "bytes": 20651,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/form_embedders.py",
+          "bytes": 12274,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/mist_model.py",
+          "bytes": 15126,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/modules.py",
+          "bytes": 13087,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/transformer_layer.py",
+          "bytes": 28178,
+          "description": ""
+        },
+        {
+          "name": "source/mist/models/xformer_model.py",
+          "bytes": 9364,
+          "description": ""
+        },
+        {
+          "name": "source/mist/parsing.py",
+          "bytes": 16540,
+          "description": ""
+        },
+        {
+          "name": "source/mist/pred_fp.py",
+          "bytes": 5289,
+          "description": ""
+        },
+        {
+          "name": "source/mist/retrieval_contrast.py",
+          "bytes": 13620,
+          "description": ""
+        },
+        {
+          "name": "source/mist/retrieval_fp.py",
+          "bytes": 8612,
+          "description": ""
+        },
+        {
+          "name": "source/mist/retrieval_lib/form_subsets.py",
+          "bytes": 2832,
+          "description": ""
+        },
+        {
+          "name": "source/mist/retrieval_lib/make_hdf5.py",
+          "bytes": 11942,
+          "description": ""
+        },
+        {
+          "name": "source/mist/retrieval_lib/subset_smis.py",
+          "bytes": 5388,
+          "description": ""
+        },
+        {
+          "name": "source/mist/subformulae/assign_subformulae.py",
+          "bytes": 7181,
+          "description": ""
+        },
+        {
+          "name": "source/mist/train_contrastive.py",
+          "bytes": 3632,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "danieludekwe/jestr-massspecgym-weights": {
+      "ok": true,
+      "title": "JESTR MassSpecGym weights",
+      "subtitle": "",
+      "license": "CC0: Public Domain",
+      "total_bytes": 20939198,
+      "current_version": 1,
+      "last_updated": "2026-11-26 12:37:20.300000",
+      "creator_name": "Daniel Udekwe",
+      "description": "",
+      "files": [
+        {
+          "name": "LICENSE",
+          "bytes": 1133,
+          "description": ""
+        },
+        {
+          "name": "README.md",
+          "bytes": 387,
+          "description": ""
+        },
+        {
+          "name": "pretrained_inter_model_1741546103623_best.pt",
+          "bytes": 2793311,
+          "description": ""
+        },
+        {
+          "name": "pretrained_mol_enc_model_1741546103623_best.pt",
+          "bytes": 7743984,
+          "description": ""
+        },
+        {
+          "name": "pretrained_spec_enc_model_1741546103623_best.pt",
+          "bytes": 10400383,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "voidhydra/casmi26-v512-stack",
+          "title": "casmi26 v512 stack",
+          "author": "VoidHydra",
+          "votes": 0
+        },
+        {
+          "ref": "voidhydra/casmi26-v512-jestr",
+          "title": "casmi26 v512 jestr",
+          "author": "VoidHydra",
+          "votes": 0
+        },
+        {
+          "ref": "ekleezhya/casmi26-apex-upgrade-v13",
+          "title": "casmi26 apex upgrade v13",
+          "author": "e3k",
+          "votes": 0
+        },
+        {
+          "ref": "ekleezhya/casmi26-apex-upgrade-v11",
+          "title": "casmi26 apex upgrade v11",
+          "author": "e3k",
+          "votes": 0
+        }
+      ]
+    },
+    "asifmuddin/frigid-checkpoints-casmi2026": {
+      "ok": true,
+      "title": "FRIGID MassSpecGym checkpoints CASMI2026",
+      "subtitle": "",
+      "license": "Apache 2.0",
+      "total_bytes": 3254877405,
+      "current_version": 2,
+      "last_updated": "2026-10-23 17:03:48.437000",
+      "creator_name": "Asif Uddin",
+      "description": "",
+      "files": [
+        {
+          "name": "DLM.ckpt",
+          "bytes": 2676432167,
+          "description": ""
+        },
+        {
+          "name": "mist_canopus_aug.ckpt",
+          "bytes": 289222801,
+          "description": ""
+        },
+        {
+          "name": "mist_msg_aug.ckpt",
+          "bytes": 289222437,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "hukumjailer/casmi26-dual-encoder-vt-v55",
+          "title": "CASMI26 Dual Encoder VT V55",
+          "author": "Hukum95",
+          "votes": 0
+        },
+        {
+          "ref": "adityaraj0612/casmi26-exp345-sovereign-0509-frigid-cmp1",
+          "title": "casmi26 exp345 sovereign 0509 frigid cmp1",
+          "author": "ADITYA RAJ",
+          "votes": 0
+        },
+        {
+          "ref": "adityaraj0612/casmi26-exp340-sovereign-frigid-apex",
+          "title": "casmi26 exp340 sovereign frigid apex",
+          "author": "ADITYA RAJ",
+          "votes": 0
+        }
+      ]
+    },
+    "xjoannax88/casmi-coconut-candidates": {
+      "ok": true,
+      "title": "CASMI 2026 COCONUT Candidate Structures",
+      "subtitle": "495k natural products keyed with the official metric key, for candidate search",
+      "license": "Attribution 4.0 International (CC BY 4.0)",
+      "total_bytes": 34333449,
+      "current_version": 4,
+      "last_updated": "2026-10-30 06:43:03.257000",
+      "creator_name": "J.",
+      "description": "# CASMI 2026 · COCONUT candidate structures\n\n**494,774 natural-product structures from COCONUT (2021 release + COCONUT 2.0), keyed exactly like the competition metric, ready for mass-window candidate search.**\n\nBuilt for the [Enveda CASMI 2026 – Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) competition.\nThe hidden test set contains natural products that are *not* in the training libraries but *are* in public databases such as COCONUT.\nSpectral library search alone cannot propose those structures, so a candidate list is needed.\nCanonicalizing the ~615k unique SMILES behind it with the official metric pipeline took ~6 h on a 4-core Kaggle CPU.\nThis dataset does that once, so you can load candidates in seconds inside a submission notebook.\n\n---\n\n## What's inside\n\n**`coconut_structures.parquet`** (~33 MB): one row per **metric key**, i.e. per structure as the leaderboard sees it.\n\n| column | type | description |\n|---|---|---|\n| `key` | str | Metric key = first 14 characters of the InChIKey after `RemoveStereochemistry` → `TautomerEnumerator().Canonicalize`, computed with **RDKit 2026.03.3**, the exact pipeline of the official metric. Unique per row. |\n| `smiles` | str | A representative COCONUT SMILES for this key (first entry; may carry stereochemistry). Submit it as is, because the metric strips stereo and tautomers itself. |\n| `formula` | str | Molecular formula (`CalcMolFormula`). |\n| `exact_mass` | float | Monoisotopic mass (`ExactMolWt`) of the SMILES as written. Compare it with the neutral mass derived from the precursor m/z. |\n| `charge` | int | Formal charge of the SMILES. ~45k rows are charged (e.g. quaternary ammonium); for those, `exact_mass` is the mass of the charged species. |\n| `n_heavy` | int | Number of heavy atoms. |\n| `n_entries` | int | How many distinct COCONUT SMILES collapse onto this key (stereoisomers / tautomers). |\n| `coconut_id` | str | COCONUT identifier (`CNP…`) of the representative entry. |\n| `source` | str | `coconut_2021` (COCONUT4MetFrag, April 2021) or `coconut_2024` (structures new in COCONUT 2.0, October 2024). |\n\n### Numbers\n\n| | COCONUT 2021 part | COCONUT 2.0 part (new keys) |\n|---|---|---|\n| source rows with SMILES | 423,706 | 695,133 |\n| rows skipped (InChIKey first block already in the 2021 part) | - | 503,630 |\n| unique SMILES canonicalised | 423,611 | 191,503 |\n| unparsable / no InChIKey (dropped) | 780 / 12 | 3 |\n| canonicalised onto a key already in the 2021 part | - | 60,235 |\n| **unique metric keys (rows)** | **391,660** | **103,114** |\n| charged | 42,293 | 2,584 |\n| exact mass median | 411 Da | 500 Da |\n\n**Total: 494,774 rows.**\n\n### Overlap with the training libraries (2021 part)\n\nThese are the shares of each training library's structures that also appear in the 2021 part, matched on the metric key:\n\n| library | in COCONUT |\n|---|---|\n| enveda-np-examples | 98.8 % |\n| masaryk | 91.8 % |\n| drug_plus | 83.4 % |\n| mona / riken / msdial | 78–80 % |\n| massbank | 63.1 % |\n| gnps | 37.7 % |\n| spectraverse | 25.6 % |\n| pluskal_ms2 | 18.0 % |\n| enveda-180 | 0.0 % |\n\nOverall, 9.2% of all training structures are in COCONUT. The natural-product libraries overlap heavily, and the synthetic enveda-180 library does not overlap at all.\n\nA ±10 ppm window on the neutral mass gives a median of about 20–30 candidates from the 2021 part per molecule (p90 about 60–130).\nThe COCONUT 2.0 part adds structures but changes the overlap with the training libraries only slightly\n(about +1.5 percentage points on a sample of 2,000 structures from the public libraries).\n\n---\n\n## How it was built\n\n1. **2021 part:** read `COCONUT4MetFrag_april.csv` (column `clean_smiles`) from the COCONUT Zenodo release.\n2. **COCONUT 2.0 part:** read `coconut-10-2024.csv` (column `canonical_smiles`) from the COCONUT 2.0 Zenodo release.\n   Rows whose standard InChIKey first block is already a key of the 2021 part are skipped.\n3. For every remaining unique SMILES, compute the metric key with the competition's `canonicalize_smiles_to_ik14`, copied verbatim from the metric notebook, under RDKit `2026.03.3`. Also compute the formula, exact mass, formal charge and heavy-atom count.\n4. Drop unparsable SMILES and SMILES for which RDKit cannot generate an InChIKey, then group by key and keep the first entry as the representative. Keys already in the 2021 part are not added twice.\n\nNo competition data is contained in this dataset.\n\n---\n\n## Quick start\n\n```python\nfrom pathlib import Path\nimport numpy as np\nimport pandas as pd\n\npath = next(Path('/kaggle/input').rglob('coconut_structures.parquet'))   # works with any mount layout\ncoco = pd.read_parquet(path)\ncoco = coco.sort_values('exact_mass', ignore_index=True)\nmasses = coco['exact_mass'].to_numpy()\n\nPROTON, WATER = 1.007276, 18.010565\nADDUCT_SHIFT = {                      # neutral M = precursor_mz - shift\n    '[M+H]+': PROTON,         '[M-H]-': -PROTON,\n    '[M+Na]+': 22.989218,     '[M+K]+': 38.963158,\n    '[M+NH4]+': 18.033823,    '[M+Cl]-': 34.969402,\n    '[M-H2O+H]+': PROTON - WATER,      '[M-2H2O+H]+': PROTON - 2 * WATER,\n    '[M-H2O-H]-': -PROTON - WATER,     '[M+CH2O2-H]-': 46.005479 - PROTON,\n}\n\ndef candidates(precursor_mz, adduct, ppm=10):\n    m = precursor_mz - ADDUCT_SHIFT[adduct]\n    tol = m * ppm * 1e-6\n    lo, hi = np.searchsorted(masses, [m - tol, m + tol])\n    return coco.iloc[lo:hi]\n\ncandidates(447.0933, '[M+H]+')        # -> DataFrame of candidate structures\n```\n\nBecause `key` is already the metric key, you can merge this table with your own train or library structures without recomputing InChIKeys, and duplicate guesses can be removed with a plain `drop_duplicates('key')`.\n\n---\n\n## Notes and limitations\n\n- **Candidates only, no spectra.** You still need a way to rank structures within a mass window, for example in-silico fragmentation, a spectrum → fingerprint model, or similarity to library hits.\n- Only natural products from COCONUT. Many metabolites, lipids, drugs and environmental chemicals in public spectral libraries are not in COCONUT at all; for those, a PubChem-based candidate list is needed.\n- In the COCONUT 2.0 part, `n_entries` counts only the COCONUT 2.0 SMILES that were canonicalised (not those skipped because their InChIKey was already known).\n- `exact_mass` is computed from the SMILES as written, so salts and charged forms keep their charge. Filter on `charge == 0` if you only want neutral molecules.\n- Keys were computed with RDKit `2026.03.3`. Other RDKit versions can produce different tautomer-canonical keys.\n\n---\n\n## Source, licence and citation\n\nDerived from **COCONUT: the COlleCtion of Open NatUral producTs**:\n- 2021 part: file `COCONUT4MetFrag_april.csv` (Zenodo, version 6, [10.5281/zenodo.5336447](https://doi.org/10.5281/zenodo.5336447); also mirrored on Kaggle as\n  [open-source-natural-product-annotations](https://www.kaggle.com/datasets/thedevastator/open-source-natural-product-annotations));\n- COCONUT 2.0 part: file `coconut-10-2024.csv` (Zenodo, [10.5281/zenodo.13897048](https://doi.org/10.5281/zenodo.13897048), October 2024).\n\nBoth are licensed **CC BY 4.0**, and this derived dataset is released under the same licence.\n\nIf you use it, please cite COCONUT:\n\n> Sorokina, M., Merseburger, P., Rajan, K., Yirik, M. A., & Steinbeck, C. (2021).\n> COCONUT online: Collection of Open Natural Products database. *Journal of Cheminformatics*, 13, 2.\n> https://doi.org/10.1186/s13321-020-00478-9\n\n> Chandrasekhar, V., Rajan, K., Kanakam, S. R. S., Sharma, N., Weißenborn, V., Schaub, J., & Steinbeck, C. (2025).\n> COCONUT 2.0: a comprehensive overhaul and curation of the collection of open natural products database.\n> *Nucleic Acids Research*. https://doi.org/10.1093/nar/gkae1063\n\nThe metric-key function comes from the competition's official metric, and RDKit is BSD-3-Clause licensed.\n",
+      "files": [
+        {
+          "name": "006_coconut_public_export.txt",
+          "bytes": 3032,
+          "description": ""
+        },
+        {
+          "name": "coconut_structures.parquet",
+          "bytes": 34330417,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "damienroche/enveda-casmi-2026-spectral-similarity-baseline",
+          "title": "Enveda CASMI 2026 - spectral similarity baseline",
+          "author": "Damien Roche",
+          "votes": 2
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi26cpuquickstartlibrarymat",
+          "title": "casmi26-auto-casmi26cpuquickstartlibrarymat",
+          "author": "Jacob Cascone",
+          "votes": 1
+        },
+        {
+          "ref": "vpcymn/casmi26-f5",
+          "title": "casmi26-f5",
+          "author": "vpcymn",
+          "votes": 0
+        },
+        {
+          "ref": "vpcymn/casmi26-f10",
+          "title": "casmi26-f10",
+          "author": "vpcymn",
+          "votes": 0
+        },
+        {
+          "ref": "xjoannax88/casmi-2026-exploring-the-data-eda",
+          "title": "🧪 CASMI 2026 · Exploring the data (EDA) 🔬",
+          "author": "J.",
+          "votes": 4
+        },
+        {
+          "ref": "liuzewen123/casmi26-0500-quad-v1",
+          "title": "casmi26-0500-quad-v1",
+          "author": "liuzewen123",
+          "votes": 1
+        },
+        {
+          "ref": "vpcymn/casmi26-f9",
+          "title": "casmi26-f9",
+          "author": "vpcymn",
+          "votes": 0
+        },
+        {
+          "ref": "ozertuu/casmi26-0-500-quad-neural-ensemble-extlib",
+          "title": "CASMI26 0.500+: Quad-Neural Ensemble + ExtLib",
+          "author": "Ertuğrul Özer",
+          "votes": 1
+        },
+        {
+          "ref": "vpcymn/casmi26-f7diag",
+          "title": "casmi26-f7diag",
+          "author": "vpcymn",
+          "votes": 1
+        },
+        {
+          "ref": "vpcymn/casmi26-f6",
+          "title": "casmi26-f6",
+          "author": "vpcymn",
+          "votes": 0
+        }
+      ]
+    },
+    "qwertykeypadapple/casmi26-lotus-candidates": {
+      "ok": true,
+      "title": "LOTUS Natural Product Candidates for CASMI 2026",
+      "subtitle": "149,983 cleaned, unique molecules with InChIKey14, mass and formula",
+      "license": "CC0: Public Domain",
+      "total_bytes": 6995305,
+      "current_version": 2,
+      "last_updated": "2026-11-01 18:27:32.620000",
+      "creator_name": "qwertykeypadapple",
+      "description": "A candidate pool of 149,983 unique small molecules from the LOTUS natural-products database, cleaned with RDKit 2026.03.3 for the Enveda CASMI 2026 molecule identification competition.\n\nColumns: `smiles` (canonical, 2D, largest fragment, neutralised), `inchikey14` (connectivity block, the competition scoring key), `formula`, `monoisotopic_mass` (Da), `source` (LOTUS).\n\nBuilt from the LOTUS frozen metadata (Zenodo record 19360665, CC0). Filtered to 100-1500 Da and deduplicated on inchikey14. Stereochemistry is removed, so molecules that differ only in stereo are merged.\n\nSee README.md in the dataset for the full build steps, counts and caveats.",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2549,
+          "description": ""
+        },
+        {
+          "name": "candidates_lotus.parquet",
+          "bytes": 6992756,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "jiyuhao1213/casmi26-v211",
+          "title": "casmi26-v211",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v210",
+          "title": "casmi26-v210",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v209",
+          "title": "casmi26-v209",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v208",
+          "title": "casmi26-v208",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v207",
+          "title": "casmi26-v207",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v206",
+          "title": "casmi26-v206",
+          "author": "jiyuhao1213",
+          "votes": 1
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v205",
+          "title": "casmi26-v205",
+          "author": "jiyuhao1213",
+          "votes": 1
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi26v202",
+          "title": "casmi26-auto-casmi26v202",
+          "author": "Jacob Cascone",
+          "votes": 0
+        },
+        {
+          "ref": "ranjeet2063/titan-casmi26-sota-v7",
+          "title": "Titan CASMI26 SOTA v7",
+          "author": "Ranjeet Kumar",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v202",
+          "title": "casmi26-v202",
+          "author": "jiyuhao1213",
+          "votes": 0
+        }
+      ]
+    },
+    "sergiomalv/casmi-chebi-lmsd-structures": {
+      "ok": true,
+      "title": "ChEBI + LIPID MAPS structures (CASMI 2026)",
+      "subtitle": "98k standardised ChEBI/LMSD structures with fingerprints; CC BY 4.0",
+      "license": "Attribution 4.0 International (CC BY 4.0)",
+      "total_bytes": 105806349,
+      "current_version": 1,
+      "last_updated": "2026-10-07 19:51:59.813000",
+      "creator_name": "sergiomalv",
+      "description": "# ChEBI + LIPID MAPS LMSD candidate structures (standardised, with fingerprints)\n\n98,433 small-molecule structures from ChEBI (2/3-star) and the LIPID MAPS Structure Database that are not in the\npublic COCONUT candidate set `prvsiyan/coconut-casmi26-candidates`, standardised with RDKit 2026.03.3 (largest\norganic fragment, uncharged; entries with R-groups / dummy atoms, isotopes or no carbon dropped), keyed by the\nstandard InChIKey first block, with neutral monoisotopic masses and 6,930-bit packed fingerprints (the\n\"two-ranker\" CASMI 2026 engine format). Built only from the public sources below; **no competition data** (no\nspectra, ids, labels, or any filtering based on the competition training/test sets) is included or was used.\n\n## Files\n- `bio_structures.parquet` — inchikey14, smiles, source (ChEBI / LIPID MAPS LMSD), source_id, chebi_star, monoisotopic_mass.\n- `bio_meta.pkl` (dict of lists: keys, smiles, source, src_id, star), `bio_mass.npy` (float64), `bio_fp.npy`\n  (uint8, 867 bytes = 6,930 packed bits per structure), row-aligned.\n- `stats.json` — build counts.\n\n## Sources and licences (both CC BY 4.0)\n- **ChEBI** (Chemical Entities of Biological Interest), EMBL-EBI, release 255 (2026-09-09), `chebi.sdf.gz` from\n  https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/ — Creative Commons Attribution 4.0 International\n  (https://creativecommons.org/licenses/by/4.0/). Cite: Hastings J. et al., \"ChEBI in 2016\", Nucleic Acids Res.\n  44:D1214 (2016).\n- **LIPID MAPS Structure Database (LMSD)**, `LMSD.sdf.zip` from https://www.lipidmaps.org/databases/lmsd/download\n  (downloaded 2026-10-03) — \"All LIPID MAPS databases are licensed under a Creative Commons Attribution 4.0\n  International License\" (https://www.lipidmaps.org/terms-of-use). Cite: Sud M. et al., \"LMSD: LIPID MAPS\n  structure database\", Nucleic Acids Res. 35:D527 (2007); Conroy M.J. et al., \"LIPID MAPS: update to databases and\n  tools for the lipidomics community\", Nucleic Acids Res. 52:D1677 (2024).\n\n## Changes made\nStructures were standardised and re-encoded (SMILES, InChIKey14, fingerprints, masses) as described above, and\nentries whose InChIKey14 appears in `prvsiyan/coconut-casmi26-candidates` (public, CC BY 4.0) were removed.\nCounts: 98,433 structures (ChEBI 77,997: 59,770 2-star + 18,227 3-star; LMSD 20,436); 162,180 unique before\nthe COCONUT removal.\n\nDataset licence: **CC BY 4.0** — please keep the attribution above.\n",
+      "files": [
+        {
+          "name": "ATTRIBUTION.md",
+          "bytes": 2428,
+          "description": ""
+        },
+        {
+          "name": "bio_fp.npy",
+          "bytes": 85341539,
+          "description": ""
+        },
+        {
+          "name": "bio_mass.npy",
+          "bytes": 787592,
+          "description": ""
+        },
+        {
+          "name": "bio_meta.pkl",
+          "bytes": 14266637,
+          "description": ""
+        },
+        {
+          "name": "bio_structures.parquet",
+          "bytes": 5407545,
+          "description": ""
+        },
+        {
+          "name": "stats.json",
+          "bytes": 608,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "zhangyiji/casmi26-funnel-r2-full-v3",
+          "title": "casmi26-funnel-r2-full-v3",
+          "author": "Edge",
+          "votes": 0
+        },
+        {
+          "ref": "seyitkaangunes/casmi26-e006-n1a-cc-by-chebi-lb-0-452",
+          "title": "CASMI26 | E006 + N1A + CC BY ChEBI | LB 0.452",
+          "author": "Seyit kaan Gunes",
+          "votes": 38
+        },
+        {
+          "ref": "rajrajak99/casmi26-apex-v480-sovereign-deep-window",
+          "title": "CASMI26 Apex v480 Sovereign Deep Window",
+          "author": "Raja Rajak",
+          "votes": 2
+        },
+        {
+          "ref": "rajrajak99/casmi26-apex-v470-sovereign-sota-synthesis",
+          "title": "CASMI26 Apex v470 Sovereign SOTA Synthesis",
+          "author": "Raja Rajak",
+          "votes": 2
+        },
+        {
+          "ref": "ahmedberatozer/casmi26-v18-c3r3",
+          "title": "casmi26-v18-c3r3",
+          "author": "Ahmed Berat Özer",
+          "votes": 0
+        },
+        {
+          "ref": "guhongbin/casmi26-v491-v15-lambdarank",
+          "title": "casmi26 v491 v15-lambdarank",
+          "author": "Hongbin Gu",
+          "votes": 0
+        },
+        {
+          "ref": "rajrajak99/casmi26-apex-v490-sovereign-sodiated-horizon",
+          "title": "CASMI26 Apex v490 Sovereign Sodiated Horizon",
+          "author": "Raja Rajak",
+          "votes": 2
+        },
+        {
+          "ref": "likedge/casmi26-c-v22-n1-challenger-exact",
+          "title": "CASMI26 C v22 n1-challenger exact",
+          "author": "张一极",
+          "votes": 0
+        },
+        {
+          "ref": "zhangyiji/casmi26-analog20-genbudget400",
+          "title": "CASMI26 analog20 genbudget400",
+          "author": "Edge",
+          "votes": 0
+        },
+        {
+          "ref": "rajrajak99/casmi26-apex-v650-sovereign-precision-guardian",
+          "title": "CASMI26 Apex v650 Sovereign Precision Guardian",
+          "author": "Raja Rajak",
+          "votes": 0
+        }
+      ]
+    },
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+      "ok": true,
+      "title": "CASMI26 PubChem Popularity Prior",
+      "subtitle": "PubChem documentation and candidate fingerprints for molecular identification",
+      "license": "Other (specified in description)",
+      "total_bytes": 80416140333,
+      "current_version": 13,
+      "last_updated": "2026-10-27 17:07:06.607000",
+      "creator_name": "Dmitrii Gluzdov",
+      "description": "When several candidate structures fit a mass spectrum equally well, the one better documented in PubChem is often the right answer, especially for natural products: among all PubChem structures of the same mass, the right answer of a panel natural product is the best-documented one in 66% of cases. This dataset gives PubChem documentation and source annotations (substance records, PubMed articles, patents, MeSH terms, synonyms, depositors, natural-product membership and LOTUS literature counts) for the 106 million structures of a mass-sorted PubChem tier and the 711,000 structures of the public candidate pool, aligned row by row so that a notebook can use them offline. It also holds a structural fingerprint for every tier structure, so a notebook can score PubChem candidates without computing fingerprints at run time. The [data notebook](https://www.kaggle.com/code/dmitriigluzdov/casmi-26-the-data-behind-spectra-to-structures) adds 0.15 × a documentation score, ln(1 + substances) + ln(1 + PubMed articles) plus small bonuses for spectral-library depositors, natural-product membership, LOTUS references and synonyms, to its PubChem search.\n\n![Caffeine and isocaffeine have the same formula but different PubChem documentation counts.](https://raw.githubusercontent.com/Gluzdov-Dmitrii/Enveda-CASMI-2026/main/kaggle-datasets/casmi26-pubchem-popularity-prior/same_formula_documentation.png)\n\n## Features\n\n| Group | Feature | Files | What it tells |\n|---|---|---|---|\n| Documentation | Substance records | `*_lsid` | How many PubChem substance records point to the structure, as ln(1 + n). |\n| | PubMed articles | `*_lpmid` | Linked PubMed articles, as ln(1 + n). |\n| | Patents | `*_lpatent` | Linked patents, as ln(1 + n). |\n| | MeSH terms | `*_lmesh` | Distinct medical subject headings of the representative compound, as ln(1 + n). |\n| | Synonyms | `*_lsynonyms` | Names recorded for the representative compound, as ln(1 + n). |\n| Who deposited it | Depositors and vendors | `*_n_depositors`, `*_n_vendors` | Distinct depositors of the representative compound, and how many of them are chemical vendors. |\n| | Depositor groups | `*_src_mask` | Bits: 1 spectral library, 2 metabolite or pathway database, 4 natural-product database, 8 ChEBI, 16 LIPID MAPS, 32 drug database, 128 toxicology, 256 chemical vendor, 512 Wikidata. |\n| Natural products | Membership | `*_np` | Bits: 1 COCONUT, 2 LOTUS, 4 NPAtlas. |\n| | LOTUS references | `*_lotus_refs` | Literature references recorded for the structure in LOTUS. |\n| Chemistry | Formula isomers | `*_formula_isomers` | How many tier structures share the formula, that is, how crowded the candidate list of that formula is. |\n| | Parent compound | `pool_parent_cid`, `pool_has_different_parent`, `pc_different_parent_rows` | Whether the representative compound belongs to a different PubChem parent compound, for example as a salt. |\n| | Fingerprint | `fingerprints-*.bin` | 10,226-bit structural fingerprint of every tier structure (see below). |\n| Identity | Compound and key | `*_cid`, `pc_ik14` | The representative PubChem compound and its InChIKey connectivity block. |\n\n`pc_*` files follow the rows of the PubChem tier, `pool_*` files the rows of the candidate pool, and `delta_pc_*` and `growth_pc_*` the rows of the two supplements below.\n\n| Structures covered | Files | Rows |\n|---|---|---:|\n| PubChem tier, sorted by neutral mass | `casmi26-pubchem-tier/pc_mass.npy`, `pc_off.npy`, `pc_smiles.npy` and `pc_*` | 105,875,489 |\n| Supplement added in version 4, absent from the tier | `delta_pc_*`, `delta_pubchem_tier.csv` | 36,303 |\n| Supplement of 2026-10-20: qualifying structures absent from the tier and the earlier supplement (PubChem release of 2026-10-19) | `growth_pc_*`, `growth_pubchem_tier.csv` | 11,177 |\n| Public candidate pool (training structures and COCONUT), with names | `pool_*`, `pool_popularity.csv` | 710,701 |\n| PubChemLite candidates of the second engine | `pubchemlite_annotations.parquet` | 385,760 |\n\nDepositor groups were not measured for the supplements; `*_src_observed` marks the rows where they were.\n\n## Who is the best-documented candidate\n\n![Among PubChem structures within 10 ppm of the right answer, the answer is the best documented for 66% of panel natural products, 24% of training natural products and 2% of other training molecules; the median answer beats 99.8%, 99.0% and 66.0% of its candidates.](https://raw.githubusercontent.com/Gluzdov-Dmitrii/Enveda-CASMI-2026/main/kaggle-datasets/casmi26-pubchem-popularity-prior/answer_rank_by_documentation.png)\n\nFor each molecule, the figure ranks all PubChem tier structures within 10 ppm of the right answer's neutral mass by ln(1 + substances) + ln(1 + PubMed articles). The right answer of a panel natural product is the best-documented structure of its mass in 66% of cases, and the median answer is better documented than 99.8% of its candidates. Natural products in a random sample of 10,000 training molecules behave alike (24% and 99.0%). The other training molecules are rarely the best documented (2%), although still above most of their candidates (66.0%). A documentation prior therefore helps most with natural products, which is what the hidden test's molecules from biological extracts are, and a large weight can push down a correct but rarely studied structure. In our test, a prior learned from training molecules did worse on the panel than the hand-made one (MRR@25 0.886 against 0.970).\n\n## How to use it\n\n- **Add the prior.** Add `w × (pc_lsid + pc_lpmid)` to a standardised spectral score of each candidate; the data notebook uses w = 0.15 and adds the bonuses listed above before the weight.\n- **Search PubChem by mass.** `casmi26-pubchem-tier/pc_mass.npy` is sorted, so `np.searchsorted` gives the rows of a 10 ppm window; search the two supplements the same way, or use `CandidateView` below for all three at once.\n- **Score candidates by fingerprint.** Compare a fingerprint predicted from the spectrum with the stored fingerprints of the window instead of running RDKit on every candidate.\n- **Build your own features.** Every column of the Features table is aligned with the tier and the pool, so a ranker can combine them; check a learned prior on natural products, not only on training molecules.\n\n## Quick start\n\nThe example reads the dataset from either supported Kaggle mount location.\n\n```python\nfrom pathlib import Path\nimport pandas as pd\nslug = 'casmi26-pubchem-popularity-prior'\nD = next(p for p in (Path('/kaggle/input/datasets/dmitriigluzdov') / slug, Path('/kaggle/input') / slug) if p.is_dir())\npool = pd.read_csv(D / 'pool_popularity.csv')\nprint(pool.loc[pool.inchikey14.isin(['RYYVLZVUVIJVGH', 'LPHGQDQBBGAPDZ']), ['compound_name', 'pop', 'n_depositors']])\n```\n\n## Candidate fingerprints\n\nEvery tier structure has a 10,226-bit fingerprint computed with [RDKit](https://www.rdkit.org/). Each bit is the answer to one yes/no question about the structure (1 = yes, 0 = no). Some questions concern the whole molecule (MACCS keys, such as \"is there a C=O double bond?\"), others are asked for every atom with its neighbours (Morgan) and for every pair of atoms with the number of bonds between them (atom pairs), and the rest for chains of bonds (paths and torsions). Seven families of such questions are joined into one vector. The picture shows a few of them for caffeine.\n\n![A fingerprint bit is the answer to a yes/no question about the structure: for caffeine, C=O double bond 1, aromatic ring 1, halogen 0, this N with exactly these neighbours 1, C=O oxygen two bonds from an N 1.](https://raw.githubusercontent.com/Gluzdov-Dmitrii/Enveda-CASMI-2026/main/kaggle-datasets/casmi26-pubchem-popularity-prior/fingerprint_from_rdkit.png)\n\nThe seven families are Morgan radius 2 and 3, feature Morgan radius 2, paths up to six bonds, atom pairs, topological torsions and MACCS keys. The fingerprints are stored in twelve files `fingerprints-000.bin` … `fingerprints-011.bin` (69 GB). The bit selection is the one of the public candidate pool (`fp_bits.npy`), so tier and pool fingerprints can be compared directly, and a model trained to predict pool fingerprints from spectra can score tier candidates as they are. A check of 606 rows from all parts against fresh RDKit 2026.03.3 fingerprints found no difference.\n\n`fingerprint_index.py` needs only NumPy and reads just the requested rows. `CandidateView` searches a mass window in the tier and both supplements at once and returns the rows sorted by mass, with their origin and row number.\n\n```python\nfrom fingerprint_index import CandidateView, FingerprintIndex\n\nview = CandidateView(D)\nhits = view.window(300.1234, ppm=10,\n                   fields=('lsid', 'lpmid', 'lsynonyms', 'src_observed'),\n                   smiles=True)\n# origin: 0 = tier, 1 = delta, 2 = growth; source_row counts within that origin.\nindex = FingerprintIndex(D, collection='pubchem')\ntier = hits['origin'] == 0\npacked, formulas, status = index.get(hits['source_row'][tier], view='public')\n```\n\nFingerprints are stored for the tier only; for the 47,480 supplement structures, compute them with the same featurizer. Structures that RDKit cannot parse have status 1 and an empty fingerprint. `INDEX.json` describes the file layout.\n\n## Overlap with the competition data\n\nOf 275,810 distinct training-file connectivity keys (the first 14 InChIKey characters), 256,476 occur in the PubChem tier and 271,463 in the pool.\n\n## Other files\n\n| Files | Contents |\n|---|---|\n| `pool_popularity.csv`, `pubchem_tier_sample.csv`, `delta_pubchem_tier.csv`, `growth_pubchem_tier.csv` | Readable CSV views with names, counts and keys. |\n| `SOURCE_GROUPS.csv`, `SOURCE_INVENTORY.csv`, `SOURCE_CATALOGUE.csv`, `SOURCE_GROUP_STATUS.csv` | Which PubChem depositors belong to each depositor group. |\n| `BENCHMARK_*.csv`, `BENCHMARK_*_METHOD.json`, `formula_failures.parquet`, `FORMULA_*.json` | Documentation-only ranking comparisons on the panel and the formula-count method. |\n| `PUBCHEM_EXTRAS.json`, `GROWTH_*.json`, `LOTUS_REFRESH.json`, `MANIFEST*.json`, `INDEX.json`, `FILE_DESCRIPTIONS.json` | Source files, retrieval dates, checksums, the fingerprint layout and a description of every file. |\n| `ATTRIBUTION.md`, `VALIDATION*.json`, `REPORT.json`, `*COVERAGE*.json`, `JOIN_NOTES.json`, `pool_match.json`, `tier_match.json`, `delta_meta.json` | Credits, source checks, validation results and join records. |\n| `aligned_public_priors.py`, `fingerprint_index.py` | Helpers to align the priors and to read fingerprints. |\n| `scripts/` | Build and check scripts with their dated manifests and checks. |\n| `TECHNICAL_NOTES.md` | Column definitions, build steps and validation. |\n\n## How it was made\n\nPublic PubChem files were matched to the tier and the pool, and one representative PubChem compound was chosen for each match. Substance, PubMed and patent counts combine matching stereoisomers [forms with the same atom connections but a different spatial arrangement]; depositor, vendor, MeSH and synonym counts describe the representative compound. Natural-product membership and LOTUS counts come from the [natural-product knowledge table](https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-knowledge-table), built on LOTUS 2026-04-13 and NPAtlas v2024_09. Fingerprints were computed with RDKit from the tier SMILES. Independent joins, file hashes and count checks are included.\n\n## Updates\n\n- **2026-10-27:** Added fingerprints of all 105.9 million tier structures and a loader that searches the tier and both supplements by mass. Build scripts and dated check files moved to `scripts/`; all data files keep their names and contents.\n- **2026-10-20, second update:** Natural-product bits and LOTUS counts rebuilt on LOTUS 2026-04-13 (17,722 tier and 6,458 pool membership values, 81,956 and 12,041 reference counts); corrected the LOTUS licence and the description of the 11,177 added structures; a complete file index.\n- **2026-10-20:** Added 11,177 qualifying PubChem structures absent from the tier and the earlier supplement (PubChem release of 2026-10-19) and the missing synonym, natural-product and LOTUS arrays of the earlier supplement; the data notebook's PubChem search now covers the tier and both supplements.\n- **2026-10-19, second update:** Added synonym, parent and formula annotations; synonyms gave a small gain of about 0.004 MRR@25 [mean reciprocal answer rank within the first 25 guesses, zero outside that list] at fixed weights 0.25 and 0.50 on exact-formula panel candidates.\n- **2026-10-19:** Added aligned LOTUS reference counts, PubChemLite documentation and alignment helpers.\n\n## Licence and credits\n\n**Courtesy of the U.S. National Library of Medicine.** This dated PubChem snapshot is not the latest release, and NLM does not endorse the dataset. PubChem-generated information is public-domain U.S. government information; contributed material can carry source-specific rights. Reuse follows the [NCBI data-use policy](https://www.ncbi.nlm.nih.gov/home/about/policies/), [NLM FTP terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html) and [PubChem source guidance](https://pubchem.ncbi.nlm.nih.gov/docs/downloads). Cite [Kim et al., PubChem 2025 update](https://doi.org/10.1093/nar/gkae1059).\n\nLOTUS counts and membership use the frozen release of 2026-04-13 ([Zenodo](https://doi.org/10.5281/zenodo.19360665)), CC BY 4.0; credit [Rutz et al.](https://doi.org/10.7554/eLife.70780). NPAtlas data are [CC BY-NC 4.0](https://www.npatlas.org/download): non-commercial use with attribution to [van Santen et al. and contributors](https://doi.org/10.1093/nar/gkab941). The mass-sorted PubChem tier is [Ahmed Berat Özer’s](https://www.kaggle.com/datasets/ahmedberatozer/casmi26-pubchem-tier); COCONUT membership and the fingerprint bit selection follow his [public pool](https://www.kaggle.com/datasets/ahmedberatozer/casmi26-v2-pool).\n\nThe popularity formulation appeared in [wangpenghua’s notebook](https://www.kaggle.com/code/wangpenghua/casmi26-v21-v4i-pop); these counts were independently rebuilt from primary PubChem files. Related methods are [MetFrag](https://doi.org/10.1186/s13321-016-0115-9) and [PubChemLite](https://doi.org/10.1186/s13321-021-00489-0). The dataset contains no competition spectra or answer tables.\n",
+      "files": [
+        {
+          "name": "ATTRIBUTION.md",
+          "bytes": 1077,
+          "description": ""
+        },
+        {
+          "name": "BENCHMARK_EXTRAS.csv",
+          "bytes": 3291,
+          "description": ""
+        },
+        {
+          "name": "BENCHMARK_EXTRAS_METHOD.json",
+          "bytes": 3140,
+          "description": ""
+        },
+        {
+          "name": "BENCHMARK_METHOD.json",
+          "bytes": 2667,
+          "description": ""
+        },
+        {
+          "name": "BENCHMARK_SOURCES.csv",
+          "bytes": 14461,
+          "description": ""
+        },
+        {
+          "name": "CHANGELOG.md",
+          "bytes": 1059,
+          "description": ""
+        },
+        {
+          "name": "COVERAGE_SOURCES.json",
+          "bytes": 1069,
+          "description": ""
+        },
+        {
+          "name": "FILE_DESCRIPTIONS.json",
+          "bytes": 25770,
+          "description": ""
+        },
+        {
+          "name": "FORMULA_COUNTS.json",
+          "bytes": 1216,
+          "description": ""
+        },
+        {
+          "name": "FORMULA_JOINS.json",
+          "bytes": 1401,
+          "description": ""
+        },
+        {
+          "name": "GROWTH_INPUTS.json",
+          "bytes": 8258,
+          "description": ""
+        },
+        {
+          "name": "GROWTH_MANIFEST.json",
+          "bytes": 6352,
+          "description": ""
+        },
+        {
+          "name": "GROWTH_README.md",
+          "bytes": 1750,
+          "description": ""
+        },
+        {
+          "name": "INDEX.json",
+          "bytes": 276375,
+          "description": ""
+        },
+        {
+          "name": "JOIN_NOTES.json",
+          "bytes": 1397,
+          "description": ""
+        },
+        {
+          "name": "LOTUS_REFRESH.json",
+          "bytes": 14743,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 894,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_ANNOTATIONS.json",
+          "bytes": 1789,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_DELTA.json",
+          "bytes": 1581,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_FP_V1.json",
+          "bytes": 18713,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_LOTUS2026.json",
+          "bytes": 3596,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_SOURCES.json",
+          "bytes": 9614,
+          "description": ""
+        },
+        {
+          "name": "PUBCHEM_EXTRAS.json",
+          "bytes": 3370,
+          "description": ""
+        },
+        {
+          "name": "README.md",
+          "bytes": 14312,
+          "description": ""
+        },
+        {
+          "name": "REPORT.json",
+          "bytes": 1268,
+          "description": ""
+        },
+        {
+          "name": "SOURCE_CATALOGUE.csv",
+          "bytes": 108529,
+          "description": ""
+        },
+        {
+          "name": "SOURCE_GROUPS.csv",
+          "bytes": 87779,
+          "description": ""
+        },
+        {
+          "name": "SOURCE_GROUPS_SUMMARY.json",
+          "bytes": 1398,
+          "description": ""
+        },
+        {
+          "name": "SOURCE_GROUP_STATUS.csv",
+          "bytes": 41842,
+          "description": ""
+        },
+        {
+          "name": "SOURCE_INVENTORY.csv",
+          "bytes": 48280,
+          "description": ""
+        },
+        {
+          "name": "TECHNICAL_NOTES.md",
+          "bytes": 39742,
+          "description": ""
+        },
+        {
+          "name": "VALIDATION.json",
+          "bytes": 45208,
+          "description": ""
+        },
+        {
+          "name": "VALIDATION_SOURCES.json",
+          "bytes": 830,
+          "description": ""
+        },
+        {
+          "name": "VISIBLE_WINDOW_COVERAGE.json",
+          "bytes": 2189,
+          "description": ""
+        },
+        {
+          "name": "aligned_public_priors.py",
+          "bytes": 1178,
+          "description": ""
+        },
+        {
+          "name": "casmi26-pubchem-tier/pc_mass.npy",
+          "bytes": 847004040,
+          "description": ""
+        },
+        {
+          "name": "casmi26-pubchem-tier/pc_off.npy",
+          "bytes": 847004048,
+          "description": ""
+        },
+        {
+          "name": "casmi26-pubchem-tier/pc_smiles.npy",
+          "bytes": 5520120190,
+          "description": ""
+        },
+        {
+          "name": "delta_meta.json",
+          "bytes": 355,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_cid.npy",
+          "bytes": 145340,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_ik14.npy",
+          "bytes": 508370,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_lotus_refs.npy",
+          "bytes": 145340,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_lpmid.npy",
+          "bytes": 72734,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_lsid.npy",
+          "bytes": 72734,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_lsynonyms.npy",
+          "bytes": 72734,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_mass.npy",
+          "bytes": 290552,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_np.npy",
+          "bytes": 36431,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_off.npy",
+          "bytes": 290560,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_smiles.npy",
+          "bytes": 2320603,
+          "description": ""
+        },
+        {
+          "name": "delta_pc_src_mask.npy",
+          "bytes": 72734,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "kozykappa/casmi26-0-517-nlc-overlay-ice-gl",
+          "title": "CASMI26 0.517 + NLC + Overlay + ICE + GL",
+          "author": "Kydyrbek Kozykorpesh",
+          "votes": 21
+        },
+        {
+          "ref": "dennis6886/casmi26-candidate-rank-stability",
+          "title": "CASMI26 Candidate Rank Stability",
+          "author": "奶龙",
+          "votes": 3
+        },
+        {
+          "ref": "easonyanyan/casmi26-v69-v66ag517",
+          "title": "CASMI26 V69 v66ag517",
+          "author": "easonyanyan",
+          "votes": 3
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi260514whatmovedtheboard78",
+          "title": "casmi26-auto-casmi260514whatmovedtheboard78",
+          "author": "Jacob Cascone",
+          "votes": 2
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v212",
+          "title": "casmi26-v212",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v211",
+          "title": "casmi26-v211",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "davinor/casmi26-bg514-base",
+          "title": "casmi26 bg514 base",
+          "author": "Dr. T",
+          "votes": 0
+        },
+        {
+          "ref": "listenj/casmi26-r1-meashuffle25-v1",
+          "title": "casmi26-r1-meashuffle25-v1",
+          "author": "ListenJ",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp388-shalu-scale110",
+          "title": "casmi26 exp388 shalu scale110",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp385-shalu-doc",
+          "title": "casmi26 exp385 shalu doc",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        }
+      ]
+    },
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+      "ok": true,
+      "title": "CASMI26 Public Models and Candidate Sets",
+      "subtitle": "FPNet, LightGBM, ICEBERG, GLACIER, DreaMS weights and candidate sets, credited",
+      "license": "CC BY-NC-SA 4.0",
+      "total_bytes": 20082868365,
+      "current_version": 9,
+      "last_updated": "2026-10-28 06:09:19.363000",
+      "creator_name": "Dmitrii Gluzdov",
+      "description": "This dataset gathers, with credit, the public models and candidate sets behind the pipeline that most public CASMI 2026 notebooks share, so that it runs offline in one notebook: FPNet fingerprint models, LightGBM rankers, the ICEBERG and GLACIER spectrum simulators, DreaMS, candidate structures from the training set, COCONUT, PubChem, ChEBI, LIPID MAPS and PubChemLite, and RDKit installers. Apart from one spectrum–structure model of our own, every file is an unchanged copy of a public Kaggle resource, kept with its author, licence and checksum. The [data notebook](https://www.kaggle.com/code/dmitriigluzdov/casmi-26-the-data-behind-spectra-to-structures) runs the whole pipeline from it.\n\n![The shared public pipeline in five steps: spectrum, candidates within 10 ppm, FPNet fingerprint match, LightGBM ranking, ICEBERG and GLACIER spectrum check, answer of up to 25 structures.](https://raw.githubusercontent.com/Gluzdov-Dmitrii/Enveda-CASMI-2026/main/kaggle-datasets/casmi26-attributed-v4g-reproduction-assets/architecture.png)\n\n## How the pipeline works\n\n1. **Candidates.** All known structures within 10 ppm of the molecule's neutral mass become candidates.\n2. **Fingerprint match.** FPNet reads the spectrum and predicts which structural features the molecule has; candidates whose fingerprints match better score higher.\n3. **Ranking.** LightGBM rankers combine the fingerprint match with the similarity to library spectra and other evidence into one score.\n4. **Spectrum check.** ICEBERG and GLACIER simulate the spectra of the best candidates; candidates whose simulated spectrum looks more like the measured one move up.\n5. **Answer.** Up to 25 structures, best first.\n\nTwo such engines run side by side with different candidate sets and models, and a PubChem search adds proposals from outside the main pool; their lists are merged before the spectrum check.\n\n## Models\n\n| Model | What it does | Folder | Authors | Licence |\n|---|---|---|---|---|\n| FPNet | Predicts a molecular fingerprint [a list of yes/no structural features] from a spectrum. Three checkpoints: one trained on all training data for the main engine and a pair for the PubChem search. | `casmi26-fpnet-full1/`, `casmi26-v3-models/`, `casmi26-v4b-models/` | [Ahmed Berat Özer](https://www.kaggle.com/code/ahmedberatozer/casmi26-v4g-inference) | Other; competition data terms |\n| Second-engine fingerprint models | Single and merged models predicting 6,930 fingerprint bits for the second engine. | `casmi26-fp-models-v2/` | [prvsiyan](https://www.kaggle.com/code/prvsiyan/analog-propagation-casmi-2026-baseline) | CC BY-NC-SA 4.0 |\n| LightGBM rankers | Combine all candidate evidence into one ranking score ([LightGBM](https://github.com/microsoft/LightGBM)). | `casmi26-v4b-models/`, `casmi26-v3-models/` | Ahmed Berat Özer | Other |\n| Feature models | Networks that give the main-engine ranker learned features of each spectrum–candidate pair. | `casmi26-v4b-models/` | Ahmed Berat Özer | Other |\n| ICEBERG | Simulates the MS/MS spectrum of a candidate by predicting how it breaks into fragments ([Goldman et al., 2024](https://doi.org/10.1021/acs.analchem.3c04654)). | `casmi26-iceberg/` | Coley group, [ms-pred](https://github.com/coleygroup/ms-pred); runner by Ahmed Berat Özer | Other; ms-pred notices |\n| GLACIER | A second spectrum simulator from the same code base; the pipeline uses it first and ICEBERG where GLACIER has no score. | `casmi26-glacier/` | Coley group, [ms-pred](https://github.com/coleygroup/ms-pred); runner by Ahmed Berat Özer | Other; ms-pred notices |\n| DreaMS | A transformer that turns a spectrum into an embedding ([Bushuiev et al., 2025](https://www.nature.com/articles/s41587-025-02663-3)), with precomputed embeddings; the current pipeline uses only its structure lists, to fill empty answer places. | `hengck23-dreams-enveda-casmi26/` | Bushuiev et al.; files by [hengck23](https://www.kaggle.com/hengck23) | MIT label; source notices |\n| Spectrum–structure model | Scores how well a spectrum matches each candidate: a transformer reads the spectrum, a small network reads the candidate's fingerprint, and the two are compared. Trained by us on the competition training data, after the idea of [Saner Turhaner's neural re-ordering](https://www.kaggle.com/code/sanpier/pubchem-neural025-lb-0-466); the data notebook uses it to re-order its final lists. | `casmi26-spec2mol/` | Dmitrii Gluzdov | CC BY-NC-SA 4.0; competition data terms |\n| FPNet pair for simulated rows | Fingerprint models released with simulated ranker training rows. | `casmi26-simulated-ranker-rows/` | [megayak](https://www.kaggle.com/code/megayak/casmi26-two-rankers-one-engine) | CC0 label; source notices |\n\n## Candidate sets\n\n| Set | Contents | Folder or files |\n|---|---|---|\n| Main pool | 710,701 structures: the training molecules and COCONUT natural products, with fingerprints and fragment masses. | `casmi26-v2-pool/` |\n| COCONUT candidates | COCONUT structures with fingerprints for the second engine. | `coconut-casmi26-candidates/` |\n| PubChem tier | 105.9 million PubChem structures sorted by mass, searched outside the pool. | `pubchem_tier__pc_*.npy` |\n| ChEBI and LIPID MAPS | Standardised structures from ChEBI and LIPID MAPS, plus the earlier bank kept for older notebooks. | `casmi-chebi-lmsd-structures/`, `chebi-lipidmaps-casmi26/` |\n| PubChemLite | PubChemLite candidates with fingerprints. | `casmi26-pubchemlite-cc0-candidate-fingerprints/` |\n\n`casmi26-ranker-features/` holds ranker training features, and `rdkit-2026-3-3-wheel/` and `rdkit-wheels/` install RDKit offline: 2026.03.3, the scorer's version, and 2025.03.6 for the spectrum simulators. Folder names repeat the names of the source Kaggle datasets so that every file can be traced to its author.\n\n## Quick start\n\nThe example finds the dataset in either supported Kaggle mount location and lists its folders with their sizes.\n\n```python\nfrom pathlib import Path\nslug = 'casmi26-attributed-v4g-reproduction-assets'\nD = next(p for p in (Path('/kaggle/input/datasets/dmitriigluzdov') / slug, Path('/kaggle/input') / slug) if p.is_dir())\nfor f in sorted(p for p in D.iterdir() if p.is_dir()):\n    files = [q for q in f.rglob('*') if q.is_file()]\n    print(f'{f.name:48s} {len(files):4d} files {sum(q.stat().st_size for q in files) / 1e9:6.2f} GB')\n```\n\n## How it was made\n\nEvery source file was copied unchanged; the spectrum–structure model was trained from the competition training file. `MANIFEST.json` gives the source dataset, size, SHA-256 checksum and current location of the first 134 files and of the model's three files, and `ATTRIBUTION.md` and `SOURCE-LICENSES.md` the authors and terms of every folder. Running the pipeline from these files reproduces its inputs; the score also depends on the exact notebook that runs them.\n\n## Updates\n\n- **2026-10-28:** Added the training code of the spectrum–structure model (`casmi26-spec2mol/TRAINING.md`: `prep.py`, `train.py`, command, held-out molecules, history).\n- **2026-10-27:** Added our spectrum–structure model.\n- **2026-10-20:** Renamed from “CASMI26 Attributed v4g Reproduction Assets”; removed 131 top-level files (3.8 GB) that duplicated the source folders byte for byte, with `MANIFEST.json` now pointing to their folder copies.\n- **2026-10-18:** Added the PubChemLite candidates and fingerprints.\n- **2026-10-16:** Added the standardised ChEBI and LIPID MAPS structures.\n- **2026-10-13:** Added copies of fourteen public datasets for the two-engine pipeline.\n\n## Licence and credits\n\nThe collection follows **CC BY-NC-SA 4.0**, with component-specific terms retained. Non-commercial use, attribution and share-alike apply to the relevant files; competition-derived and COCONUT-derived assets also retain their source restrictions. Ahmed Berat Özer's upstream dataset fields are **Other**, with terms in their cards. His linked notebook code is Apache-2.0; this does not relicense all models and data as Apache-2.0 or CC0.\n\nCredit [Ahmed Berat Özer](https://www.kaggle.com/code/ahmedberatozer/casmi26-v4g-inference) for the original inference code, candidate collections, FPNet models, LightGBM rankers and model runners. [prvsiyan](https://www.kaggle.com/code/prvsiyan/analog-propagation-casmi-2026-baseline) supplied fingerprint models, ranker features and candidate banks under CC BY-NC-SA 4.0. [megayak](https://www.kaggle.com/code/megayak/casmi26-two-rankers-one-engine) supplied simulated ranking rows under CC0. sergiomalv supplied the later ChEBI/LIPID MAPS set under CC BY 4.0; franciscoangulo supplied PubChemLite candidates under CC0, derived from cosmicbe and [Schymanski et al., 2021](https://doi.org/10.1186/s13321-021-00489-0).\n\nICEBERG and GLACIER are by the Coley group ([ms-pred](https://github.com/coleygroup/ms-pred); [Goldman et al., 2024](https://doi.org/10.1021/acs.analchem.3c04654)). hengck23 supplied the MIT-labelled DreaMS resource; DreaMS is by [Bushuiev et al., 2025](https://www.nature.com/articles/s41587-025-02663-3). The RDKit developers supplied the chemistry toolkit; metric and eveliaveldrine supplied the wheels, whose recorded labels are unknown and Apache-2.0 respectively, with original notices retained. Primary data come from Enveda, [COCONUT](https://coconut.naturalproducts.net/), [ChEBI](https://www.ebi.ac.uk/chebi/), [LIPID MAPS](https://www.lipidmaps.org/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Copying and documenting these resources does not claim authorship of them.\n",
+      "files": [
+        {
+          "name": "ATTRIBUTION.md",
+          "bytes": 5124,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 45195,
+          "description": ""
+        },
+        {
+          "name": "README.md",
+          "bytes": 9323,
+          "description": ""
+        },
+        {
+          "name": "SOURCE-LICENSES.md",
+          "bytes": 1962,
+          "description": ""
+        },
+        {
+          "name": "casmi-chebi-lmsd-structures/ATTRIBUTION.md",
+          "bytes": 2428,
+          "description": ""
+        },
+        {
+          "name": "casmi-chebi-lmsd-structures/bio_fp.npy",
+          "bytes": 85341539,
+          "description": ""
+        },
+        {
+          "name": "casmi-chebi-lmsd-structures/bio_mass.npy",
+          "bytes": 787592,
+          "description": ""
+        },
+        {
+          "name": "casmi-chebi-lmsd-structures/bio_meta.pkl",
+          "bytes": 14266637,
+          "description": ""
+        },
+        {
+          "name": "casmi-chebi-lmsd-structures/bio_structures.parquet",
+          "bytes": 5407545,
+          "description": ""
+        },
+        {
+          "name": "casmi-chebi-lmsd-structures/stats.json",
+          "bytes": 608,
+          "description": ""
+        },
+        {
+          "name": "casmi26-fp-models-v2/fp_merged_m1.pt",
+          "bytes": 144110255,
+          "description": ""
+        },
+        {
+          "name": "casmi26-fp-models-v2/fp_single_s2.pt",
+          "bytes": 144110255,
+          "description": ""
+        },
+        {
+          "name": "casmi26-fpnet-full1/fpnet_full1.pt",
+          "bytes": 198791233,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/LICENSE-NOTICE.txt",
+          "bytes": 1489,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/MANIFEST.json",
+          "bytes": 6286,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/README.md",
+          "bytes": 2423,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/ckpt/glacier.pt",
+          "bytes": 60531887,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/gl_fuse.py",
+          "bytes": 7533,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/gl_runner.py",
+          "bytes": 39880,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/LinSATNet/__init__.py",
+          "bytes": 3656,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/dgl/__init__.py",
+          "bytes": 10029,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/dgl/backend/__init__.py",
+          "bytes": 36,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/dgl/backend/pytorch.py",
+          "bytes": 964,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/dgl/function.py",
+          "bytes": 1803,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/dgl/nn/__init__.py",
+          "bytes": 1958,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/shim/torch_scatter/__init__.py",
+          "bytes": 3120,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/LICENSE",
+          "bytes": 1092,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/__init__.py",
+          "bytes": 266,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/__init__.py",
+          "bytes": 381,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/chem_utils.py",
+          "bytes": 26034,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/denoising_utils.py",
+          "bytes": 3478,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/fingerprint.py",
+          "bytes": 1649,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/misc_utils.py",
+          "bytes": 96988,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/parallel_utils.py",
+          "bytes": 13635,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/common/splitter.py",
+          "bytes": 2676,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/glacier/dataset.py",
+          "bytes": 46377,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/glacier/joint_model.py",
+          "bytes": 76110,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/graphormer/__init__.py",
+          "bytes": 351,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/graphormer/graphormer_graph_encoder.py",
+          "bytes": 6925,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/graphormer/graphormer_graph_encoder_layer.py",
+          "bytes": 3593,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/graphormer/graphormer_layers.py",
+          "bytes": 5937,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/graphormer/multihead_attention.py",
+          "bytes": 2404,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/iceberg/dag_data.py",
+          "bytes": 36155,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/iceberg/graph_mutate.py",
+          "bytes": 9359,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/magma/fragmentation.py",
+          "bytes": 28327,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/nn_utils/__init__.py",
+          "bytes": 378,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/nn_utils/dgl_graph_ops.py",
+          "bytes": 18955,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/nn_utils/dgl_modules.py",
+          "bytes": 23408,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/nn_utils/form_embedder.py",
+          "bytes": 10681,
+          "description": ""
+        },
+        {
+          "name": "casmi26-glacier/src/ms_pred/nn_utils/mol_graph.py",
+          "bytes": 10573,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "kozykappa/casmi26-0-517-nlc-overlay-ice-gl",
+          "title": "CASMI26 0.517 + NLC + Overlay + ICE + GL",
+          "author": "Kydyrbek Kozykorpesh",
+          "votes": 21
+        },
+        {
+          "ref": "dennis6886/casmi26-candidate-rank-stability",
+          "title": "CASMI26 Candidate Rank Stability",
+          "author": "奶龙",
+          "votes": 3
+        },
+        {
+          "ref": "easonyanyan/casmi26-v69-v66ag517",
+          "title": "CASMI26 V69 v66ag517",
+          "author": "easonyanyan",
+          "votes": 3
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi260514whatmovedtheboard78",
+          "title": "casmi26-auto-casmi260514whatmovedtheboard78",
+          "author": "Jacob Cascone",
+          "votes": 2
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v212",
+          "title": "casmi26-v212",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v211",
+          "title": "casmi26-v211",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "davinor/casmi26-bg514-base",
+          "title": "casmi26 bg514 base",
+          "author": "Dr. T",
+          "votes": 0
+        },
+        {
+          "ref": "listenj/casmi26-r1-meashuffle25-v1",
+          "title": "casmi26-r1-meashuffle25-v1",
+          "author": "ListenJ",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp388-shalu-scale110",
+          "title": "casmi26 exp388 shalu scale110",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp385-shalu-doc",
+          "title": "casmi26 exp385 shalu doc",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        }
+      ]
+    },
+    "aryanawasthiteykik/casmi26-e180-not-in-train": {
+      "ok": true,
+      "title": "casmi26-e180-not-in-train",
+      "subtitle": "Enveda-180 MS/MS spectra of structures absent from CASMI 2026 train",
+      "license": "Attribution 4.0 International (CC BY 4.0)",
+      "total_bytes": 50818096,
+      "current_version": 2,
+      "last_updated": "2026-11-13 14:52:33.253000",
+      "creator_name": "Aryan Awasthi",
+      "description": "# Enveda-180 spectra outside the CASMI 2026 training set\n\n**14,471 timsTOF MS/MS spectra of 3,719 drug-like structures** from the public Enveda-180 library whose structures do **not** appear in the CASMI 2026 `train.parquet`. It's a clean, ready-made set of molecules no competition model has trained on, measured on the same instrument as the competition's test spectra.\n\n| | |\n|---|---|\n| Spectra | **14,471** |\n| Structures (InChIKey first block) | **3,719** |\n| Spectra per structure (median) | 4 |\n| Instrument | Bruker timsTOF Pro 2, LC-ESI |\n| Ion modes | 13,488 positive · 983 negative |\n| Precursor m/z (5th / 50th / 95th percentile) | 257 / 319 / 383 |\n| Molecular weight (5th / 50th / 95th percentile) | 268 / 324 / 372 |\n| Licence | **CC BY 4.0** (as the original release) |\n\n## Why it is useful\n\n- **Honest validation.** Score your pipeline on molecules that are absent from `train.parquet`, with real timsTOF spectra, instead of on held-out spectra of molecules your models have already seen.\n- **Same instrument as the competition's test spectra** (timsTOF). No cross-instrument gap to explain away.\n- **Small and fast.** 9 MB, loads in a second.\n\n## Quick start\n\n```python\nimport pandas as pd\nlib = pd.read_parquet('/kaggle/input/casmi26-e180-not-in-train/e180_not_in_train.parquet')\nprint(lib.ik14.nunique(), 'structures,', len(lib), 'spectra')\none = lib.iloc[0]\nprint(one.smiles, one.adduct, one.precursor_mz, len(one.mzs), 'peaks')\n```\n\n## What is inside\n\n| File | Contents |\n|---|---|\n| `e180_not_in_train.parquet` | The spectra, one row each (columns below) |\n| `report.json` | Rows read, spectra and structures kept, adduct counts, source checksums |\n| `83_e180_probe_lib.py` | The script that built the file |\n\n### Columns\n\n| Column | Meaning |\n|---|---|\n| `ik14` | First block of the InChIKey (the competition's identity key) |\n| `smiles` | Structure as published in Enveda-180 |\n| `adduct` | Precursor ion, e.g. `[M+H]+`, `[M+NH4]+`, in-source fragments such as `[M-H2O+H]+` |\n| `mode` | `positive` or `negative` |\n| `precursor_mz` | Precursor m/z (positive mode: one electron mass subtracted, matching the competition's convention) |\n| `mzs` | Fragment m/z values, ascending |\n| `intensities` | Fragment intensities, base peak = 1 |\n\n## How it was built\n\n1. Stream `enveda-180.jsonl.gz` from **both** Zenodo versions: record 20436851 (May 2026) and record 21346580 (July 2026, larger). Checksums are in `report.json`.\n2. Keep spectra whose InChIKey first block is not among the 277,566 structures of the competition training set.\n3. Keep spectra with at least 3 peaks; drop exact duplicates across the two versions.\n4. Subtract one electron mass (0.000548 Da) from positive-mode m/z, as in the competition data; scale intensities to a base peak of 1.\n\n## Most common precursor ions\n\n| Adduct | Spectra |\n|---|---|\n| [M-H2O+H]+ | 2,820 |\n| [M+H]+ | 1,408 |\n| [M-NH3+H]+ | 1,114 |\n| [M+NH4]+ | 988 |\n| [M-H4O2+H]+ | 922 |\n| [M-CH3OH+H]+ | 700 |\n\n32 precursor types in total. Many are in-source fragments (water, ammonia or methanol loss), which the July release annotates.\n\n## Licence and citation\n\nCC BY 4.0, as the original release. Please cite the Enveda-180 authors:\n\n> Krettler C.A., Kind T., DeBloois E., Killian M., Prince J., Taylor J., Gadiya Y., Domingo-Fernández D., Allen A., Colluru V., Healey D. *Enveda-180: generation of a large open multimodal MS/MS and ion mobility spectral library for drug-like small molecules.* Zenodo (2026). doi:10.5281/zenodo.20436851\n",
+      "files": [
+        {
+          "name": "83_e180_probe_lib.py",
+          "bytes": 2784,
+          "description": ""
+        },
+        {
+          "name": "e180_not_in_train.parquet",
+          "bytes": 50814816,
+          "description": ""
+        },
+        {
+          "name": "report.json",
+          "bytes": 496,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "rishabhbafnaiiitd/multimodal-ms-ms-congener-networks-synthesis",
+          "title": "Multimodal MS/MS: Congener Networks & Synthesis",
+          "author": "Rishabh Bafna",
+          "votes": 2
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-multimodalmsmscongenernetworks",
+          "title": "casmi26-auto-multimodalmsmscongenernetworks",
+          "author": "Jacob Cascone",
+          "votes": 0
+        },
+        {
+          "ref": "adityaraj0612/casmi26-exp322-multimodal-synthesis-zenith",
+          "title": "casmi26 exp322 multimodal synthesis zenith",
+          "author": "ADITYA RAJ",
+          "votes": 0
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-multimodalmsmsjointgatingsynth",
+          "title": "casmi26-auto-multimodalmsmsjointgatingsynth",
+          "author": "Jacob Cascone",
+          "votes": 0
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi26exp322multimodalsynthes",
+          "title": "casmi26-auto-casmi26exp322multimodalsynthes",
+          "author": "Jacob Cascone",
+          "votes": 0
+        },
+        {
+          "ref": "mohitnehete2005/casmi26-apex-500-sota-trainret-extlib-v7",
+          "title": "CASMI26 Apex 500 SOTA TrainRet ExtLib V7",
+          "author": "JuniorParadox",
+          "votes": 0
+        },
+        {
+          "ref": "degnonguidi/oz500copy",
+          "title": "oz500copy",
+          "author": "Juste_ME",
+          "votes": 0
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-extr2-t90",
+          "title": "casmi26-0488-extr2-t90",
+          "author": "liuzewen123",
+          "votes": 1
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-exttau90",
+          "title": "casmi26-0488-exttau90",
+          "author": "liuzewen123",
+          "votes": 0
+        },
+        {
+          "ref": "liuzewen123/casmi26-0488-extr2",
+          "title": "casmi26-0488-extr2",
+          "author": "liuzewen123",
+          "votes": 0
+        }
+      ]
+    },
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+      "ok": true,
+      "title": "CASMI 2026 Spectral Library (MassBank,harmonized)",
+      "subtitle": "139K harmonized MS/MS spectra + fingerprints for CASMI 2026 structure retrieval",
+      "license": "CC BY-NC-SA 4.0",
+      "total_bytes": 47886892,
+      "current_version": 1,
+      "last_updated": "2026-09-17 21:16:16.477000",
+      "creator_name": "Samar Talwar",
+      "description": "# CASMI 2026 Reference Spectral Library (MassBank, harmonized)\n\n**Built for:** [Enveda CASMI 2026 — Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)\n\nA cleaned, standardized, ML-ready version of the public **MassBank** MS/MS spectral\nlibrary — the reference library most structure-elucidation baselines (spectral\nmatching, retrieval, candidate reranking) need and nobody had packaged for this\ncompetition yet.\n\n## What's inside\n\n| File | Contents |\n|---|---|\n| `spectra.parquet` | 139,744 MS/MS spectra: precursor m/z, adduct, ion mode, collision energy, retention time (where available), full peak lists (`mzs`, `intensities`), and full source attribution per record |\n| `structures_with_fingerprints.parquet` | 20,204 unique structures (by InChIKey): canonical SMILES, molecular formula, exact mass, **precomputed Morgan (1024-bit ECFP4) and MACCS fingerprints** (hex-packed bit vectors) for fast candidate retrieval/similarity search |\n| `spectra_preview.csv` | First 2,000 spectra (metadata only, no peak arrays) for quick browsing |\n\n## Why this matters for CASMI 2026\n\nThe competition task is: given an MS/MS spectrum, predict the 2D structure\n(SMILES). Every retrieval-based or reranking approach needs:\n1. A reference library of **known spectrum → structure pairs** to match against.\n2. **Precomputed molecular fingerprints** for fast candidate similarity scoring.\n\nThis dataset gives you both, already harmonized into one schema, so you don't\nhave to write a MassBank parser yourself.\n\nBonus: **648 spectra are from the actual CASMI 2012 and CASMI 2016 challenge\nsubsets** within MassBank — directly relevant historical structure-elucidation\nbenchmark data, flagged via `is_casmi_subset=True`.\n\n## Coverage\n\n- 139,744 spectra across 61 contributing institutions (Eawag, RIKEN, BAFG, University of Tokyo, and more)\n- 20,204 unique structures\n- Positive (98k) and negative (41k) ion mode\n- Precursor m/z range: 46 – 2465\n- ~104k spectra include retention time\n\n## Provenance & licensing — read before using\n\nThis is a derivative compilation of public **MassBank** records\n(https://github.com/MassBank/MassBank-data), which aggregates contributions\nfrom many labs under **mixed Creative Commons licenses** (CC0, CC BY, CC BY-SA,\nCC BY-NC, CC BY-NC-SA). The **license for every individual spectrum is preserved**\nin the `license` column, along with `authors`, `publication`, and `copyright`\nwhere the original record provided them — **check the per-record license\nbefore using a given spectrum outside a research/competition context**, since\nmany are non-commercial only.\n\nRecords originally licensed **CC-*-ND (No Derivatives)** were excluded\nentirely (149 records) since a reformatted derivative dataset cannot legally\nbe redistributed under that license.\n\nThis dataset itself is shared for **research and competition use**, matching\nthe most common upstream license terms (CC BY-NC-SA). If you use it, please\nalso credit the original MassBank contributing institutions listed in the\n`source_institution` / `authors` columns of the record(s) you rely on.\n\n## Build pipeline (reproducible)\n\n1. Clone `MassBank/MassBank-data` (public GitHub repo, ~141k records).\n2. Parse each MassBank flat-file record into structured fields (compound,\n   spectrum metadata, peak list).\n3. Canonicalize SMILES and derive InChIKey with RDKit; drop unparseable\n   structures.\n4. Drop ND-licensed records.\n5. Deduplicate structures by InChIKey; compute Morgan(2,1024) and MACCS\n   fingerprints per unique structure.\n6. Export to Parquet.\n\n## Suggested uses\n\n- Baseline: cosine/modified-cosine spectral similarity search against this\n  library to retrieve candidate structures for a query spectrum.\n- Fingerprint-based candidate reranking once you have a shortlist from mass/formula filtering.\n- Training data / pretraining signal for spectrum embedding models.\n- Benchmarking against the embedded CASMI 2012/2016 subset.",
+      "files": [
+        {
+          "name": "spectra.parquet",
+          "bytes": 43941912,
+          "description": ""
+        },
+        {
+          "name": "spectra_preview.csv",
+          "bytes": 901926,
+          "description": ""
+        },
+        {
+          "name": "structures_with_fingerprints.parquet",
+          "bytes": 3043054,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "kozykappa/casmi26-0-517-nlc-overlay-ice-gl",
+          "title": "CASMI26 0.517 + NLC + Overlay + ICE + GL",
+          "author": "Kydyrbek Kozykorpesh",
+          "votes": 21
+        },
+        {
+          "ref": "dennis6886/casmi26-candidate-rank-stability",
+          "title": "CASMI26 Candidate Rank Stability",
+          "author": "奶龙",
+          "votes": 3
+        },
+        {
+          "ref": "easonyanyan/casmi26-v69-v66ag517",
+          "title": "CASMI26 V69 v66ag517",
+          "author": "easonyanyan",
+          "votes": 3
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi260514whatmovedtheboard78",
+          "title": "casmi26-auto-casmi260514whatmovedtheboard78",
+          "author": "Jacob Cascone",
+          "votes": 2
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v212",
+          "title": "casmi26-v212",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v211",
+          "title": "casmi26-v211",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "davinor/casmi26-bg514-base",
+          "title": "casmi26 bg514 base",
+          "author": "Dr. T",
+          "votes": 0
+        },
+        {
+          "ref": "listenj/casmi26-r1-meashuffle25-v1",
+          "title": "casmi26-r1-meashuffle25-v1",
+          "author": "ListenJ",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp388-shalu-scale110",
+          "title": "casmi26 exp388 shalu scale110",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp385-shalu-doc",
+          "title": "casmi26 exp385 shalu doc",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        }
+      ]
+    },
+    "taeyangg4/casmi26-extlib-gnps-full": {
+      "ok": true,
+      "title": "CASMI26 extlib rebuilt from GNPS (provenance)",
+      "subtitle": "Rank-1 overlay reference spectra with per-row source ids",
+      "license": "CC BY-NC-SA 4.0",
+      "total_bytes": 210899935,
+      "current_version": 1,
+      "last_updated": "2026-11-09 16:46:26.997000",
+      "creator_name": "Taeyang",
+      "description": "Provenance-preserving rebuild of the external MS/MS reference spectra used by the CASMI 2026 rank-1 library overlay, used by the notebook https://www.kaggle.com/code/taeyangg4/casmi26-lb-0-495-network-fr-p5-tail (public LB 0.495).\n\nFiles: ext_meta.parquet (one row per reference spectrum: inchikey14, normalized_smiles, adduct, ionization_mode, instrument_type, precursor_mz, source_library, source_id, licence), ext_mz.npy and ext_in.npy (float32 [N,128] peaks, m/z ascending, sqrt(intensity/max), zero padded), BUILD.json, SHA256SUMS.\n\nRows: 198,581 spectra of 147,414 structures. 194,652 rows come from GNPS MULTIPLEX-SYNTHESIS-LIBRARY-ALL (one spectrum per InChIKey-14 and adduct). The other 3,929 rows were recovered from public GNPS libraries, MassBank, MoNA, MSnLib, MS2DeepScore and MassSpecGym releases. Every row keeps its source library and record id (GNPS CCMSLIB accession or the library's record id) and its licence note. 117 rows come from GNPS's public GNPS-NIST14-MATCHES library; there are no spectra from the NIST library itself.\n\nLicence: CC BY-NC-SA 4.0 for this compilation. Upstream terms apply per row: GNPS deposited spectra CC0; MassBank per record (CC BY or CC BY-NC-SA); MoNA CC BY 4.0; other libraries as published by their providers.",
+      "files": [
+        {
+          "name": "BUILD.json",
+          "bytes": 947,
+          "description": ""
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 318,
+          "description": ""
+        },
+        {
+          "name": "ext_in.npy",
+          "bytes": 101673600,
+          "description": ""
+        },
+        {
+          "name": "ext_meta.parquet",
+          "bytes": 7551470,
+          "description": ""
+        },
+        {
+          "name": "ext_mz.npy",
+          "bytes": 101673600,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": [
+        {
+          "ref": "kozykappa/casmi26-0-517-nlc-overlay-ice-gl",
+          "title": "CASMI26 0.517 + NLC + Overlay + ICE + GL",
+          "author": "Kydyrbek Kozykorpesh",
+          "votes": 21
+        },
+        {
+          "ref": "dennis6886/casmi26-candidate-rank-stability",
+          "title": "CASMI26 Candidate Rank Stability",
+          "author": "奶龙",
+          "votes": 3
+        },
+        {
+          "ref": "easonyanyan/casmi26-v69-v66ag517",
+          "title": "CASMI26 V69 v66ag517",
+          "author": "easonyanyan",
+          "votes": 3
+        },
+        {
+          "ref": "jacobcascone/casmi26-auto-casmi260514whatmovedtheboard78",
+          "title": "casmi26-auto-casmi260514whatmovedtheboard78",
+          "author": "Jacob Cascone",
+          "votes": 2
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v212",
+          "title": "casmi26-v212",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "jiyuhao1213/casmi26-v211",
+          "title": "casmi26-v211",
+          "author": "jiyuhao1213",
+          "votes": 0
+        },
+        {
+          "ref": "davinor/casmi26-bg514-base",
+          "title": "casmi26 bg514 base",
+          "author": "Dr. T",
+          "votes": 0
+        },
+        {
+          "ref": "listenj/casmi26-r1-meashuffle25-v1",
+          "title": "casmi26-r1-meashuffle25-v1",
+          "author": "ListenJ",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp388-shalu-scale110",
+          "title": "casmi26 exp388 shalu scale110",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        },
+        {
+          "ref": "shalukumari456/casmi26-exp385-shalu-doc",
+          "title": "casmi26 exp385 shalu doc",
+          "author": "SHALU KUMARI",
+          "votes": 0
+        }
+      ]
+    }
+  },
+  "extra_datasets": {
+    "jiyujia/enveda-075-5panel-postpipe-blind-bridge": {
+      "ok": false,
+      "error": "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDataset"
+    },
+    "ccjjllt/enveda-075-v90-bench-weights": {
+      "ok": true,
+      "title": "enveda-075-v90-bench-weights",
+      "subtitle": "",
+      "license": "CC0: Public Domain",
+      "total_bytes": 81816470,
+      "current_version": 1,
+      "last_updated": "2026-12-01 16:39:25.390000",
+      "creator_name": "ccjjllt",
+      "description": "",
+      "files": [
+        {
+          "name": "best_validation_model.pt",
+          "bytes": 81772891,
+          "description": ""
+        },
+        {
+          "name": "config_used.json",
+          "bytes": 824,
+          "description": ""
+        },
+        {
+          "name": "features_v90.py",
+          "bytes": 18232,
+          "description": ""
+        },
+        {
+          "name": "model_v90.py",
+          "bytes": 24523,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "metric/rdkit-2026-3-3-wheel": {
+      "ok": true,
+      "title": "rdkit 2026.3.3 wheel",
+      "subtitle": "",
+      "license": "Unknown",
+      "total_bytes": 148891687,
+      "current_version": 1,
+      "last_updated": "2026-09-08 22:23:23.197000",
+      "creator_name": "Kaggle Competition Metrics",
+      "description": "",
+      "files": [
+        {
+          "name": "rdkit-2026.3.3-cp310-cp310-manylinux_2_28_x86_64.whl",
+          "bytes": 37258660,
+          "description": ""
+        },
+        {
+          "name": "rdkit-2026.3.3-cp311-cp311-manylinux_2_28_x86_64.whl",
+          "bytes": 37257559,
+          "description": ""
+        },
+        {
+          "name": "rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "bytes": 37188323,
+          "description": ""
+        },
+        {
+          "name": "rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+          "bytes": 37187145,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "sanpier/casmi-spectrum-model-v1": {
+      "ok": true,
+      "title": "casmi_spectrum_model_v1",
+      "subtitle": "Pretrained mass-spectrum models and training artifacts for CASMI 2026 molecular",
+      "license": "Apache 2.0",
+      "total_bytes": 55917850,
+      "current_version": 1,
+      "last_updated": "2026-10-23 17:40:23.580000",
+      "creator_name": "Saner Turhaner",
+      "description": "# CASMI Spectrum Model v1\n\n## Overview\n\nPretrained neural-network model artifacts developed for the **Enveda CASMI 2026 – Molecule ID From Mass Spectra** Kaggle competition.\n\nThe release supports computational mass spectrometry workflows, including learning molecular information from tandem mass spectra (MS/MS) and supporting candidate molecular structure identification.\n\nThe dataset provides model checkpoints and associated training resources for reuse in experimental inference, molecular ranking, and ensemble pipelines.\n\n## Intended Use\n\n- Molecular structure identification from tandem mass spectra.\n- Model inference and experimental candidate ranking.\n- Integration into ensemble or reranking pipelines.\n- Reproducibility research and comparison of mass-spectrum modeling approaches.\n- Participation in Enveda CASMI 2026, subject to competition rules.\n\n## Model Artifacts\n\nThe release contains pretrained PyTorch checkpoints (`.pt`) and supporting training artifacts.\n\nThe associated configuration and preprocessing resources document the model setup and expected input representations. Consult the actual checkpoint and configuration files for architecture-specific details.\n\n## Preprocessing and Input Schema\n\nThe competition's molecular structure data includes the `normalized_smiles` field.\n\nAn earlier `prepare.py` implementation accepted `smiles` and `canonical_smiles`, but did not recognize `normalized_smiles`. Supporting `normalized_smiles` as an additional SMILES input alias resolves this schema compatibility issue.\n\nThis compatibility correction should not be interpreted as independently verified reproduction of the released checkpoint.\n\nThe published `.pt` files are pretrained artifacts. Exact training-run provenance should be distinguished from compatibility changes to preprocessing scripts.\n\n## License\n\n**Apache License 2.0**\n\nThe original PyTorch checkpoints, author-created training scripts, configurations, and supporting artifacts distributed in this release are licensed under the Apache License, Version 2.0.\n\nThis permits use, modification, distribution, and inference, including use in CASMI 2026 submissions, provided applicable competition rules are followed.\n\nThird-party dependencies, datasets, and any externally sourced components remain subject to their respective licenses.\n\nFull license: https://www.apache.org/licenses/LICENSE-2.0\n\n## Limitations\n\n- Model outputs are predictions and should not be treated as definitive chemical structure identifications.\n- Performance may vary across molecular classes, experimental conditions, collision energies, and ionization modes.\n- Competition performance does not necessarily generalize to independent experimental datasets.\n- The release does not guarantee exact training reproducibility without the corresponding original producer revision and training-run records.\n\n## Attribution\n\nDeveloped and published by Saner Turhaner (kaggle.com/sanpier) for research and experimentation in the Enveda CASMI 2026 competition.",
+      "files": [
+        {
+          "name": "casmi_spectrum_model_v1/README.txt",
+          "bytes": 902,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/best_validation_model.pt",
+          "bytes": 11873492,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/config.json",
+          "bytes": 804,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/data_audit.json",
+          "bytes": 1256,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/environment.json",
+          "bytes": 212,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/features.py",
+          "bytes": 2356,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/final_model.pt",
+          "bytes": 11872818,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/inference.py",
+          "bytes": 2694,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/last_validation_model.pt",
+          "bytes": 11873492,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/model.py",
+          "bytes": 1577,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/molecules.parquet",
+          "bytes": 12176141,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/prepare.py",
+          "bytes": 5797,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/refit_history.json",
+          "bytes": 2187,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/runtime_test.py",
+          "bytes": 1990,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/sha256.json",
+          "bytes": 1818,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/spectrum_split_manifest.parquet",
+          "bytes": 7034971,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/train.py",
+          "bytes": 11003,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/training_history.json",
+          "bytes": 3193,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/training_result.json",
+          "bytes": 390,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/validation_candidates.npz",
+          "bytes": 1012367,
+          "description": ""
+        },
+        {
+          "name": "casmi_spectrum_model_v1/validation_predictions.csv",
+          "bytes": 38390,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "ishankarnick/casmi-scorer-x1full": {
+      "ok": true,
+      "title": "CASMI26 Spectrum-Structure Scorer (x1full)",
+      "subtitle": "Spectrum-structure scorer trained on the competition train file only",
+      "license": "CC BY-NC-SA 4.0",
+      "total_bytes": 11902757,
+      "current_version": 1,
+      "last_updated": "2026-11-08 11:53:10.237000",
+      "creator_name": "Ishan Karnick",
+      "description": "**Spectrum-structure scorer for CASMI 2026.** Same architecture and training code as [bgunshui's public training notebook](https://www.kaggle.com/code/bgunshui/casmi26-scorer-train-public) for Saner Turhaner's scorer. I trained it on the competition `train.parquet` only, with no external spectra, for 210 epochs on all train identities. `config_used.json` has the settings and `refit_history.json` the loss curve.\n\nMy notebook uses it to re-order the virtual tier's top 40, with weight 0.375 next to bgunshui's v2 model at 0.125.",
+      "files": [
+        {
+          "name": "config_used.json",
+          "bytes": 825,
+          "description": ""
+        },
+        {
+          "name": "final_model.pt",
+          "bytes": 11872818,
+          "description": ""
+        },
+        {
+          "name": "refit_history.json",
+          "bytes": 28954,
+          "description": ""
+        },
+        {
+          "name": "training_result.json",
+          "bytes": 160,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "ahmedberatozer/casmi26-glacier": {
+      "ok": true,
+      "title": "casmi26-glacier",
+      "subtitle": "",
+      "license": "Other (specified in description)",
+      "total_bytes": 61108325,
+      "current_version": 1,
+      "last_updated": "2026-09-28 09:32:41.470000",
+      "creator_name": "Ahmed Berat Özer",
+      "description": "GLACIER (ms-pred, MassSpecGym checkpoint, MIT) as an offline isomer re-scorer for the CASMI26 notebook: subprocess runner gl_runner.py (fork of casmi26-iceberg ice_runner.py), notebook glue gl_fuse.py (run_gl, rerank_multi), ms_pred inference subset (MIT), pure-torch DGL / torch_scatter / LinSATNet stand-ins, stripped checkpoint. Reuses the casmi26-iceberg wheels. See README.md and LICENSE-NOTICE.txt.",
+      "files": [
+        {
+          "name": "LICENSE-NOTICE.txt",
+          "bytes": 1489,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 6286,
+          "description": ""
+        },
+        {
+          "name": "README.md",
+          "bytes": 2423,
+          "description": ""
+        },
+        {
+          "name": "ckpt/glacier.pt",
+          "bytes": 60531887,
+          "description": ""
+        },
+        {
+          "name": "gl_fuse.py",
+          "bytes": 7533,
+          "description": ""
+        },
+        {
+          "name": "gl_runner.py",
+          "bytes": 39880,
+          "description": ""
+        },
+        {
+          "name": "shim/LinSATNet/__init__.py",
+          "bytes": 3656,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/__init__.py",
+          "bytes": 10029,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/backend/__init__.py",
+          "bytes": 36,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/backend/pytorch.py",
+          "bytes": 964,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/function.py",
+          "bytes": 1803,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/nn/__init__.py",
+          "bytes": 1958,
+          "description": ""
+        },
+        {
+          "name": "shim/torch_scatter/__init__.py",
+          "bytes": 3120,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/LICENSE",
+          "bytes": 1092,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/__init__.py",
+          "bytes": 266,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/__init__.py",
+          "bytes": 381,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/chem_utils.py",
+          "bytes": 26034,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/denoising_utils.py",
+          "bytes": 3478,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/fingerprint.py",
+          "bytes": 1649,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/misc_utils.py",
+          "bytes": 96988,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/parallel_utils.py",
+          "bytes": 13635,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/splitter.py",
+          "bytes": 2676,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/glacier/dataset.py",
+          "bytes": 46377,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/glacier/joint_model.py",
+          "bytes": 76110,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/graphormer/__init__.py",
+          "bytes": 351,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/graphormer/graphormer_graph_encoder.py",
+          "bytes": 6925,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/graphormer/graphormer_graph_encoder_layer.py",
+          "bytes": 3593,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/graphormer/graphormer_layers.py",
+          "bytes": 5937,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/graphormer/multihead_attention.py",
+          "bytes": 2404,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/iceberg/dag_data.py",
+          "bytes": 36155,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/iceberg/graph_mutate.py",
+          "bytes": 9359,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/magma/fragmentation.py",
+          "bytes": 28327,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/__init__.py",
+          "bytes": 378,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/dgl_graph_ops.py",
+          "bytes": 18955,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/dgl_modules.py",
+          "bytes": 23408,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/form_embedder.py",
+          "bytes": 10681,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/mol_graph.py",
+          "bytes": 10573,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/nn_utils.py",
+          "bytes": 41337,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/transformer_layer.py",
+          "bytes": 30192,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "ahmedberatozer/casmi26-iceberg": {
+      "ok": true,
+      "title": "casmi26-iceberg",
+      "subtitle": "",
+      "license": "Other (specified in description)",
+      "total_bytes": 66922972,
+      "current_version": 1,
+      "last_updated": "2026-09-26 09:48:06.167000",
+      "creator_name": "Ahmed Berat Özer",
+      "description": "ICEBERG 2.1 (ms-pred, MassSpecGym msg_all checkpoint) as an offline isomer re-scorer for the CASMI26 notebook: subprocess runner ice_runner.py, notebook glue fuse.py, ms_pred inference subset (MIT), pure-torch DGL/torch_scatter shim, stripped checkpoints, offline wheels (*.whl.ice: rdkit 2025.3.6 cp312 manylinux, pytorch_lightning, torchmetrics, lightning_utilities, einops). See README.md and LICENSE-NOTICE.txt.",
+      "files": [
+        {
+          "name": "LICENSE-NOTICE.txt",
+          "bytes": 1003,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST.json",
+          "bytes": 6163,
+          "description": ""
+        },
+        {
+          "name": "README.md",
+          "bytes": 3879,
+          "description": ""
+        },
+        {
+          "name": "ckpt/gen.pt",
+          "bytes": 14561244,
+          "description": ""
+        },
+        {
+          "name": "ckpt/inten.pt",
+          "bytes": 13793037,
+          "description": ""
+        },
+        {
+          "name": "fuse.py",
+          "bytes": 8349,
+          "description": ""
+        },
+        {
+          "name": "ice_runner.py",
+          "bytes": 31551,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/__init__.py",
+          "bytes": 10029,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/backend/__init__.py",
+          "bytes": 36,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/backend/pytorch.py",
+          "bytes": 964,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/function.py",
+          "bytes": 1803,
+          "description": ""
+        },
+        {
+          "name": "shim/dgl/nn/__init__.py",
+          "bytes": 1958,
+          "description": ""
+        },
+        {
+          "name": "shim/torch_scatter/__init__.py",
+          "bytes": 3120,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/LICENSE",
+          "bytes": 1092,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/__init__.py",
+          "bytes": 266,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/__init__.py",
+          "bytes": 381,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/chem_utils.py",
+          "bytes": 26034,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/denoising_utils.py",
+          "bytes": 3478,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/fingerprint.py",
+          "bytes": 1649,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/misc_utils.py",
+          "bytes": 96988,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/parallel_utils.py",
+          "bytes": 13635,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/common/splitter.py",
+          "bytes": 2676,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/iceberg/dag_data.py",
+          "bytes": 36155,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/iceberg/gen_model.py",
+          "bytes": 34864,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/iceberg/inten_model.py",
+          "bytes": 34601,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/iceberg/joint_model.py",
+          "bytes": 7968,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/magma/fragmentation.py",
+          "bytes": 28327,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/magma/run_magma.py",
+          "bytes": 23083,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/__init__.py",
+          "bytes": 378,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/dgl_graph_ops.py",
+          "bytes": 18955,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/dgl_modules.py",
+          "bytes": 23408,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/form_embedder.py",
+          "bytes": 10681,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/mol_graph.py",
+          "bytes": 10573,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/nn_utils.py",
+          "bytes": 41337,
+          "description": ""
+        },
+        {
+          "name": "src/ms_pred/nn_utils/transformer_layer.py",
+          "bytes": 30192,
+          "description": ""
+        },
+        {
+          "name": "wheels/einops-0.8.2-py3-none-any.whl.ice",
+          "bytes": 65638,
+          "description": ""
+        },
+        {
+          "name": "wheels/lightning_utilities-0.15.3-py3-none-any.whl.ice",
+          "bytes": 31906,
+          "description": ""
+        },
+        {
+          "name": "wheels/pytorch_lightning-2.6.6-py3-none-any.whl.ice",
+          "bytes": 853045,
+          "description": ""
+        },
+        {
+          "name": "wheels/rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice",
+          "bytes": 36119142,
+          "description": ""
+        },
+        {
+          "name": "wheels/torchmetrics-1.9.0-py3-none-any.whl.ice",
+          "bytes": 983384,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+      "ok": true,
+      "title": "CASMI26 Natural Product Knowledge Table",
+      "subtitle": "152,717 natural products: chemical class, organisms, scorer keys, PubChem counts",
+      "license": "Other (specified in description)",
+      "total_bytes": 136005626,
+      "current_version": 10,
+      "last_updated": "2026-10-23 18:06:50.593000",
+      "creator_name": "Dmitrii Gluzdov",
+      "description": "This table brings together 153,964 known natural products from LOTUS and NPAtlas with their chemical class, the organisms they were reported from and the number of papers describing them, keyed by the competition's scorer key; most are also in PubChem, but PubChem links only 38.4% of them to a PubMed article, while LOTUS records the source literature for 98.6%. Use it to favour known and well-documented natural products when several candidates fit a spectrum equally well, as the [data notebook](https://www.kaggle.com/code/dmitriigluzdov/casmi-26-the-data-behind-spectra-to-structures) does. It also shows which compound classes have few spectra in the competition training file: only 8.0% of these natural products have one, from 4.6% of terpenoids, the largest class, to 22.1% of carbohydrates.\n\n![Known natural products grouped by chemical pathway, with the share having competition training spectra shown in each bar.](https://raw.githubusercontent.com/Gluzdov-Dmitrii/Enveda-CASMI-2026/main/kaggle-datasets/casmi26-natural-product-knowledge-table/pathway_coverage.png)\n\n## How to use it\n\n- **Rank candidates.** Give known natural products and those with more references a small bonus. The data notebook adds +1.0 for COCONUT, LOTUS or NPAtlas membership and 0.5·ln(1 + LOTUS references) to its PubChem-channel score; the [popularity dataset](https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior) holds both as arrays aligned to its PubChem tier (`pc_np.npy`, `pc_lotus_refs.npy`).\n- **Look up a mass.** List the known natural products within a few ppm of a neutral mass, with class, organisms and references (example below).\n- **Find gaps in the training data.** Group by `np_pathway` or `np_class` and compare `in_casmi_train`: the first figure shows which classes a model has hardly seen.\n- **Check sugar losses.** `sugar_and_acyl_units/` tells which structures carry sugars and which training spectra show their losses: a hexose loss is a fairly reliable sign of a hexoside (precision 0.59 in positive and 0.71 in negative mode), acyl losses are not, and a simple ranking bonus built on them did not improve the panel.\n- **Extend a spectral library.** `external_reference_spectra/` adds 1,384 public spectra that are not near-duplicates of training spectra.\n\n## Quick start\n\nThe example reads the dataset from either supported Kaggle mount location.\n\n```python\nfrom pathlib import Path\nimport pandas as pd\nslug = 'casmi26-natural-product-knowledge-table'\nD = next(p for p in (Path('/kaggle/input/datasets/dmitriigluzdov') / slug, Path('/kaggle/input') / slug) if p.is_dir())\nnatural_products = pd.read_parquet(D / 'natural_products.parquet')\nprint(natural_products[['np_pathway', 'kingdoms', 'in_casmi_train']].head())\n```\n\nFor example, a neutral mass of 192.064476 Da from the public panel can be searched within 10 ppm [parts per million]. The three matching records include one reported from Vaccinium, Actinidia and Lotus, supported by 59 references. The rows show chemical classes, reported genera [groups of related species] and reference counts; an empty result means no match in this table, rather than proof that a candidate is not natural.\n\n```python\nneutral_mass = 192.064476\nmatches = natural_products[(natural_products.mono_mass - neutral_mass).abs() <= neutral_mass * 10e-6]\nprint(matches[['ik14', 'np_class', 'top_genera', 'n_references']].head())\n```\n\n![Known natural-product matches and other PubChem structures within 10 ppm of three measured public panel masses.](https://raw.githubusercontent.com/Gluzdov-Dmitrii/Enveda-CASMI-2026/main/kaggle-datasets/casmi26-natural-product-knowledge-table/mass_window_use.png)\n\nThe figure counts distinct source connectivity keys in each PubChem mass window; “other” means absent from this LOTUS/NPAtlas table, and does not establish biological origin.\n\n## What is inside\n\n| Main file | What it contains |\n|---|---|\n| `natural_products.parquet` | This table describes 153,964 structures, their classes, organisms, documentation and training-data coverage. |\n| `lotus_structure_genus.parquet` | This table links structures to reported genera [groups of related species] and supporting references. |\n| `natural_products.csv`, `lotus_structure_genus.csv` | These CSV copies contain the same rows for Kaggle preview and spreadsheets. |\n| `candidate_joins.parquet` | This table identifies matching rows in the public structure collections. |\n| `build_np.py`, `SUMMARY.json`, `JOIN_NOTES.json` | These files provide the build code, summary counts and explanations of changed matches. |\n| `descriptors.parquet`, `DESCRIPTOR_METHOD.json` | These files add molecular properties, a model score for natural-product likeness, ring-system summaries and counts of structures sharing a formula. |\n| `external_reference_spectra/` | 1,384 public MassBank, MoNA and GNPS reference spectra of 782 structures that are not near-duplicates of training spectra (110 of the structures have no training spectrum at all), with each record's source and licence. |\n| `sugar_and_acyl_units/` | Counts of O-glycosidic sugars (hexose, deoxyhexose, pentose, uronic acid), hexose–deoxyhexose disaccharides, acyl esters (galloyl, caffeoyl, feruloyl, sinapoyl, malonyl), sulfate and phosphate for every structure of this table and of the public candidate pool, and the sugar and acyl losses observed in each of the 2,539,608 training spectra, with the rules and checks. |\n\nEach main-table row represents an InChIKey connectivity block [the first 14 InChIKey characters, identifying atom connections without their spatial arrangement]. The separate scorer key follows the competition’s structure-standardisation rule. Only 8.0% of the records have a competition training spectrum, so the table is useful for studying molecules without that reference evidence.\n\nThe candidate [a possible molecular answer] joins point into the pool [the public training/natural-product collection], the PubChem tier [the mass-sorted PubChem collection] and PubChemLite. The original membership flags are retained; the new explicit joins differ for one record, which is listed rather than silently changed.\n\nColumn definitions, build steps and validation are in `TECHNICAL_NOTES.md`.\n\n## How it was made\n\nLOTUS and NPAtlas provide broad open natural-product coverage with organism and literature links; COCONUT structures are already in the candidate pool. The build merges the LOTUS frozen release of 2026-04-13 with NPAtlas v2024_09 (retrieved 2026-09-30 and checked again on 2026-10-20). RDKit [software for working with molecular structures] recalculates the structures, formulas, masses and competition scorer keys. PubChem supplies documentation counts, and the public candidate collection and validation assignments supply coverage flags. The candidate joins make matches to each collection explicit while preserving the original table.\n\n## Updates\n\n- **2026-10-20, second update:** Moved to the LOTUS frozen release of 2026-04-13: 153,964 structures (2,569 added, 1,322 removed), refreshed organisms, references and classes, and 25 corrected scorer keys; added sugar and acyl unit counts and observed losses (`sugar_and_acyl_units/`).\n- **2026-10-20:** Added public reference spectra not present in the competition training file; the training file already contains 99.4% of the eligible public MassBank, MoNA, GNPS and MSnLib records.\n- **2026-10-19, second update:** Added molecular descriptors, natural-product likeness, ring-system summaries and formula ambiguity counts; restored the two CSV views and the build script, which were missing from the previous version.\n- **2026-10-19:** Added explicit candidate matches and source checks.\n\n## Licence and credits\n\nThe LOTUS frozen export of 2026-04-13 on [Zenodo](https://doi.org/10.5281/zenodo.19360665) is CC BY 4.0; credit the [LOTUS initiative](https://lotus.naturalproducts.net/) and [Rutz et al., eLife 2022](https://doi.org/10.7554/eLife.70780). NPAtlas is [CC BY-NC 4.0](https://www.npatlas.org/download); cite [van Santen et al., Nucleic Acids Research 2022](https://doi.org/10.1093/nar/gkab941) wherever the `npatlas_*` columns are used. The compilation follows the most restrictive component terms: **non-commercial use with attribution**. Retain snapshot-specific source and competition-derived restrictions.\n\nChemical pathway, superclass and class labels come from [NPClassifier, Kim et al., 2021](https://doi.org/10.1021/acs.jnatprod.1c00399), distributed with LOTUS. Documentation comes from [PubChem](https://pubchem.ncbi.nlm.nih.gov/), U.S. National Library of Medicine; cite [Kim et al., PubChem 2025 update](https://doi.org/10.1093/nar/gkae1059) and retain source-specific rights. Pool membership refers to [Ahmed Berat Özer’s training/COCONUT collection](https://www.kaggle.com/datasets/ahmedberatozer/casmi26-v2-pool); training membership refers to Enveda’s competition data. No competition spectra or test data are included.\n\nDescriptor calculations use RDKit (BSD 3-Clause) and the [Ertl et al. natural-product likeness model](https://doi.org/10.1021/ci700286x).\n\nThe external reference spectra come from MassBank (MassBank-data release 2026.03; MassBank contributors), MoNA (Fiehn Lab, UC Davis, and original submitters) and GNPS (contributing laboratories and submitters); record-level licences (CC BY 4.0, CC0 1.0) and original attributions are kept with every spectrum and summarised in `external_reference_spectra/LICENCES.md`.\n",
+      "files": [
+        {
+          "name": "CHANGED_FILES.json",
+          "bytes": 3803,
+          "description": ""
+        },
+        {
+          "name": "DESCRIPTOR_METHOD.json",
+          "bytes": 3694,
+          "description": ""
+        },
+        {
+          "name": "FILE_DESCRIPTIONS.json",
+          "bytes": 1499,
+          "description": ""
+        },
+        {
+          "name": "JOIN_NOTES.json",
+          "bytes": 1397,
+          "description": ""
+        },
+        {
+          "name": "LOTUS_REFRESH.json",
+          "bytes": 14743,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_20261019.json",
+          "bytes": 3204,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_20261019_2.json",
+          "bytes": 1103,
+          "description": ""
+        },
+        {
+          "name": "MANIFEST_20261020.json",
+          "bytes": 1953,
+          "description": ""
+        },
+        {
+          "name": "README.md",
+          "bytes": 10938,
+          "description": ""
+        },
+        {
+          "name": "SOURCE_CHECK_20261019.md",
+          "bytes": 1351,
+          "description": ""
+        },
+        {
+          "name": "SUMMARY.json",
+          "bytes": 486,
+          "description": ""
+        },
+        {
+          "name": "TECHNICAL_NOTES.md",
+          "bytes": 36249,
+          "description": ""
+        },
+        {
+          "name": "VALIDATION_20261019.json",
+          "bytes": 2174,
+          "description": ""
+        },
+        {
+          "name": "build_np.py",
+          "bytes": 8965,
+          "description": ""
+        },
+        {
+          "name": "candidate_joins.parquet",
+          "bytes": 4468200,
+          "description": ""
+        },
+        {
+          "name": "descriptors.parquet",
+          "bytes": 5679231,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/DOWNLOADS.csv",
+          "bytes": 12279,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/INTEGRATION.json",
+          "bytes": 4032,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/LICENCES.md",
+          "bytes": 4467,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/SOURCE_MANIFESTS.json",
+          "bytes": 27651,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/external_candidate_additions.parquet",
+          "bytes": 13047,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/external_delta.parquet",
+          "bytes": 4607296,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/external_record_quality.parquet",
+          "bytes": 94211,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/external_scorer_sid_links.parquet",
+          "bytes": 36920,
+          "description": ""
+        },
+        {
+          "name": "external_reference_spectra/external_structure_coverage.parquet",
+          "bytes": 43715,
+          "description": ""
+        },
+        {
+          "name": "lotus_structure_genus.csv",
+          "bytes": 15679755,
+          "description": ""
+        },
+        {
+          "name": "lotus_structure_genus.parquet",
+          "bytes": 2513093,
+          "description": ""
+        },
+        {
+          "name": "natural_products.csv",
+          "bytes": 41057714,
+          "description": ""
+        },
+        {
+          "name": "natural_products.parquet",
+          "bytes": 9575768,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/ANNOTATION_METHOD.json",
+          "bytes": 522,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/FILE_DESCRIPTIONS.json",
+          "bytes": 31479,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/FRAGMENT_METHOD.json",
+          "bytes": 1574,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/GRAPH_METHOD.json",
+          "bytes": 947,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/MEASUREMENT_SUMMARY.json",
+          "bytes": 1616,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/METHOD_CREDITS.json",
+          "bytes": 1562,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/PARITY_SENSITIVITY_METHOD.json",
+          "bytes": 820,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/PROVENANCE.json",
+          "bytes": 2137,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/STRUCTURE_ENUMERATION.json",
+          "bytes": 965,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/additional_measurements_v25.json",
+          "bytes": 1523,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/adduct_census.csv",
+          "bytes": 5256,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/annotation_by_energy.csv",
+          "bytes": 2370,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/annotation_summary.csv",
+          "bytes": 1132,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/bonds.csv",
+          "bytes": 17201,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/collections.csv",
+          "bytes": 299,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/electron_parity_by_energy.csv",
+          "bytes": 2866,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/electron_parity_sensitivity.csv",
+          "bytes": 13901,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/element_comparison_v25.csv",
+          "bytes": 1593,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/element_count_distribution.csv",
+          "bytes": 28774,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/element_groups.csv",
+          "bytes": 2433,
+          "description": ""
+        },
+        {
+          "name": "spectra_chemistry/element_table_v25.md",
+          "bytes": 1047,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    },
+    "kvswim/frigidckpts-casmi26": {
+      "ok": true,
+      "title": "FRIGID Checkpoints CASMI26",
+      "subtitle": "",
+      "license": "Unknown",
+      "total_bytes": 2880967509,
+      "current_version": 1,
+      "last_updated": "2026-10-03 21:47:18.807000",
+      "creator_name": "kvswim",
+      "description": "FRIGID pretrained checkpoints for CASMI 2026 M4 generation channel: DLM.ckpt (249.5M BERT-896, formula+fingerprint cross-attention), mist_canopus.pt (22.6M MIST encoder), mist_msg.pt (28.5M MIST encoder MSG variant). Source: Zenodo 19685145, md5 1059c193b5f3dd7034079076e943389b.",
+      "files": [
+        {
+          "name": "DLM.ckpt",
+          "bytes": 2676432167,
+          "description": ""
+        },
+        {
+          "name": "mist_canopus.pt",
+          "bytes": 90329204,
+          "description": ""
+        },
+        {
+          "name": "mist_msg.pt",
+          "bytes": 114206138,
+          "description": ""
+        }
+      ],
+      "referencing_kernels": []
+    }
+  },
+  "kernels": {
+    "zhuating/enveda-075-e180121-v80-source-held": {
+      "ok": true,
+      "title": "enveda-075-e180121-v80-source-held",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "taeyangg4/casmi26-fr3to25-clean",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "bgunshui/casmi26-scorer-v2-model",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "sanpier/catalogue-experiment-saner",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "popwenman/casmi26-scorer-train-v80",
+        ""
+      ],
+      "output_files": [
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.2.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.3.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.4.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/parallax_public_provenance.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/probe_core2.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "acquisition_bridge_seal.json",
+          "has_url": true
+        },
+        {
+          "file_name": "apex_extlib_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "aprior_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "baseline_submission.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "bootstrap.log",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_candidate_inputs.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e180x_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "effective_query_spectra.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/casmi_engine.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv_fp.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/casmi_engine.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/eng_runner.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv_fp.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "execution_receipt.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_p2w9hel6/spec_it.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_p2w9hel6/spec_meta.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_p2w9hel6/spec_mz.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_p2w9hel6/spec_off.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "four_inner_reference.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_reference_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_source_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "fr3to25_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "frag_rescore.py",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_candidate_evidence.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_run_info.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_in.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_out.json",
+          "has_url": true
+        }
+      ]
+    },
+    "ccjjllt/enveda-075-e18096-v80-source-held": {
+      "ok": true,
+      "title": "enveda-075-e18096-v80-source-held",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "taeyangg4/casmi26-fr3to25-clean",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "bgunshui/casmi26-scorer-v2-model",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "sanpier/catalogue-experiment-saner",
+        "ccjjllt/enveda-075-e18096-v80-acquisition-bridge",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "popwenman/casmi26-scorer-train-v80"
+      ],
+      "output_files": [
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.2.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.3.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.4.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/parallax_public_provenance.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/probe_core2.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "acquisition_bridge_seal.json",
+          "has_url": true
+        },
+        {
+          "file_name": "apex_extlib_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "aprior_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "baseline_submission.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "bootstrap.log",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_candidate_inputs.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e180x_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "effective_query_spectra.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/casmi_engine.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv_fp.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/casmi_engine.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/eng_runner.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv_fp.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "execution_receipt.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_1_ovq1tp/spec_it.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_1_ovq1tp/spec_meta.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_1_ovq1tp/spec_mz.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_1_ovq1tp/spec_off.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "four_inner_reference.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_reference_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_source_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "fr3to25_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "frag_rescore.py",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_candidate_evidence.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_run_info.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_in.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_out.json",
+          "has_url": true
+        }
+      ]
+    },
+    "qingyu1232/enveda-075-pluskal-v80-source-held": {
+      "ok": true,
+      "title": "enveda-075-pluskal-v80-source-held",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "taeyangg4/casmi26-fr3to25-clean",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "bgunshui/casmi26-scorer-v2-model",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "sanpier/catalogue-experiment-saner",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "popwenman/casmi26-scorer-train-v80",
+        ""
+      ],
+      "output_files": [
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.2.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.3.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.4.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/parallax_public_provenance.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/probe_core2.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "acquisition_bridge_seal.json",
+          "has_url": true
+        },
+        {
+          "file_name": "apex_extlib_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "aprior_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "baseline_submission.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "bootstrap.log",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_candidate_inputs.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e180x_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "effective_query_spectra.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/casmi_engine.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv_fp.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/casmi_engine.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/eng_runner.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv_fp.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "execution_receipt.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_kdaqnxlw/spec_it.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_kdaqnxlw/spec_meta.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_kdaqnxlw/spec_mz.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_kdaqnxlw/spec_off.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "four_inner_reference.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_reference_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_source_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "fr3to25_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "frag_rescore.py",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_candidate_evidence.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_run_info.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_in.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_out.json",
+          "has_url": true
+        }
+      ]
+    },
+    "jiyujia/enveda-075-riken-pc-guard-v80-archive": {
+      "ok": true,
+      "title": "enveda-075-riken-pc-guard-v80-archive",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "taeyangg4/casmi26-fr3to25-clean",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "bgunshui/casmi26-scorer-v2-model",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "sanpier/catalogue-experiment-saner",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "popwenman/casmi26-scorer-train-v80",
+        "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge"
+      ],
+      "output_files": [
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.2.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.3.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.4.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/parallax_public_provenance.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/probe_core2.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "acquisition_bridge_seal.json",
+          "has_url": true
+        },
+        {
+          "file_name": "apex_extlib_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "aprior_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "baseline_submission.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "bootstrap.log",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_candidate_inputs.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e180x_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "effective_query_spectra.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/casmi_engine.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv_fp.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/casmi_engine.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/eng_runner.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv_fp.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "execution_receipt.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_9nts0ljj/spec_it.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_9nts0ljj/spec_meta.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_9nts0ljj/spec_mz.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "external_reference_9nts0ljj/spec_off.npy",
+          "has_url": true
+        },
+        {
+          "file_name": "four_inner_reference.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_reference_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_source_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "fr3to25_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "frag_rescore.py",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_candidate_evidence.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_run_info.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_in.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_out.json",
+          "has_url": true
+        }
+      ]
+    },
+    "ccjjllt/enveda-075-0511-mb110-native-top5": {
+      "ok": true,
+      "title": "enveda-075-0511-mb110-native-top5",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "taeyangg4/casmi26-fr3to25-clean",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "bgunshui/casmi26-scorer-v2-model",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "sanpier/catalogue-experiment-saner",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "popwenman/casmi26-scorer-train-v80"
+      ],
+      "output_files": [
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.2.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.3.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.4.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._emit_components-81.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._enumerate-108.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.1.nbc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore._find-74.py313.nbi",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/frag_rescore.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/parallax_public_provenance.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "__pycache__/probe_core2.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "apex_extlib_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "aprior_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "baseline_submission.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "bootstrap.log",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "candidate_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_candidate_inputs.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e004_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "e180x_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "effective_query_spectra.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/casmi_engine.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/__pycache__/pv_fp.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/casmi_engine.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/eng_runner.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng/pv_fp.py",
+          "has_url": true
+        },
+        {
+          "file_name": "eng_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "execution_receipt.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_audit_factorial.json",
+          "has_url": true
+        },
+        {
+          "file_name": "experiment_verification.json",
+          "has_url": true
+        },
+        {
+          "file_name": "final_native_top5_production_receipt.json",
+          "has_url": true
+        },
+        {
+          "file_name": "final_top5_c41_provenance.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_inner_reference.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_reference_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "four_source_lists.json",
+          "has_url": true
+        },
+        {
+          "file_name": "fr3to25_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "frag_rescore.py",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_candidate_evidence.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "frozen_run_info.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_in.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_out.json",
+          "has_url": true
+        },
+        {
+          "file_name": "gl_work/gl_out.json.meta.json",
+          "has_url": true
+        },
+        {
+          "file_name": "ice_site/.ice_site_ok",
+          "has_url": true
+        },
+        {
+          "file_name": "ice_site/einops-0.8.2.dist-info/INSTALLER",
+          "has_url": true
+        }
+      ]
+    },
+    "qingyu1232/enveda-075-scorer-v90-benchmark": {
+      "ok": true,
+      "title": "enveda-075-scorer-v90-benchmark",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "aryanawasthiteykik/casmi26-e180-not-in-train",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "jiyujia/enveda-075b-external-massbank-202611",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit",
+        "jiyujia/enveda-075-native-head-training-roster-labels",
+        "ccjjllt/enveda-075-e18096-v80-source-held",
+        "zhuating/enveda-075-e180121-v80-source-held"
+      ],
+      "output_files": [
+        {
+          "file_name": "v90_benchmark/benchmark_result.json",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/best_validation_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/config_used.json",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/data_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/features_v90.py",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/model_v90.py",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/training_history.json",
+          "has_url": true
+        },
+        {
+          "file_name": "v90_benchmark/v80_repro_best.pt",
+          "has_url": true
+        }
+      ]
+    },
+    "qingyu1232/enveda-075-mb110-c34-normalized-reservoir": {
+      "ok": false,
+      "error": "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel"
+    },
+    "jiyujia/enveda-075-native-head-training-roster-labels": {
+      "ok": true,
+      "title": "enveda-075-native-head-training-roster-labels",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "",
+        "",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit",
+        "jiyujia/enveda-075-cr1-official-train-inventory",
+        ""
+      ],
+      "output_files": [
+        {
+          "file_name": "native_head_training_labels.json",
+          "has_url": true
+        },
+        {
+          "file_name": "native_head_training_labels_seal.json",
+          "has_url": true
+        }
+      ]
+    },
+    "jiyujia/enveda-075-riken-pc-guard-blind-score": {
+      "ok": true,
+      "title": "enveda-075-riken-pc-guard-blind-score",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        "jiyujia/enveda-075-riken-cross-source-library",
+        "jiyujia/enveda-075-riken-fp-uniq-freeze",
+        "jiyujia/enveda-075-riken-pc-guard-identity-audit",
+        "jiyujia/enveda-075-riken-pc-guard-acquisition-bridge",
+        "jiyujia/enveda-075-riken-pc-guard-v80-archive"
+      ],
+      "output_files": [
+        {
+          "file_name": "pc_guard_blind_result.json",
+          "has_url": true
+        },
+        {
+          "file_name": "pc_guard_blind_score_rows.csv",
+          "has_url": true
+        }
+      ]
+    },
+    "jiyujia/enveda-075b-external-massbank-202611": {
+      "ok": true,
+      "title": "enveda-075b-external-massbank-202611",
+      "current_version": 1,
+      "is_private": true,
+      "dataset_data_sources": [
+        "nahidhossainredom/casmi26-massspecgym",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [
+        ""
+      ],
+      "output_files": [
+        {
+          "file_name": "heldout_structures.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "labels.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "panel.json",
+          "has_url": true
+        },
+        {
+          "file_name": "pipeline_queries.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "queries.parquet",
+          "has_url": true
+        }
+      ]
+    },
+    "popwenman/casmi26-scorer-train-v80": {
+      "ok": true,
+      "title": "CASMI26 scorer train v80",
+      "current_version": 1,
+      "is_private": false,
+      "dataset_data_sources": [
+        "sanpier/casmi-spectrum-model-v1",
+        "metric/rdkit-2026-3-3-wheel"
+      ],
+      "kernel_data_sources": [],
+      "output_files": [
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/best_validation_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/config_used.json",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/data_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/features.py",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/final_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/last_validation_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/model.py",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/refit_history.json",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/training_history.json",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/training_result.json",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/validation_candidates.npz",
+          "has_url": true
+        },
+        {
+          "file_name": "casmi_spectrum_model_ours_v80/validation_predictions.csv",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/README.txt",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/__pycache__/features.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/__pycache__/model.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/__pycache__/prepare.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/__pycache__/train.cpython-313.pyc",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/best_validation_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/config.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/data_audit.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/environment.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/features.py",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/final_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/inference.py",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/last_validation_model.pt",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/model.py",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/molecules.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/prepare.py",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/refit_history.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/runtime_test.py",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/sha256.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/spectrum_split_manifest.parquet",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/train.py",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/training_history.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/training_result.json",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/validation_candidates.npz",
+          "has_url": true
+        },
+        {
+          "file_name": "kit_staged/validation_predictions.csv",
+          "has_url": true
+        }
+      ]
+    }
+  },
+  "search_kernels": {
+    "mist-msg": [
+      {
+        "ref": "dmitriigluzdov/casmi-26-from-spectra-to-structures",
+        "title": "CASMI 26: From Spectra to Structures",
+        "author": "Dmitrii Gluzdov",
+        "last_run_time": "2026-10-21 14:37:15.207000",
+        "total_votes": 183
+      },
+      {
+        "ref": "foysalemonshanto/enveda-casmi-2026-fast-spectral-cosine-baseline",
+        "title": "Enveda CASMI 2026 - Fast Spectral Cosine Baseline",
+        "author": "FOYSAL",
+        "last_run_time": "2026-09-16 05:23:26.443000",
+        "total_votes": 4
+      },
+      {
+        "ref": "bhuvneshrichhariya/casmi26-from-spectra",
+        "title": "casmi26-from-spectra",
+        "author": "Bhuvnesh Richhariya",
+        "last_run_time": "2026-10-23 18:32:57.903000",
+        "total_votes": 1
+      },
+      {
+        "ref": "lszlst/casmi26-b431-denovo",
+        "title": "casmi26-b431-denovo",
+        "author": "Sutee",
+        "last_run_time": "2026-10-09 04:02:30.887000",
+        "total_votes": 0
+      },
+      {
+        "ref": "anatoliyf/casmi-26-from-spectra-to-structures",
+        "title": "CASMI 26: From Spectra to Structures",
+        "author": "AnatoliyF",
+        "last_run_time": "2026-11-07 15:41:07.850000",
+        "total_votes": 0
+      },
+      {
+        "ref": "swx7ppj/casmi26-spectra-to-structures",
+        "title": "Casmi26 spectra to structures",
+        "author": "SW/X7PPJ",
+        "last_run_time": "2026-11-24 21:26:40.690000",
+        "total_votes": 0
+      },
+      {
+        "ref": "",
+        "title": "[Private Notebook]",
+        "author": "",
+        "last_run_time": "2010-04-01 00:00:00",
+        "total_votes": 0
+      },
+      {
+        "ref": "gbmorris1/casmi-dg464",
+        "title": "casmi dg464",
+        "author": "Grant Morris",
+        "last_run_time": "2026-10-23 14:17:59.843000",
+        "total_votes": 0
+      },
+      {
+        "ref": "mikoajkida/casmi26-np-first-runtime-hybrid",
+        "title": "casmi26 np_first runtime hybrid",
+        "author": "Mikołaj Kida",
+        "last_run_time": "2026-11-22 19:54:27.613000",
+        "total_votes": 0
+      },
+      {
+        "ref": "mohammedafreedpasha/casmi26-top-tier-iceberg-glacier",
+        "title": "casmi26-top-tier-iceberg-glacier",
+        "author": "Afreed",
+        "last_run_time": "2026-10-04 08:22:19.830000",
+        "total_votes": 0
+      }
+    ],
+    "jestr": [
+      {
+        "ref": "dmitriigluzdov/casmi-26-from-spectra-to-structures",
+        "title": "CASMI 26: From Spectra to Structures",
+        "author": "Dmitrii Gluzdov",
+        "last_run_time": "2026-10-21 14:37:15.207000",
+        "total_votes": 183
+      },
+      {
+        "ref": "voidhydra/casmi26-v512-jestr",
+        "title": "casmi26 v512 jestr",
+        "author": "VoidHydra",
+        "last_run_time": "2026-12-01 03:34:54.677000",
+        "total_votes": 0
+      },
+      {
+        "ref": "yoikoarmor/casmi2026-b2-full-v2-22efc92b",
+        "title": "CASMI2026 B2 Full v2 22efc92b",
+        "author": "yoikoarmor",
+        "last_run_time": "2026-10-14 03:05:29.533000",
+        "total_votes": 0
+      },
+      {
+        "ref": "bhuvneshrichhariya/casmi26-from-spectra",
+        "title": "casmi26-from-spectra",
+        "author": "Bhuvnesh Richhariya",
+        "last_run_time": "2026-10-23 18:32:57.903000",
+        "total_votes": 1
+      },
+      {
+        "ref": "ekleezhya/casmi26-apex-upgrade-v13",
+        "title": "casmi26 apex upgrade v13",
+        "author": "e3k",
+        "last_run_time": "2026-12-02 06:52:20.153000",
+        "total_votes": 0
+      },
+      {
+        "ref": "anatoliyf/casmi-26-from-spectra-to-structures",
+        "title": "CASMI 26: From Spectra to Structures",
+        "author": "AnatoliyF",
+        "last_run_time": "2026-11-07 15:41:07.850000",
+        "total_votes": 0
+      },
+      {
+        "ref": "",
+        "title": "[Private Notebook]",
+        "author": "",
+        "last_run_time": "2010-04-01 00:00:00",
+        "total_votes": 0
+      },
+      {
+        "ref": "gbmorris1/casmi-dg464",
+        "title": "casmi dg464",
+        "author": "Grant Morris",
+        "last_run_time": "2026-10-23 14:17:59.843000",
+        "total_votes": 0
+      },
+      {
+        "ref": "mikoajkida/casmi26-np-first-runtime-hybrid",
+        "title": "casmi26 np_first runtime hybrid",
+        "author": "Mikołaj Kida",
+        "last_run_time": "2026-11-22 19:54:27.613000",
+        "total_votes": 0
+      },
+      {
+        "ref": "swx7ppj/casmi26-spectra-to-structures",
+        "title": "Casmi26 spectra to structures",
+        "author": "SW/X7PPJ",
+        "last_run_time": "2026-11-24 21:26:40.690000",
+        "total_votes": 0
+      }
+    ],
+    "frigid": [
+      {
+        "ref": "goodpjw2008/enveda-casmi-parent-spectra-ice-gl-lb-0-513",
+        "title": "Enveda CASMI | Parent Spectra + ICE/GL | LB 0.513",
+        "author": "goodpjw2008",
+        "last_run_time": "2026-12-02 05:08:30.280000",
+        "total_votes": 97
+      },
+      {
+        "ref": "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence",
+        "title": "CASMI26 LB 0.512 | Parent-Spectrum Evidence",
+        "author": "Ishan Karnick",
+        "last_run_time": "2026-11-30 03:48:56.527000",
+        "total_votes": 132
+      },
+      {
+        "ref": "mathleteutd/casmi26-parent-spectra-forward-model-isomers",
+        "title": "CASMI26 | Parent Spectra + Forward-Model Isomers",
+        "author": "Rohan",
+        "last_run_time": "2026-12-01 04:53:26.837000",
+        "total_votes": 101
+      },
+      {
+        "ref": "riochiang/casmi26-silver-0492-frigid-consensus",
+        "title": "casmi26 silver 0492 frigid consensus",
+        "author": "YUANHAO JIANG",
+        "last_run_time": "2026-11-17 00:05:58.647000",
+        "total_votes": 2
+      },
+      {
+        "ref": "haideptry/casmi26-fast-v17-frigid-bench",
+        "title": "CASMI26 Fast V17 FRIGID Bench",
+        "author": "haideptry",
+        "last_run_time": "2026-09-20 14:26:30.417000",
+        "total_votes": 1
+      },
+      {
+        "ref": "haideptry/casmi26-v24-frigid-gated-sota",
+        "title": "CASMI26 V24 FRIGID Gated SOTA",
+        "author": "haideptry",
+        "last_run_time": "2026-09-20 14:41:29.840000",
+        "total_votes": 1
+      },
+      {
+        "ref": "voidhydra/casmi26-frigid510",
+        "title": "casmi26 frigid510",
+        "author": "VoidHydra",
+        "last_run_time": "2026-11-29 10:35:12.853000",
+        "total_votes": 2
+      },
+      {
+        "ref": "gloriachen0816/casmi26-0510-frigid",
+        "title": "CASMI26 0510 frigid",
+        "author": "Siyuan Chen",
+        "last_run_time": "2026-11-17 05:04:29.350000",
+        "total_votes": 0
+      },
+      {
+        "ref": "riochiang/casmi26-silver-0492-frigid",
+        "title": "casmi26 silver 0492 frigid",
+        "author": "YUANHAO JIANG",
+        "last_run_time": "2026-11-16 17:56:02.883000",
+        "total_votes": 0
+      },
+      {
+        "ref": "kchuang/casmi26-e230-frigid-v5",
+        "title": "casmi26 e230 frigid v5",
+        "author": "Kuan-Chieh Huang",
+        "last_run_time": "2026-11-20 06:41:37.867000",
+        "total_votes": 0
+      }
+    ],
+    "open-msms": [
+      {
+        "ref": "bill123987/extlib-bench2-1111",
+        "title": "extlib bench2 1111",
+        "author": "bill123987",
+        "last_run_time": "2026-11-11 08:54:36.203000",
+        "total_votes": 0
+      },
+      {
+        "ref": "easonyanyan/casmi26-v50-multice-rank1-rescue",
+        "title": "CASMI26 V50 MultiCE Rank1 Rescue",
+        "author": "easonyanyan",
+        "last_run_time": "2026-11-08 00:33:16.433000",
+        "total_votes": 0
+      },
+      {
+        "ref": "guhongbin/casmi26-v586-eason50rr",
+        "title": "casmi26 v586 eason50rr",
+        "author": "Hongbin Gu",
+        "last_run_time": "2026-11-09 00:43:23.297000",
+        "total_votes": 0
+      }
+    ],
+    "coconut": [
+      {
+        "ref": "haideptry/enveda-casmi-2026-fast-spectral-cosine-baseline",
+        "title": "Enveda CASMI 2026 - Fast Spectral Cosine Baseline",
+        "author": "haideptry",
+        "last_run_time": "2026-09-17 02:16:42.693000",
+        "total_votes": 304
+      },
+      {
+        "ref": "dmitriigluzdov/casmi-26-from-spectra-to-structures",
+        "title": "CASMI 26: From Spectra to Structures",
+        "author": "Dmitrii Gluzdov",
+        "last_run_time": "2026-10-21 14:37:15.207000",
+        "total_votes": 183
+      },
+      {
+        "ref": "dmitriigluzdov/casmi-26-the-data-behind-spectra-to-structures",
+        "title": "CASMI 26: The Data Behind Spectra to Structures",
+        "author": "Dmitrii Gluzdov",
+        "last_run_time": "2026-10-28 06:23:11.877000",
+        "total_votes": 212
+      },
+      {
+        "ref": "beraterolelk/0-336-sota-enveda-casmi26-analog-ranker",
+        "title": "⚡ [0.336+ SOTA] Enveda CASMI26 Analog Ranker",
+        "author": "Berat Erol ÇELİK",
+        "last_run_time": "2026-10-18 15:01:21.827000",
+        "total_votes": 84
+      },
+      {
+        "ref": "pablodiegoo/enveda-casmi26-starter-notebook",
+        "title": "Enveda CASMI26 Starter Notebook",
+        "author": "Pablo Diego Pereira",
+        "last_run_time": "2026-11-24 08:51:25.537000",
+        "total_votes": 160
+      },
+      {
+        "ref": "flexonafft/casmi26-public-baseline-adaptation-experiments",
+        "title": "CASMI26: Public Baseline Adaptation & Experiments",
+        "author": "Igor Zharov",
+        "last_run_time": "2026-10-12 13:56:21.393000",
+        "total_votes": 150
+      },
+      {
+        "ref": "wangpenghua/casmi26-v29-fusion-pop-glmh",
+        "title": "casmi26 v29 fusion pop glmh",
+        "author": "wang penghua",
+        "last_run_time": "2026-10-02 16:25:08.273000",
+        "total_votes": 93
+      },
+      {
+        "ref": "canqiang/casmi26-e006-window-40-ice-fallback-true",
+        "title": "CASMI26 E006 Window 40 ICE Fallback True",
+        "author": "Xander",
+        "last_run_time": "2026-10-10 06:52:19.067000",
+        "total_votes": 127
+      },
+      {
+        "ref": "bobthebot369/enveda-casmi-2026-v18-sovereign-zenith",
+        "title": "Enveda CASMI 2026 V18 Sovereign Zenith",
+        "author": "BobtheBot369",
+        "last_run_time": "2026-10-05 22:49:47.723000",
+        "total_votes": 107
+      },
+      {
+        "ref": "prvsiyan/analog-propagation-casmi-2026-baseline",
+        "title": "Analog Propagation - CASMI 2026 baseline",
+        "author": "prvsiyan",
+        "last_run_time": "2026-11-12 23:15:34.893000",
+        "total_votes": 213
+      }
+    ],
+    "chebi-lmsd": [
+      {
+        "ref": "dmitriigluzdov/casmi-26-the-data-behind-spectra-to-structures",
+        "title": "CASMI 26: The Data Behind Spectra to Structures",
+        "author": "Dmitrii Gluzdov",
+        "last_run_time": "2026-10-28 06:23:11.877000",
+        "total_votes": 212
+      },
+      {
+        "ref": "dmitriigluzdov/casmi-26-from-spectra-to-structures",
+        "title": "CASMI 26: From Spectra to Structures",
+        "author": "Dmitrii Gluzdov",
+        "last_run_time": "2026-10-21 14:37:15.207000",
+        "total_votes": 183
+      },
+      {
+        "ref": "ahmedberatozer/casmi26-v13-chebi-lmsd",
+        "title": "casmi26-v13-chebi-lmsd",
+        "author": "Ahmed Berat Özer",
+        "last_run_time": "2026-10-17 15:33:23.290000",
+        "total_votes": 4
+      },
+      {
+        "ref": "saddamaditya/forensics-lab-the-apex-dossier-lb-0-442-sota",
+        "title": "Forensics Lab: The Apex Dossier (LB 0.442+ SOTA)",
+        "author": "Maman Salto",
+        "last_run_time": "2026-10-16 02:30:38.753000",
+        "total_votes": 73
+      },
+      {
+        "ref": "evgendvorkin/enveda-casmi-2026",
+        "title": "Enveda CASMI 2026",
+        "author": "Дворкин Евгений Владимирович",
+        "last_run_time": "2026-10-23 14:02:57.717000",
+        "total_votes": 232
+      },
+      {
+        "ref": "guhongbin/casmi26-v465-v15-pop015",
+        "title": "casmi26 v465 v15 pop015",
+        "author": "Hongbin Gu",
+        "last_run_time": "2026-10-18 17:41:15.890000",
+        "total_votes": 80
+      },
+      {
+        "ref": "seyitkaangunes/casmi26-e006-n1a-cc-by-chebi-lb-0-452",
+        "title": "CASMI26 | E006 + N1A + CC BY ChEBI | LB 0.452",
+        "author": "Seyit kaan Gunes",
+        "last_run_time": "2026-10-17 16:34:33.653000",
+        "total_votes": 38
+      },
+      {
+        "ref": "easonyanyan/casmi26-v22-rel150-e2r2-clean",
+        "title": "CASMI26 V22 Rel150 E2R2 Clean",
+        "author": "easonyanyan",
+        "last_run_time": "2026-10-15 23:09:34.853000",
+        "total_votes": 51
+      },
+      {
+        "ref": "ahmedberatozer/casmi26-v14-pubchemlite",
+        "title": "casmi26-v14-pubchemlite",
+        "author": "Ahmed Berat Özer",
+        "last_run_time": "2026-10-18 08:10:16.147000",
+        "total_votes": 42
+      },
+      {
+        "ref": "denpugovkin/casmi-2026-protected-tail-explained-peaks",
+        "title": "CASMI 2026 | Protected Tail, Explained Peaks",
+        "author": "Den Pugovkin",
+        "last_run_time": "2026-10-31 09:33:20.587000",
+        "total_votes": 45
+      }
+    ]
+  },
+  "owner_datasets": {}
+}
