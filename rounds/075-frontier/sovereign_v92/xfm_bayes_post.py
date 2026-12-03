@@ -94,6 +94,181 @@ def apply_post_pipeline_xfm_tanh2(
     }
 
 
+def _bounded_tanh2_list(vals: list[float | None]) -> list[float] | None:
+    if not vals or any(v is None or not math.isfinite(float(v)) for v in vals):
+        return None
+    arr = np.asarray([float(v) for v in vals], dtype=np.float64)
+    sd = float(arr.std(ddof=0))
+    if not math.isfinite(sd) or sd <= 1e-8:
+        return None
+    z = (arr - float(arr.mean())) / sd
+    return [float(2.0 * math.tanh(0.5 * zi)) for zi in z]
+
+
+def _bounded_tanh2_subset(vals: list[float]) -> list[float]:
+    if len(vals) < 2:
+        return [0.0 for _ in vals]
+    arr = np.asarray(vals, dtype=np.float64)
+    sd = float(arr.std(ddof=0))
+    if not math.isfinite(sd) or sd <= 1e-8:
+        return [0.0 for _ in vals]
+    z = (arr - float(arr.mean())) / sd
+    return [float(2.0 * math.tanh(0.5 * zi)) for zi in z]
+
+
+def apply_unified_xfm_bayes(
+    top25_plus: list[str],
+    top25_minus: list[str],
+    formulas_list: list[str],
+    library_max: float,
+    apex_hit: bool = False,
+    v1_scores: dict[str, float] | None = None,
+    v2_scores: dict[str, float] | None = None,
+    ice_m: dict[str, float] | None = None,
+    gl_m: dict[str, float] | None = None,
+    eta: float = 0.0,
+    rho: float = 0.0,
+    r1_margin: float = math.log(2.0),
+    tau_lib: float = 0.80,
+) -> tuple[list[str], dict[str, Any]]:
+    """Codex Formula #1: exact mass-conserving discriminative + forward-physics cross-formula Bayes."""
+    n = len(top25_plus)
+    if n < 2 or float(library_max or 0.0) >= float(tau_lib) or bool(apex_hit):
+        return list(top25_plus), {"protected": True, "changed": False, "r1_changed": False, "phys_covered": False}
+    if len(formulas_list) != n:
+        return list(top25_plus), {
+            "protected": False,
+            "skipped": "length_mismatch",
+            "changed": False,
+            "r1_changed": False,
+            "phys_covered": False,
+        }
+
+    # h^+ from post-29b list top25_plus
+    raw_hp = np.asarray([1.0 / (i + 1.0) for i in range(n)], dtype=np.float64)
+    hp = raw_hp / float(raw_hp.sum())
+    log_hp = np.log(hp)
+
+    # h^- from pre-29b list top25_minus matched by SMILES identity
+    minus_rank = {s: idx + 1 for idx, s in enumerate(top25_minus)}
+    raw_hm = np.asarray([1.0 / float(minus_rank.get(s, n + 1)) for s in top25_plus], dtype=np.float64)
+    hm = raw_hm / float(raw_hm.sum())
+
+    # Neural discriminative evidence B(v1), B(v2) over full top25_plus
+    b1 = _bounded_tanh2_list([v1_scores.get(s) if v1_scores else None for s in top25_plus])
+    b2 = _bounded_tanh2_list([v2_scores.get(s) if v2_scores else None for s in top25_plus])
+    if b1 is None and b2 is None and float(rho) == 0.0:
+        return list(top25_plus), {
+            "protected": False,
+            "skipped": "non_finite_scores",
+            "changed": False,
+            "r1_changed": False,
+            "phys_covered": False,
+        }
+    d = np.zeros(n, dtype=np.float64)
+    if b1 is not None and b2 is not None:
+        d = (1.0 - float(eta)) * np.asarray(b1, dtype=np.float64) + float(eta) * np.asarray(b2, dtype=np.float64)
+    elif b1 is not None:
+        d = np.asarray(b1, dtype=np.float64)
+    elif b2 is not None:
+        d = np.asarray(b2, dtype=np.float64)
+
+    # Formula grouping + pre-29b conditional weights w_j, D_G, q_j
+    groups: dict[str, list[int]] = {}
+    for i, fm in enumerate(formulas_list):
+        groups.setdefault(str(fm) if fm else f"__singleton_{i}", []).append(i)
+
+    D_G: dict[str, float] = {}
+    q = np.zeros(n, dtype=np.float64)
+    for gkey, idxs in groups.items():
+        g_arr = np.asarray(idxs, dtype=int)
+        w = hm[g_arr]
+        w = w / float(w.sum())
+        log_w = np.log(np.maximum(w, 1e-300))
+        dg = _logsumexp(log_w + d[g_arr])
+        D_G[gkey] = dg
+        qg = np.exp(log_w + d[g_arr] - dg)
+        q[g_arr] = qg / float(qg.sum())
+
+    hard_r1_lock = math.isinf(r1_margin)
+    m_val = 0.0 if hard_r1_lock else float(r1_margin)
+
+    t = np.empty(n, dtype=np.float64)
+    gkey_of: list[str] = []
+    for i, fm in enumerate(formulas_list):
+        gk = str(fm) if fm else f"__singleton_{i}"
+        gkey_of.append(gk)
+        t[i] = float(log_hp[i]) + float(D_G[gk]) + (m_val if i == 0 else 0.0)
+
+    log_PG = {gk: _logsumexp(t[np.asarray(idxs, dtype=int)]) for gk, idxs in groups.items()}
+    log_a = np.asarray([log_PG[gkey_of[i]] + math.log(max(float(q[i]), 1e-300)) for i in range(n)], dtype=np.float64)
+
+    # Missing-aware physical likelihood ratio L_j normalized within each coverage pattern C
+    patterns: dict[str, list[int]] = {"ICE_ONLY": [], "GL_ONLY": [], "BOTH": [], "NEITHER": []}
+    ice_vals, gl_vals = {}, {}
+    for i, s in enumerate(top25_plus):
+        vi = ice_m.get(s) if ice_m else None
+        vg = gl_m.get(s) if gl_m else None
+        hi = vi is not None and math.isfinite(float(vi))
+        hg = vg is not None and math.isfinite(float(vg))
+        if hi:
+            ice_vals[i] = float(vi)
+        if hg:
+            gl_vals[i] = float(vg)
+        if hi and hg:
+            patterns["BOTH"].append(i)
+        elif hi:
+            patterns["ICE_ONLY"].append(i)
+        elif hg:
+            patterns["GL_ONLY"].append(i)
+        else:
+            patterns["NEITHER"].append(i)
+    phys_covered = bool(patterns["ICE_ONLY"] or patterns["GL_ONLY"] or patterns["BOTH"])
+
+    L = np.ones(n, dtype=np.float64)
+    if float(rho) != 0.0 and phys_covered:
+        for pat_name in ("ICE_ONLY", "GL_ONLY", "BOTH"):
+            idxs = patterns[pat_name]
+            if len(idxs) < 2:
+                continue
+            if pat_name == "ICE_ONLY":
+                f_vec = np.asarray(_bounded_tanh2_subset([ice_vals[i] for i in idxs]), dtype=np.float64)
+            elif pat_name == "GL_ONLY":
+                f_vec = np.asarray(_bounded_tanh2_subset([gl_vals[i] for i in idxs]), dtype=np.float64)
+            else:
+                bi = np.asarray(_bounded_tanh2_subset([ice_vals[i] for i in idxs]), dtype=np.float64)
+                bg = np.asarray(_bounded_tanh2_subset([gl_vals[i] for i in idxs]), dtype=np.float64)
+                f_vec = 0.5 * (bi + bg)
+
+            la_sub = log_a[np.asarray(idxs, dtype=int)]
+            log_norm = _logsumexp(la_sub + float(rho) * f_vec) - _logsumexp(la_sub)
+            for pos_k, cand_i in enumerate(idxs):
+                L[cand_i] = math.exp(float(rho) * float(f_vec[pos_k]) - log_norm)
+
+    # Group physical factor F_G = sum_{k in G} q_k * L_k + exact mass-conservation assertion
+    log_FG: dict[str, float] = {}
+    sum_PG = sum(math.exp(v) for v in log_PG.values())
+    sum_PG_FG = 0.0
+    for gk, idxs in groups.items():
+        fg = sum(float(q[k]) * float(L[k]) for k in idxs)
+        log_FG[gk] = math.log(max(fg, 1e-300))
+        sum_PG_FG += math.exp(log_PG[gk]) * fg
+    assert abs(sum_PG_FG - sum_PG) <= 1e-6 * max(1.0, sum_PG), f"Mass conservation failed: {sum_PG_FG} vs {sum_PG}"
+
+    S = [float(t[i]) + float(log_FG[gkey_of[i]]) for i in range(n)]
+    if hard_r1_lock:
+        order = [0] + sorted(range(1, n), key=lambda i: (-S[i], i))
+    else:
+        order = sorted(range(n), key=lambda i: (-S[i], i))
+    out = [top25_plus[i] for i in order]
+    return out, {
+        "protected": False,
+        "changed": out != list(top25_plus),
+        "r1_changed": bool(out and top25_plus and out[0] != top25_plus[0]),
+        "phys_covered": phys_covered,
+    }
+
+
 def _find_scorer_bundle(mount_substr: str, ckpt: str) -> str | None:
     hits = sorted(
         [p.parent for p in Path("/kaggle/input").rglob(ckpt) if mount_substr.lower() in str(p).lower()],
@@ -268,8 +443,12 @@ def run_xfm_bayes_post(
     ours_bundle: str | None = None,
     scorer_ref: str | None = None,
     scorer_ckpt: str = "best_validation_model.pt",
+    scorer2_ref: str | None = None,
+    scorer2_ckpt: str = "best_validation_model.pt",
     tau_lib: float = 0.80,
     lam: float = 1.0,
+    eta: float = 0.0,
+    rho: float = 0.0,
     r1_margin: float = math.log(2.0),
     is_rerun: bool = False,
 ) -> dict[str, Any]:
@@ -283,6 +462,7 @@ def run_xfm_bayes_post(
     sub_p = root_p / "submission.csv"
     sub = pd.read_csv(sub_p, dtype=str, keep_default_na=False)
     col = "smiles" if "smiles" in sub.columns else "predicted_smiles"
+    scorer2_ref = None if (not scorer2_ref or str(scorer2_ref).lower() == "none") else str(scorer2_ref)
 
     # 1. Load Iron Law 1 guards (library_max >= tau_lib or apex_hit)
     lib_max_map: dict[str, float] = {}
@@ -299,7 +479,8 @@ def run_xfm_bayes_post(
     pre_apex_p = root_p / "submission_pre_apex_extlib.csv"
     if pre_apex_p.is_file():
         pa_df = pd.read_csv(pre_apex_p, dtype=str, keep_default_na=False)
-        pre_apex_r1 = {str(m): str(s).split(";")[0] for m, s in zip(pa_df.molecule_id, pa_df.smiles)}
+        pa_col = "smiles" if "smiles" in pa_df.columns else "predicted_smiles"
+        pre_apex_r1 = {str(m): str(s).replace(" ", ";").split(";")[0] for m, s in zip(pa_df.molecule_id, pa_df[pa_col])}
 
     # Check post-apex checkpoint (before P5/UNIQ/VT) if available to detect apex_hit accurately
     post_apex_r1: dict[str, str] = {}
@@ -307,8 +488,34 @@ def run_xfm_bayes_post(
         cp = root_p / ckpt_name
         if cp.is_file():
             cdf = pd.read_csv(cp, dtype=str, keep_default_na=False)
-            post_apex_r1 = {str(m): str(s).split(";")[0] for m, s in zip(cdf.molecule_id, cdf.smiles)}
+            c_col = "smiles" if "smiles" in cdf.columns else "predicted_smiles"
+            post_apex_r1 = {str(m): str(s).replace(" ", ";").split(";")[0] for m, s in zip(cdf.molecule_id, cdf[c_col])}
             break
+
+    # Load pre-Cell-29 slate (for h^- conditional formula priors) and ICE+GL out dicts
+    pre_29b_map: dict[str, list[str]] = {}
+    pre_29b_p = root_p / "submission_pre_29b.csv"
+    if not pre_29b_p.is_file():
+        pre_29b_p = root_p / "submission_pre_icegl2.csv"
+    if pre_29b_p.is_file():
+        p29_df = pd.read_csv(pre_29b_p, dtype=str, keep_default_na=False)
+        p29_col = "smiles" if "smiles" in p29_df.columns else "predicted_smiles"
+        for m_id, s_raw in zip(p29_df.molecule_id, p29_df[p29_col]):
+            sep_p = ";" if ";" in s_raw else " "
+            pre_29b_map[str(m_id)] = [x for x in str(s_raw).split(sep_p) if x][:25]
+
+    ice_out_map: dict[str, dict[str, float]] = {}
+    gl_out_map: dict[str, dict[str, float]] = {}
+    ice_p = root_p / "ice_work" / "ice_out.json"
+    if ice_p.is_file():
+        raw_ice = json.loads(ice_p.read_bytes())
+        if isinstance(raw_ice, dict):
+            ice_out_map = raw_ice
+    gl_p = root_p / "gl_work" / "gl_out.json"
+    if gl_p.is_file():
+        raw_gl = json.loads(gl_p.read_bytes())
+        if isinstance(raw_gl, dict):
+            gl_out_map = raw_gl
 
     # Identify unlocked molecules needing Top-25 scores (and up to 2 smoke molecules for self-check)
     unlocked_reqs: dict[str, list[str]] = {}
@@ -334,23 +541,25 @@ def run_xfm_bayes_post(
         else str(Path(comp) / "test.parquet")
     )
     score_map: dict[str, dict[str, float]] = {}
+    score2_map: dict[str, dict[str, float]] = {}
     scorer_mode = "v1_v80"
+    scorer2_mode: str | None = None
     smoke_selfcheck: dict[str, Any] | None = None
 
-    def _fetch_v90_scores(reqs_dict: dict[str, list[str]], tag: str) -> tuple[dict[str, dict[str, float]], str, str]:
-        assert scorer_ref and scorer_ref != "v1_v80"
-        mount_substr = scorer_ref.split("/")[1] if "/" in scorer_ref else scorer_ref
-        bdir = _find_scorer_bundle(mount_substr, scorer_ckpt)
+    def _fetch_v90_scores(s_ref: str, s_ckpt: str, reqs_dict: dict[str, list[str]], tag: str) -> tuple[dict[str, dict[str, float]], str, str]:
+        assert s_ref and s_ref != "v1_v80"
+        mount_substr = s_ref.split("/")[1] if "/" in s_ref else s_ref
+        bdir = _find_scorer_bundle(mount_substr, s_ckpt)
         if not bdir:
-            raise FileNotFoundError(f"xfm scorer bundle not found for {scorer_ref}/{scorer_ckpt}")
+            raise FileNotFoundError(f"xfm scorer bundle not found for {s_ref}/{s_ckpt}")
         req_p = root_p / f"xfm_{tag}_req.json"
         out_p = root_p / f"xfm_{tag}_out.json"
         req_p.write_text(json.dumps(reqs_dict))
         subprocess.run(
-            [sys.executable, str(Path(__file__).resolve()), "score_v90", bdir, scorer_ckpt, str(req_p), q_pq, str(out_p), dev],
+            [sys.executable, str(Path(__file__).resolve()), "score_v90", bdir, s_ckpt, str(req_p), q_pq, str(out_p), dev],
             check=True,
         )
-        return json.loads(out_p.read_bytes()), f"{mount_substr}/{scorer_ckpt}", str(bdir)
+        return json.loads(out_p.read_bytes()), f"{mount_substr}/{s_ckpt}", str(bdir)
 
     def _fetch_v1_v80_scores(reqs_dict: dict[str, list[str]], tag: str) -> dict[str, dict[str, float]]:
         # Reuse untouched Cell 10 neural_public.parquet + neural_ours.parquet (+ clean GPU backfill if needed)
@@ -397,18 +606,29 @@ def run_xfm_bayes_post(
     if unlocked_reqs:
         if scorer_ref and scorer_ref != "v1_v80":
             try:
-                score_map, scorer_mode, _ = _fetch_v90_scores(unlocked_reqs, "v90")
+                score_map, scorer_mode, _ = _fetch_v90_scores(scorer_ref, scorer_ckpt, unlocked_reqs, "v90")
             except FileNotFoundError as exc:
                 if not is_rerun:
                     raise
-                print("[xfm-bayes] WARNING:", exc, "-> skipping", flush=True)
+                print("[xfm-bayes] WARNING:", exc, "-> skipping primary", flush=True)
         else:
             score_map = _fetch_v1_v80_scores(unlocked_reqs, "leg")
+        if scorer2_ref:
+            if scorer2_ref != "v1_v80":
+                try:
+                    score2_map, scorer2_mode, _ = _fetch_v90_scores(scorer2_ref, scorer2_ckpt, unlocked_reqs, "s2")
+                except FileNotFoundError as exc:
+                    if not is_rerun:
+                        raise
+                    print("[xfm-bayes] WARNING scorer2:", exc, "-> ignoring secondary", flush=True)
+            else:
+                score2_map = _fetch_v1_v80_scores(unlocked_reqs, "leg2")
+                scorer2_mode = "v1_v80"
     elif (not is_rerun) and smoke_sample_reqs:
         # Visible Kaggle test.parquet is a 1:1 copy of train.parquet so library_max == 1.0 on all 12 active smoke
-        # molecules. Exercise the configured scorer read-only on 2 active molecules WITHOUT mutating submission.csv.
+        # molecules. Exercise the configured scorer(s) read-only on 2 active molecules WITHOUT mutating submission.csv.
         if scorer_ref and scorer_ref != "v1_v80":
-            sc_check, scorer_mode, bdir_str = _fetch_v90_scores(smoke_sample_reqs, "smoke_v90")
+            sc_check, scorer_mode, bdir_str = _fetch_v90_scores(scorer_ref, scorer_ckpt, smoke_sample_reqs, "smoke_v90")
             ok_counts = {m: len([v for v in sc_check.get(m, {}).values() if math.isfinite(float(v))]) for m in smoke_sample_reqs}
             assert len(sc_check) == len(smoke_sample_reqs) and all(v >= 2 for v in ok_counts.values()), (
                 f"xfm smoke_selfcheck failed for {scorer_ref}: {ok_counts}"
@@ -432,8 +652,54 @@ def run_xfm_bayes_post(
                 "n_mols": len(smoke_sample_reqs),
                 "n_cands": int(sum(ok_counts.values())),
             }
+        if scorer2_ref:
+            if scorer2_ref != "v1_v80":
+                sc2_check, scorer2_mode, b2_str = _fetch_v90_scores(scorer2_ref, scorer2_ckpt, smoke_sample_reqs, "smoke_s2")
+                ok2_counts = {m: len([v for v in sc2_check.get(m, {}).values() if math.isfinite(float(v))]) for m in smoke_sample_reqs}
+                assert len(sc2_check) == len(smoke_sample_reqs) and all(v >= 2 for v in ok2_counts.values()), (
+                    f"xfm scorer2 smoke_selfcheck failed for {scorer2_ref}: {ok2_counts}"
+                )
+                smoke_selfcheck["scorer2"] = {
+                    "status": "ok",
+                    "mode": scorer2_mode,
+                    "bundle": b2_str,
+                    "n_mols": len(smoke_sample_reqs),
+                    "n_cands": int(sum(ok2_counts.values())),
+                }
+            else:
+                sc2_check = _fetch_v1_v80_scores(smoke_sample_reqs, "smoke_leg2")
+                ok2_counts = {m: len([v for v in sc2_check.get(m, {}).values() if math.isfinite(float(v))]) for m in smoke_sample_reqs}
+                assert len(sc2_check) == len(smoke_sample_reqs) and all(v >= 2 for v in ok2_counts.values()), (
+                    f"xfm scorer2 v1_v80 smoke_selfcheck failed: {ok2_counts}"
+                )
+                scorer2_mode = "v1_v80"
+                smoke_selfcheck["scorer2"] = {
+                    "status": "ok",
+                    "mode": "v1_v80",
+                    "n_mols": len(smoke_sample_reqs),
+                    "n_cands": int(sum(ok2_counts.values())),
+                }
+        if float(eta) != 0.0 or float(rho) != 0.0 or bool(scorer2_ref):
+            chk_smis = ["A", "B", "C", "D"]
+            chk_out, _ = apply_unified_xfm_bayes(
+                chk_smis,
+                ["B", "A", "C", "D"],
+                ["F1", "F1", "F2", "F3"],
+                library_max=0.0,
+                apex_hit=False,
+                v1_scores={"A": 0.1, "B": 0.5, "C": 1.2, "D": -0.3},
+                v2_scores={"A": 0.2, "B": 0.4, "C": 1.0, "D": -0.1},
+                ice_m={"A": 0.3, "C": 0.9},
+                gl_m={"C": 0.8, "D": 0.2},
+                eta=eta,
+                rho=rho,
+                r1_margin=r1_margin,
+                tau_lib=tau_lib,
+            )
+            assert sorted(chk_out) == sorted(chk_smis), "unified math selfcheck failed"
+            smoke_selfcheck["unified_math_ok"] = True
 
-    # 3. Apply arm2c_xfm_tanh2_r1m2 across submission
+    # 3. Apply Sovereign cross-formula Bayes update across submission
     fm_cache: dict[str, str] = {}
 
     def _get_fm(smi: str) -> str:
@@ -442,8 +708,9 @@ def run_xfm_bayes_post(
             fm_cache[smi] = _rdmd.CalcMolFormula(mol) if mol is not None else ""
         return fm_cache[smi]
 
+    use_unified = (float(rho) != 0.0) or (float(eta) != 0.0) or bool(scorer2_ref)
     new_preds = []
-    n_protected = n_unlocked = n_scored = n_changed = n_r1 = n_skipped = 0
+    n_protected = n_unlocked = n_scored = n_phys_covered = n_changed = n_r1 = n_skipped = 0
     for mid_raw, raw in zip(sub.molecule_id, sub[col]):
         mid = str(mid_raw)
         sep = ";" if ";" in raw else " "
@@ -463,10 +730,40 @@ def run_xfm_bayes_post(
         ns = [md.get(s) for s in top25]
         if all(v is not None and math.isfinite(float(v)) for v in ns):
             n_scored += 1
+        ice_m = ice_out_map.get(mid, {})
+        gl_m = gl_out_map.get(mid, {})
+        if not isinstance(ice_m, dict):
+            ice_m = {}
+        if not isinstance(gl_m, dict):
+            gl_m = {}
+        if any(
+            (ice_m.get(s) is not None and math.isfinite(float(ice_m[s])))
+            or (gl_m.get(s) is not None and math.isfinite(float(gl_m[s])))
+            for s in top25
+        ):
+            n_phys_covered += 1
+
         fms = [_get_fm(s) for s in top25]
-        out_top25, diag = apply_post_pipeline_xfm_tanh2(
-            top25, fms, ns, library_max=lmax, apex_hit=is_apex, tau_lib=tau_lib, lam=lam, r1_margin=r1_margin
-        )
+        if use_unified:
+            out_top25, diag = apply_unified_xfm_bayes(
+                top25,
+                pre_29b_map.get(mid) or top25,
+                fms,
+                library_max=lmax,
+                apex_hit=is_apex,
+                v1_scores=md,
+                v2_scores=score2_map.get(mid, {}) if scorer2_ref else None,
+                ice_m=ice_m,
+                gl_m=gl_m,
+                eta=eta,
+                rho=rho,
+                r1_margin=r1_margin,
+                tau_lib=tau_lib,
+            )
+        else:
+            out_top25, diag = apply_post_pipeline_xfm_tanh2(
+                top25, fms, ns, library_max=lmax, apex_hit=is_apex, tau_lib=tau_lib, lam=lam, r1_margin=r1_margin
+            )
         if diag.get("skipped"):
             n_skipped += 1
         if diag.get("changed"):
@@ -490,12 +787,16 @@ def run_xfm_bayes_post(
     audit = {
         "status": "applied",
         "scorer_mode": scorer_mode,
+        "scorer2_mode": scorer2_mode,
+        "eta": float(eta),
+        "rho": float(rho),
         "tau_lib": float(tau_lib),
         "lam": float(lam),
         "r1_margin": "inf" if math.isinf(r1_margin) else round(float(r1_margin), 6),
         "protected_mols": int(n_protected),
         "unlocked_mols": int(n_unlocked),
         "scored_unlocked_mols": int(n_scored),
+        "phys_covered_mols": int(n_phys_covered),
         "skipped_unlocked_mols": int(n_skipped),
         "changed_mols": int(n_changed),
         "r1_changes": int(n_r1),

@@ -252,6 +252,8 @@ def run_guarded_icegl_v2(
             policy = fw["policy"] = "AS355"
 
         sub_path = root_p / "submission.csv"
+        if not sub_path.with_name("submission_pre_29b.csv").is_file():
+            shutil.copyfile(sub_path, sub_path.with_name("submission_pre_29b.csv"))
         sub_df = pd.read_csv(sub_path, dtype=str, keep_default_na=False)
         sub_orig = sub_df.copy()
         col = "smiles" if "smiles" in sub_df.columns else "predicted_smiles"

@@ -417,7 +417,7 @@ def _patch_cell27_post_vt(
     return out
 
 
-def _build_cell29a_h1n1(mode: str, scale: float) -> str:
+def _build_cell29a_h1n1(mode: str, scale: float, guarded: bool = False, tau_lib: float = 0.80) -> str:
     h_z, h_sha = _pack_module_file(HERE / "h1n1_shortlist.py")
     src = (
         "# ===== Cell 29a: H1N1 Bounded Shortlist Evidence Reranker (runs BEFORE ICE+GL v2) =====\n"
@@ -432,7 +432,7 @@ def _build_cell29a_h1n1(mode: str, scale: float) -> str:
         "_h1_mod = _h1_iu.module_from_spec(_h1_sp); _h1_sp.loader.exec_module(_h1_mod)\n"
         "_t_h1 = _h1_t.time()\n"
         "try:\n"
-        f"    globals().setdefault('_UNIFIED_META', {{}})['h1n1_diag'] = _h1_mod.apply_overlay({mode!r}, ROOT / 'submission.csv', COMP, INPUT, scale={float(scale)!r})\n"
+        f"    globals().setdefault('_UNIFIED_META', {{}})['h1n1_diag'] = _h1_mod.apply_overlay({mode!r}, ROOT / 'submission.csv', COMP, INPUT, scale={float(scale)!r}, guarded={bool(guarded)!r}, tau_lib={float(tau_lib)!r})\n"
         "except Exception:\n"
         "    _h1_tb.print_exc()\n"
         "    if not _h1_rerun:\n"
@@ -494,6 +494,10 @@ def _build_cell29c_terminal(
     xfm_scorer_ckpt: str,
     xfm_r1_margin: float,
     xfm_tau_lib: float,
+    xfm_scorer2_ref: str | None = None,
+    xfm_scorer2_ckpt: str = "best_validation_model.pt",
+    xfm_eta: float = 0.0,
+    xfm_rho: float = 0.0,
 ) -> str:
     lines = [
         "# ===== Cell 29c: Terminal Post-ICE+GL Overlays (SDR Rank 2-25 + F1 Cross-Formula Bayes) =====",
@@ -524,8 +528,8 @@ def _build_cell29c_terminal(
         ])
     if enable_xfm_bayes:
         xfm_z, xfm_sha = _pack_module_file(HERE / "xfm_bayes_post.py")
-        # Materialize v90_runtime fallback only if an external v90/v91 scorer ref is configured
-        if xfm_scorer_ref and xfm_scorer_ref != "v1_v80":
+        # Materialize v90_runtime fallback if any external v90/v91 scorer ref is configured
+        if (xfm_scorer_ref and xfm_scorer_ref != "v1_v80") or (xfm_scorer2_ref and xfm_scorer2_ref != "v1_v80"):
             rt_z = {}
             for fn in ("features_v90.py", "model_v90.py", "inference_v90.py"):
                 rt_path = V90_DIR / fn
@@ -546,7 +550,14 @@ def _build_cell29c_terminal(
             "_xfm_mod = _c29c_iu.module_from_spec(_xfm_sp); _xfm_sp.loader.exec_module(_xfm_mod)",
             "_t_xfm = _c29c_t.time()",
             "try:",
-            f"    _c29c_meta['xfm_bayes_audit'] = _xfm_mod.run_xfm_bayes_post(ROOT, COMP, pub_bundle=str(globals().get('PUB_BUNDLE', '')), ours_bundle=str(globals().get('OURS_BUNDLE', '')), scorer_ref={xfm_scorer_ref!r}, scorer_ckpt={xfm_scorer_ckpt!r}, tau_lib={float(xfm_tau_lib)!r}, lam=1.0, r1_margin={r1m_expr}, is_rerun=_c29c_rerun)",
+            (
+                f"    _c29c_meta['xfm_bayes_audit'] = _xfm_mod.run_xfm_bayes_post("
+                f"ROOT, COMP, pub_bundle=str(globals().get('PUB_BUNDLE', '')), ours_bundle=str(globals().get('OURS_BUNDLE', '')), "
+                f"scorer_ref={xfm_scorer_ref!r}, scorer_ckpt={xfm_scorer_ckpt!r}, "
+                f"scorer2_ref={xfm_scorer2_ref!r}, scorer2_ckpt={xfm_scorer2_ckpt!r}, "
+                f"tau_lib={float(xfm_tau_lib)!r}, lam=1.0, eta={float(xfm_eta)!r}, rho={float(xfm_rho)!r}, "
+                f"r1_margin={r1m_expr}, is_rerun=_c29c_rerun)"
+            ),
             "except Exception:",
             "    _c29c_tb.print_exc()",
             "    if not _c29c_rerun:",
@@ -650,6 +661,7 @@ def build_sovereign_v92(
     enable_h1n1: bool = False,
     h1n1_mode: str = "formula_consensus",
     h1n1_scale: float = 1.35,
+    h1n1_guarded: bool = False,
     icegl_gl_policy: str = "H1N1",
     enable_d2c: bool = False,
     d2c_alpha_neg: float = 0.35,
@@ -657,16 +669,22 @@ def build_sovereign_v92(
     sdr_lam: float = 0.10,
     sdr_blend: float = 0.25,
     sdr_max_shift: int = 3,
-    # Branch Gamma switches (F1 cross-formula Bayes)
+    # Branch Gamma switches (F1 cross-formula Bayes / Codex #1)
     enable_xfm_bayes: bool = False,
     xfm_scorer_ref: str | None = "v1_v80",
     xfm_scorer_ckpt: str = "best_validation_model.pt",
     xfm_scorer_source_type: str = "kernel",
+    xfm_scorer2_ref: str | None = None,
+    xfm_scorer2_ckpt: str = "best_validation_model.pt",
+    xfm_scorer2_source_type: str = "kernel",
+    xfm_eta: float = 0.0,
+    xfm_rho: float = 0.0,
     xfm_r1_margin: float = math.log(2.0),
     xfm_tau_lib: float = 0.80,
 ) -> dict[str, Any]:
     if enable_vt_agree and not enable_analog:
         raise ValueError("--enable-vt-agree requires --enable-analog (to produce analog_cands.json)")
+    xfm_scorer2_ref = None if (not xfm_scorer2_ref or str(xfm_scorer2_ref).lower() == "none") else str(xfm_scorer2_ref)
 
     book = json.loads(base_nb.read_bytes())
     meta = json.loads(base_meta.read_bytes())
@@ -695,6 +713,7 @@ def build_sovereign_v92(
         "enable_h1n1": bool(enable_h1n1),
         "h1n1_mode": h1n1_mode,
         "h1n1_scale": float(h1n1_scale),
+        "h1n1_guarded": bool(h1n1_guarded),
         "icegl_gl_policy": icegl_gl_policy,
         "icegl_weights": [0.5, 0.5],
         "enable_d2c": bool(enable_d2c),
@@ -706,6 +725,10 @@ def build_sovereign_v92(
         "enable_xfm_bayes": bool(enable_xfm_bayes),
         "xfm_scorer_ref": xfm_scorer_ref if enable_xfm_bayes else None,
         "xfm_scorer_ckpt": xfm_scorer_ckpt if enable_xfm_bayes else None,
+        "xfm_scorer2_ref": xfm_scorer2_ref if enable_xfm_bayes else None,
+        "xfm_scorer2_ckpt": xfm_scorer2_ckpt if (enable_xfm_bayes and xfm_scorer2_ref) else None,
+        "xfm_eta": float(xfm_eta),
+        "xfm_rho": float(xfm_rho),
         "xfm_r1_margin": "inf" if math.isinf(xfm_r1_margin) else round(float(xfm_r1_margin), 6),
         "xfm_tau_lib": float(xfm_tau_lib),
     }
@@ -727,6 +750,10 @@ def build_sovereign_v92(
         tgt = dataset_sources if xfm_scorer_source_type == "dataset" else kernel_sources
         if xfm_scorer_ref not in tgt:
             tgt.append(xfm_scorer_ref)
+    if enable_xfm_bayes and xfm_scorer2_ref and xfm_scorer2_ref != "v1_v80":
+        tgt2 = dataset_sources if xfm_scorer2_source_type == "dataset" else kernel_sources
+        if xfm_scorer2_ref not in tgt2:
+            tgt2.append(xfm_scorer2_ref)
 
     # --- Clean markdown headers (remove any legacy references) ---
     base_cells[0] = _make_md_cell(
@@ -812,7 +839,12 @@ def build_sovereign_v92(
     final_cells: list[dict[str, Any]] = []
     for idx, cell in enumerate(base_cells):
         if idx == 29 and enable_h1n1:
-            final_cells.append(_make_code_cell(_build_cell29a_h1n1(h1n1_mode, h1n1_scale), "sov_cell29a_h1n1"))
+            final_cells.append(
+                _make_code_cell(
+                    _build_cell29a_h1n1(h1n1_mode, h1n1_scale, guarded=h1n1_guarded, tau_lib=xfm_tau_lib),
+                    "sov_cell29a_h1n1",
+                )
+            )
         final_cells.append(cell)
         if idx == 26 and (enable_nlc or enable_analog):
             final_cells.append(
@@ -842,6 +874,10 @@ def build_sovereign_v92(
                         xfm_scorer_ckpt=xfm_scorer_ckpt,
                         xfm_r1_margin=xfm_r1_margin,
                         xfm_tau_lib=xfm_tau_lib,
+                        xfm_scorer2_ref=xfm_scorer2_ref,
+                        xfm_scorer2_ckpt=xfm_scorer2_ckpt,
+                        xfm_eta=xfm_eta,
+                        xfm_rho=xfm_rho,
                     ),
                     "sov_cell29c_terminal",
                 )
@@ -948,6 +984,7 @@ def main() -> None:
     p.add_argument("--enable-h1n1", action="store_true", default=False)
     p.add_argument("--h1n1-mode", default="formula_consensus", choices=("documentation", "formula_consensus", "source_agreement", "corroborated_challenger"))
     p.add_argument("--h1n1-scale", type=float, default=1.35)
+    p.add_argument("--h1n1-guarded", action="store_true", default=False)
     p.add_argument("--icegl-gl-policy", default="H1N1", choices=("H1N1", "N1", "AS355"))
     p.add_argument("--enable-d2c", action="store_true", default=False)
     p.add_argument("--d2c-alpha-neg", type=float, default=0.35)
@@ -956,11 +993,16 @@ def main() -> None:
     p.add_argument("--sdr-blend", type=float, default=0.25)
     p.add_argument("--sdr-max-shift", type=int, default=3)
 
-    # Branch Gamma (F1)
+    # Branch Gamma (F1 / Codex #1 Unified Cross-Formula Bayes)
     p.add_argument("--enable-xfm-bayes", action="store_true", default=False)
     p.add_argument("--xfm-scorer-ref", default="v1_v80")
     p.add_argument("--xfm-scorer-ckpt", default="best_validation_model.pt")
     p.add_argument("--xfm-scorer-source-type", default="kernel", choices=("kernel", "dataset"))
+    p.add_argument("--xfm-scorer2-ref", default=None)
+    p.add_argument("--xfm-scorer2-ckpt", default="best_validation_model.pt")
+    p.add_argument("--xfm-scorer2-source-type", default="kernel", choices=("kernel", "dataset"))
+    p.add_argument("--xfm-eta", type=float, default=0.0)
+    p.add_argument("--xfm-rho", type=float, default=0.0)
     p.add_argument("--xfm-r1-margin", default="log2")
     p.add_argument("--xfm-tau-lib", type=float, default=0.80)
 
@@ -990,6 +1032,7 @@ def main() -> None:
         enable_h1n1=a.enable_h1n1,
         h1n1_mode=a.h1n1_mode,
         h1n1_scale=a.h1n1_scale,
+        h1n1_guarded=a.h1n1_guarded,
         icegl_gl_policy=a.icegl_gl_policy,
         enable_d2c=a.enable_d2c,
         d2c_alpha_neg=a.d2c_alpha_neg,
@@ -1001,6 +1044,11 @@ def main() -> None:
         xfm_scorer_ref=a.xfm_scorer_ref,
         xfm_scorer_ckpt=a.xfm_scorer_ckpt,
         xfm_scorer_source_type=a.xfm_scorer_source_type,
+        xfm_scorer2_ref=a.xfm_scorer2_ref,
+        xfm_scorer2_ckpt=a.xfm_scorer2_ckpt,
+        xfm_scorer2_source_type=a.xfm_scorer2_source_type,
+        xfm_eta=a.xfm_eta,
+        xfm_rho=a.xfm_rho,
         xfm_r1_margin=_parse_r1_margin(a.xfm_r1_margin),
         xfm_tau_lib=a.xfm_tau_lib,
     )

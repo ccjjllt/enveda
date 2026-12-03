@@ -150,6 +150,8 @@ def apply_overlay(
     assets: Path | str,
     scale: float = 1.35,
     save_backup: bool = True,
+    guarded: bool = False,
+    tau_lib: float = 0.80,
 ) -> dict[str, Any]:
     from rdkit import Chem, RDLogger
     from rdkit.Chem import rdMolDescriptors
@@ -158,6 +160,10 @@ def apply_overlay(
     sub_p = Path(submission)
     comp_p = Path(competition)
     assets_p = Path(assets)
+    root_p = sub_p.parent
+
+    # Always snapshot the post-VT / pre-Cell-29 state before H1N1/ICE+GL mutate submission.csv
+    shutil.copy2(sub_p, sub_p.with_name("submission_pre_29b.csv"))
 
     pool_hits = sorted(assets_p.rglob("casmi26-v2-pool/pool_meta.parquet"), key=lambda p: len(str(p)))
     if not pool_hits:
@@ -209,11 +215,43 @@ def apply_overlay(
     keys = {identify(s)[0] for lst in lists for s in lst[:25]} - {""}
     priors = catalogue(pool, annotation, keys)
 
+    lib_max_map: dict[str, float] = {}
+    pre_apex_r1: dict[str, str] = {}
+    post_apex_r1: dict[str, str] = {}
+    if guarded:
+        ev_p = root_p / "frozen_candidate_evidence.parquet"
+        if ev_p.is_file():
+            ev_df = pd.read_parquet(ev_p, columns=["molecule_id", "library_max"])
+            lib_max_map = {
+                str(k): float(v)
+                for k, v in ev_df.groupby("molecule_id")["library_max"].max().to_dict().items()
+                if v is not None and math.isfinite(float(v))
+            }
+        pre_apex_p = root_p / "submission_pre_apex_extlib.csv"
+        if pre_apex_p.is_file():
+            pa_df = pd.read_csv(pre_apex_p, dtype=str, keep_default_na=False)
+            pa_col = "smiles" if "smiles" in pa_df.columns else "predicted_smiles"
+            pre_apex_r1 = {str(m): str(s).replace(" ", ";").split(";")[0] for m, s in zip(pa_df.molecule_id, pa_df[pa_col])}
+        for ckpt_name in ("submission_pre_p5tail.csv", "submission_pre_uniq.csv", "submission_pre_npx.csv", "submission_pre_e180x.csv"):
+            cp = root_p / ckpt_name
+            if cp.is_file():
+                cdf = pd.read_csv(cp, dtype=str, keep_default_na=False)
+                c_col = "smiles" if "smiles" in cdf.columns else "predicted_smiles"
+                post_apex_r1 = {str(m): str(s).replace(" ", ";").split(";")[0] for m, s in zip(cdf.molecule_id, cdf[c_col])}
+                break
+
     changed = 0
     leaders = 0
+    protected = 0
     for i, (mid, lst) in enumerate(zip(sub.molecule_id.astype(str), lists)):
         if len(lst) < 2:
             continue
+        if guarded:
+            cur_post_r1 = post_apex_r1.get(mid, lst[0] if lst else "")
+            is_apex = bool(mid in pre_apex_r1 and pre_apex_r1[mid] and pre_apex_r1[mid] != cur_post_r1)
+            if lib_max_map.get(mid, 0.0) >= float(tau_lib) or is_apex:
+                protected += 1
+                continue
         rows = []
         for smiles in lst[:25]:
             key, formula = identify(smiles)
@@ -241,7 +279,10 @@ def apply_overlay(
         status="applied",
         method=mode,
         scale=float(scale),
+        guarded=bool(guarded),
+        tau_lib=float(tau_lib),
         rows=int(len(sub)),
+        protected_mols=int(protected),
         changed_lists=int(changed),
         changed_leaders=int(leaders),
         matched_structures=int(len(priors)),
