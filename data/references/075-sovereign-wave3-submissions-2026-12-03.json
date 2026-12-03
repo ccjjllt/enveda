@@ -1,0 +1,438 @@
+{
+  "status": "WAVE3_TWO_SUBMITTED_PENDING",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "metric": "MRR@25 (RDKit 2026.03.3 canonical InChIKey14)",
+  "submitted_by": "zhuating",
+  "team": "ccjjllt",
+  "day3_slots_used": 2,
+  "day3_slots_remaining": 3,
+  "day3_slots_total": 5,
+  "zhuating_gpu_quota_snapshot": {
+    "quota_refresh_time": "2026-12-05 00:00:00",
+    "time_used_raw": "1 day, 1:35:36.837483",
+    "time_reserved_raw": "0:00:00",
+    "total_time_allowed_raw": "1 day, 6:00:00",
+    "raw": "{\"quotaRefreshTime\": \"2026-12-05T00:00:00.000Z\", \"gpuQuota\": {\"timeUsed\": \"5736.837483.0s\", \"timeReserved\": \"0s\", \"totalTimeAllowed\": \"21600s\", \"minimumTimeAllowed\": \"21600s\", \"isPayToScaleEnabled\": false, \"hasEverRun\": true}, \"tpuQuota\": {\"timeUsed\": \"0s\", \"timeReserved\": \"0s\", \"totalTimeAllowed\": \"72000s\", \"minimumTimeAllowed\": \"72000s\", \"isPayToScaleEnabled\": false, \"hasEverRun\": false}}"
+  },
+  "slots": {
+    "wave3_slot1_v93a_d3c": {
+      "role": "Best overall Phase-6A v4 stack D3c (no-NLC, Guarded H1N1 s=1.0, Dual 0.75*v91+0.25*v90, Codex#1 ICE+GL rho=1.0, Analog v1 + VT_agree + tail4 + SDR 0.15)",
+      "offline_anchor_5panel": {
+        "all_471_mrr25": 0.661867,
+        "delta_vs_exp355": 0.020097,
+        "delta_vs_slot5": 0.011445,
+        "e217_mrr25": 0.718151
+      },
+      "kernel_ref": "zhuating/enveda-075-sovereign-v93a-d3c-fast/1",
+      "submission": {
+        "competition_submission_id": 59282227,
+        "date_utc": "2026-12-03 02:47:15.970000",
+        "status": "PENDING",
+        "public_score": "",
+        "error_description": "",
+        "description": "Wave-3 Slot 1: Sovereign v93a D3c (no-NLC, Guarded H1N1 s=1.0, Dual 0.75*v91+0.25*v90, Codex#1 ICE+GL rho=1.0, Analog v1 + SDR 0.15)"
+      },
+      "execution_report": {
+        "status": "verified_sovereign_v92",
+        "commit_mode_configured": "fast",
+        "gate_mode_configured": "all",
+        "ps_mode_configured": "rebuilt",
+        "is_rerun": false,
+        "rdkit_main_version": "2026.03.3",
+        "submission": {
+          "rows": 400,
+          "sha256": "155ef4f25ccd46790b30da45cf8a14ef3eed9b841873932e7e962a85fc9369f6",
+          "min_candidates": 25,
+          "max_candidates": 25,
+          "bad_width_rows": 0,
+          "invalid_smiles": 0,
+          "pre_audit_rows_with_dup_ik14": 0,
+          "post_audit_dedup_fixed_rows": 0
+        },
+        "meta": {
+          "sovereign_v92_cfg": {
+            "commit_mode": "fast",
+            "ps_mode": "rebuilt",
+            "vt_rule_locked": {
+              "kmax": 1,
+              "c": 1.0,
+              "c1": 1.5,
+              "fill": [
+                3,
+                8
+              ],
+              "strat": "notrestpos",
+              "cmp1": true
+            },
+            "cell10_untouched": true,
+            "enable_e180x11": false,
+            "enable_nlc": false,
+            "nlc_w": 1.0,
+            "nlc_rank1": false,
+            "enable_analog": true,
+            "analog_bundle_ref": "zhuating/enveda-075-analog-bundle-v1",
+            "analog_model": "analog_ranker_ours.txt",
+            "analog_smoke_n": 40,
+            "enable_vt_agree": true,
+            "agree_w": 0.5,
+            "agree_direct_tau": 0.8,
+            "enable_tail_restore": true,
+            "tail_restore_cutoff": 4,
+            "enable_h1n1": true,
+            "h1n1_mode": "formula_consensus",
+            "h1n1_scale": 1.0,
+            "h1n1_guarded": true,
+            "icegl_gl_policy": "H1N1",
+            "icegl_weights": [
+              0.5,
+              0.5
+            ],
+            "enable_d2c": true,
+            "d2c_alpha_neg": 0.35,
+            "enable_sdr": true,
+            "sdr_lam": 0.1,
+            "sdr_blend": 0.15,
+            "sdr_max_shift": 3,
+            "enable_xfm_bayes": true,
+            "xfm_scorer_ref": "zhuating/enveda-075-scorer-v91-open-weights",
+            "xfm_scorer_ckpt": "best_validation_model.pt",
+            "xfm_scorer2_ref": "qingyu1232/enveda-075-scorer-v90-benchmark",
+            "xfm_scorer2_ckpt": "best_validation_model.pt",
+            "xfm_eta": 0.25,
+            "xfm_rho": 1.0,
+            "xfm_r1_margin": 0.693147,
+            "xfm_tau_lib": 0.8
+          },
+          "frozen_b64_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+          "frozen_b64_bytes": 373731,
+          "analog_dump_audit": {
+            "status": "skipped_fast_commit",
+            "dumped_mols": 0
+          },
+          "producer_checkpoint_sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+          "producer_checkpoint_bytes": 11872818,
+          "ps_mode": "rebuilt",
+          "ps_nonzero_log": "parent-spectrum evidence non-zero for 12/12 molecules, on the first candidate for 11",
+          "vt_queries_scored": 12,
+          "vt_ps_positive_queries": 12,
+          "vt_checkpoint_source": "terminal_pre_vt",
+          "vt_available_checkpoints": [],
+          "vt_routed_total": 400,
+          "vt_routed_scored": 12,
+          "vt_changed": 12,
+          "vt_agree_audit": {
+            "status": "skipped_fast_commit"
+          },
+          "vt_tail_restore_audit": {
+            "status": "applied",
+            "cutoff": 4,
+            "molecules": 400,
+            "changed": 12,
+            "leader_changed": 0,
+            "seconds": 0.27
+          },
+          "h1n1_diag": {
+            "status": "applied",
+            "method": "formula_consensus",
+            "scale": 1.0,
+            "guarded": true,
+            "tau_lib": 0.8,
+            "rows": 400,
+            "protected_mols": 0,
+            "changed_lists": 400,
+            "changed_leaders": 0,
+            "matched_structures": 22,
+            "unique_structures": 49,
+            "neutral_mass_rows": 400
+          },
+          "d2c_neg_physchem_enabled": true,
+          "d2c_selfcheck_ok": true,
+          "icegl_v2_report": {
+            "policy": "H1N1",
+            "status": "skipped_fast_commit",
+            "selftest": "ok",
+            "molecules": 0,
+            "seconds": 1.5
+          },
+          "sdr_audit": {
+            "status": "skipped_fast_commit"
+          },
+          "xfm_bayes_audit": {
+            "status": "applied",
+            "scorer_mode": "enveda-075-scorer-v91-open-weights/best_validation_model.pt",
+            "scorer2_mode": "enveda-075-scorer-v90-benchmark/best_validation_model.pt",
+            "eta": 0.25,
+            "rho": 1.0,
+            "tau_lib": 0.8,
+            "lam": 1.0,
+            "r1_margin": 0.693147,
+            "protected_mols": 0,
+            "unlocked_mols": 400,
+            "scored_unlocked_mols": 400,
+            "phys_covered_mols": 0,
+            "skipped_unlocked_mols": 0,
+            "changed_mols": 400,
+            "r1_changes": 60,
+            "smoke_selfcheck": null,
+            "seconds": 33.55
+          }
+        },
+        "timing": {
+          "analog_dump_s": 0.0,
+          "pre_vt_elapsed_s": 380.95,
+          "vt_runner_s": 139.48,
+          "vt_overlay_total_s": 140.81,
+          "vt_agree_s": 0.0,
+          "vt_tail_restore_s": 0.27,
+          "h1n1_s": 2.03,
+          "terminal_cell_s": 1.48,
+          "sdr_s": 0.0,
+          "xfm_bayes_s": 33.56,
+          "audit_s": 0.23,
+          "total_session_s": 559.56
+        },
+        "extrapolation_400": {
+          "observed_smoke_mols": 12,
+          "ice_s_per_mol": 0.0,
+          "gl_s_per_mol": 0.0,
+          "extrap_400_ice_gl_min": 0.0,
+          "extrap_400_vt_ps_min": 77.49,
+          "historical_v80_base_400_hours": 4.8,
+          "extrap_400_total_hours": 6.09
+        },
+        "vt_parent_multirebuilt": {
+          "active_windows": 12,
+          "candidate_release": "ishankarnick/casmi26-vt0/1",
+          "transform_order_sha256": "8fc2d1f723321e2e7770a3bf7bb93d3fb0573af0f364c170bf5cc046c4b8c386",
+          "pool_sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+          "union_rows": 35531,
+          "singleton_rows": 35254,
+          "multiple_parent_rows": 277,
+          "matched_rows": 28380,
+          "ambiguous_training_parent_rows": 0,
+          "status": "reconstructed",
+          "seconds": 18.265,
+          "time_budget_seconds": 900.0,
+          "published_parent_index_used": false,
+          "isolated_reconstruction": true,
+          "multiple_status": "reconstructed",
+          "multiple": {
+            "multiple_parent_rows": 277,
+            "multiple_recovered": 276,
+            "multiple_training_linked": 176,
+            "multiple_unresolved": 1,
+            "workers": 4,
+            "seconds": 12.934
+          },
+          "multiple_time_budget_seconds": 879.029226053,
+          "deterministic_multiple_rule": "minimum literal PID across the full pool"
+        },
+        "ice_meta": null,
+        "gl_meta": null,
+        "execution_receipt": null
+      }
+    },
+    "wave3_slot2_v93b_c1e": {
+      "role": "100% strictly zero-leak Phase-6A v4 stack C1e (v90_benchmark only, no-NLC, no-H1N1, Codex#1 ICE+GL rho=1.5, Analog v1 + VT_agree + tail4 + SDR 0.15)",
+      "offline_anchor_5panel": {
+        "all_471_mrr25": 0.660121,
+        "delta_vs_exp355": 0.01835,
+        "delta_vs_slot5": 0.009698,
+        "e217_mrr25": 0.718491
+      },
+      "kernel_ref": "zhuating/enveda-075-sovereign-v93b-c1e-fast/1",
+      "submission": {
+        "competition_submission_id": 59282672,
+        "date_utc": "2026-12-03 03:00:08.897000",
+        "status": "PENDING",
+        "public_score": "",
+        "error_description": "",
+        "description": "Wave-3 Slot 2: Sovereign v93b C1e (zero-leak v90_benchmark only, no-NLC, no-H1N1, Codex#1 ICE+GL rho=1.5, Analog v1 + SDR 0.15)"
+      },
+      "execution_report": {
+        "status": "verified_sovereign_v92",
+        "commit_mode_configured": "fast",
+        "gate_mode_configured": "all",
+        "ps_mode_configured": "rebuilt",
+        "is_rerun": false,
+        "rdkit_main_version": "2026.03.3",
+        "submission": {
+          "rows": 400,
+          "sha256": "e0ca0450abac81113da97b821a1718efa3434c8abed45ac7bf68b6e727b42c47",
+          "min_candidates": 25,
+          "max_candidates": 25,
+          "bad_width_rows": 0,
+          "invalid_smiles": 0,
+          "pre_audit_rows_with_dup_ik14": 0,
+          "post_audit_dedup_fixed_rows": 0
+        },
+        "meta": {
+          "sovereign_v92_cfg": {
+            "commit_mode": "fast",
+            "ps_mode": "rebuilt",
+            "vt_rule_locked": {
+              "kmax": 1,
+              "c": 1.0,
+              "c1": 1.5,
+              "fill": [
+                3,
+                8
+              ],
+              "strat": "notrestpos",
+              "cmp1": true
+            },
+            "cell10_untouched": true,
+            "enable_e180x11": false,
+            "enable_nlc": false,
+            "nlc_w": 1.0,
+            "nlc_rank1": false,
+            "enable_analog": true,
+            "analog_bundle_ref": "zhuating/enveda-075-analog-bundle-v1",
+            "analog_model": "analog_ranker_ours.txt",
+            "analog_smoke_n": 40,
+            "enable_vt_agree": true,
+            "agree_w": 0.5,
+            "agree_direct_tau": 0.8,
+            "enable_tail_restore": true,
+            "tail_restore_cutoff": 4,
+            "enable_h1n1": false,
+            "h1n1_mode": "formula_consensus",
+            "h1n1_scale": 1.35,
+            "h1n1_guarded": false,
+            "icegl_gl_policy": "H1N1",
+            "icegl_weights": [
+              0.5,
+              0.5
+            ],
+            "enable_d2c": true,
+            "d2c_alpha_neg": 0.35,
+            "enable_sdr": true,
+            "sdr_lam": 0.1,
+            "sdr_blend": 0.15,
+            "sdr_max_shift": 3,
+            "enable_xfm_bayes": true,
+            "xfm_scorer_ref": "qingyu1232/enveda-075-scorer-v90-benchmark",
+            "xfm_scorer_ckpt": "best_validation_model.pt",
+            "xfm_scorer2_ref": null,
+            "xfm_scorer2_ckpt": null,
+            "xfm_eta": 0.0,
+            "xfm_rho": 1.5,
+            "xfm_r1_margin": 0.693147,
+            "xfm_tau_lib": 0.8
+          },
+          "frozen_b64_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+          "frozen_b64_bytes": 373731,
+          "analog_dump_audit": {
+            "status": "skipped_fast_commit",
+            "dumped_mols": 0
+          },
+          "producer_checkpoint_sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+          "producer_checkpoint_bytes": 11872818,
+          "ps_mode": "rebuilt",
+          "ps_nonzero_log": "parent-spectrum evidence non-zero for 12/12 molecules, on the first candidate for 11",
+          "vt_queries_scored": 12,
+          "vt_ps_positive_queries": 12,
+          "vt_checkpoint_source": "terminal_pre_vt",
+          "vt_available_checkpoints": [],
+          "vt_routed_total": 400,
+          "vt_routed_scored": 12,
+          "vt_changed": 12,
+          "vt_agree_audit": {
+            "status": "skipped_fast_commit"
+          },
+          "vt_tail_restore_audit": {
+            "status": "applied",
+            "cutoff": 4,
+            "molecules": 400,
+            "changed": 12,
+            "leader_changed": 0,
+            "seconds": 0.25
+          },
+          "d2c_neg_physchem_enabled": true,
+          "d2c_selfcheck_ok": true,
+          "icegl_v2_report": {
+            "policy": "H1N1",
+            "status": "skipped_fast_commit",
+            "selftest": "ok",
+            "molecules": 0,
+            "seconds": 5.3
+          },
+          "sdr_audit": {
+            "status": "skipped_fast_commit"
+          },
+          "xfm_bayes_audit": {
+            "status": "applied",
+            "scorer_mode": "enveda-075-scorer-v90-benchmark/best_validation_model.pt",
+            "scorer2_mode": null,
+            "eta": 0.0,
+            "rho": 1.5,
+            "tau_lib": 0.8,
+            "lam": 1.0,
+            "r1_margin": 0.693147,
+            "protected_mols": 0,
+            "unlocked_mols": 400,
+            "scored_unlocked_mols": 400,
+            "phys_covered_mols": 0,
+            "skipped_unlocked_mols": 0,
+            "changed_mols": 333,
+            "r1_changes": 105,
+            "smoke_selfcheck": null,
+            "seconds": 21.03
+          }
+        },
+        "timing": {
+          "analog_dump_s": 0.0,
+          "pre_vt_elapsed_s": 446.21,
+          "vt_runner_s": 149.51,
+          "vt_overlay_total_s": 156.57,
+          "vt_agree_s": 0.0,
+          "vt_tail_restore_s": 0.25,
+          "terminal_cell_s": 5.29,
+          "sdr_s": 0.0,
+          "xfm_bayes_s": 21.03,
+          "audit_s": 0.25,
+          "total_session_s": 629.82
+        },
+        "extrapolation_400": {
+          "observed_smoke_mols": 12,
+          "ice_s_per_mol": 0.0,
+          "gl_s_per_mol": 0.0,
+          "extrap_400_ice_gl_min": 0.0,
+          "extrap_400_vt_ps_min": 83.06,
+          "historical_v80_base_400_hours": 4.8,
+          "extrap_400_total_hours": 6.18
+        },
+        "vt_parent_multirebuilt": {
+          "active_windows": 12,
+          "candidate_release": "ishankarnick/casmi26-vt0/1",
+          "transform_order_sha256": "8fc2d1f723321e2e7770a3bf7bb93d3fb0573af0f364c170bf5cc046c4b8c386",
+          "pool_sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+          "union_rows": 35531,
+          "singleton_rows": 35254,
+          "multiple_parent_rows": 277,
+          "matched_rows": 28380,
+          "ambiguous_training_parent_rows": 0,
+          "status": "reconstructed",
+          "seconds": 29.921,
+          "time_budget_seconds": 900.0,
+          "published_parent_index_used": false,
+          "isolated_reconstruction": true,
+          "multiple_status": "reconstructed",
+          "multiple": {
+            "multiple_parent_rows": 277,
+            "multiple_recovered": 276,
+            "multiple_training_linked": 176,
+            "multiple_unresolved": 1,
+            "workers": 4,
+            "seconds": 13.288
+          },
+          "multiple_time_budget_seconds": 867.211975079,
+          "deterministic_multiple_rule": "minimum literal PID across the full pool"
+        },
+        "ice_meta": null,
+        "gl_meta": null,
+        "execution_receipt": null
+      }
+    }
+  }
+}
