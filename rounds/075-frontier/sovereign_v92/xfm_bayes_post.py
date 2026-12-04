@@ -30,11 +30,27 @@ import numpy as np
 import pandas as pd
 
 
+DEFAULT_PHYS_SD = (0.104762, 0.120456)
+DEFAULT_SCORER1_SD = 5.024121
+DEFAULT_SCORER2_SD = 6.241438
+
+
 def _logsumexp(arr: np.ndarray) -> float:
     m = float(np.max(arr))
     if not math.isfinite(m):
         return m
     return m + float(np.log(np.sum(np.exp(arr - m))))
+
+
+def _codex_contrast(x: np.ndarray, sigma: float) -> np.ndarray:
+    """Missing-aware pooled-scale within-group tanh contrast (v95-IsoBayes)."""
+    if len(x) < 2 or not np.isfinite(x).all() or not (0.0 < float(sigma) < float("inf")):
+        return np.zeros(len(x), dtype=np.float64)
+    lo, hi = float(x.min()), float(x.max())
+    rng = hi - lo
+    if rng <= 0.0:
+        return np.zeros(len(x), dtype=np.float64)
+    return 4.0 * math.tanh(rng / (4.0 * float(sigma))) * ((x - lo) / rng - 0.5)
 
 
 def apply_post_pipeline_xfm_tanh2(
@@ -128,10 +144,20 @@ def apply_unified_xfm_bayes(
     gl_m: dict[str, float] | None = None,
     eta: float = 0.0,
     rho: float = 0.0,
+    beta_iso: float = 0.0,
+    rho_iso: float = 0.0,
+    alpha_glob: float = 1.0,
+    w_gl_iso: float = 0.50,
+    r1_margin_iso: float | None = None,
+    iso_prior: str = "hp",
+    phys_sd: tuple[float, float] = DEFAULT_PHYS_SD,
+    scorer1_sd: float = DEFAULT_SCORER1_SD,
+    scorer2_sd: float = DEFAULT_SCORER2_SD,
+    iso_r1_lock: bool = False,
     r1_margin: float = math.log(2.0),
     tau_lib: float = 0.80,
 ) -> tuple[list[str], dict[str, Any]]:
-    """Codex Formula #1: exact mass-conserving discriminative + forward-physics cross-formula Bayes."""
+    """Codex Formula #1 + v95-IsoBayes within-formula group-mass-preserving update."""
     n = len(top25_plus)
     if n < 2 or float(library_max or 0.0) >= float(tau_lib) or bool(apex_hit):
         return list(top25_plus), {"protected": True, "changed": False, "r1_changed": False, "phys_covered": False}
@@ -255,11 +281,111 @@ def apply_unified_xfm_bayes(
         sum_PG_FG += math.exp(log_PG[gk]) * fg
     assert abs(sum_PG_FG - sum_PG) <= 1e-6 * max(1.0, sum_PG), f"Mass conservation failed: {sum_PG_FG} vs {sum_PG}"
 
-    S = [float(t[i]) + float(log_FG[gkey_of[i]]) for i in range(n)]
-    if hard_r1_lock:
-        order = [0] + sorted(range(1, n), key=lambda i: (-S[i], i))
+    S_codex1 = np.asarray([float(t[i]) + float(log_FG[gkey_of[i]]) for i in range(n)], dtype=np.float64)
+    if float(beta_iso) == 0.0 and float(rho_iso) == 0.0 and r1_margin_iso is None and iso_prior == "hp":
+        S = S_codex1
     else:
-        order = sorted(range(n), key=lambda i: (-S[i], i))
+        log_hm = np.log(np.maximum(hm, 1e-300))
+        if iso_prior == "hm":
+            base_iso_prior = log_hm
+        elif iso_prior == "mid":
+            base_iso_prior = 0.5 * log_hp + 0.5 * log_hm
+        elif iso_prior == "hp":
+            base_iso_prior = log_hp
+        else:
+            raise ValueError(f"Unsupported iso_prior: {iso_prior!r}")
+
+        m_iso = m_val if r1_margin_iso is None else (0.0 if math.isinf(float(r1_margin_iso)) else float(r1_margin_iso))
+        p_iso_full = base_iso_prior.copy()
+        p_iso_full[0] += m_iso
+
+        S = np.empty(n, dtype=np.float64)
+        for gk, idxs in groups.items():
+            g_arr = np.asarray(idxs, dtype=int)
+            if len(g_arr) == 1:
+                S[g_arr] = S_codex1[g_arr]
+                continue
+
+            if float(alpha_glob) >= 1.0:
+                neural_g = d[g_arr]
+            else:
+                v1_raw = [v1_scores.get(top25_plus[i]) if v1_scores else None for i in idxs]
+                v2_raw = [v2_scores.get(top25_plus[i]) if v2_scores else None for i in idxs]
+                ok1 = bool(v1_raw and all(v is not None and math.isfinite(float(v)) for v in v1_raw))
+                ok2 = bool(v2_raw and all(v is not None and math.isfinite(float(v)) for v in v2_raw))
+                if ok1 and ok2:
+                    c1 = _codex_contrast(np.asarray([float(v) for v in v1_raw], dtype=np.float64), float(scorer1_sd))
+                    c2 = _codex_contrast(np.asarray([float(v) for v in v2_raw], dtype=np.float64), float(scorer2_sd))
+                    neural_c = (1.0 - float(eta)) * c1 + float(eta) * c2
+                elif ok1:
+                    neural_c = _codex_contrast(np.asarray([float(v) for v in v1_raw], dtype=np.float64), float(scorer1_sd))
+                elif ok2:
+                    neural_c = _codex_contrast(np.asarray([float(v) for v in v2_raw], dtype=np.float64), float(scorer2_sd))
+                else:
+                    neural_c = np.zeros(len(g_arr), dtype=np.float64)
+                neural_g = (1.0 - float(alpha_glob)) * neural_c + float(alpha_glob) * d[g_arr]
+
+            a_g = p_iso_full[g_arr] + float(beta_iso) * neural_g
+            logb = a_g - _logsumexp(a_g)
+            u_g = logb.copy()
+
+            if float(rho_iso) != 0.0:
+                pats: dict[tuple[bool, bool], list[int]] = {}
+                for row_i, cand_i in enumerate(idxs):
+                    pats.setdefault((cand_i in ice_vals, cand_i in gl_vals), []).append(row_i)
+                for (hi, hg), p_rows in pats.items():
+                    if not (hi or hg) or len(p_rows) < 2:
+                        continue
+                    idx_a = np.asarray(p_rows, dtype=int)
+                    if hi and hg:
+                        ci = _codex_contrast(
+                            np.asarray([ice_vals[idxs[r]] for r in p_rows], dtype=np.float64),
+                            float(phys_sd[0]),
+                        )
+                        cg = _codex_contrast(
+                            np.asarray([gl_vals[idxs[r]] for r in p_rows], dtype=np.float64),
+                            float(phys_sd[1]),
+                        )
+                        f_phys = (1.0 - float(w_gl_iso)) * ci + float(w_gl_iso) * cg
+                    elif hi:
+                        f_phys = _codex_contrast(
+                            np.asarray([ice_vals[idxs[r]] for r in p_rows], dtype=np.float64),
+                            float(phys_sd[0]),
+                        )
+                    else:
+                        f_phys = _codex_contrast(
+                            np.asarray([gl_vals[idxs[r]] for r in p_rows], dtype=np.float64),
+                            float(phys_sd[1]),
+                        )
+                    h_blk = logb[idx_a] + float(rho_iso) * f_phys
+                    lse_blk_ref = _logsumexp(logb[idx_a])
+                    u_g[idx_a] = h_blk - _logsumexp(h_blk) + lse_blk_ref
+                    blk_new = float(np.sum(np.exp(u_g[idx_a])))
+                    blk_ref = math.exp(lse_blk_ref)
+                    assert abs(blk_new - blk_ref) <= 1e-9 * max(1.0, blk_ref), (
+                        f"Coverage-block mass conservation failed on {gk}: {blk_new} vs {blk_ref}"
+                    )
+
+            lse_g = float(log_PG[gk]) + float(log_FG[gk])
+            S[g_arr] = lse_g + u_g
+            grp_mass_new = float(np.sum(np.exp(S[g_arr])))
+            grp_mass_ref = math.exp(lse_g)
+            assert abs(grp_mass_new - grp_mass_ref) <= 1e-9 * max(1.0, grp_mass_ref), (
+                f"Within-formula group mass conservation failed on {gk}: {grp_mass_new} vs {grp_mass_ref}"
+            )
+        assert abs(float(np.sum(np.exp(S))) - sum_PG) <= 1e-6 * max(1.0, sum_PG), (
+            f"Total mass conservation failed after IsoBayes: {float(np.sum(np.exp(S)))} vs {sum_PG}"
+        )
+
+    if hard_r1_lock:
+        order = [0] + sorted(range(1, n), key=lambda i: (-float(S[i]), i))
+    elif iso_r1_lock:
+        order = sorted(range(n), key=lambda i: (-float(S[i]), i))
+        if order[0] != 0 and gkey_of[order[0]] == gkey_of[0]:
+            order.remove(0)
+            order.insert(0, 0)
+    else:
+        order = sorted(range(n), key=lambda i: (-float(S[i]), i))
     out = [top25_plus[i] for i in order]
     return out, {
         "protected": False,
@@ -449,6 +575,16 @@ def run_xfm_bayes_post(
     lam: float = 1.0,
     eta: float = 0.0,
     rho: float = 0.0,
+    beta_iso: float = 0.0,
+    rho_iso: float = 0.0,
+    alpha_glob: float = 1.0,
+    w_gl_iso: float = 0.50,
+    r1_margin_iso: float | None = None,
+    iso_prior: str = "hp",
+    phys_sd: tuple[float, float] = DEFAULT_PHYS_SD,
+    scorer1_sd: float | None = None,
+    scorer2_sd: float | None = None,
+    iso_r1_lock: bool = False,
     r1_margin: float = math.log(2.0),
     is_rerun: bool = False,
 ) -> dict[str, Any]:
@@ -463,6 +599,10 @@ def run_xfm_bayes_post(
     sub = pd.read_csv(sub_p, dtype=str, keep_default_na=False)
     col = "smiles" if "smiles" in sub.columns else "predicted_smiles"
     scorer2_ref = None if (not scorer2_ref or str(scorer2_ref).lower() == "none") else str(scorer2_ref)
+    if scorer1_sd is None:
+        scorer1_sd = DEFAULT_SCORER2_SD if (scorer_ref and "v90" in str(scorer_ref).lower()) else DEFAULT_SCORER1_SD
+    if scorer2_sd is None:
+        scorer2_sd = DEFAULT_SCORER1_SD if (scorer2_ref and "v91" in str(scorer2_ref).lower()) else DEFAULT_SCORER2_SD
 
     # 1. Load Iron Law 1 guards (library_max >= tau_lib or apex_hit)
     lib_max_map: dict[str, float] = {}
@@ -679,7 +819,7 @@ def run_xfm_bayes_post(
                     "n_mols": len(smoke_sample_reqs),
                     "n_cands": int(sum(ok2_counts.values())),
                 }
-        if float(eta) != 0.0 or float(rho) != 0.0 or bool(scorer2_ref):
+        if float(eta) != 0.0 or float(rho) != 0.0 or float(beta_iso) != 0.0 or float(rho_iso) != 0.0 or bool(scorer2_ref):
             chk_smis = ["A", "B", "C", "D"]
             chk_out, _ = apply_unified_xfm_bayes(
                 chk_smis,
@@ -689,10 +829,20 @@ def run_xfm_bayes_post(
                 apex_hit=False,
                 v1_scores={"A": 0.1, "B": 0.5, "C": 1.2, "D": -0.3},
                 v2_scores={"A": 0.2, "B": 0.4, "C": 1.0, "D": -0.1},
-                ice_m={"A": 0.3, "C": 0.9},
-                gl_m={"C": 0.8, "D": 0.2},
+                ice_m={"A": 0.3, "B": 0.7, "C": 0.9},
+                gl_m={"A": 0.2, "B": 0.8, "C": 0.8, "D": 0.2},
                 eta=eta,
                 rho=rho,
+                beta_iso=beta_iso,
+                rho_iso=rho_iso,
+                alpha_glob=alpha_glob,
+                w_gl_iso=w_gl_iso,
+                r1_margin_iso=r1_margin_iso,
+                iso_prior=iso_prior,
+                phys_sd=phys_sd,
+                scorer1_sd=float(scorer1_sd),
+                scorer2_sd=float(scorer2_sd),
+                iso_r1_lock=iso_r1_lock,
                 r1_margin=r1_margin,
                 tau_lib=tau_lib,
             )
@@ -708,7 +858,13 @@ def run_xfm_bayes_post(
             fm_cache[smi] = _rdmd.CalcMolFormula(mol) if mol is not None else ""
         return fm_cache[smi]
 
-    use_unified = (float(rho) != 0.0) or (float(eta) != 0.0) or bool(scorer2_ref)
+    use_unified = (
+        (float(rho) != 0.0)
+        or (float(eta) != 0.0)
+        or (float(beta_iso) != 0.0)
+        or (float(rho_iso) != 0.0)
+        or bool(scorer2_ref)
+    )
     new_preds = []
     n_protected = n_unlocked = n_scored = n_phys_covered = n_changed = n_r1 = n_skipped = 0
     for mid_raw, raw in zip(sub.molecule_id, sub[col]):
@@ -757,6 +913,16 @@ def run_xfm_bayes_post(
                 gl_m=gl_m,
                 eta=eta,
                 rho=rho,
+                beta_iso=beta_iso,
+                rho_iso=rho_iso,
+                alpha_glob=alpha_glob,
+                w_gl_iso=w_gl_iso,
+                r1_margin_iso=r1_margin_iso,
+                iso_prior=iso_prior,
+                phys_sd=phys_sd,
+                scorer1_sd=float(scorer1_sd),
+                scorer2_sd=float(scorer2_sd),
+                iso_r1_lock=iso_r1_lock,
                 r1_margin=r1_margin,
                 tau_lib=tau_lib,
             )
@@ -790,6 +956,20 @@ def run_xfm_bayes_post(
         "scorer2_mode": scorer2_mode,
         "eta": float(eta),
         "rho": float(rho),
+        "beta_iso": float(beta_iso),
+        "rho_iso": float(rho_iso),
+        "alpha_glob": float(alpha_glob),
+        "w_gl_iso": float(w_gl_iso),
+        "r1_margin_iso": (
+            "same"
+            if r1_margin_iso is None
+            else ("inf" if math.isinf(float(r1_margin_iso)) else round(float(r1_margin_iso), 6))
+        ),
+        "iso_prior": str(iso_prior),
+        "phys_sd": [float(phys_sd[0]), float(phys_sd[1])],
+        "scorer1_sd": float(scorer1_sd),
+        "scorer2_sd": float(scorer2_sd),
+        "iso_r1_lock": bool(iso_r1_lock),
         "tau_lib": float(tau_lib),
         "lam": float(lam),
         "r1_margin": "inf" if math.isinf(r1_margin) else round(float(r1_margin), 6),

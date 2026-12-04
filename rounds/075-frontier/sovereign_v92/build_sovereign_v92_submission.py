@@ -498,6 +498,13 @@ def _build_cell29c_terminal(
     xfm_scorer2_ckpt: str = "best_validation_model.pt",
     xfm_eta: float = 0.0,
     xfm_rho: float = 0.0,
+    xfm_beta_iso: float = 0.0,
+    xfm_rho_iso: float = 0.0,
+    xfm_alpha_glob: float = 1.0,
+    xfm_w_gl_iso: float = 0.50,
+    xfm_r1_margin_iso: float | None = None,
+    xfm_iso_prior: str = "hp",
+    xfm_iso_r1_lock: bool = False,
 ) -> str:
     lines = [
         "# ===== Cell 29c: Terminal Post-ICE+GL Overlays (SDR Rank 2-25 + F1 Cross-Formula Bayes) =====",
@@ -542,6 +549,12 @@ def _build_cell29c_terminal(
                 "    (_v90_rt_dir / _fn).write_bytes(_c29c_zl.decompress(_c29c_b64.b64decode(_zb)))",
             ])
         r1m_expr = "float('inf')" if math.isinf(xfm_r1_margin) else repr(float(xfm_r1_margin))
+        if xfm_r1_margin_iso is None:
+            r1m_iso_expr = "None"
+        elif math.isinf(float(xfm_r1_margin_iso)):
+            r1m_iso_expr = "float('inf')"
+        else:
+            r1m_iso_expr = repr(float(xfm_r1_margin_iso))
         lines.extend([
             f"_xfm_raw = _c29c_zl.decompress(_c29c_b64.b64decode({xfm_z!r}))",
             f"assert _c29c_hl.sha256(_xfm_raw).hexdigest() == {xfm_sha!r}, 'xfm_bayes_post SHA256 mismatch'",
@@ -556,6 +569,10 @@ def _build_cell29c_terminal(
                 f"scorer_ref={xfm_scorer_ref!r}, scorer_ckpt={xfm_scorer_ckpt!r}, "
                 f"scorer2_ref={xfm_scorer2_ref!r}, scorer2_ckpt={xfm_scorer2_ckpt!r}, "
                 f"tau_lib={float(xfm_tau_lib)!r}, lam=1.0, eta={float(xfm_eta)!r}, rho={float(xfm_rho)!r}, "
+                f"beta_iso={float(xfm_beta_iso)!r}, rho_iso={float(xfm_rho_iso)!r}, "
+                f"alpha_glob={float(xfm_alpha_glob)!r}, w_gl_iso={float(xfm_w_gl_iso)!r}, "
+                f"r1_margin_iso={r1m_iso_expr}, iso_prior={xfm_iso_prior!r}, "
+                f"iso_r1_lock={bool(xfm_iso_r1_lock)!r}, "
                 f"r1_margin={r1m_expr}, is_rerun=_c29c_rerun)"
             ),
             "except Exception:",
@@ -634,6 +651,13 @@ def _parse_r1_margin(raw: str) -> float:
     return float(s)
 
 
+def _parse_r1_margin_iso(raw: str) -> float | None:
+    s = str(raw).strip().lower()
+    if s in ("same", "none", "auto"):
+        return None
+    return _parse_r1_margin(s)
+
+
 def build_sovereign_v92(
     base_nb: Path = DEFAULT_BASE_NB,
     base_meta: Path = DEFAULT_BASE_META,
@@ -679,6 +703,13 @@ def build_sovereign_v92(
     xfm_scorer2_source_type: str = "kernel",
     xfm_eta: float = 0.0,
     xfm_rho: float = 0.0,
+    xfm_beta_iso: float = 0.0,
+    xfm_rho_iso: float = 0.0,
+    xfm_alpha_glob: float = 1.0,
+    xfm_w_gl_iso: float = 0.50,
+    xfm_r1_margin_iso: float | None = None,
+    xfm_iso_prior: str = "hp",
+    xfm_iso_r1_lock: bool = False,
     xfm_r1_margin: float = math.log(2.0),
     xfm_tau_lib: float = 0.80,
 ) -> dict[str, Any]:
@@ -729,6 +760,17 @@ def build_sovereign_v92(
         "xfm_scorer2_ckpt": xfm_scorer2_ckpt if (enable_xfm_bayes and xfm_scorer2_ref) else None,
         "xfm_eta": float(xfm_eta),
         "xfm_rho": float(xfm_rho),
+        "xfm_beta_iso": float(xfm_beta_iso),
+        "xfm_rho_iso": float(xfm_rho_iso),
+        "xfm_alpha_glob": float(xfm_alpha_glob),
+        "xfm_w_gl_iso": float(xfm_w_gl_iso),
+        "xfm_r1_margin_iso": (
+            "same"
+            if xfm_r1_margin_iso is None
+            else ("inf" if math.isinf(float(xfm_r1_margin_iso)) else round(float(xfm_r1_margin_iso), 6))
+        ),
+        "xfm_iso_prior": str(xfm_iso_prior),
+        "xfm_iso_r1_lock": bool(xfm_iso_r1_lock),
         "xfm_r1_margin": "inf" if math.isinf(xfm_r1_margin) else round(float(xfm_r1_margin), 6),
         "xfm_tau_lib": float(xfm_tau_lib),
     }
@@ -878,6 +920,13 @@ def build_sovereign_v92(
                         xfm_scorer2_ckpt=xfm_scorer2_ckpt,
                         xfm_eta=xfm_eta,
                         xfm_rho=xfm_rho,
+                        xfm_beta_iso=xfm_beta_iso,
+                        xfm_rho_iso=xfm_rho_iso,
+                        xfm_alpha_glob=xfm_alpha_glob,
+                        xfm_w_gl_iso=xfm_w_gl_iso,
+                        xfm_r1_margin_iso=xfm_r1_margin_iso,
+                        xfm_iso_prior=xfm_iso_prior,
+                        xfm_iso_r1_lock=xfm_iso_r1_lock,
                     ),
                     "sov_cell29c_terminal",
                 )
@@ -1003,6 +1052,13 @@ def main() -> None:
     p.add_argument("--xfm-scorer2-source-type", default="kernel", choices=("kernel", "dataset"))
     p.add_argument("--xfm-eta", type=float, default=0.0)
     p.add_argument("--xfm-rho", type=float, default=0.0)
+    p.add_argument("--xfm-beta-iso", type=float, default=0.0)
+    p.add_argument("--xfm-rho-iso", type=float, default=0.0)
+    p.add_argument("--xfm-alpha-glob", type=float, default=1.0)
+    p.add_argument("--xfm-w-gl-iso", type=float, default=0.50)
+    p.add_argument("--xfm-r1-margin-iso", default="same")
+    p.add_argument("--xfm-iso-prior", default="hp", choices=("hp", "hm", "mid"))
+    p.add_argument("--xfm-iso-r1-lock", action="store_true", default=False)
     p.add_argument("--xfm-r1-margin", default="log2")
     p.add_argument("--xfm-tau-lib", type=float, default=0.80)
 
@@ -1049,6 +1105,13 @@ def main() -> None:
         xfm_scorer2_source_type=a.xfm_scorer2_source_type,
         xfm_eta=a.xfm_eta,
         xfm_rho=a.xfm_rho,
+        xfm_beta_iso=a.xfm_beta_iso,
+        xfm_rho_iso=a.xfm_rho_iso,
+        xfm_alpha_glob=a.xfm_alpha_glob,
+        xfm_w_gl_iso=a.xfm_w_gl_iso,
+        xfm_r1_margin_iso=_parse_r1_margin_iso(a.xfm_r1_margin_iso),
+        xfm_iso_prior=a.xfm_iso_prior,
+        xfm_iso_r1_lock=a.xfm_iso_r1_lock,
         xfm_r1_margin=_parse_r1_margin(a.xfm_r1_margin),
         xfm_tau_lib=a.xfm_tau_lib,
     )
