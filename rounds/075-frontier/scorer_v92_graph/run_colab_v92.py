@@ -66,8 +66,9 @@ def _sha256_manifest(root: Path) -> dict[str, dict]:
 
 
 def _base_cfg(args) -> dict:
-    train_hits = sorted(args.data_root.rglob("train.parquet"))
-    assert len(train_hits) >= 1, f"train.parquet not found under {args.data_root}"
+    train_hits = sorted(args.data_root.rglob("train.parquet")) if args.data_root.exists() else []
+    if not args.skip_prep_if_exists:
+        assert len(train_hits) >= 1, f"train.parquet not found under {args.data_root}"
     return {
         "model_version": "v90",
         "arch_version": "v92_graphspec",
@@ -77,7 +78,7 @@ def _base_cfg(args) -> dict:
         "include_massbank": True,
         "include_gnps": True,
         "seed": int(args.seed),
-        "train_path": str(train_hits[0]),
+        "train_path": str(train_hits[0]) if train_hits else "",
         "input_root": str(args.data_root),
         "work": str(args.work_dir),
         "output": str(args.out_dir),

@@ -1,0 +1,229 @@
+"""Ready-to-Push Kaggle T4 GPU Trainer Packager for Scorer v92-GraphSpec.
+
+Packages a 100% offline, self-contained Kaggle GPU training script (`enable_gpu: true`,
+`NvidiaTeslaT4`) mounting the pre-built zero-leak 3-source prepared corpus
+(`jiyujia/enveda-075-v92-prepared-corpus`, 190,547 molecules / 1,061,602 spectra) and
+producing a drop-in `ScorerV90` checkpoint directory at `/kaggle/working/`:
+  - `features_v90.py`, `model_v90.py`, `inference_v90.py`
+  - `best_validation_model.pt`, `final_model.pt`
+  - `config.json`, `config_used.json`, `training_result.json`, `sha256.json`
+
+Directly mountable in Sovereign v94/v95 via:
+  --xfm-scorer-ref jiyujia/enveda-075-v92-graph-train-t4 --xfm-scorer-source-type kernel
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CORPUS_TAR_SHA256 = "6cdf52e974ec5f40a3e9bc16f648d89e49a2258a3e8bc104e177466ee4b70edb"
+MODULES = (
+    "features_v90.py",
+    "model_v90.py",
+    "inference_v90.py",
+    "prepare_v92.py",
+    "train_v92.py",
+    "run_colab_v92.py",
+)
+BANNED_TOKENS = ("bgunshui", "scorer-v2-model", "vtpid", "nakhun", "prvsiyan")
+
+TRAIN_RUNNER = r'''"""Kaggle T4 GPU Trainer for Scorer v92-GraphSpec (Zero-Leak Open Corpus)."""
+import base64
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+import zlib
+from pathlib import Path
+
+T0 = time.time()
+INPUT = Path("/kaggle/input")
+WORK = Path("/tmp/work_v92g")
+SRC = Path("/tmp/v92g_src")
+OUT = Path("/kaggle/working")
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
+
+
+# 1. Install RDKit 2026.03.3 wheel if missing/mismatched
+try:
+    from rdkit import rdBase
+    need_rdkit = rdBase.rdkitVersion != "2026.03.3"
+except ImportError:
+    need_rdkit = True
+if need_rdkit:
+    tag = f"cp{sys.version_info.major}{sys.version_info.minor}"
+    whls = sorted(INPUT.rglob(f"rdkit-2026.3.3-{tag}-*.whl")) or sorted(INPUT.rglob("rdkit-*.whl"))
+    assert whls, f"Missing RDKit 2026.03.3 wheel under {INPUT}"
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-index", "--no-deps", str(whls[0])], check=True)
+    from rdkit import rdBase
+assert rdBase.rdkitVersion == "2026.03.3", rdBase.rdkitVersion
+log("RDKit verified:", rdBase.rdkitVersion)
+
+# 2. Verify SHA256 & extract pre-built zero-leak work_v92g.tar.gz
+tar_hits = sorted(INPUT.rglob("work_v92g.tar.gz"), key=lambda p: len(p.parts))
+assert tar_hits, f"Missing work_v92g.tar.gz under {INPUT}"
+tar_path = tar_hits[0]
+h = hashlib.sha256()
+with tar_path.open("rb") as f:
+    for chunk in iter(lambda: f.read(1 << 20), b""):
+        h.update(chunk)
+actual_sha = h.hexdigest()
+assert actual_sha == EXPECTED_CORPUS_SHA256, f"Corpus SHA256 mismatch: {actual_sha} vs {EXPECTED_CORPUS_SHA256}"
+log(f"Verified {tar_path} ({tar_path.stat().st_size / 1e6:.1f} MB, sha={actual_sha[:12]})")
+
+shutil.rmtree(WORK, ignore_errors=True)
+WORK.mkdir(parents=True, exist_ok=True)
+with tarfile.open(tar_path, "r:gz") as tf:
+    try:
+        tf.extractall(WORK, filter="data")
+    except TypeError:
+        tf.extractall(WORK)
+assert (WORK / "data_audit.json").is_file() and (WORK / "peaks_raw.bin").is_file()
+log("Extracted corpus cleanly to", WORK)
+
+# 3. Materialize Scorer v92-GraphSpec source modules
+SRC.mkdir(parents=True, exist_ok=True)
+for fn, zb in EMBEDDED_MODULES.items():
+    (SRC / fn).write_bytes(zlib.decompress(base64.b64decode(zb)))
+
+# 4. Launch drop-in T4 training via run_colab_v92.py
+cmd = [
+    sys.executable,
+    str(SRC / "run_colab_v92.py"),
+    "--mode", "train",
+    "--skip-prep-if-exists",
+    "--work-dir", str(WORK),
+    "--out-dir", str(OUT),
+    "--data-root", str(INPUT),
+    "--no-mol-cache",
+    "--epochs", str(TRAIN_CFG["epochs"]),
+    "--batch-size", str(TRAIN_CFG["batch_size"]),
+    "--steps-per-epoch", str(TRAIN_CFG["steps_per_epoch"]),
+    "--lr", str(TRAIN_CFG["lr"]),
+    "--val-every", str(TRAIN_CFG["val_every"]),
+    "--max-hours", str(TRAIN_CFG["max_hours"]),
+]
+log("Launching:", " ".join(cmd))
+subprocess.run(cmd, check=True)
+
+# 5. Remove bulky resume_state.pt and ensure final_model.pt alias exists for downstream kernel_sources
+resume_pt = OUT / "resume_state.pt"
+if resume_pt.is_file():
+    resume_pt.unlink()
+best_pt = OUT / "best_validation_model.pt"
+final_pt = OUT / "final_model.pt"
+assert best_pt.is_file(), "Missing best_validation_model.pt after training"
+if not final_pt.is_file():
+    shutil.copy2(best_pt, final_pt)
+log("KAGGLE_V92_TRAIN_DONE", {k: v["bytes"] for k, v in json.loads((OUT / "sha256.json").read_text()).items()})
+'''
+
+
+def build(
+    out_dir: Path,
+    owner: str = "jiyujia",
+    slug: str = "enveda-075-v92-graph-train-t4",
+    machine_shape: str = "NvidiaTeslaT4",
+    epochs: int = 16,
+    batch_size: int = 64,
+    steps_per_epoch: int = 400,
+    lr: float = 5e-4,
+    val_every: int = 2,
+    max_hours: float = 8.2,
+) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    embedded = {}
+    for fn in MODULES:
+        raw = (HERE / fn).read_bytes()
+        compile(raw, fn, "exec")
+        low = raw.decode("utf-8", errors="ignore").lower()
+        for tok in BANNED_TOKENS:
+            if tok in low:
+                raise ValueError(f"FORBIDDEN token {tok!r} in {fn}")
+        embedded[fn] = base64.b64encode(zlib.compress(raw, level=9)).decode("ascii")
+
+    train_cfg = {
+        "epochs": int(epochs),
+        "batch_size": int(batch_size),
+        "steps_per_epoch": int(steps_per_epoch),
+        "lr": float(lr),
+        "val_every": int(val_every),
+        "max_hours": float(max_hours),
+    }
+    entry = (
+        f"EXPECTED_CORPUS_SHA256 = {CORPUS_TAR_SHA256!r}\n"
+        f"TRAIN_CFG = {train_cfg!r}\n"
+        f"EMBEDDED_MODULES = {embedded!r}\n\n"
+        + TRAIN_RUNNER
+    )
+    compile(entry, slug, "exec")
+    (out_dir / "run.py").write_text(entry)
+
+    meta = {
+        "id": f"{owner}/{slug}",
+        "title": slug,
+        "code_file": "run.py",
+        "language": "python",
+        "kernel_type": "script",
+        "is_private": True,
+        "enable_gpu": True,
+        "enable_tpu": False,
+        "enable_internet": False,
+        "competition_sources": [],
+        "dataset_sources": ["metric/rdkit-2026-3-3-wheel/1"],
+        "kernel_sources": ["jiyujia/enveda-075-v92-prepared-corpus"],
+        "machine_shape": machine_shape,
+    }
+    (out_dir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+    return {
+        "id": meta["id"],
+        "enable_gpu": meta["enable_gpu"],
+        "machine_shape": meta["machine_shape"],
+        "run_bytes": len(entry),
+        "banned_tokens_found": 0,
+        "train_cfg": train_cfg,
+        "out_dir": str(out_dir),
+    }
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--owner", default="jiyujia")
+    ap.add_argument("--slug", default="enveda-075-v92-graph-train-t4")
+    ap.add_argument("--machine-shape", default="NvidiaTeslaT4")
+    ap.add_argument("--epochs", type=int, default=16)
+    ap.add_argument("--batch-size", type=int, default=64)
+    ap.add_argument("--steps-per-epoch", type=int, default=400)
+    ap.add_argument("--lr", type=float, default=5e-4)
+    ap.add_argument("--val-every", type=int, default=2)
+    ap.add_argument("--max-hours", type=float, default=8.2)
+    args = ap.parse_args()
+    print(
+        json.dumps(
+            build(
+                args.out,
+                owner=args.owner,
+                slug=args.slug,
+                machine_shape=args.machine_shape,
+                epochs=args.epochs,
+                batch_size=args.batch_size,
+                steps_per_epoch=args.steps_per_epoch,
+                lr=args.lr,
+                val_every=args.val_every,
+                max_hours=args.max_hours,
+            ),
+            indent=2,
+        )
+    )
