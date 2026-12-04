@@ -1,0 +1,71 @@
+{
+  "status": "SMOKE_CPU_PASS",
+  "wrapper_reload": "WRAPPER_RELOAD_OK",
+  "rdkit_version": "2026.03.3",
+  "torch_version": "2.11.0+cu128",
+  "torch_geometric_imported": false,
+  "n_params": 8628826,
+  "e180_exclusion_audit": {
+    "e180_not_in_train_all_keys": 3742,
+    "e180_not_in_train_all_cores": 3009,
+    "total_denied_keys": 3742,
+    "total_denied_cores": 3009
+  },
+  "massbank_filter_stats": {
+    "raw_rows": 139744,
+    "dropped_non_ms2": 21342,
+    "dropped_casmi_subset": 648,
+    "dropped_nist": 0,
+    "dropped_gc_ei_non_esi": 704,
+    "clean_ms2_rows": 113095
+  },
+  "gnps_filter_stats": {
+    "raw_rows": 198581,
+    "dropped_nist": 117,
+    "dropped_casmi": 0,
+    "clean_rows": 198457,
+    "clean_multiplex_rows": 194652,
+    "clean_np_ref_rows": 3805
+  },
+  "featurized_500_smiles": {
+    "count": 500,
+    "errors": 0,
+    "excluded_e180_hits": 431,
+    "stream_plus_feat_s": 385.484,
+    "isolated_rdkit_500_s": 12.254,
+    "rdkit_ms_per_mol": 24.508,
+    "avg_atoms": 27.98,
+    "avg_undir_edges": 30.39
+  },
+  "hard_isomer_batch": {
+    "batch_size": 16,
+    "hard_near_isobaric_negatives": 8,
+    "inbatch_random_negatives": 8,
+    "step_losses": [
+      4.69856,
+      5.26114,
+      4.77453,
+      4.42793,
+      4.42209,
+      4.32215
+    ],
+    "loss_decreased": true,
+    "step_grad_norms": [
+      9.8772,
+      19.1602,
+      5.3599,
+      1.5781,
+      2.4003,
+      1.7928
+    ],
+    "all_grads_finite": true
+  },
+  "cpu_latency": {
+    "cold_20x25_s": 14.037,
+    "warm_100x25_cpu_s": 7.478,
+    "projected_400x25_warm_cpu_s": 29.91,
+    "projected_10k_cold_rdkit_s": 245.08,
+    "projected_400x25_cold_cpu_upper_bound_s": 274.99
+  },
+  "elapsed_total_s": 485.28
+}
