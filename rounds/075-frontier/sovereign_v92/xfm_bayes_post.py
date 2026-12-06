@@ -15,6 +15,7 @@ Pure post-pipeline cross-formula update strictly preserving:
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import math
@@ -33,6 +34,12 @@ import pandas as pd
 DEFAULT_PHYS_SD = (0.104762, 0.120456)
 DEFAULT_SCORER1_SD = 5.024121
 DEFAULT_SCORER2_SD = 6.241438
+DEFAULT_FRAG_SDS = {
+    "stein": 0.119787,
+    "int": 0.116548,
+    "1b": 0.122130,
+    "mix50": 0.117031,
+}
 
 
 def _logsumexp(arr: np.ndarray) -> float:
@@ -153,11 +160,16 @@ def apply_unified_xfm_bayes(
     phys_sd: tuple[float, float] = DEFAULT_PHYS_SD,
     scorer1_sd: float = DEFAULT_SCORER1_SD,
     scorer2_sd: float = DEFAULT_SCORER2_SD,
+    frag_scores: dict[str, float] | None = None,
+    rho_frag: float = 0.0,
+    gamma_frag: float = 0.0,
+    frag_uncov_only: bool = False,
+    frag_sd: float = DEFAULT_FRAG_SDS["stein"],
     iso_r1_lock: bool = False,
     r1_margin: float = math.log(2.0),
     tau_lib: float = 0.80,
 ) -> tuple[list[str], dict[str, Any]]:
-    """Codex Formula #1 + v95-IsoBayes within-formula group-mass-preserving update."""
+    """Codex Formula #1 + v95-IsoBayes + v97-FragPhys Bayesian reranker."""
     n = len(top25_plus)
     if n < 2 or float(library_max or 0.0) >= float(tau_lib) or bool(apex_hit):
         return list(top25_plus), {"protected": True, "changed": False, "r1_changed": False, "phys_covered": False}
@@ -271,6 +283,16 @@ def apply_unified_xfm_bayes(
             for pos_k, cand_i in enumerate(idxs):
                 L[cand_i] = math.exp(float(rho) * float(f_vec[pos_k]) - log_norm)
 
+    if frag_scores and float(rho_frag) != 0.0:
+        b_frag = _bounded_tanh2_list([frag_scores.get(s) for s in top25_plus])
+        if b_frag is not None:
+            bf_arr = np.asarray(b_frag, dtype=np.float64)
+            log_qL = np.asarray([math.log(max(float(q[i]) * float(L[i]), 1e-300)) for i in range(n)], dtype=np.float64)
+            log_base_xfm = np.asarray([log_PG[gkey_of[i]] + log_qL[i] for i in range(n)], dtype=np.float64)
+            lnorm_f = _logsumexp(log_base_xfm + float(rho_frag) * bf_arr) - _logsumexp(log_base_xfm)
+            for i in range(n):
+                L[i] *= math.exp(float(rho_frag) * float(bf_arr[i]) - lnorm_f)
+
     # Group physical factor F_G = sum_{k in G} q_k * L_k + exact mass-conservation assertion
     log_FG: dict[str, float] = {}
     sum_PG = sum(math.exp(v) for v in log_PG.values())
@@ -282,7 +304,13 @@ def apply_unified_xfm_bayes(
     assert abs(sum_PG_FG - sum_PG) <= 1e-6 * max(1.0, sum_PG), f"Mass conservation failed: {sum_PG_FG} vs {sum_PG}"
 
     S_codex1 = np.asarray([float(t[i]) + float(log_FG[gkey_of[i]]) for i in range(n)], dtype=np.float64)
-    if float(beta_iso) == 0.0 and float(rho_iso) == 0.0 and r1_margin_iso is None and iso_prior == "hp":
+    if (
+        float(beta_iso) == 0.0
+        and float(rho_iso) == 0.0
+        and float(gamma_frag) == 0.0
+        and r1_margin_iso is None
+        and iso_prior == "hp"
+    ):
         S = S_codex1
     else:
         log_hm = np.log(np.maximum(hm, 1e-300))
@@ -325,14 +353,22 @@ def apply_unified_xfm_bayes(
                     neural_c = np.zeros(len(g_arr), dtype=np.float64)
                 neural_g = (1.0 - float(alpha_glob)) * neural_c + float(alpha_glob) * d[g_arr]
 
-            a_g = p_iso_full[g_arr] + float(beta_iso) * neural_g
+            pats: dict[tuple[bool, bool], list[int]] = {}
+            for row_i, cand_i in enumerate(idxs):
+                pats.setdefault((cand_i in ice_vals, cand_i in gl_vals), []).append(row_i)
+            has_icegl_pair = any((hi or hg) and len(p_rows) >= 2 for (hi, hg), p_rows in pats.items())
+
+            f_frag = np.zeros(len(g_arr), dtype=np.float64)
+            if frag_scores is not None and float(gamma_frag) != 0.0 and ((not frag_uncov_only) or (not has_icegl_pair)):
+                frag_raw = [frag_scores.get(top25_plus[i]) for i in idxs]
+                if frag_raw and all(v is not None and math.isfinite(float(v)) for v in frag_raw):
+                    f_frag = _codex_contrast(np.asarray([float(v) for v in frag_raw], dtype=np.float64), float(frag_sd))
+
+            a_g = p_iso_full[g_arr] + float(beta_iso) * neural_g + float(gamma_frag) * f_frag
             logb = a_g - _logsumexp(a_g)
             u_g = logb.copy()
 
             if float(rho_iso) != 0.0:
-                pats: dict[tuple[bool, bool], list[int]] = {}
-                for row_i, cand_i in enumerate(idxs):
-                    pats.setdefault((cand_i in ice_vals, cand_i in gl_vals), []).append(row_i)
                 for (hi, hg), p_rows in pats.items():
                     if not (hi or hg) or len(p_rows) < 2:
                         continue
@@ -392,7 +428,138 @@ def apply_unified_xfm_bayes(
         "changed": out != list(top25_plus),
         "r1_changed": bool(out and top25_plus and out[0] != top25_plus[0]),
         "phys_covered": phys_covered,
+        "S_ordered": [float(S[i]) for i in order],
     }
+
+
+def apply_cond_dp_deep_pool(
+    top25_cur: list[str],
+    S_cur: list[float] | np.ndarray | None,
+    deep_smis: list[str],
+    formulas_map: dict[str, str],
+    v1_scores: dict[str, float] | None = None,
+    v2_scores: dict[str, float] | None = None,
+    eta: float = 0.0,
+    eta_same: float = 1.0,
+    tau_new: float = 1.5,
+    r1_margin: float = math.log(2.0),
+    library_max: float = 0.0,
+    apex_hit: bool = False,
+    tau_lib: float = 0.80,
+) -> tuple[list[str], dict[str, Any]]:
+    """v95-CondDP: formula-conditional deep-pool posterior + greedy expected-MRR@25 insertion."""
+    cur = list(top25_cur[:25])
+    diag: dict[str, Any] = {"ins": 0, "same_ins": 0, "novel_ins": 0, "r1_changed": False}
+    if not deep_smis or S_cur is None or float(library_max or 0.0) >= float(tau_lib) or bool(apex_hit):
+        return cur, diag
+    K = len(cur)
+    if K < 2 or len(S_cur) != K:
+        return cur, diag
+
+    cur_set = set(cur)
+    deep_clean: list[str] = []
+    seen_deep: set[str] = set()
+    for s in deep_smis:
+        if s and s not in cur_set and s not in seen_deep:
+            seen_deep.add(s)
+            deep_clean.append(s)
+    if not deep_clean:
+        return cur, diag
+
+    union_smis = cur + deep_clean
+    cols: list[np.ndarray] = []
+    weights: list[float] = []
+    if v1_scores and v2_scores:
+        w1 = max(0.0, 1.0 - float(eta))
+        w2 = max(0.0, float(eta))
+        if w1 > 0.0:
+            cols.append(np.asarray([float(v1_scores[s]) if (s in v1_scores and v1_scores[s] is not None and math.isfinite(float(v1_scores[s]))) else float("nan") for s in union_smis], dtype=np.float64))
+            weights.append(w1)
+        if w2 > 0.0:
+            cols.append(np.asarray([float(v2_scores[s]) if (s in v2_scores and v2_scores[s] is not None and math.isfinite(float(v2_scores[s]))) else float("nan") for s in union_smis], dtype=np.float64))
+            weights.append(w2)
+    elif v1_scores:
+        cols.append(np.asarray([float(v1_scores[s]) if (s in v1_scores and v1_scores[s] is not None and math.isfinite(float(v1_scores[s]))) else float("nan") for s in union_smis], dtype=np.float64))
+        weights.append(1.0)
+    elif v2_scores:
+        cols.append(np.asarray([float(v2_scores[s]) if (s in v2_scores and v2_scores[s] is not None and math.isfinite(float(v2_scores[s]))) else float("nan") for s in union_smis], dtype=np.float64))
+        weights.append(1.0)
+    if not cols:
+        return cur, diag
+
+    X = np.column_stack(cols)
+    w_act = np.asarray(weights, dtype=np.float64)
+    if not np.isfinite(X[:K]).all():
+        return cur, diag
+    mu = X[:K].mean(axis=0)
+    sd = X[:K].std(axis=0)
+    use = sd > 1e-8
+    valid = np.isfinite(X).all(axis=1)
+    if not use.any():
+        return cur, diag
+
+    d = np.zeros(len(X), dtype=np.float64)
+    w_norm = w_act[use] / float(w_act[use].sum())
+    d[valid] = (2.0 * np.tanh((X[valid][:, use] - mu[use]) / (2.0 * sd[use]))) @ w_norm
+
+    S_arr = np.asarray(S_cur, dtype=np.float64)
+    if not np.isfinite(S_arr).all():
+        return cur, diag
+    u = S_arr - _logsumexp(S_arr)
+    z = np.full(len(X), -float("inf"), dtype=np.float64)
+    z[:K] = u
+
+    bins: dict[Any, list[int]] = {}
+    for idx_u, smi_u in enumerate(union_smis):
+        fm = str(formulas_map.get(smi_u, "") or "")
+        bins.setdefault(fm if fm else (None, idx_u), []).append(idx_u)
+    u_mean = float(u.mean())
+    d_mean = float(d[:K].mean())
+    for g_list in bins.values():
+        g_arr = np.asarray(g_list, dtype=int)
+        ii = g_arr[g_arr < K]
+        yy = g_arr[(g_arr >= K) & valid[g_arr]]
+        if not len(yy):
+            continue
+        if len(ii):
+            b = d[yy] - _logsumexp(d[ii]) - float(eta_same)
+            h = _logsumexp(np.r_[0.0, b])
+            z[ii] = u[ii] - h
+            z[yy] = _logsumexp(u[ii]) + b - h
+        else:
+            z[yy] = u_mean + d[yy] - d_mean - float(tau_new)
+
+    logp = z - _logsumexp(z)
+    p = np.exp(logp)
+    work = list(range(K))
+    v = 1.0 / np.arange(1, K + 1, dtype=np.float64)
+    dv = v - np.r_[v[1:], 0.0]
+    deep_order = K + np.argsort(-logp[K:], kind="stable")
+    cur_fms = {str(formulas_map.get(s, "") or "") for s in cur if formulas_map.get(s)}
+
+    hard_r1_lock = math.isinf(float(r1_margin))
+    for y_idx in deep_order:
+        y_i = int(y_idx)
+        if not math.isfinite(float(logp[y_i])):
+            continue
+        p_work = p[np.asarray(work, dtype=int)]
+        delta = np.cumsum(((float(p[y_i]) - p_work) * dv)[::-1])[::-1]
+        if hard_r1_lock or (float(logp[y_i]) - float(logp[work[0]]) <= float(r1_margin)):
+            delta[0] = -float("inf")
+        k = int(np.argmax(delta))
+        if delta[k] > 0.0:
+            work.insert(k, y_i)
+            work.pop()
+            diag["ins"] += 1
+            y_fm = str(formulas_map.get(union_smis[y_i], "") or "")
+            if y_fm and y_fm in cur_fms:
+                diag["same_ins"] += 1
+            else:
+                diag["novel_ins"] += 1
+
+    out_smis = [union_smis[i] for i in work[:25]]
+    diag["r1_changed"] = bool(out_smis and cur and out_smis[0] != cur[0])
+    return out_smis, diag
 
 
 def _find_scorer_bundle(mount_substr: str, ckpt: str) -> str | None:
@@ -562,6 +729,104 @@ def _zscore_dict(d: dict[str, float], smis: list[str]) -> dict[str, float]:
     return {s: float((v - mu) / sd) for s, v in vals}
 
 
+def _collect_e004_deep_candidates(
+    root_p: Path,
+    unlocked_top25: dict[str, list[str]],
+    digest_fn,
+    max_deep: int = 25,
+) -> dict[str, list[str]]:
+    """Collect deduplicated deep candidates (ranks 26+) from e004_candidate_inputs.json for unlocked mols."""
+    e004_p = root_p / "e004_candidate_inputs.json"
+    if not e004_p.is_file() or not unlocked_top25 or int(max_deep) <= 0:
+        return {}
+    payload = json.loads(e004_p.read_bytes())
+    out: dict[str, list[str]] = {}
+    for mid, top25 in unlocked_top25.items():
+        seen = set(top25)
+        taken = {digest_fn(s) for s in top25}
+        taken.discard("")
+        picked: list[str] = []
+
+        def _try_add(s_raw: Any) -> bool:
+            s = str(s_raw or "").strip()
+            if not s or s == "CCO" or s in seen:
+                return False
+            seen.add(s)
+            dg = digest_fn(s)
+            if not dg or dg in taken:
+                return False
+            taken.add(dg)
+            picked.append(s)
+            return len(picked) >= int(max_deep)
+
+        pref = list(payload.get("prefusion", {}).get(mid) or [])
+        for s_raw in pref[25:]:
+            if _try_add(s_raw):
+                break
+        if len(picked) < int(max_deep):
+            eng = (payload.get("engine2", {}).get(mid) or {}).get("smiles") or []
+            pc = (payload.get("pubchem", {}).get(mid) or {}).get("pc") or []
+            ovf = list(payload.get("fusion_overflow", {}).get(mid) or [])
+            tail = list(payload.get("base_tail", {}).get(mid) or [])
+            srcs = (pref, ovf, eng, tail, pc)
+            depth = max((len(v) for v in srcs), default=0)
+            for r in range(depth):
+                if len(picked) >= int(max_deep):
+                    break
+                for v in srcs:
+                    if r < len(v) and _try_add(v[r]):
+                        break
+        if picked:
+            out[mid] = picked
+    return out
+
+
+def _compute_frag_scores_for_mols(
+    reqs_top25: dict[str, list[str]],
+    q_pq: str,
+    frag_kind: str,
+) -> dict[str, dict[str, float]]:
+    """Compute exact-mass bond-cleavage FragPhys scores strictly for unlocked molecules."""
+    if not reqs_top25:
+        return {}
+    sib = Path(__file__).resolve().parent / "frag_phys_magma.py"
+    spec = importlib.util.spec_from_file_location("_sov_frag_phys", sib)
+    fp_mod = importlib.util.module_from_spec(spec)
+    sys.modules["_sov_frag_phys"] = fp_mod
+    spec.loader.exec_module(fp_mod)
+
+    q_df = pd.read_parquet(q_pq)
+    q_df["molecule_id"] = q_df["molecule_id"].astype(str)
+    wanted_mids = set(reqs_top25.keys())
+    q_sub = q_df[q_df["molecule_id"].isin(wanted_mids)]
+    q_scans_map = {
+        str(m): fp_mod.prepare_query_scans(g.to_dict("records"))
+        for m, g in q_sub.groupby("molecule_id", sort=False)
+    }
+
+    tbl_cache: dict[str, Any] = {}
+    out: dict[str, dict[str, float]] = {}
+    for mid, smis in reqs_top25.items():
+        scans = q_scans_map.get(mid, [])
+        d: dict[str, float] = {}
+        for s in smis:
+            if s not in tbl_cache:
+                tbl_cache[s] = fp_mod.build_fragment_mass_table(s)
+            st, si, s1 = fp_mod.score_query_against_table(tbl_cache[s], scans)
+            if frag_kind == "stein":
+                d[s] = st
+            elif frag_kind == "int":
+                d[s] = si
+            elif frag_kind == "1b":
+                d[s] = s1
+            elif frag_kind == "mix50":
+                d[s] = 0.5 * st + 0.5 * s1
+            else:
+                raise ValueError(f"Unsupported frag_kind: {frag_kind!r}")
+        out[mid] = d
+    return out
+
+
 def run_xfm_bayes_post(
     root: Path | str,
     comp: Path | str,
@@ -584,6 +849,14 @@ def run_xfm_bayes_post(
     phys_sd: tuple[float, float] = DEFAULT_PHYS_SD,
     scorer1_sd: float | None = None,
     scorer2_sd: float | None = None,
+    rho_frag: float = 0.0,
+    gamma_frag: float = 0.0,
+    frag_kind: str = "stein",
+    frag_uncov_only: bool = False,
+    enable_cond_dp: bool = False,
+    dp_eta_same: float = 1.0,
+    dp_tau_new: float = 1.5,
+    dp_max_deep: int = 25,
     iso_r1_lock: bool = False,
     r1_margin: float = math.log(2.0),
     is_rerun: bool = False,
@@ -591,6 +864,7 @@ def run_xfm_bayes_post(
     import torch
     from rdkit import Chem, RDLogger
     from rdkit.Chem import rdMolDescriptors as _rdmd
+    from rdkit.Chem.MolStandardize import rdMolStandardize as _rdms
 
     RDLogger.DisableLog("rdApp.*")
     t0 = time.time()
@@ -603,6 +877,39 @@ def run_xfm_bayes_post(
         scorer1_sd = DEFAULT_SCORER2_SD if (scorer_ref and "v90" in str(scorer_ref).lower()) else DEFAULT_SCORER1_SD
     if scorer2_sd is None:
         scorer2_sd = DEFAULT_SCORER1_SD if (scorer2_ref and "v91" in str(scorer2_ref).lower()) else DEFAULT_SCORER2_SD
+    frag_sd = float(DEFAULT_FRAG_SDS.get(frag_kind, DEFAULT_FRAG_SDS["stein"]))
+
+    _taut = _rdms.TautomerEnumerator()
+    fm_cache: dict[str, str] = {}
+    dig_cache: dict[str, str] = {}
+
+    def _get_fm(smi: str) -> str:
+        if smi not in fm_cache:
+            mol = Chem.MolFromSmiles(smi)
+            fm_cache[smi] = _rdmd.CalcMolFormula(mol) if mol is not None else ""
+        return fm_cache[smi]
+
+    def _get_dig(smi: str) -> str:
+        if smi not in dig_cache:
+            mol = Chem.MolFromSmiles(smi)
+            if mol is None:
+                dig_cache[smi] = ""
+            else:
+                try:
+                    m2 = Chem.Mol(mol)
+                    Chem.RemoveStereochemistry(m2)
+                    can = _taut.Canonicalize(m2)
+                    ik14 = Chem.MolToInchiKey(can)[:14] or ""
+                    heavy: dict[str, int] = {}
+                    for a in can.GetAtoms():
+                        sym = a.GetSymbol()
+                        if sym != "H":
+                            heavy[sym] = heavy.get(sym, 0) + 1
+                    payload = json.dumps([ik14, sorted(heavy.items())], separators=(",", ":")).encode()
+                    dig_cache[smi] = hashlib.sha256(payload).hexdigest()
+                except Exception:
+                    dig_cache[smi] = ""
+        return dig_cache[smi]
 
     # 1. Load Iron Law 1 guards (library_max >= tau_lib or apex_hit)
     lib_max_map: dict[str, float] = {}
@@ -658,7 +965,7 @@ def run_xfm_bayes_post(
             gl_out_map = raw_gl
 
     # Identify unlocked molecules needing Top-25 scores (and up to 2 smoke molecules for self-check)
-    unlocked_reqs: dict[str, list[str]] = {}
+    unlocked_top25: dict[str, list[str]] = {}
     smoke_sample_reqs: dict[str, list[str]] = {}
     apex_hit_map: dict[str, bool] = {}
     for mid_raw, raw in zip(sub.molecule_id, sub[col]):
@@ -671,7 +978,17 @@ def run_xfm_bayes_post(
         is_apex = bool(mid in pre_apex_r1 and pre_apex_r1[mid] and pre_apex_r1[mid] != cur_post_r1)
         apex_hit_map[mid] = is_apex
         if len(cands) >= 2 and lib_max_map.get(mid, 0.0) < float(tau_lib) and not is_apex:
-            unlocked_reqs[mid] = cands
+            unlocked_top25[mid] = cands
+
+    deep_map = (
+        _collect_e004_deep_candidates(root_p, unlocked_top25, _get_dig, max_deep=dp_max_deep)
+        if enable_cond_dp and unlocked_top25
+        else {}
+    )
+    unlocked_reqs = {
+        mid: list(cands) + list(deep_map.get(mid, []))
+        for mid, cands in unlocked_top25.items()
+    }
 
     # 2. Obtain Top-25 neural scores for unlocked molecules (or non-mutating smoke self-check)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -742,6 +1059,10 @@ def run_xfm_bayes_post(
             elif zp:
                 fused[m] = zp
         return fused
+
+    frag_map: dict[str, dict[str, float]] = {}
+    if unlocked_top25 and (float(rho_frag) != 0.0 or float(gamma_frag) != 0.0):
+        frag_map = _compute_frag_scores_for_mols(unlocked_top25, q_pq, frag_kind)
 
     if unlocked_reqs:
         if scorer_ref and scorer_ref != "v1_v80":
@@ -819,9 +1140,18 @@ def run_xfm_bayes_post(
                     "n_mols": len(smoke_sample_reqs),
                     "n_cands": int(sum(ok2_counts.values())),
                 }
-        if float(eta) != 0.0 or float(rho) != 0.0 or float(beta_iso) != 0.0 or float(rho_iso) != 0.0 or bool(scorer2_ref):
+        if (
+            float(eta) != 0.0
+            or float(rho) != 0.0
+            or float(beta_iso) != 0.0
+            or float(rho_iso) != 0.0
+            or float(rho_frag) != 0.0
+            or float(gamma_frag) != 0.0
+            or bool(enable_cond_dp)
+            or bool(scorer2_ref)
+        ):
             chk_smis = ["A", "B", "C", "D"]
-            chk_out, _ = apply_unified_xfm_bayes(
+            chk_out, chk_diag = apply_unified_xfm_bayes(
                 chk_smis,
                 ["B", "A", "C", "D"],
                 ["F1", "F1", "F2", "F3"],
@@ -842,31 +1172,54 @@ def run_xfm_bayes_post(
                 phys_sd=phys_sd,
                 scorer1_sd=float(scorer1_sd),
                 scorer2_sd=float(scorer2_sd),
+                frag_scores={"A": 0.2, "B": 0.5, "C": 0.4, "D": 0.1},
+                rho_frag=rho_frag,
+                gamma_frag=gamma_frag,
+                frag_uncov_only=frag_uncov_only,
+                frag_sd=frag_sd,
                 iso_r1_lock=iso_r1_lock,
                 r1_margin=r1_margin,
                 tau_lib=tau_lib,
             )
             assert sorted(chk_out) == sorted(chk_smis), "unified math selfcheck failed"
+            if float(rho_frag) != 0.0 or float(gamma_frag) != 0.0:
+                sib = Path(__file__).resolve().parent / "frag_phys_magma.py"
+                fspec = importlib.util.spec_from_file_location("_sov_frag_smoke", sib)
+                fmod = importlib.util.module_from_spec(fspec)
+                fspec.loader.exec_module(fmod)
+                tbl_chk = fmod.build_fragment_mass_table("O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12")
+                assert tbl_chk is not None and len(tbl_chk[0]) >= 5
+                smoke_selfcheck["frag_phys_smoke_frags"] = int(len(tbl_chk[0]))
+            if enable_cond_dp:
+                dp_out, dp_chk = apply_cond_dp_deep_pool(
+                    chk_out,
+                    chk_diag.get("S_ordered"),
+                    ["E_DEEP"],
+                    {"A": "F1", "B": "F1", "C": "F2", "D": "F3", "E_DEEP": "F2"},
+                    v1_scores={"A": 0.1, "B": 0.5, "C": 1.2, "D": -0.3, "E_DEEP": 2.5},
+                    v2_scores={"A": 0.2, "B": 0.4, "C": 1.0, "D": -0.1, "E_DEEP": 2.3},
+                    eta=eta,
+                    eta_same=dp_eta_same,
+                    tau_new=dp_tau_new,
+                    r1_margin=r1_margin,
+                )
+                assert len(dp_out) == len(chk_out) and len(set(dp_out)) == len(dp_out)
+                smoke_selfcheck["cond_dp_math_ok"] = True
             smoke_selfcheck["unified_math_ok"] = True
 
-    # 3. Apply Sovereign cross-formula Bayes update across submission
-    fm_cache: dict[str, str] = {}
-
-    def _get_fm(smi: str) -> str:
-        if smi not in fm_cache:
-            mol = Chem.MolFromSmiles(smi)
-            fm_cache[smi] = _rdmd.CalcMolFormula(mol) if mol is not None else ""
-        return fm_cache[smi]
-
+    # 3. Apply Sovereign cross-formula Bayes update (+ FragPhys + CondDP) across submission
     use_unified = (
         (float(rho) != 0.0)
         or (float(eta) != 0.0)
         or (float(beta_iso) != 0.0)
         or (float(rho_iso) != 0.0)
+        or (float(rho_frag) != 0.0)
+        or (float(gamma_frag) != 0.0)
+        or bool(enable_cond_dp)
         or bool(scorer2_ref)
     )
     new_preds = []
-    n_protected = n_unlocked = n_scored = n_phys_covered = n_changed = n_r1 = n_skipped = 0
+    n_protected = n_unlocked = n_scored = n_phys_covered = n_frag_covered = n_dp_mols = n_dp_ins = n_changed = n_r1 = n_skipped = 0
     for mid_raw, raw in zip(sub.molecule_id, sub[col]):
         mid = str(mid_raw)
         sep = ";" if ";" in raw else " "
@@ -898,8 +1251,12 @@ def run_xfm_bayes_post(
             for s in top25
         ):
             n_phys_covered += 1
+        f_m = frag_map.get(mid)
+        if f_m:
+            n_frag_covered += 1
 
         fms = [_get_fm(s) for s in top25]
+        v2_m = score2_map.get(mid, {}) if scorer2_ref else None
         if use_unified:
             out_top25, diag = apply_unified_xfm_bayes(
                 top25,
@@ -908,7 +1265,7 @@ def run_xfm_bayes_post(
                 library_max=lmax,
                 apex_hit=is_apex,
                 v1_scores=md,
-                v2_scores=score2_map.get(mid, {}) if scorer2_ref else None,
+                v2_scores=v2_m,
                 ice_m=ice_m,
                 gl_m=gl_m,
                 eta=eta,
@@ -922,6 +1279,11 @@ def run_xfm_bayes_post(
                 phys_sd=phys_sd,
                 scorer1_sd=float(scorer1_sd),
                 scorer2_sd=float(scorer2_sd),
+                frag_scores=f_m,
+                rho_frag=rho_frag,
+                gamma_frag=gamma_frag,
+                frag_uncov_only=frag_uncov_only,
+                frag_sd=frag_sd,
                 iso_r1_lock=iso_r1_lock,
                 r1_margin=r1_margin,
                 tau_lib=tau_lib,
@@ -930,13 +1292,44 @@ def run_xfm_bayes_post(
             out_top25, diag = apply_post_pipeline_xfm_tanh2(
                 top25, fms, ns, library_max=lmax, apex_hit=is_apex, tau_lib=tau_lib, lam=lam, r1_margin=r1_margin
             )
+        dp_ins = 0
+        if enable_cond_dp and deep_map.get(mid) and diag.get("S_ordered") is not None:
+            deep_smis = deep_map[mid]
+            fmap_dp = {s: fm for s, fm in zip(top25, fms)}
+            for ds in deep_smis:
+                fmap_dp[ds] = _get_fm(ds)
+            out_top25, dp_diag = apply_cond_dp_deep_pool(
+                out_top25,
+                diag["S_ordered"],
+                deep_smis,
+                fmap_dp,
+                v1_scores=md,
+                v2_scores=v2_m,
+                eta=eta,
+                eta_same=dp_eta_same,
+                tau_new=dp_tau_new,
+                r1_margin=r1_margin,
+                library_max=lmax,
+                apex_hit=is_apex,
+                tau_lib=tau_lib,
+            )
+            dp_ins = int(dp_diag.get("ins", 0))
+            if dp_ins > 0:
+                n_dp_mols += 1
+                n_dp_ins += dp_ins
         if diag.get("skipped"):
             n_skipped += 1
-        if diag.get("changed"):
+        row_changed = (out_top25 != top25)
+        if row_changed:
             n_changed += 1
-            n_r1 += int(bool(diag.get("r1_changed")))
-            assert sorted(out_top25) == sorted(top25), f"xfm_bayes permutation violation on {mid}"
-            new_preds.append(sep.join(out_top25 + cands[25:]))
+            n_r1 += int(bool(out_top25 and top25 and out_top25[0] != top25[0]))
+            if dp_ins > 0:
+                assert len(out_top25) == len(top25) and len(set(out_top25)) == len(out_top25), f"cond_dp invariant failed on {mid}"
+                tail_rest = [s for s in cands[25:] if s not in set(out_top25)]
+                new_preds.append(sep.join(out_top25 + tail_rest))
+            else:
+                assert sorted(out_top25) == sorted(top25), f"xfm_bayes permutation violation on {mid}"
+                new_preds.append(sep.join(out_top25 + cands[25:]))
         else:
             new_preds.append(raw)
 
@@ -969,6 +1362,15 @@ def run_xfm_bayes_post(
         "phys_sd": [float(phys_sd[0]), float(phys_sd[1])],
         "scorer1_sd": float(scorer1_sd),
         "scorer2_sd": float(scorer2_sd),
+        "rho_frag": float(rho_frag),
+        "gamma_frag": float(gamma_frag),
+        "frag_kind": str(frag_kind),
+        "frag_uncov_only": bool(frag_uncov_only),
+        "frag_sd": float(frag_sd),
+        "enable_cond_dp": bool(enable_cond_dp),
+        "dp_eta_same": float(dp_eta_same),
+        "dp_tau_new": float(dp_tau_new),
+        "dp_max_deep": int(dp_max_deep),
         "iso_r1_lock": bool(iso_r1_lock),
         "tau_lib": float(tau_lib),
         "lam": float(lam),
@@ -977,6 +1379,9 @@ def run_xfm_bayes_post(
         "unlocked_mols": int(n_unlocked),
         "scored_unlocked_mols": int(n_scored),
         "phys_covered_mols": int(n_phys_covered),
+        "frag_covered_mols": int(n_frag_covered),
+        "dp_mols": int(n_dp_mols),
+        "dp_insertions": int(n_dp_ins),
         "skipped_unlocked_mols": int(n_skipped),
         "changed_mols": int(n_changed),
         "r1_changes": int(n_r1),

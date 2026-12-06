@@ -504,6 +504,13 @@ def _build_cell29c_terminal(
     xfm_w_gl_iso: float = 0.50,
     xfm_r1_margin_iso: float | None = None,
     xfm_iso_prior: str = "hp",
+    xfm_rho_frag: float = 0.0,
+    xfm_gamma_frag: float = 0.0,
+    xfm_frag_kind: str = "stein",
+    xfm_frag_uncov_only: bool = False,
+    xfm_enable_cond_dp: bool = False,
+    xfm_dp_eta_same: float = 1.0,
+    xfm_dp_tau_new: float = 1.5,
     xfm_iso_r1_lock: bool = False,
 ) -> str:
     lines = [
@@ -534,6 +541,13 @@ def _build_cell29c_terminal(
             "_c29c_timing['sdr_s'] = round(_c29c_t.time() - _t_sdr, 2)",
         ])
     if enable_xfm_bayes:
+        if float(xfm_rho_frag) != 0.0 or float(xfm_gamma_frag) != 0.0:
+            frag_z, frag_sha = _pack_module_file(HERE / "frag_phys_magma.py")
+            lines.extend([
+                f"_frag_raw = _c29c_zl.decompress(_c29c_b64.b64decode({frag_z!r}))",
+                f"assert _c29c_hl.sha256(_frag_raw).hexdigest() == {frag_sha!r}, 'frag_phys_magma SHA256 mismatch'",
+                "_frag_path = _c29c_dir / 'frag_phys_magma.py'; _frag_path.write_bytes(_frag_raw)",
+            ])
         xfm_z, xfm_sha = _pack_module_file(HERE / "xfm_bayes_post.py")
         # Materialize v90_runtime fallback if any external v90/v91 scorer ref is configured
         if (xfm_scorer_ref and xfm_scorer_ref != "v1_v80") or (xfm_scorer2_ref and xfm_scorer2_ref != "v1_v80"):
@@ -572,6 +586,10 @@ def _build_cell29c_terminal(
                 f"beta_iso={float(xfm_beta_iso)!r}, rho_iso={float(xfm_rho_iso)!r}, "
                 f"alpha_glob={float(xfm_alpha_glob)!r}, w_gl_iso={float(xfm_w_gl_iso)!r}, "
                 f"r1_margin_iso={r1m_iso_expr}, iso_prior={xfm_iso_prior!r}, "
+                f"rho_frag={float(xfm_rho_frag)!r}, gamma_frag={float(xfm_gamma_frag)!r}, "
+                f"frag_kind={xfm_frag_kind!r}, frag_uncov_only={bool(xfm_frag_uncov_only)!r}, "
+                f"enable_cond_dp={bool(xfm_enable_cond_dp)!r}, dp_eta_same={float(xfm_dp_eta_same)!r}, "
+                f"dp_tau_new={float(xfm_dp_tau_new)!r}, "
                 f"iso_r1_lock={bool(xfm_iso_r1_lock)!r}, "
                 f"r1_margin={r1m_expr}, is_rerun=_c29c_rerun)"
             ),
@@ -709,6 +727,13 @@ def build_sovereign_v92(
     xfm_w_gl_iso: float = 0.50,
     xfm_r1_margin_iso: float | None = None,
     xfm_iso_prior: str = "hp",
+    xfm_rho_frag: float = 0.0,
+    xfm_gamma_frag: float = 0.0,
+    xfm_frag_kind: str = "stein",
+    xfm_frag_uncov_only: bool = False,
+    xfm_enable_cond_dp: bool = False,
+    xfm_dp_eta_same: float = 1.0,
+    xfm_dp_tau_new: float = 1.5,
     xfm_iso_r1_lock: bool = False,
     xfm_r1_margin: float = math.log(2.0),
     xfm_tau_lib: float = 0.80,
@@ -770,6 +795,13 @@ def build_sovereign_v92(
             else ("inf" if math.isinf(float(xfm_r1_margin_iso)) else round(float(xfm_r1_margin_iso), 6))
         ),
         "xfm_iso_prior": str(xfm_iso_prior),
+        "xfm_rho_frag": float(xfm_rho_frag),
+        "xfm_gamma_frag": float(xfm_gamma_frag),
+        "xfm_frag_kind": str(xfm_frag_kind),
+        "xfm_frag_uncov_only": bool(xfm_frag_uncov_only),
+        "xfm_enable_cond_dp": bool(xfm_enable_cond_dp),
+        "xfm_dp_eta_same": float(xfm_dp_eta_same),
+        "xfm_dp_tau_new": float(xfm_dp_tau_new),
         "xfm_iso_r1_lock": bool(xfm_iso_r1_lock),
         "xfm_r1_margin": "inf" if math.isinf(xfm_r1_margin) else round(float(xfm_r1_margin), 6),
         "xfm_tau_lib": float(xfm_tau_lib),
@@ -926,6 +958,13 @@ def build_sovereign_v92(
                         xfm_w_gl_iso=xfm_w_gl_iso,
                         xfm_r1_margin_iso=xfm_r1_margin_iso,
                         xfm_iso_prior=xfm_iso_prior,
+                        xfm_rho_frag=xfm_rho_frag,
+                        xfm_gamma_frag=xfm_gamma_frag,
+                        xfm_frag_kind=xfm_frag_kind,
+                        xfm_frag_uncov_only=xfm_frag_uncov_only,
+                        xfm_enable_cond_dp=xfm_enable_cond_dp,
+                        xfm_dp_eta_same=xfm_dp_eta_same,
+                        xfm_dp_tau_new=xfm_dp_tau_new,
                         xfm_iso_r1_lock=xfm_iso_r1_lock,
                     ),
                     "sov_cell29c_terminal",
@@ -1058,6 +1097,13 @@ def main() -> None:
     p.add_argument("--xfm-w-gl-iso", type=float, default=0.50)
     p.add_argument("--xfm-r1-margin-iso", default="same")
     p.add_argument("--xfm-iso-prior", default="hp", choices=("hp", "hm", "mid"))
+    p.add_argument("--xfm-rho-frag", type=float, default=0.0)
+    p.add_argument("--xfm-gamma-frag", type=float, default=0.0)
+    p.add_argument("--xfm-frag-kind", default="stein", choices=("stein", "int", "1b", "mix50"))
+    p.add_argument("--xfm-frag-uncov-only", action="store_true", default=False)
+    p.add_argument("--xfm-enable-cond-dp", action="store_true", default=False)
+    p.add_argument("--xfm-dp-eta-same", type=float, default=1.0)
+    p.add_argument("--xfm-dp-tau-new", type=float, default=1.5)
     p.add_argument("--xfm-iso-r1-lock", action="store_true", default=False)
     p.add_argument("--xfm-r1-margin", default="log2")
     p.add_argument("--xfm-tau-lib", type=float, default=0.80)
@@ -1111,6 +1157,13 @@ def main() -> None:
         xfm_w_gl_iso=a.xfm_w_gl_iso,
         xfm_r1_margin_iso=_parse_r1_margin_iso(a.xfm_r1_margin_iso),
         xfm_iso_prior=a.xfm_iso_prior,
+        xfm_rho_frag=a.xfm_rho_frag,
+        xfm_gamma_frag=a.xfm_gamma_frag,
+        xfm_frag_kind=a.xfm_frag_kind,
+        xfm_frag_uncov_only=a.xfm_frag_uncov_only,
+        xfm_enable_cond_dp=a.xfm_enable_cond_dp,
+        xfm_dp_eta_same=a.xfm_dp_eta_same,
+        xfm_dp_tau_new=a.xfm_dp_tau_new,
         xfm_iso_r1_lock=a.xfm_iso_r1_lock,
         xfm_r1_margin=_parse_r1_margin(a.xfm_r1_margin),
         xfm_tau_lib=a.xfm_tau_lib,
