@@ -107,9 +107,13 @@ cmd = [
     "--out-dir", str(OUT),
     "--data-root", str(INPUT),
     "--no-mol-cache",
+    "--variant-name", str(TRAIN_CFG["variant_name"]),
+    "--seed", str(TRAIN_CFG["seed"]),
     "--epochs", str(TRAIN_CFG["epochs"]),
     "--batch-size", str(TRAIN_CFG["batch_size"]),
     "--steps-per-epoch", str(TRAIN_CFG["steps_per_epoch"]),
+    "--hard-negatives", str(TRAIN_CFG["hard_negatives"]),
+    "--same-formula-neg-cap", str(TRAIN_CFG["same_formula_neg_cap"]),
     "--lr", str(TRAIN_CFG["lr"]),
     "--val-every", str(TRAIN_CFG["val_every"]),
     "--max-hours", str(TRAIN_CFG["max_hours"]),
@@ -135,9 +139,13 @@ def build(
     owner: str = "jiyujia",
     slug: str = "enveda-075-v92-graph-train-t4",
     machine_shape: str = "NvidiaTeslaT4",
+    variant_name: str = "v92-graphspec",
+    seed: int = 20261203,
     epochs: int = 16,
     batch_size: int = 64,
     steps_per_epoch: int = 400,
+    hard_negatives: int = 20,
+    same_formula_neg_cap: int = 12,
     lr: float = 5e-4,
     val_every: int = 2,
     max_hours: float = 8.2,
@@ -154,9 +162,13 @@ def build(
         embedded[fn] = base64.b64encode(zlib.compress(raw, level=9)).decode("ascii")
 
     train_cfg = {
+        "variant_name": str(variant_name),
+        "seed": int(seed),
         "epochs": int(epochs),
         "batch_size": int(batch_size),
         "steps_per_epoch": int(steps_per_epoch),
+        "hard_negatives": int(hard_negatives),
+        "same_formula_neg_cap": int(same_formula_neg_cap),
         "lr": float(lr),
         "val_every": int(val_every),
         "max_hours": float(max_hours),
@@ -203,9 +215,13 @@ if __name__ == "__main__":
     ap.add_argument("--owner", default="jiyujia")
     ap.add_argument("--slug", default="enveda-075-v92-graph-train-t4")
     ap.add_argument("--machine-shape", default="NvidiaTeslaT4")
+    ap.add_argument("--variant-name", default="v92-graphspec")
+    ap.add_argument("--seed", type=int, default=20261203)
     ap.add_argument("--epochs", type=int, default=16)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--steps-per-epoch", type=int, default=400)
+    ap.add_argument("--hard-negatives", type=int, default=20)
+    ap.add_argument("--same-formula-neg-cap", type=int, default=12)
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--val-every", type=int, default=2)
     ap.add_argument("--max-hours", type=float, default=8.2)
@@ -217,9 +233,13 @@ if __name__ == "__main__":
                 owner=args.owner,
                 slug=args.slug,
                 machine_shape=args.machine_shape,
+                variant_name=args.variant_name,
+                seed=args.seed,
                 epochs=args.epochs,
                 batch_size=args.batch_size,
                 steps_per_epoch=args.steps_per_epoch,
+                hard_negatives=args.hard_negatives,
+                same_formula_neg_cap=args.same_formula_neg_cap,
                 lr=args.lr,
                 val_every=args.val_every,
                 max_hours=args.max_hours,
