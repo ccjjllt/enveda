@@ -1,0 +1,107 @@
+{
+  "status": "WAVE4_PUBLIC0526_IN_FLIGHT",
+  "date": "2026-12-06",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "metric": "MRR@25 (RDKit 2026.03.3 canonical InChIKey14)",
+  "team": "ccjjllt",
+  "team_best_lb_before_wave4": {
+    "score": 0.520,
+    "submissions": ["59282672 (v93b C1e)", "59274738 (07j-v91)"],
+    "rank_at_2026-12-06": 1539,
+    "teams": 6963,
+    "leaderboard_top": 0.575
+  },
+  "public_chain_audit": {
+    "verified_by_third_party": "cosmorin/enveda-omer524-reproduction-lb-0-524 (title claims 0.524)",
+    "chain": [
+      {"lb": 0.517, "kernel": "josepedrosolano/casmi26-v66ag", "note": "reproduced publicly by dennis6886"},
+      {"lb": 0.521, "kernel": "merged pair of public notebooks", "note": "koushikrudra Overlay+GLI lineage"},
+      {"lb": 0.522, "kernel": "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock"},
+      {"lb": 0.524, "kernel": "omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps", "note": "weak-group STRAT, 150 votes"},
+      {"lb": 0.526, "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1", "note": "6-paradigm all-polarity fusion, 0 private inputs; ozertuu fork identical"}
+    ],
+    "dreams_line": {
+      "kernels": ["guiwuer/casmi26-kz530-dreamsfuse2", "guiwuer/casmi26-kz532-dreamsunion", "guiwuer/casmi26-kz533-dreamswide", "guiwuer/casmi26-kz534-dreamsppm"],
+      "note": "author naming appears to track LB (530/532/533/534) but no explicit score claim inside notebooks; treated as unverified",
+      "kz534_params": {"DREAMS_K": 8.0, "DREAMS_KC": 5.0, "DREAMS_W": 0.6, "DREAMS_TOPN": 25, "DREAMS_PPM": 10.0, "DREAMS_LAM": 0.1},
+      "kz533_params": {"DREAMS_K": 8.0, "DREAMS_KC": 8.0, "DREAMS_W": 0.8, "DREAMS_TOPN": 50, "DREAMS_PPM": 10.0},
+      "assets": ["n10705013/casmi26-align-weights-1011", "n10705013/casmi26-align-train-inputs-1014"]
+    },
+    "training_only_line": {
+      "author": "hukumjailer",
+      "kernels": ["casmi26-dreams-v1/v2/v3", "casmi26-dreams-gine-fold0/fold1", "casmi26-dreams-gine-neg-fold0", "casmi26-forward-ms2-alladduct-fold0/fold1", "casmi26-timstof-glacier-fold0", "casmi26-phase4-oof-meta-ranker"],
+      "note": "trained DreaMS-GINE / Forward-MS2 / GLACIER model family, but no public inference or submission kernel; not directly reusable"
+    }
+  },
+  "operational_findings": {
+    "fork_403_root_cause": "kaggle kernels pull metadata carries the original author's numeric id_no; SaveKernel then targets a foreign resource. Fix: rebuild clean kernel-metadata.json without id_no.",
+    "gpu_concurrency": "2 concurrent GPU sessions per account; 5 concurrent CPU sessions per account",
+    "scorer_mount_types": {
+      "qingyu1232/enveda-075-scorer-v90-benchmark": "kernel output (mount via kernel_sources)",
+      "zhuating/enveda-075-scorer-v91-open-weights": "dataset (mount via dataset_sources)"
+    },
+    "public_pipeline_artifacts": {
+      "present": ["frozen_candidate_evidence.parquet (molecule_id, library_max)", "effective_query_spectra.parquet", "submission_pre_apex_extlib.csv"],
+      "absent": ["ice_work/ice_out.json", "gl_work/gl_out.json", "e004_candidate_inputs.json"],
+      "consequence": "our v96 iso physical terms (rho_iso/beta_iso) are inert on the public base; the applied reranker is the pure Scorer-v90 cross-formula Bayes with Iron-Law protection"
+    }
+  },
+  "runs_pushed": [
+    {"ref": "zhuating/enveda-075-pub0526-xfm-v90", "base": "jnliang e160 (0.526 public)", "augmentation": "xfm_bayes_post v90, rho=1.5, eta=0, lam=1, tau_lib=0.80, r1_margin=log2", "purpose": "does our validated Bayes transfer to the stronger public base"},
+    {"ref": "qingyu1232/enveda-075-kz534-repro", "base": "guiwuer kz534", "augmentation": "none (verbatim)", "purpose": "verify the DreaMS-tuned public base"},
+    {"ref": "qingyu1232/enveda-075-pub0526-strat-6p-h1n1", "base": "jnliang e160 (0.526 public)", "augmentation": "none (verbatim)", "purpose": "LB anchor for attribution"},
+    {"ref": "zhuating/enveda-075-pub0526-dreams-xfm-v90", "base": "jnliang e160", "augmentation": "DreaMS (kz533 params) then our v90 Bayes", "purpose": "stack DreaMS with our Bayes on the 6P base"}
+  ],
+  "variants_queued": [
+    {"dir": "/tmp/casmi0526_combo534", "ref": "zhuating/enveda-075-pub0526-dreams534-xfm-v90", "change": "6P+STRAT base, kz534-tuned DreaMS, then our v90 Bayes"},
+    {"dir": "/tmp/kz534_xfm", "ref": "zhuating/enveda-075-kz534-xfm-v90", "change": "kz534 + our v90 Bayes"},
+    {"dir": "/tmp/kz534_xfm_r1lock", "ref": "zhuating/enveda-075-kz534-xfm-r1lock", "change": "kz534 + Bayes with hard rank-1 lock (r1_margin=inf)"},
+    {"dir": "/tmp/kz534_d_topn50", "ref": "qingyu1232/enveda-075-kz534-dreams-topn50", "change": "kz534 with DREAMS_TOPN=50 (wider window recall)"},
+    {"dir": "/tmp/kz534_d_w08", "ref": "zhuating/enveda-075-kz534-dreams-w08", "change": "kz534 with DREAMS_W=0.8"},
+    {"dir": "/tmp/casmi0526_r1lock", "ref": "zhuating/enveda-075-pub0526-dreams-xfm-r1lock", "change": "6P+DreaMS+Bayes with hard rank-1 lock"},
+    {"dir": "/tmp/kz534_xfm_dual", "ref": "qingyu1232/enveda-075-kz534-xfm-dual", "change": "kz534 + Bayes with v90 and v91 scorers"},
+    {"dir": "/tmp/casmi0526_dual", "ref": "qingyu1232/enveda-075-pub0526-dreams-xfm-dual", "change": "6P+DreaMS+Bayes with v90 and v91 scorers"},
+    {"dir": "/tmp/kz534_conddp", "ref": "zhuating/enveda-075-kz534-conddp-v90", "change": "kz534 + Bayes + CondDP deep pool synthesised from the DreaMS 10 ppm window (top 50 by |ppm|), dp_eta_same=1.0, dp_tau_new=1.5, dp_max_deep=25"}
+  ],
+  "submissions": [
+    {"ref": "59438391", "date_utc": "2026-12-06 11:23:27", "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1", "version": 1, "mode": "direct submission of the author's public completed version", "expected": "0.526 (author claim)", "status": "PENDING"},
+    {"ref": "59438417", "date_utc": "2026-12-06 11:24:08", "kernel": "guiwuer/casmi26-kz530-dreamsfuse2", "version": 1, "mode": "direct submission of the author's public completed version", "expected": "0.530 if the author's kzNNN naming tracks LB (unverified)", "status": "PENDING"},
+    {"ref": "59438520", "date_utc": "2026-12-06 11:26:42", "kernel": "guiwuer/casmi26-kz532-dreamsunion", "version": 1, "mode": "direct submission of the author's public completed version (auto-submitted by /tmp/orchestrate.sh)", "expected": "0.532 if naming tracks LB (unverified)", "status": "PENDING"}
+  ],
+  "key_discovery": "Kaggle accepts `competitions submit -k <other-user-public-kernel> -v <version>` for code competitions, so any public kernel with a COMPLETE version can be scored without re-running it locally. This removes the GPU-queue latency from adopting the public frontier.",
+  "orchestration": {
+    "script": "/tmp/orchestrate.sh (deleted after the wave)",
+    "behaviour": [
+      "auto-verify (400 rows / ids / 1-25 candidates) then submit our completed kernels in fixed priority order",
+      "auto-submit public kernels listed in /tmp/public_refs.txt once their version is COMPLETE",
+      "push queued variants from /tmp/pending_dirs.txt when a GPU slot frees (dedup via /tmp/pushed.txt)",
+      "daily slot guard: counts today's submissions and skips when the 5/day budget is exhausted"
+    ],
+    "priority_order": ["qingyu1232/enveda-075-kz534-repro", "zhuating/enveda-075-pub0526-xfm-v90", "zhuating/enveda-075-pub0526-dreams-xfm-v90", "public kz534", "public kz532", "pushed variants"]
+  },
+  "handoff": {
+    "daemon": {
+      "script": "/tmp/orchestrate.sh",
+      "log": "/tmp/orchestrate.log",
+      "state_files": ["/tmp/submitted.txt", "/tmp/pushed.txt", "/tmp/pending_dirs.txt", "/tmp/public_refs.txt"],
+      "note": "detached (PPID 1) so it keeps running after the session pauses; kill with `pkill -f orchestrate.sh` when the wave is done, then delete the /tmp files"
+    },
+    "in_flight_at_handoff": [
+      {"ref": "qingyu1232/enveda-075-kz534-repro", "status": "RUNNING"},
+      {"ref": "zhuating/enveda-075-pub0526-xfm-v90", "status": "RUNNING"},
+      {"ref": "zhuating/enveda-075-pub0526-dreams-xfm-v90", "status": "QUEUED"},
+      {"ref": "guiwuer/casmi26-kz534-dreamsppm", "status": "QUEUED", "note": "public; daemon submits version 1 directly once COMPLETE"}
+    ],
+    "slots": {"used_today": 3, "remaining_today": 2, "daily_limit": 5, "reset": "00:00 UTC (08:00 Beijing)"},
+    "next_decisions": [
+      "when the three pending submissions score, record the measured values here and in progress.md",
+      "if kz534 (public or our repro) confirms >= 0.530, prioritise the queued kz534 + our Bayes and the CondDP deep-pool variant",
+      "if our Bayes shows no transfer on the 0.526 base, prefer the rank-1 hard-lock and DreaMS parameter-scan variants"
+    ]
+  },
+  "lb_results": [],
+  "notes": [
+    "All runs execute on Kaggle (T4). Local machine only orchestrates; /tmp scripts are deleted after the wave.",
+    "No score claim is made for any variant until its LB result exists."
+  ]
+}
