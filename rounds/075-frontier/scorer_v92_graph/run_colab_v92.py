@@ -134,6 +134,7 @@ def main():
     p.add_argument("--work-dir", type=Path, default=Path("/content/work_v92g"))
     p.add_argument("--out-dir", type=Path, default=Path("/content/out_v92g"))
     p.add_argument("--variant-name", default="v92-graphspec")
+    p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     p.add_argument("--seed", type=int, default=20261203)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--hard-negatives", type=int, default=20)
@@ -148,9 +149,12 @@ def main():
     p.add_argument("--skip-prep-if-exists", action="store_true", default=False)
     p.add_argument("--require-all-panel-exclusions", action="store_true", default=False)
     p.add_argument("--resume", action="store_true", default=False)
+    p.add_argument("--init-checkpoint", type=Path)
     p.add_argument("--max-hours", type=float, default=1.4)
     p.add_argument("--auto-upload-dataset", default="")
     args = p.parse_args()
+    if args.resume and args.init_checkpoint is not None:
+        p.error("--init-checkpoint starts a new optimizer and cannot be used with --resume")
 
     t0 = time.time()
     t0_mono = time.monotonic()
@@ -174,11 +178,12 @@ def main():
     import train_v92
     from inference_v90 import ScorerV90
 
-    assert torch.cuda.is_available(), "CUDA GPU required"
-    device = torch.device("cuda")
-    torch.set_float32_matmul_precision("high")
-    torch.backends.cuda.matmul.allow_tf32 = True
-    torch.backends.cudnn.allow_tf32 = True
+    device = torch.device(args.device)
+    if device.type == "cuda":
+        assert torch.cuda.is_available(), "CUDA GPU required"
+        torch.set_float32_matmul_precision("high")
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
     torch.set_num_threads(min(8, os.cpu_count() or 4))
 
     data = train_v92.PreparedDatasetV92(args.work_dir, max_peaks=cfg["max_peaks"])
@@ -195,25 +200,28 @@ def main():
     res, _, _ = train_v92.train_stage(
         data, cfg, args.out_dir, device,
         val_train_panel=train_panel, val_cross_panel=cross_panel,
-        epochs=epochs_run, deadline=deadline, resume=args.resume,
+        epochs=epochs_run, deadline=deadline, resume=args.resume, init_checkpoint=args.init_checkpoint,
     )
     assert (args.out_dir / "best_validation_model.pt").is_file()
     latency = train_v92.benchmark_inference_latency(cfg, args.out_dir / "best_validation_model.pt", data)
-    _s_cuda = ScorerV90(args.out_dir, checkpoint="best_validation_model.pt", device="cuda")
-    _s_cpu = ScorerV90(args.out_dir, checkpoint="best_validation_model.pt", device="cpu")
-    del _s_cuda, _s_cpu
+    for reload_device in ("cuda", "cpu") if device.type == "cuda" else ("cpu",):
+        wrapper = ScorerV90(args.out_dir, checkpoint="best_validation_model.pt", device=reload_device)
+        del wrapper
     print("WRAPPER_RELOAD_OK", flush=True)
 
     out_doc = {
         "status": "GATE1_COMPLETE" if args.mode == "gate1" else "TRAIN_COMPLETE",
         "arch_version": "v92_graphspec",
-        "gpu": torch.cuda.get_device_name(0),
+        "device": device.type,
+        "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
         "n_params": int(n_params),
         "elapsed_total_s": round(time.time() - t0, 2),
         "data_audit": audit,
         "training": res,
         "inference_latency": latency,
     }
+    if args.init_checkpoint is not None:
+        out_doc["init_checkpoint"] = str(args.init_checkpoint)
     (args.out_dir / "training_result.json").write_text(json.dumps(out_doc, indent=2) + "\n")
     sha_manifest = _sha256_manifest(args.out_dir)
     (args.out_dir / "sha256.json").write_text(json.dumps(sha_manifest, indent=2) + "\n")

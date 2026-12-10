@@ -510,8 +510,9 @@ def train_stage(
     epochs: int | None = None,
     deadline: float | None = None,
     resume: bool = False,
+    init_checkpoint: Path | None = None,
 ) -> tuple[dict[str, Any], dict[int, np.ndarray] | None, dict[int, np.ndarray] | None]:
-    seed = int(cfg["seed"])
+    seed = int(cfg["seed"]) + int(init_checkpoint is not None)
     seed_all(seed)
     rng = np.random.default_rng(seed)
 
@@ -542,6 +543,10 @@ def train_stage(
 
     model = ScorerV92GraphSpec(cfg).to(device)
     model.set_priors(comp_mean, comp_std)
+    if init_checkpoint is not None:
+        initial = torch.load(init_checkpoint, map_location="cpu", weights_only=True)
+        model.load_state_dict(initial["state_dict"], strict=True)
+        print(f"[train] Initializing from GraphSpec EMA checkpoint at parent epoch {initial['epoch']}", flush=True)
     ema = ModelEMA(model, decay=float(cfg.get("ema_decay", 0.996)))
 
     max_epochs = int(epochs or cfg["epochs"])

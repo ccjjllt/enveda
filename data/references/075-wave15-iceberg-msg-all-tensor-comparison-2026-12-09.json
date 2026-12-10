@@ -1,0 +1,130 @@
+{
+  "ref": "zhuating/enveda-075-wave15-iceberg-msg-all-assets/2",
+  "checked_utc": "2026-12-09T15:48:27Z",
+  "device": "Kaggle CPU",
+  "report_output": "iceberg21_msg_all_assets.json",
+  "report_sha256": "fe04a5b76128ad2658244a60adc05b2a8859c8d039fbfb4fd31136e9155d0d7c",
+  "checkpoint_deserialization": false,
+  "checkpoints": {
+    "gen/best.ckpt": {
+      "bytes": 41561570,
+      "encoded_instrument_tokens": [
+        "Orbitrap",
+        "QTOF"
+      ],
+      "encoded_ion_tokens": [
+        "[M+H]+",
+        "[M+Na]+"
+      ],
+      "lineage": [
+        "configs/iceberg/msg_all/dag_train_msg_all_iceberg.yaml (SHA-256 94fb7a9d2951e4175314238af26a23aecfbc21df206012122e4095c4350972e4)",
+        "dag_msg_all_iceberg",
+        "results/dag_msg_all_iceberg/split_rnd1/version_0/best.ckpt",
+        "results/dag_msg_all_iceberg/split_rnd1/version_0/last.ckpt"
+      ],
+      "member": "gen/best.ckpt",
+      "metadata_sha256": "e888e8223c2028ebb12d711acec38bf88ea6d20be8cdfa9c3b443bd1fde6e771",
+      "output": "iceberg21_msg_all_01_gen_best.ckpt",
+      "sha256": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109"
+    },
+    "inten_contr/best.ckpt": {
+      "bytes": 40603693,
+      "encoded_instrument_tokens": [
+        "Orbitrap",
+        "QTOF"
+      ],
+      "encoded_ion_tokens": [
+        "[M+H]+",
+        "[M+Na]+"
+      ],
+      "lineage": [
+        "configs/iceberg/msg_all/dag_train_msg_all_iceberg.yaml (SHA-256 94fb7a9d2951e4175314238af26a23aecfbc21df206012122e4095c4350972e4)",
+        "dag_inten_msg_all_iceberg",
+        "results/dag_inten_msg_all_iceberg/split_1_rnd1/version_1/best.ckpt",
+        "results/dag_inten_msg_all_iceberg/split_1_rnd1/version_1/last.ckpt"
+      ],
+      "member": "inten_contr/best.ckpt",
+      "metadata_sha256": "b94eb6d21a4ac6f4596a8b32eb1efab9a7cf89e1e18360b5afe61bdc04f2e36a",
+      "output": "iceberg21_msg_all_02_inten_contr_best.ckpt",
+      "sha256": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b"
+    }
+  },
+  "comparison_against_msg_simulation": {
+    "gen/best.ckpt": {
+      "differing_indices": 67,
+      "identical_at_same_index": false,
+      "identical_storage_hash_multisets": false,
+      "previous_storages": 78,
+      "storages": 78
+    },
+    "inten_contr/best.ckpt": {
+      "differing_indices": 227,
+      "identical_at_same_index": false,
+      "identical_storage_hash_multisets": false,
+      "previous_storages": 239,
+      "storages": 239
+    }
+  },
+  "competition_inputs": false,
+  "competition_submission": false,
+  "release": {
+    "bytes": 82167075,
+    "members": [
+      "/",
+      "gen/",
+      "inten_contr/",
+      "gen/best.ckpt",
+      "gen/hparams.yaml",
+      "inten_contr/best.ckpt",
+      "inten_contr/hparams.yaml"
+    ],
+    "readme": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/README.md#pretrained-iceberg-21-model-weights-on-massspecgym",
+    "sha256": "aef7d540072f77e8a2ff698874e25868581ec2322dd5dceaac4d7acec3295ea1",
+    "terms_files": {},
+    "zip": "https://www.dropbox.com/scl/fo/kwm35ih8tlfnshfrcq8ot/AOeS4M0_v9MhqeEZys9sCRQ?dl=1&rlkey=f1n6pbzx94g1k2el2wcbmee61"
+  },
+  "roles": {
+    "generator": [
+      "gen/best.ckpt"
+    ],
+    "intensity": [
+      "inten_contr/best.ckpt"
+    ]
+  },
+  "source": {
+    "commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+    "configs": {
+      "configs/iceberg/msg_all/dag_gen_predict_train_msg_all_iceberg_decoy0.yaml": "2e59172820af9931ff7ddd69035750f31a9bac34478ee85583f499a83a8ad701",
+      "configs/iceberg/msg_all/dag_gen_predict_train_msg_all_iceberg_decoy10.yaml": "c702f5bf173d0203c59cf20047d6454cd19dd57cbbe9a4de4b6270cf2b5e7452",
+      "configs/iceberg/msg_all/dag_gen_predict_train_msg_known_ce.yaml": "491074365049b577f006e4d6a1db34338f3c07668cd56c641a8219db4b1d1ed9",
+      "configs/iceberg/msg_all/dag_inten_contr_finetune_msg_all_iceberg.yaml": "0cbf009a525c81b011b2c524d9ff44527bf3ff0318a63f9e3ef26fdca21129dd",
+      "configs/iceberg/msg_all/dag_inten_train_msg_all_iceberg.yaml": "47729138f0963f44ca0d4591435e06ab718e5f561f12ce562f9b1b040d5bead8",
+      "configs/iceberg/msg_all/dag_inten_train_msg_known_ce.yaml": "71537b942b9fd6fefdc48797918b11126940ca25776f198971478686e50c61c8",
+      "configs/iceberg/msg_all/dag_train_msg_all_iceberg.yaml": "7834f61724cea57491bd0f1f33abda46f530b098c0e7282f6bcfb0c038595abc",
+      "configs/iceberg/msg_all/dag_train_msg_known_ce.yaml": "4e239c9508d9bb8eff4480cbad4e7392697d85927f1587a5790eee2210c24059",
+      "run_scripts/iceberg/msg_all/01_run_dag_gen_train_msg_known_ce.sh": "ce31e737db7b4116f39d74679df5fc22de0198e2a74af58bde0bdc9b88a6e2e7",
+      "run_scripts/iceberg/msg_all/02_run_dag_gen_predict_msg_known_ce.sh": "263cf51f2a041892234648d2342d26894b66126a4b6f1fd25d1ef32cfe1a6df4",
+      "run_scripts/iceberg/msg_all/03_train_dag_inten_msg_known_ce.sh": "020c2744bbb40e45ba1acfa5366f606f7439c09aebfe7006df304b467b8bc812",
+      "run_scripts/iceberg/msg_all/04_impute_missing_collision_energies.py": "d763ded0135f60b4555dcef10be896c55c6a0b8d5f10557a2d840ac98b35dc7a",
+      "run_scripts/iceberg/msg_all/05_build_msg_all_iceberg_dataset.py": "03e94c33270639153a428e93593be9a5168280560c48c8d336f612c5c76b3270",
+      "run_scripts/iceberg/msg_all/06_assign_subformulae_msg_all_iceberg.sh": "6962bd6844537dfe051d30aa3d849862efec6d285563d1922923cf0c23766231",
+      "run_scripts/iceberg/msg_all/07_run_dag_gen_train_msg_all_iceberg.sh": "254c372bbedcfce5e60a3e716d4b41642708d90b62b99ed3a716ffad775894e1",
+      "run_scripts/iceberg/msg_all/08_run_dag_gen_predict_msg_all_iceberg.sh": "7b14975d920da0ac4568d0b588710fee4ecd8f157233fa2964e3b82f8d27e646",
+      "run_scripts/iceberg/msg_all/09_train_dag_inten_msg_all_iceberg.sh": "b7803e8d4cdc74e51089c5c26099fcb117b8b1431a501ee3f8e23aa118c45908",
+      "run_scripts/iceberg/msg_all/10_run_retrieval_msg_all_iceberg.py": "4a37895db3b86304915919bc1f3fdbc7afd0c13e76ca9a7c73487da272512192",
+      "run_scripts/iceberg/msg_all/run_all.sh": "5ce45fa32bcb507cab67e5f3f3ffed7e0720c3c0dd27de18a117af994da3610f"
+    },
+    "sha256": "4ebdb868bc05ff88200a58576d2472a98c7938d5373c31f0bfe996b532b6620d",
+    "url": "https://codeload.github.com/coleygroup/ms-pred/zip/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6"
+  },
+  "status": "SEALED_AUTHOR_MSG_ALL",
+  "training": {
+    "checkpoint_has_msg_all_lineage_token": true,
+    "dataset": "https://huggingface.co/api/datasets/roman-bushuiev/MassSpecGym/revision/018a9542378725cf5620423f930608730c36dd8c",
+    "dataset_card_sha256": "1c3f8f064f8ef75b658708adef5ac5b063be5c1290b2625ede04c2aed50eecd6",
+    "dataset_license": "MIT",
+    "exact_training_scan_roster_verified": false,
+    "known_ce_named_members": [],
+    "notes": "Ion tokens describe serialized metadata. Actual training coverage requires the training roster."
+  }
+}

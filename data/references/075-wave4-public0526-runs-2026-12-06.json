@@ -1,12 +1,15 @@
 {
-  "status": "WAVE4_PUBLIC0526_IN_FLIGHT",
+  "status": "WAVE7_MEASURED",
   "date": "2026-12-06",
   "competition": "enveda-CASMI26-molecule-id-mass-spectra",
   "metric": "MRR@25 (RDKit 2026.03.3 canonical InChIKey14)",
   "team": "ccjjllt",
   "team_best_lb_before_wave4": {
-    "score": 0.520,
-    "submissions": ["59282672 (v93b C1e)", "59274738 (07j-v91)"],
+    "score": 0.52,
+    "submissions": [
+      "59282672 (v93b C1e)",
+      "59274738 (07j-v91)"
+    ],
     "rank_at_2026-12-06": 1539,
     "teams": 6963,
     "leaderboard_top": 0.575
@@ -14,24 +17,78 @@
   "public_chain_audit": {
     "verified_by_third_party": "cosmorin/enveda-omer524-reproduction-lb-0-524 (title claims 0.524)",
     "chain": [
-      {"lb": 0.517, "kernel": "josepedrosolano/casmi26-v66ag", "note": "reproduced publicly by dennis6886"},
-      {"lb": 0.521, "kernel": "merged pair of public notebooks", "note": "koushikrudra Overlay+GLI lineage"},
-      {"lb": 0.522, "kernel": "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock"},
-      {"lb": 0.524, "kernel": "omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps", "note": "weak-group STRAT, 150 votes"},
-      {"lb": 0.526, "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1", "note": "6-paradigm all-polarity fusion, 0 private inputs; ozertuu fork identical"}
+      {
+        "lb": 0.517,
+        "kernel": "josepedrosolano/casmi26-v66ag",
+        "note": "reproduced publicly by dennis6886"
+      },
+      {
+        "lb": 0.521,
+        "kernel": "merged pair of public notebooks",
+        "note": "koushikrudra Overlay+GLI lineage"
+      },
+      {
+        "lb": 0.522,
+        "kernel": "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock"
+      },
+      {
+        "lb": 0.524,
+        "kernel": "omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps",
+        "note": "weak-group STRAT, 150 votes"
+      },
+      {
+        "lb": 0.526,
+        "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1",
+        "note": "6-paradigm all-polarity fusion, 0 private inputs; ozertuu fork identical"
+      }
     ],
     "dreams_line": {
-      "kernels": ["guiwuer/casmi26-kz530-dreamsfuse2", "guiwuer/casmi26-kz532-dreamsunion", "guiwuer/casmi26-kz533-dreamswide", "guiwuer/casmi26-kz534-dreamsppm"],
+      "kernels": [
+        "guiwuer/casmi26-kz530-dreamsfuse2",
+        "guiwuer/casmi26-kz532-dreamsunion",
+        "guiwuer/casmi26-kz533-dreamswide",
+        "guiwuer/casmi26-kz534-dreamsppm"
+      ],
       "note": "author naming appears to track LB (530/532/533/534) but no explicit score claim inside notebooks; treated as unverified",
-      "kz534_params": {"DREAMS_K": 8.0, "DREAMS_KC": 5.0, "DREAMS_W": 0.6, "DREAMS_TOPN": 25, "DREAMS_PPM": 10.0, "DREAMS_LAM": 0.1},
-      "kz533_params": {"DREAMS_K": 8.0, "DREAMS_KC": 8.0, "DREAMS_W": 0.8, "DREAMS_TOPN": 50, "DREAMS_PPM": 10.0},
-      "assets": ["n10705013/casmi26-align-weights-1011", "n10705013/casmi26-align-train-inputs-1014"]
+      "kz534_params": {
+        "DREAMS_K": 8.0,
+        "DREAMS_KC": 5.0,
+        "DREAMS_W": 0.6,
+        "DREAMS_TOPN": 25,
+        "DREAMS_PPM": 10.0,
+        "DREAMS_LAM": 0.1
+      },
+      "kz533_params": {
+        "DREAMS_K": 8.0,
+        "DREAMS_KC": 8.0,
+        "DREAMS_W": 0.8,
+        "DREAMS_TOPN": 50,
+        "DREAMS_PPM": 10.0
+      },
+      "assets": [
+        "n10705013/casmi26-align-weights-1011",
+        "n10705013/casmi26-align-train-inputs-1014"
+      ]
     },
     "training_only_line": {
       "author": "hukumjailer",
-      "kernels": ["casmi26-dreams-v1/v2/v3", "casmi26-dreams-gine-fold0/fold1", "casmi26-dreams-gine-neg-fold0", "casmi26-forward-ms2-alladduct-fold0/fold1", "casmi26-timstof-glacier-fold0", "casmi26-phase4-oof-meta-ranker"],
+      "kernels": [
+        "casmi26-dreams-v1/v2/v3",
+        "casmi26-dreams-gine-fold0/fold1",
+        "casmi26-dreams-gine-neg-fold0",
+        "casmi26-forward-ms2-alladduct-fold0/fold1",
+        "casmi26-timstof-glacier-fold0",
+        "casmi26-phase4-oof-meta-ranker"
+      ],
       "note": "trained DreaMS-GINE / Forward-MS2 / GLACIER model family, but no public inference or submission kernel; not directly reusable"
-    }
+    },
+    "chain_2026_12_08": [
+      "jnliang casmi-e160-0524-strat-keep1-6p-h1n1 = 0.526 (measured by us, ref 59438391)",
+      "analog TOP_NEIGHBOURS 8 -> 12 = 0.527 (dennis6886 candidate-rank-stability V12, measured by us, ref 59482044)",
+      "sanpier casmi26-lb-0-531-neural-rank-1-swap = 0.531: on lists where ICEBERG and GLACIER scored nothing, a same-formula candidate that all four neural scorers rank above the leader becomes rank 1, on the lists with the largest agreed margin",
+      "jnliang casmi-e167-verbatim-sanpier-0531-r1swap is a byte-identical reproduction of that 0.531, author-verified (their ref 59489857)",
+      "ozertuu casmi26-public-lb-0-531-neural-rank-1-swap-on is another 0.531 fork"
+    ]
   },
   "operational_findings": {
     "fork_403_root_cause": "kaggle kernels pull metadata carries the original author's numeric id_no; SaveKernel then targets a foreign resource. Fix: rebuild clean kernel-metadata.json without id_no.",
@@ -41,32 +98,123 @@
       "zhuating/enveda-075-scorer-v91-open-weights": "dataset (mount via dataset_sources)"
     },
     "public_pipeline_artifacts": {
-      "present": ["frozen_candidate_evidence.parquet (molecule_id, library_max)", "effective_query_spectra.parquet", "submission_pre_apex_extlib.csv"],
-      "absent": ["ice_work/ice_out.json", "gl_work/gl_out.json", "e004_candidate_inputs.json"],
+      "present": [
+        "frozen_candidate_evidence.parquet (molecule_id, library_max)",
+        "effective_query_spectra.parquet",
+        "submission_pre_apex_extlib.csv"
+      ],
+      "absent": [
+        "ice_work/ice_out.json",
+        "gl_work/gl_out.json",
+        "e004_candidate_inputs.json"
+      ],
       "consequence": "our v96 iso physical terms (rho_iso/beta_iso) are inert on the public base; the applied reranker is the pure Scorer-v90 cross-formula Bayes with Iron-Law protection"
     }
   },
   "runs_pushed": [
-    {"ref": "zhuating/enveda-075-pub0526-xfm-v90", "base": "jnliang e160 (0.526 public)", "augmentation": "xfm_bayes_post v90, rho=1.5, eta=0, lam=1, tau_lib=0.80, r1_margin=log2", "purpose": "does our validated Bayes transfer to the stronger public base"},
-    {"ref": "qingyu1232/enveda-075-kz534-repro", "base": "guiwuer kz534", "augmentation": "none (verbatim)", "purpose": "verify the DreaMS-tuned public base"},
-    {"ref": "qingyu1232/enveda-075-pub0526-strat-6p-h1n1", "base": "jnliang e160 (0.526 public)", "augmentation": "none (verbatim)", "purpose": "LB anchor for attribution"},
-    {"ref": "zhuating/enveda-075-pub0526-dreams-xfm-v90", "base": "jnliang e160", "augmentation": "DreaMS (kz533 params) then our v90 Bayes", "purpose": "stack DreaMS with our Bayes on the 6P base"}
+    {
+      "ref": "zhuating/enveda-075-pub0526-xfm-v90",
+      "base": "jnliang e160 (0.526 public)",
+      "augmentation": "xfm_bayes_post v90, rho=1.5, eta=0, lam=1, tau_lib=0.80, r1_margin=log2",
+      "purpose": "does our validated Bayes transfer to the stronger public base"
+    },
+    {
+      "ref": "qingyu1232/enveda-075-kz534-repro",
+      "base": "guiwuer kz534",
+      "augmentation": "none (verbatim)",
+      "purpose": "verify the DreaMS-tuned public base"
+    },
+    {
+      "ref": "qingyu1232/enveda-075-pub0526-strat-6p-h1n1",
+      "base": "jnliang e160 (0.526 public)",
+      "augmentation": "none (verbatim)",
+      "purpose": "LB anchor for attribution"
+    },
+    {
+      "ref": "zhuating/enveda-075-pub0526-dreams-xfm-v90",
+      "base": "jnliang e160",
+      "augmentation": "DreaMS (kz533 params) then our v90 Bayes",
+      "purpose": "stack DreaMS with our Bayes on the 6P base"
+    }
   ],
   "variants_queued": [
-    {"dir": "/tmp/casmi0526_combo534", "ref": "zhuating/enveda-075-pub0526-dreams534-xfm-v90", "change": "6P+STRAT base, kz534-tuned DreaMS, then our v90 Bayes"},
-    {"dir": "/tmp/kz534_xfm", "ref": "zhuating/enveda-075-kz534-xfm-v90", "change": "kz534 + our v90 Bayes"},
-    {"dir": "/tmp/kz534_xfm_r1lock", "ref": "zhuating/enveda-075-kz534-xfm-r1lock", "change": "kz534 + Bayes with hard rank-1 lock (r1_margin=inf)"},
-    {"dir": "/tmp/kz534_d_topn50", "ref": "qingyu1232/enveda-075-kz534-dreams-topn50", "change": "kz534 with DREAMS_TOPN=50 (wider window recall)"},
-    {"dir": "/tmp/kz534_d_w08", "ref": "zhuating/enveda-075-kz534-dreams-w08", "change": "kz534 with DREAMS_W=0.8"},
-    {"dir": "/tmp/casmi0526_r1lock", "ref": "zhuating/enveda-075-pub0526-dreams-xfm-r1lock", "change": "6P+DreaMS+Bayes with hard rank-1 lock"},
-    {"dir": "/tmp/kz534_xfm_dual", "ref": "qingyu1232/enveda-075-kz534-xfm-dual", "change": "kz534 + Bayes with v90 and v91 scorers"},
-    {"dir": "/tmp/casmi0526_dual", "ref": "qingyu1232/enveda-075-pub0526-dreams-xfm-dual", "change": "6P+DreaMS+Bayes with v90 and v91 scorers"},
-    {"dir": "/tmp/kz534_conddp", "ref": "zhuating/enveda-075-kz534-conddp-v90", "change": "kz534 + Bayes + CondDP deep pool synthesised from the DreaMS 10 ppm window (top 50 by |ppm|), dp_eta_same=1.0, dp_tau_new=1.5, dp_max_deep=25"}
+    {
+      "dir": "/tmp/casmi0526_combo534",
+      "ref": "zhuating/enveda-075-pub0526-dreams534-xfm-v90",
+      "change": "6P+STRAT base, kz534-tuned DreaMS, then our v90 Bayes"
+    },
+    {
+      "dir": "/tmp/kz534_xfm",
+      "ref": "zhuating/enveda-075-kz534-xfm-v90",
+      "change": "kz534 + our v90 Bayes"
+    },
+    {
+      "dir": "/tmp/kz534_xfm_r1lock",
+      "ref": "zhuating/enveda-075-kz534-xfm-r1lock",
+      "change": "kz534 + Bayes with hard rank-1 lock (r1_margin=inf)"
+    },
+    {
+      "dir": "/tmp/kz534_d_topn50",
+      "ref": "qingyu1232/enveda-075-kz534-dreams-topn50",
+      "change": "kz534 with DREAMS_TOPN=50 (wider window recall)"
+    },
+    {
+      "dir": "/tmp/kz534_d_w08",
+      "ref": "zhuating/enveda-075-kz534-dreams-w08",
+      "change": "kz534 with DREAMS_W=0.8"
+    },
+    {
+      "dir": "/tmp/casmi0526_r1lock",
+      "ref": "zhuating/enveda-075-pub0526-dreams-xfm-r1lock",
+      "change": "6P+DreaMS+Bayes with hard rank-1 lock"
+    },
+    {
+      "dir": "/tmp/kz534_xfm_dual",
+      "ref": "qingyu1232/enveda-075-kz534-xfm-dual",
+      "change": "kz534 + Bayes with v90 and v91 scorers"
+    },
+    {
+      "dir": "/tmp/casmi0526_dual",
+      "ref": "qingyu1232/enveda-075-pub0526-dreams-xfm-dual",
+      "change": "6P+DreaMS+Bayes with v90 and v91 scorers"
+    },
+    {
+      "dir": "/tmp/kz534_conddp",
+      "ref": "zhuating/enveda-075-kz534-conddp-v90",
+      "change": "kz534 + Bayes + CondDP deep pool synthesised from the DreaMS 10 ppm window (top 50 by |ppm|), dp_eta_same=1.0, dp_tau_new=1.5, dp_max_deep=25"
+    }
   ],
   "submissions": [
-    {"ref": "59438391", "date_utc": "2026-12-06 11:23:27", "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1", "version": 1, "mode": "direct submission of the author's public completed version", "expected": "0.526 (author claim)", "status": "PENDING"},
-    {"ref": "59438417", "date_utc": "2026-12-06 11:24:08", "kernel": "guiwuer/casmi26-kz530-dreamsfuse2", "version": 1, "mode": "direct submission of the author's public completed version", "expected": "0.530 if the author's kzNNN naming tracks LB (unverified)", "status": "PENDING"},
-    {"ref": "59438520", "date_utc": "2026-12-06 11:26:42", "kernel": "guiwuer/casmi26-kz532-dreamsunion", "version": 1, "mode": "direct submission of the author's public completed version (auto-submitted by /tmp/orchestrate.sh)", "expected": "0.532 if naming tracks LB (unverified)", "status": "PENDING"}
+    {
+      "ref": "59438391",
+      "date_utc": "2026-12-06 11:23:27",
+      "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1",
+      "version": 1,
+      "mode": "direct submission of the author's public completed version",
+      "expected": "0.526 (author claim)",
+      "status": "COMPLETE",
+      "public_lb": 0.526
+    },
+    {
+      "ref": "59438417",
+      "date_utc": "2026-12-06 11:24:08",
+      "kernel": "guiwuer/casmi26-kz530-dreamsfuse2",
+      "version": 1,
+      "mode": "direct submission of the author's public completed version",
+      "expected": "0.530 if the author's kzNNN naming tracks LB (unverified)",
+      "status": "COMPLETE",
+      "public_lb": 0.505
+    },
+    {
+      "ref": "59438520",
+      "date_utc": "2026-12-06 11:26:42",
+      "kernel": "guiwuer/casmi26-kz532-dreamsunion",
+      "version": 1,
+      "mode": "direct submission of the author's public completed version (auto-submitted by /tmp/orchestrate.sh)",
+      "expected": "0.532 if naming tracks LB (unverified)",
+      "status": "COMPLETE",
+      "public_lb": 0.458
+    }
   ],
   "key_discovery": "Kaggle accepts `competitions submit -k <other-user-public-kernel> -v <version>` for code competitions, so any public kernel with a COMPLETE version can be scored without re-running it locally. This removes the GPU-queue latency from adopting the public frontier.",
   "orchestration": {
@@ -77,31 +225,393 @@
       "push queued variants from /tmp/pending_dirs.txt when a GPU slot frees (dedup via /tmp/pushed.txt)",
       "daily slot guard: counts today's submissions and skips when the 5/day budget is exhausted"
     ],
-    "priority_order": ["qingyu1232/enveda-075-kz534-repro", "zhuating/enveda-075-pub0526-xfm-v90", "zhuating/enveda-075-pub0526-dreams-xfm-v90", "public kz534", "public kz532", "pushed variants"]
+    "priority_order": [
+      "qingyu1232/enveda-075-kz534-repro",
+      "zhuating/enveda-075-pub0526-xfm-v90",
+      "zhuating/enveda-075-pub0526-dreams-xfm-v90",
+      "public kz534",
+      "public kz532",
+      "pushed variants"
+    ]
   },
   "handoff": {
     "daemon": {
       "script": "/tmp/orchestrate.sh",
       "log": "/tmp/orchestrate.log",
-      "state_files": ["/tmp/submitted.txt", "/tmp/pushed.txt", "/tmp/pending_dirs.txt", "/tmp/public_refs.txt"],
+      "state_files": [
+        "/tmp/submitted.txt",
+        "/tmp/pushed.txt",
+        "/tmp/pending_dirs.txt",
+        "/tmp/public_refs.txt"
+      ],
       "note": "detached (PPID 1) so it keeps running after the session pauses; kill with `pkill -f orchestrate.sh` when the wave is done, then delete the /tmp files"
     },
     "in_flight_at_handoff": [
-      {"ref": "qingyu1232/enveda-075-kz534-repro", "status": "RUNNING"},
-      {"ref": "zhuating/enveda-075-pub0526-xfm-v90", "status": "RUNNING"},
-      {"ref": "zhuating/enveda-075-pub0526-dreams-xfm-v90", "status": "QUEUED"},
-      {"ref": "guiwuer/casmi26-kz534-dreamsppm", "status": "QUEUED", "note": "public; daemon submits version 1 directly once COMPLETE"}
+      {
+        "ref": "qingyu1232/enveda-075-kz534-repro",
+        "status": "RUNNING"
+      },
+      {
+        "ref": "zhuating/enveda-075-pub0526-xfm-v90",
+        "status": "RUNNING"
+      },
+      {
+        "ref": "zhuating/enveda-075-pub0526-dreams-xfm-v90",
+        "status": "QUEUED"
+      },
+      {
+        "ref": "guiwuer/casmi26-kz534-dreamsppm",
+        "status": "QUEUED",
+        "note": "public; daemon submits version 1 directly once COMPLETE"
+      }
     ],
-    "slots": {"used_today": 3, "remaining_today": 2, "daily_limit": 5, "reset": "00:00 UTC (08:00 Beijing)"},
+    "slots": {
+      "used_today": 3,
+      "remaining_today": 2,
+      "daily_limit": 5,
+      "reset": "00:00 UTC (08:00 Beijing)"
+    },
     "next_decisions": [
       "when the three pending submissions score, record the measured values here and in progress.md",
       "if kz534 (public or our repro) confirms >= 0.530, prioritise the queued kz534 + our Bayes and the CondDP deep-pool variant",
       "if our Bayes shows no transfer on the 0.526 base, prefer the rank-1 hard-lock and DreaMS parameter-scan variants"
     ]
   },
-  "lb_results": [],
+  "lb_results": [
+    {
+      "ref": "59438391",
+      "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1",
+      "public_lb": 0.526,
+      "delta_vs_prev_best_0.520": 0.006,
+      "verdict": "new team best; public base reproduces its claimed score exactly"
+    },
+    {
+      "ref": "59438417",
+      "kernel": "guiwuer/casmi26-kz530-dreamsfuse2",
+      "public_lb": 0.505,
+      "verdict": "DreaMS line standalone is far below the 0.526 base"
+    },
+    {
+      "ref": "59438520",
+      "kernel": "guiwuer/casmi26-kz532-dreamsunion",
+      "public_lb": 0.458,
+      "verdict": "DreaMS line degrades further; the kzNNN naming sequence does NOT track LB"
+    },
+    {
+      "ref": "59482044",
+      "kernel": "dennis6886 V12 (+ our Bayes, degraded to clean V12)",
+      "public_lb": 0.527,
+      "verdict": "NEW TEAM BEST; the author's 0.527 claim reproduces on our account"
+    },
+    {
+      "ref": "59482050",
+      "kernel": "public 0.526 base + our cross-formula Bayes (C1e)",
+      "public_lb": 0.526,
+      "verdict": "our Bayes does NOT transfer to the public base: exactly the base score, no molecule moved"
+    },
+    {
+      "ref": "59518380",
+      "kernel": "sanpier/casmi26-lb-0-531-neural-rank-1-swap v1",
+      "public_lb": 0.531,
+      "verdict": "the original 0.531 notebook reproduces exactly"
+    },
+    {
+      "ref": "59518376",
+      "kernel": "jnliang/casmi-e167-verbatim-sanpier-0531-r1swap v2",
+      "public_lb": 0.531,
+      "verdict": "author-verified reproduction reproduces"
+    },
+    {
+      "ref": "59518318",
+      "kernel": "ozertuu/casmi26-public-lb-0-531-neural-rank-1-swap-on v237",
+      "public_lb": 0.531,
+      "verdict": "third independent 0.531 reproduction"
+    },
+    {
+      "ref": "59518441",
+      "kernel": "banany338/casmi26-0-531-explained-small-experiments v1",
+      "public_lb": 0.531,
+      "verdict": "raising the swap cap 15 -> 20 neither helps nor hurts on the public board"
+    },
+    {
+      "ref": "59518272",
+      "kernel": "our own unmodified dennis6886 V12 reproduction",
+      "public_lb": 0.527,
+      "verdict": "confirms the 0.527 step"
+    },
+    {
+      "ref": "59575092",
+      "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-cap25-q v1 (5-way voter, cap 25)",
+      "public_lb": 0.531,
+      "verdict": "adding our Scorer v90 as a 5th neural voter at cap 25 neither helps nor hurts: exactly the 0.531 base score"
+    },
+    {
+      "ref": "59575089",
+      "kernel": "5-way voter (v90 added), C2_CAP a=15",
+      "public_lb": 0.531,
+      "verdict": "isolated voter change: identical to the 0.531 base, so requiring v90 agreement removes no correct swap"
+    },
+    {
+      "ref": "59575103",
+      "kernel": "5-way voter, C2_CAP a=30",
+      "public_lb": 0.531,
+      "verdict": "raising the cap to 30 adds no value either"
+    },
+    {
+      "ref": "59575118",
+      "kernel": "5-way voter, C2_ARM='b' (ICE-covered lists), cap 15",
+      "public_lb": 0.527,
+      "verdict": "arm b is WORSE: swapping on ICE/GL-covered lists costs 0.004, confirming the original author's caution that covered-list leaders are right more often"
+    }
+  ],
   "notes": [
     "All runs execute on Kaggle (T4). Local machine only orchestrates; /tmp scripts are deleted after the wave.",
     "No score claim is made for any variant until its LB result exists."
+  ],
+  "team_best_lb_after_wave4": {
+    "score": 0.526,
+    "ref": "59438391",
+    "kernel": "jnliang/casmi-e160-0524-strat-keep1-6p-h1n1",
+    "date_utc": "2026-12-06 11:23:27",
+    "note": "public 0.526 base submitted as-is; first team score above the 0.520 plateau"
+  },
+  "negative_findings": [
+    "guiwuer kzNNN numbering is not monotonic in LB: kz530=0.505, kz532=0.458 while the jnliang 0.526 base stays ahead.",
+    "DreaMS channel measured harmful as a standalone public notebook; unverified on top of the 0.526 base (run in flight).",
+    "Our earlier kernel refs guiwuer/casmi26-kz533-dreamsfuse3 and guiwuer/casmi26-kz534-dreamsppm do not exist (permission denied); the real sequence is kz530/kz532/kz536/kz540-a526/kz544-fptrain.",
+    "our cross-formula Bayes (Scorer v90, C1e rho=1.5, tau_lib=0.80) added to the public 0.526 base scored exactly 0.526, i.e. no transfer; the base already carries STRAT plus a rank-1 lock and our Iron Law 1 leaves almost nothing unlocked"
+  ],
+  "root_cause_of_variant_failures": {
+    "symptom": "all four 0.526-base augmentation runs ended KernelWorkerStatus.ERROR about 45 min in, with no usable output",
+    "root_cause": "the 075 module-unpack cell iterated a dict literal without .items() (`for _dst, _payload in {...}:`), so it unpacked the key string and raised ValueError: too many values to unpack (expected 2); the same cell also referenced an undefined name in its trailing print",
+    "evidence": "/kaggle/working log of zhuating/enveda-075-pub0526-xfm-v90 v1, papermill Exception encountered at In [40]",
+    "fix": "added .items() and replaced the trailing print; every 075 apply cell is now wrapped in try/except that degrades to the untouched base submission and writes 075_xfm_status.json diagnostics; the trailing submission asserts were made non-fatal because the hidden rerun row count is not guaranteed to be 400",
+    "second_bug": "the DreaMS-based fork qingyu1232/enveda-075-kz534-repro finished COMPLETE but emitted only baseline_submission.csv (execution_receipt.json: is_full_run=false, processed_molecules=12), so it was never submittable"
+  },
+  "wave5_runs": [
+    {
+      "ref": "zhuating/enveda-075-pub0526-xfm-v90",
+      "version": 3,
+      "config": "public 0.526 base + our cross-formula Bayes (Scorer v90 benchmark, C1e: rho=1.5, tau_lib=0.80, lam=1.0, eta=0.0, r1_margin=log2)",
+      "state": "pushed 2026-12-07, auto-submit watcher /tmp/wait_submit.sh"
+    },
+    {
+      "ref": "qingyu1232/enveda-075-pub0526-dreams-xfm-dual",
+      "version": 1,
+      "config": "public 0.526 base + DreaMS channel + our Bayes",
+      "state": "pushed 2026-12-07; v91 weights dataset zhuating/enveda-075-scorer-v91-open-weights was rejected as an invalid dataset source, so the Bayes step will degrade to the base and this run mainly measures DreaMS on the strong base",
+      "auto_submit_watcher": "/tmp/wait_submit.sh"
+    },
+    {
+      "ref": "zhuating/enveda-075-dref12-xfm-conddp",
+      "version": 1,
+      "config": "public dennis6886 candidate-rank-stability V12 (author 0.527) + our cross-formula Bayes (C1e) + CondDP deep pool",
+      "state": "built and syntax-checked; queued behind /tmp/push_when_free.sh until a GPU session frees on zhuating"
+    },
+    {
+      "ref": "zhuating/enveda-075-dref12-clean",
+      "version": 1,
+      "config": "public dennis6886 candidate-rank-stability V12, 42 base cells only, no 075 augmentation, no extra mounts",
+      "state": "queued behind /tmp/chain_push.sh; runs before the dual-scorer fused variant"
+    }
+  ],
+  "direct_submission_rule": {
+    "corrected": "the earlier 'run must be fresh' explanation was WRONG and is retracted",
+    "real_cause": "every CreateCodeSubmission from the zhuating and qingyu1232 CLI tokens returned HTTP 400 on 2026-12-07, including a control submission of our own unmodified 0.526 fork; the same submissions succeeded immediately through the Kaggle MCP create_code_competition_submission tool, which authenticates as a different account on the team",
+    "evidence": "control kernel qingyu1232/enveda-075-pub0526-strat-6p-h1n1 v1 with a verified 400-row submission.csv also returned 400 from the CLI, so neither the file, the kernel, the version, the privacy flag nor run freshness was the cause",
+    "working_path": "MCP create_code_competition_submission with kernelOwner/kernelSlug/kernelVersion/fileName='submission.csv' pulls the file straight from the kernel version output",
+    "note": "the file name does not matter either; a file fetched through the MCP download URL was byte-identical to the run's own submission.csv (sha256 matched 075_final_check.json) and still returned 400 from the CLI"
+  },
+  "new_public_frontier_2026_12_07": {
+    "dennis6886/casmi26-candidate-rank-stability v12": "author documents 0.527 on the 0.526 base by raising the spectral-neighbour cap from 8 to 12; its companion notebook casmi26-spectral-neighbour-reranking is a documentation-only stub (10 s run, no submission.csv)",
+    "ccuuuuy/casmi26-0-527-6-scorer-fusion-analog": "title claims 0.527 but the kernel is still QUEUED",
+    "guiwuer/casmi26-kz540-a526": "QUEUED; naming suggests DreaMS adopted onto the 0.526 base",
+    "low_value": "swx7ppj/casmi26-neutral-loss-rrf-535 documents only 0.515+; ezberch/casmi26-v196-oz526-exp475 is the 0.526 base with docs added"
+  },
+  "public_ablation_findings_2026_12_07": {
+    "source": "alexchilton/casmi26-0-526-what-moved-the-board-79-arms (113 votes, full 230-submission history)",
+    "one_knob_arms": "of 79 single-knob arms on a fixed base only 5 gained more than +0.002; largest gain +0.006 (extlib overlay TAU 0.85 -> 0.80); 28 tied, 42 fell; largest loss -0.047 (NEURAL_WEIGHT/offset w075o3)",
+    "climb_composition": "60 climb steps, only 14 were the author's own change; the rest were public notebook copies",
+    "guards_do_not_stack": "rank-1 lock on top of STRAT scored 0.523, one below STRAT alone; Pair23 after the rank-1 lock +0.000",
+    "verbatim_copy_risk": "dennis6886's parent-spectrum notebook (page 0.515) scored 0.497 twice on another account because it decides by wall clock which late stages to run",
+    "board_context": "0.526 is rank 167 of 7007; gold line 0.540; leader 0.575; 156 teams hold 0.526",
+    "implication_for_us": "stacking our Bayes on an already heavily guarded base has a high chance of falling; adopt the better public notebook first and keep a clean reproduction as the low-risk path"
+  },
+  "wall_clock_gating_confirmed": {
+    "0.526_base": "N1C_DL1_BUDGET_S=1800, P5_TAIL_BUDGET_S=5400, FR325_BUDGET_S=2400, APRIOR_BUDGET_S=1500, UNIQ_BUDGET_S=1800, UNIQ_FP_BUDGET_S=1200, ANALOG_LOOP_CAP_S=2700 plus an absolute ANALOG_END_HOURS deadline measured from notebook start; parallax diagnostics are skipped when 8.55h since notebook start is exhausted",
+    "dennis_v12_base": "same budget constants and the same absolute deadlines",
+    "risk": "a slower rerun can silently drop late stages, so our extra scorer mounts and our appended scoring cells are a real risk to reproducing the base score"
+  },
+  "strategy_adjustment": "queue a clean unmodified dennis6886 V12 reproduction ahead of the dual-scorer fused variant, so the 0.527 claim can be banked without exposure to our own stacked reranker",
+  "wave5_submissions": [
+    {
+      "ref": "59482044",
+      "kernel": "qingyu1232/enveda-075-dref12-xfm-conddp-q",
+      "version": 1,
+      "config": "public dennis6886 candidate-rank-stability V12 + our cross-formula Bayes (C1e) + CondDP",
+      "channel": "kaggle MCP create_code_competition_submission",
+      "note": "the packed module lacked enable_cond_dp, so the Bayes step degraded to the untouched V12 list; this run therefore measures the clean V12 reproduction"
+    },
+    {
+      "ref": "59482050",
+      "kernel": "zhuating/enveda-075-pub0526-xfm-v90",
+      "version": 3,
+      "config": "public 0.526 base + our cross-formula Bayes (Scorer v90, C1e)",
+      "channel": "kaggle MCP create_code_competition_submission",
+      "audit": "ok=true, scorer bundle resolved at /kaggle/input/notebooks/qingyu1232/enveda-075-scorer-v90-benchmark/v90_benchmark; on the visible placeholder all 12 molecules are Iron-Law locked so changed_mols=0, the reranker acts only on the hidden rerun"
+    }
+  ],
+  "module_packaging_bug": {
+    "symptom": "both CondDP variants failed with TypeError: run_xfm_bayes_post() got an unexpected keyword argument 'enable_cond_dp'",
+    "cause": "the xfm_bayes_post.py payload embedded in the variant notebooks was an older production copy without CondDP support",
+    "fix": "repacked the repository module (60295 bytes, sha256 7726599593986117) into casmi0526_conddp2 / dref_fork_q / dref_dual and pushed qingyu1232/enveda-075-pub0526-conddp2-v90",
+    "effect_before_fix": "the safe wrapper degraded both runs to the untouched base list, which is why 59482044 is a clean V12 measurement rather than a fused one"
+  },
+  "team_best_lb_after_wave5": {
+    "score": 0.527,
+    "ref": "59482044",
+    "kernel": "qingyu1232/enveda-075-dref12-xfm-conddp-q (degraded to clean dennis6886 V12)",
+    "date_utc": "2026-12-07 07:43:14",
+    "note": "dennis6886 candidate-rank-stability V12 reproduces at 0.527 on our account, +0.001 over the 0.526 base"
+  },
+  "wave6_submissions": [
+    {
+      "ref": "59518272",
+      "kernel": "zhuating/enveda-075-dref12-clean v1",
+      "config": "our own unmodified reproduction of dennis6886 V12",
+      "expected": "0.527"
+    },
+    {
+      "ref": "59518318",
+      "kernel": "ozertuu/casmi26-public-lb-0-531-neural-rank-1-swap-on v237",
+      "config": "public 0.531 fork",
+      "expected": "0.531"
+    },
+    {
+      "ref": "59518376",
+      "kernel": "jnliang/casmi-e167-verbatim-sanpier-0531-r1swap v2",
+      "config": "author-verified byte-identical reproduction of the 0.531",
+      "expected": "0.531"
+    },
+    {
+      "ref": "59518380",
+      "kernel": "sanpier/casmi26-lb-0-531-neural-rank-1-swap v1",
+      "config": "the original 0.531 notebook",
+      "expected": "0.531",
+      "note": "v2 is documentation-only and has no submission.csv output, so v1 had to be used"
+    }
+  ],
+  "submission_channel_facts": {
+    "working": "Kaggle MCP create_code_competition_submission with kernelOwner/kernelSlug/kernelVersion/fileName='submission.csv'",
+    "broken": "the zhuating and qingyu1232 CLI tokens returned HTTP 400 on every CreateCodeSubmission on 2026-12-07, including a control submission of our own unmodified 0.526 fork; cause never isolated (file, file name, version, privacy and run freshness were each ruled out)",
+    "pitfall": "a documentation-only kernel version has no output file and the API answers 'Did not find provided Notebook Output File'; the scored version must be used"
+  },
+  "our_bayes_transfer_result": "adding our cross-formula Bayes (Scorer v90, C1e) to the public 0.526 base scored exactly 0.526 (ref 59482050), so it does not transfer; the mechanism that did move the board was the neural rank-1 swap on ICE-blind lists, which our reranker does not perform",
+  "wave7_v90_voter": {
+    "idea": "inject our Scorer v90 as a 5th neural voter into sanpier's rank-1 swap, because the public 0.531 step is a rank-1 swap driven by four neural scorers while our own reranker never touches rank 1",
+    "variants": [
+      {
+        "ref": "zhuating/enveda-075-sanpier0531-v90swap-cap15",
+        "version": 2,
+        "config": "5-way voter, C2_CAP a=15 (isolates the voter change)"
+      },
+      {
+        "ref": "zhuating/enveda-075-sanpier0531-v90swap",
+        "version": 2,
+        "config": "5-way voter, C2_CAP a=25"
+      },
+      {
+        "ref": "qingyu1232/enveda-075-sanpier0531-control",
+        "version": 1,
+        "config": "unmodified 0.531 control for attribution"
+      },
+      {
+        "ref": "qingyu1232/enveda-075-sanpier0531-v90swap-cap30",
+        "version": 1,
+        "config": "5-way voter, C2_CAP a=30 (matches the cap direction xinghe0124 explored publicly, but with our extra voter)"
+      },
+      {
+        "ref": "qingyu1232/enveda-075-sanpier0531-v90swap-armb",
+        "version": 1,
+        "config": "5-way voter, C2_ARM='b' (ICE-covered lists, the mechanism the original author capped lower), C2_CAP b=15"
+      }
+    ],
+    "v1_failure": "the first run printed '[075-v90] skipped: FileNotFoundError Missing inference_v90.py in /kaggle/input/notebooks/qingyu1232/enveda-075-scorer-v90-benchmark/v90_benchmark and /kaggle/working/v90_runtime'; the repository module's loader falls back to /kaggle/working/v90_runtime for features_v90/model_v90/inference_v90, and our injection cell only materialised xfm_bayes_post.py, so the voter tuple silently fell back to 4-way and the run was just the 0.531 control",
+    "fix": "the injection cell now materialises xfm_bayes_post.py plus features_v90.py, model_v90.py and inference_v90.py into /kaggle/working/v90_runtime; both variants re-pushed as version 2",
+    "safety": "the injection cell is wrapped in try/except and the voter tuple is built dynamically, so any failure degrades to exactly the 0.531 behaviour",
+    "verification": {
+      "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-cap15-q v1",
+      "log_marker": "[075-v90] injected mols 400",
+      "verdict": "the runtime-module fix works: all 400 molecules received Scorer v90 scores and the swap ran with a 5-way voter tuple at C2_CAP a=15",
+      "pending": "submission blocked until the 00:00 UTC 2026-12-09 daily reset; the team allowance of 5 was exhausted on 2026-12-08",
+      "cap25": {
+        "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-cap25-q v1",
+        "log_marker": "[075-v90] injected mols 400",
+        "verdict": "5-way voter with C2_CAP a=25 also ran with the v90 scores injected"
+      }
+    },
+    "first_result": "cap25 with the 5-way voter scored 0.531, identical to the base; cap15, cap30 and arm b still pending",
+    "conclusion": "all four variants measured: cap 15/25/30 with the 5-way voter all scored exactly 0.531 (no gain, no loss), and arm b scored 0.527 (a loss). Together with banany338's cap 15->20 also landing on 0.531, 0.531 looks like a plateau for this pipeline: neither the swap count nor the voter set moves the public board."
+  },
+  "daily_allowance": "max_daily_submissions is 5 per team; all 5 were used on 2026-12-08, so the Wave-7 variants can only be submitted after the 00:00 UTC reset on 2026-12-09",
+  "wave7_ready_to_submit": [
+    {
+      "ref": "qingyu1232/enveda-075-sanpier0531-v90swap-cap15-q",
+      "version": 1,
+      "purpose": "isolates the voter change at the original cap"
+    },
+    {
+      "ref": "qingyu1232/enveda-075-sanpier0531-v90swap-cap25-q",
+      "version": 1,
+      "purpose": "5-way voter with a larger cap"
+    },
+    {
+      "ref": "qingyu1232/enveda-075-sanpier0531-v90swap-cap30",
+      "version": 1,
+      "purpose": "extends the cap dimension with our 5-way voter"
+    },
+    {
+      "ref": "qingyu1232/enveda-075-sanpier0531-v90swap-armb",
+      "version": 1,
+      "purpose": "tests the ICE-covered swap mechanism with our voter"
+    }
+  ],
+  "wave7_ready_to_submit_note": "both verified by log marker; submission must go through the Kaggle MCP create_code_competition_submission channel after the 00:00 UTC 2026-12-09 allowance reset",
+  "team_best_lb_after_wave6": {
+    "score": 0.531,
+    "refs": [
+      "59518380 sanpier v1",
+      "59518376 jnliang e167",
+      "59518318 ozertuu",
+      "59518441 banany338 cap20"
+    ],
+    "date_utc": "2026-12-09",
+    "note": "four independent 0.531 implementations all reproduced; team best moved 0.527 -> 0.531"
+  },
+  "wave7_submissions": [
+    {
+      "ref": "59575089",
+      "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-cap15-q v1",
+      "config": "5-way voter (v90 added), C2_CAP a=15",
+      "verified": "[075-v90] injected mols 400"
+    },
+    {
+      "ref": "59575092",
+      "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-cap25-q v1",
+      "config": "5-way voter, C2_CAP a=25",
+      "verified": "[075-v90] injected mols 400"
+    },
+    {
+      "ref": "59575103",
+      "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-cap30 v1",
+      "config": "5-way voter, C2_CAP a=30",
+      "verified": "[075-v90] injected mols 400"
+    },
+    {
+      "ref": "59575118",
+      "kernel": "qingyu1232/enveda-075-sanpier0531-v90swap-armb v1",
+      "config": "5-way voter, C2_ARM='b' (ICE-covered lists), C2_CAP b=15",
+      "verified": "[075-v90] injected mols 400"
+    }
   ]
 }

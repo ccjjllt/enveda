@@ -1,7 +1,7 @@
 """Strict Zero-Leak 5-Panel (N=471 + E217) Codex #1 Evaluation for Scorer v92-GraphSpec.
 
-Runs on either Colab T4 or 4-core CPU after training completes. Reproduces exact Phase-6A
-parity anchors (00_bedrock=0.641771, 07j_v90_E217=0.711578, D4b, D3c) and evaluates:
+Runs on either Kaggle, Colab T4 or CPU after training completes. Replays the Phase-6A
+candidate lists with matched v90 baselines and evaluates:
   1) Scorer v92-GraphSpec standalone in Codex #1 (eta=0, rho=0.0 / 1.0 + wrong control)
   2) 2-way ensemble with v90_benchmark (strictly zero-leak across ALL 471 & E217)
   3) 3-way ensemble with v91 + v90_benchmark (471 & E217)
@@ -26,6 +26,7 @@ import pyarrow.parquet as pq
 from rdkit import Chem, RDLogger
 from rdkit.Chem.MolStandardize import rdMolStandardize
 from rdkit.Chem.Scaffolds import MurckoScaffold
+from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
 RDLogger.DisableLog("rdApp.*")
 
@@ -55,11 +56,23 @@ def _find_file(root: Path, mount_substr: str, filename: str) -> Path:
 
 
 def _read_csv_rankings(path: Path) -> dict[str, list[str]]:
-    df = pd.read_csv(path, dtype=str)
-    out = {}
-    for mid, pred in zip(df["molecule_id"].tolist(), df["predictions"].fillna("").tolist()):
-        out[str(mid)] = [s for s in str(pred).split(";") if s][:25]
-    return out
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    column = "smiles" if "smiles" in df.columns else "predictions"
+    if df["molecule_id"].duplicated().any():
+        raise ValueError(f"Duplicate molecule IDs in {path}")
+    return {mid: [s for s in pred.split(";") if s][:25] for mid, pred in zip(df["molecule_id"], df[column])}
+
+
+def _read_ice_queries(path: Path) -> pd.DataFrame:
+    rows = []
+    for item in json.loads(path.read_bytes()):
+        for index, scan in enumerate(item["spectra"], 1):
+            rows.append(dict(molecule_id=str(item["mid"]), spectrum_id=f"{item['mid']}_{index:02d}",
+                             ms2_mzs=scan["mz"], ms2_normalized_intensities=scan["it"],
+                             adduct=scan.get("adduct") or "", ionization_mode=scan.get("mode") or "",
+                             instrument_type=scan.get("instrument") or "", precursor_mz=float(scan["prec"]),
+                             collision_energy_ev=scan.get("ce_ev") or []))
+    return pd.DataFrame(rows)
 
 
 def _vt_merge_aligned(tower: list[str], orig_before: list[str], rec: dict | None, rule: dict) -> list[str]:
@@ -115,15 +128,24 @@ def _bounded_tanh2_list(vals: list[float | None]) -> list[float] | None:
 
 
 def _load_v90_scorer(bundle_dir: Path, checkpoint: str, device: str):
-    for name in ("features_v90", "model_v90", "inference_v90"):
-        fp = bundle_dir / f"{name}.py"
-        mod_key = f"_eval5_{abs(hash(str(bundle_dir)))}_{name}"
-        spec = importlib.util.spec_from_file_location(mod_key, fp)
-        mod = importlib.util.module_from_spec(spec)
-        sys.modules[mod_key] = mod
-        spec.loader.exec_module(mod)
-    inf_mod = sys.modules[f"_eval5_{abs(hash(str(bundle_dir)))}_inference_v90"]
-    return inf_mod.ScorerV90(bundle_dir, checkpoint=checkpoint, device=device)
+    names = ("features_v90", "model_v90", "inference_v90")
+    previous = {name: sys.modules.get(name) for name in names}
+    try:
+        for name in names:
+            path = bundle_dir / f"{name}.py"
+            module_key = f"_eval5_{abs(hash(str(bundle_dir)))}_{name}"
+            spec = importlib.util.spec_from_file_location(module_key, path)
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[module_key] = module
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
+        return module.ScorerV90(bundle_dir, checkpoint=checkpoint, device=device)
+    finally:
+        for name, original in previous.items():
+            if original is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = original
 
 
 def run_eval5(bundle_dir: Path, checkpoint: str, eval_root: Path, out_json: Path, device: str = "cuda", v91_bundle: Path | None = None):
@@ -157,6 +179,8 @@ def run_eval5(bundle_dir: Path, checkpoint: str, eval_root: Path, out_json: Path
         pdir = _find_dir(eval_root, spec["mount_substr"])
         before = _read_csv_rankings(pdir / "submission_before_vt.csv")
         stock = _read_csv_rankings(pdir / "koushik_stock.csv")
+        if len(stock) != spec["cases"]:
+            raise ValueError(f"{pname} expected {spec['cases']} queries, got {len(stock)}")
         vt_records = json.loads((pdir / "vt_lists.json").read_bytes()) if (pdir / "vt_lists.json").is_file() else {}
         ice_out = json.loads((pdir / "ice_work/ice_out.json").read_bytes()) if (pdir / "ice_work/ice_out.json").is_file() else {}
         gl_out = json.loads((pdir / "gl_work/gl_out.json").read_bytes()) if (pdir / "gl_work/gl_out.json").is_file() else {}
@@ -167,8 +191,7 @@ def run_eval5(bundle_dir: Path, checkpoint: str, eval_root: Path, out_json: Path
         if (pdir / "effective_query_spectra.parquet").is_file():
             qdf = pd.read_parquet(pdir / "effective_query_spectra.parquet")
         else:
-            q_obj = json.loads((pdir / "ice_work/ice_in.json").read_bytes())
-            qdf = pd.DataFrame(q_obj)
+            qdf = _read_ice_queries(pdir / "ice_work/ice_in.json")
         qdf["molecule_id"] = qdf["molecule_id"].astype(str)
         q_records = {str(m): g.to_dict("records") for m, g in qdf.groupby("molecule_id", sort=False)}
         for mid in stock:
@@ -190,7 +213,7 @@ def run_eval5(bundle_dir: Path, checkpoint: str, eval_root: Path, out_json: Path
             smi_taut_ik14[s] = ""
             smi_formula[s] = ""
             continue
-        smi_formula[s] = Chem.rdMolDescriptors.CalcMolFormula(mol)
+        smi_formula[s] = CalcMolFormula(mol)
         m_can = Chem.Mol(mol)
         Chem.RemoveStereochemistry(m_can)
         can = _taut.Canonicalize(m_can)
@@ -282,7 +305,14 @@ def run_eval5(bundle_dir: Path, checkpoint: str, eval_root: Path, out_json: Path
             if p in wanted:
                 dig, scaf = official_digest_and_scaf(r.smiles)
                 matches.setdefault(p, {})[dig] = scaf
-        return {mid: (next(iter(set.intersection(*(set(matches.get(p, {}).keys()) for p in pins)))), matches[pins[0]][next(iter(set.intersection(*(set(matches.get(p, {}).keys()) for p in pins))))]) for mid, pins in obs.items()}
+        truth = {}
+        for mid, pins in obs.items():
+            common = set.intersection(*(set(matches.get(p, {})) for p in pins))
+            if len(common) != 1:
+                raise ValueError(f"Expected a single E180 identity for {mount}/{mid}, got {len(common)}")
+            digest = next(iter(common))
+            truth[mid] = (digest, matches[pins[0]][digest])
+        return truth
 
     nh_rows = json.loads(_find_file(eval_root, "native-head-training-roster-labels", "native_head_training_labels.json").read_bytes())
     pluskal_truth = {str(r["molecule_id"]): official_digest_and_scaf(r["truth_smiles"]) for r in nh_rows if r.get("source") == "pluskal_ms2"}

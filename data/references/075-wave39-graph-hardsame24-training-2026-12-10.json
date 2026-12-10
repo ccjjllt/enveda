@@ -1,0 +1,247 @@
+{
+  "ref": "zhuating/enveda-075-wave39-graph-hardsame24-continue/1",
+  "report_output": "training_result.json",
+  "report_sha256": "83405a76a0d45212bda8c627be255bb67be4bd25b5e3697e97629955f0f36249",
+  "status": "TRAIN_COMPLETE",
+  "arch_version": "v92_graphspec",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "n_params": 8628826,
+  "elapsed_total_s": 1976.13,
+  "data_audit": {
+    "status": "prepared_v92_graphspec_strict_zero_leak",
+    "zero_leak_exclude": true,
+    "max_atoms": 96,
+    "elapsed_s": 6089.8,
+    "train_parquet_rows": 2539608,
+    "massbank_filter_stats": {
+      "raw_rows": 139744,
+      "dropped_non_ms2": 21342,
+      "dropped_casmi_subset": 648,
+      "dropped_nist": 0,
+      "dropped_gc_ei_non_esi": 704,
+      "clean_ms2_rows": 113095
+    },
+    "gnps_filter_stats": {
+      "raw_rows": 198581,
+      "dropped_nist": 117,
+      "dropped_casmi": 0,
+      "clean_rows": 198457,
+      "clean_multiplex_rows": 194652,
+      "clean_np_ref_rows": 3805
+    },
+    "corpus_canonical_overlap": {
+      "train_canonical_keys": 273791,
+      "massbank_canonical_keys": 9377,
+      "massbank_new_vs_train": 256,
+      "gnps_mpx_canonical_keys": 143350,
+      "gnps_np_ref_canonical_keys": 2947,
+      "gnps_all_new_vs_train": 141452,
+      "union_canonical_keys": 415345,
+      "net_new_keys_over_train": 141554
+    },
+    "accepted_spectra_total": 1061602,
+    "accepted_spectra_by_source": {
+      "train_parquet": 913781,
+      "massbank_ms2": 12447,
+      "gnps_multiplex": 132958,
+      "gnps_np_ref": 2416
+    },
+    "accepted_spectra_by_instrument": {
+      "unknown": 18620,
+      "timsTOF": 294906,
+      "Orbitrap": 535429,
+      "QTOF": 175543,
+      "FT": 3528,
+      "IonTrap": 14159,
+      "QQQ": 18828,
+      "other": 589
+    },
+    "rejected": {
+      "s0_excluded_or_invalid_mol": 1563083,
+      "s0_too_few_peaks": 61038,
+      "s0_dup_exact": 1706,
+      "s1_excluded_or_invalid_mol": 66459,
+      "s1_dup_cross_source": 27474,
+      "s1_too_few_peaks": 5211,
+      "s1_dup_exact": 1504,
+      "s2_excluded_or_invalid_mol": 58506,
+      "s2_dup_cross_source": 28,
+      "s2_dup_exact": 3160,
+      "s3_excluded_or_invalid_mol": 1176,
+      "s3_dup_cross_source": 213
+    },
+    "invalid_or_oversized_smiles": 503,
+    "unique_canonical_identities_raw": 415345,
+    "excluded_molecules_zero_leak": 224798,
+    "excluded_direct_key_hits": 289,
+    "excluded_direct_core_hits": 223205,
+    "excluded_scaffold_components": 1466,
+    "kept_molecules_total": 190547,
+    "total_graph_nodes": 7190936,
+    "total_graph_undir_edges": 7673583,
+    "kept_molecules_with_spectra": 190345,
+    "kept_molecules_with_train_spectra": 91633,
+    "train_molecules_with_spectra": 175106,
+    "val_molecules_with_spectra": 15239,
+    "train_np_molecules": 43205,
+    "val_np_molecules": 3722,
+    "scaffold_disjoint_verified": true,
+    "exclusions": {
+      "e180_not_in_train_all_keys": 3742,
+      "e180_not_in_train_all_cores": 3009,
+      "e180121": {
+        "matched_smiles": 124,
+        "keys": 123,
+        "cores": 185
+      },
+      "e18096": {
+        "matched_smiles": 97,
+        "keys": 98,
+        "cores": 155
+      },
+      "pluskal64": {
+        "cases": 64,
+        "keys": 64,
+        "cores": 115
+      },
+      "riken80": {
+        "cases": 80,
+        "cores": 80
+      },
+      "mb110": {
+        "cases": 110,
+        "keys": 114,
+        "cores": 149
+      },
+      "bioextract_ma200": {
+        "cases": 200,
+        "keys": 208,
+        "cores": 372
+      },
+      "total_denied_keys": 4128,
+      "total_denied_cores": 3660
+    },
+    "adduct_known_rate": 0.9962405873387579
+  },
+  "training": {
+    "best_epoch": 14,
+    "best_val_train_mrr25": 0.47188706547825676,
+    "best_val_cross_mrr25": 0.4178455829691727,
+    "best_train_metrics": {
+      "overall": {
+        "n": 1500,
+        "mrr25": 0.47188706547825676,
+        "top1": 0.32,
+        "top5": 0.6586666666666666,
+        "recall25": 0.9173333333333333
+      },
+      "natural_product": {
+        "n": 750,
+        "mrr25": 0.5317611993204145,
+        "top1": 0.37333333333333335,
+        "top5": 0.736,
+        "recall25": 0.9426666666666667
+      },
+      "isomer_heavy_ge5": {
+        "n": 762,
+        "mrr25": 0.37603309202469704,
+        "top1": 0.23228346456692914,
+        "top5": 0.5406824146981627,
+        "recall25": 0.8858267716535433
+      },
+      "non_mh_adducts": {
+        "n": 940,
+        "mrr25": 0.4566939414073489,
+        "top1": 0.30531914893617024,
+        "top5": 0.6414893617021277,
+        "recall25": 0.9117021276595745
+      },
+      "qtof_or_orbitrap": {
+        "n": 739,
+        "mrr25": 0.5374259868094935,
+        "top1": 0.37889039242219213,
+        "top5": 0.7415426251691475,
+        "recall25": 0.9472259810554804
+      }
+    },
+    "best_cross_metrics": {
+      "overall": {
+        "n": 1030,
+        "mrr25": 0.4178455829691727,
+        "top1": 0.28252427184466017,
+        "top5": 0.5912621359223301,
+        "recall25": 0.8320388349514564
+      },
+      "massbank_ms2": {
+        "n": 230,
+        "mrr25": 0.49715401322178815,
+        "top1": 0.34782608695652173,
+        "top5": 0.7130434782608696,
+        "recall25": 0.8782608695652174
+      },
+      "qtof": {
+        "n": 291,
+        "mrr25": 0.5593849460000396,
+        "top1": 0.4020618556701031,
+        "top5": 0.7766323024054983,
+        "recall25": 0.9759450171821306
+      },
+      "orbitrap": {
+        "n": 802,
+        "mrr25": 0.3951216201961902,
+        "top1": 0.2630922693266833,
+        "top5": 0.5610972568578554,
+        "recall25": 0.814214463840399
+      },
+      "gnps_np_ref": {
+        "n": 15,
+        "mrr25": 0.41494949494949496,
+        "top1": 0.26666666666666666,
+        "top5": 0.6,
+        "recall25": 1.0
+      },
+      "gnps_mpx": {
+        "n": 350,
+        "mrr25": 0.1785463391927317,
+        "top1": 0.07428571428571429,
+        "top5": 0.29428571428571426,
+        "recall25": 0.6371428571428571
+      },
+      "natural_product": {
+        "n": 680,
+        "mrr25": 0.5410143113835174,
+        "top1": 0.3897058823529412,
+        "top5": 0.7441176470588236,
+        "recall25": 0.9323529411764706
+      },
+      "non_mh_adducts": {
+        "n": 596,
+        "mrr25": 0.424128410560779,
+        "top1": 0.2785234899328859,
+        "top5": 0.6124161073825504,
+        "recall25": 0.8473154362416108
+      },
+      "isomer_heavy_ge5": {
+        "n": 524,
+        "mrr25": 0.2515320082191792,
+        "top1": 0.12786259541984732,
+        "top5": 0.3988549618320611,
+        "recall25": 0.7270992366412213
+      }
+    },
+    "completed_epochs": 14,
+    "time_budget_exhausted": false
+  },
+  "inference_latency": {
+    "cuda": {
+      "seconds_per_100_mols_x25_cands": 2.2,
+      "projected_400_mols_x25_seconds": 8.8
+    },
+    "cpu": {
+      "seconds_per_100_mols_x25_cands": 8.934,
+      "projected_400_mols_x25_seconds": 35.74
+    }
+  },
+  "init_checkpoint": "/kaggle/input/notebooks/zhuating/enveda-075-wave10-graph-hard-l4/best_validation_model.pt"
+}

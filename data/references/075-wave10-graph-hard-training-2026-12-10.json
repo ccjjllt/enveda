@@ -1,0 +1,250 @@
+{
+  "ref": "zhuating/enveda-075-wave10-graph-hard-l4/1",
+  "requested_metadata_machine": "NvidiaL4",
+  "report_output": "training_result.json",
+  "report_sha256": "6802b7671fc399bc5617419af83ea54e7b3fd7f6e470c69ac95b86673cb77d12",
+  "selected_checkpoint": {
+    "bytes": 34616039,
+    "sha256": "0d07adbffca8781a8256b179cf3152a51b63d03bc99a3db1919456c25feaff53"
+  },
+  "status": "TRAIN_COMPLETE",
+  "arch_version": "v92_graphspec",
+  "gpu": "Tesla T4",
+  "n_params": 8628826,
+  "elapsed_total_s": 936.93,
+  "data_audit": {
+    "status": "prepared_v92_graphspec_strict_zero_leak",
+    "zero_leak_exclude": true,
+    "max_atoms": 96,
+    "elapsed_s": 6089.8,
+    "train_parquet_rows": 2539608,
+    "massbank_filter_stats": {
+      "raw_rows": 139744,
+      "dropped_non_ms2": 21342,
+      "dropped_casmi_subset": 648,
+      "dropped_nist": 0,
+      "dropped_gc_ei_non_esi": 704,
+      "clean_ms2_rows": 113095
+    },
+    "gnps_filter_stats": {
+      "raw_rows": 198581,
+      "dropped_nist": 117,
+      "dropped_casmi": 0,
+      "clean_rows": 198457,
+      "clean_multiplex_rows": 194652,
+      "clean_np_ref_rows": 3805
+    },
+    "corpus_canonical_overlap": {
+      "train_canonical_keys": 273791,
+      "massbank_canonical_keys": 9377,
+      "massbank_new_vs_train": 256,
+      "gnps_mpx_canonical_keys": 143350,
+      "gnps_np_ref_canonical_keys": 2947,
+      "gnps_all_new_vs_train": 141452,
+      "union_canonical_keys": 415345,
+      "net_new_keys_over_train": 141554
+    },
+    "accepted_spectra_total": 1061602,
+    "accepted_spectra_by_source": {
+      "train_parquet": 913781,
+      "massbank_ms2": 12447,
+      "gnps_multiplex": 132958,
+      "gnps_np_ref": 2416
+    },
+    "accepted_spectra_by_instrument": {
+      "unknown": 18620,
+      "timsTOF": 294906,
+      "Orbitrap": 535429,
+      "QTOF": 175543,
+      "FT": 3528,
+      "IonTrap": 14159,
+      "QQQ": 18828,
+      "other": 589
+    },
+    "rejected": {
+      "s0_excluded_or_invalid_mol": 1563083,
+      "s0_too_few_peaks": 61038,
+      "s0_dup_exact": 1706,
+      "s1_excluded_or_invalid_mol": 66459,
+      "s1_dup_cross_source": 27474,
+      "s1_too_few_peaks": 5211,
+      "s1_dup_exact": 1504,
+      "s2_excluded_or_invalid_mol": 58506,
+      "s2_dup_cross_source": 28,
+      "s2_dup_exact": 3160,
+      "s3_excluded_or_invalid_mol": 1176,
+      "s3_dup_cross_source": 213
+    },
+    "invalid_or_oversized_smiles": 503,
+    "unique_canonical_identities_raw": 415345,
+    "excluded_molecules_zero_leak": 224798,
+    "excluded_direct_key_hits": 289,
+    "excluded_direct_core_hits": 223205,
+    "excluded_scaffold_components": 1466,
+    "kept_molecules_total": 190547,
+    "total_graph_nodes": 7190936,
+    "total_graph_undir_edges": 7673583,
+    "kept_molecules_with_spectra": 190345,
+    "kept_molecules_with_train_spectra": 91633,
+    "train_molecules_with_spectra": 175106,
+    "val_molecules_with_spectra": 15239,
+    "train_np_molecules": 43205,
+    "val_np_molecules": 3722,
+    "scaffold_disjoint_verified": true,
+    "exclusions": {
+      "e180_not_in_train_all_keys": 3742,
+      "e180_not_in_train_all_cores": 3009,
+      "e180121": {
+        "matched_smiles": 124,
+        "keys": 123,
+        "cores": 185
+      },
+      "e18096": {
+        "matched_smiles": 97,
+        "keys": 98,
+        "cores": 155
+      },
+      "pluskal64": {
+        "cases": 64,
+        "keys": 64,
+        "cores": 115
+      },
+      "riken80": {
+        "cases": 80,
+        "cores": 80
+      },
+      "mb110": {
+        "cases": 110,
+        "keys": 114,
+        "cores": 149
+      },
+      "bioextract_ma200": {
+        "cases": 200,
+        "keys": 208,
+        "cores": 372
+      },
+      "total_denied_keys": 4128,
+      "total_denied_cores": 3660
+    },
+    "adduct_known_rate": 0.9962405873387579
+  },
+  "training": {
+    "best_epoch": 6,
+    "best_val_train_mrr25": 0.1326818462926324,
+    "best_val_cross_mrr25": 0.17984250320386583,
+    "best_train_metrics": {
+      "overall": {
+        "n": 1500,
+        "mrr25": 0.1326818462926324,
+        "top1": 0.051333333333333335,
+        "top5": 0.20466666666666666,
+        "recall25": 0.508
+      },
+      "natural_product": {
+        "n": 750,
+        "mrr25": 0.18454465618152655,
+        "top1": 0.07866666666666666,
+        "top5": 0.2853333333333333,
+        "recall25": 0.62
+      },
+      "isomer_heavy_ge5": {
+        "n": 762,
+        "mrr25": 0.09033714274599643,
+        "top1": 0.028871391076115485,
+        "top5": 0.13385826771653545,
+        "recall25": 0.4304461942257218
+      },
+      "non_mh_adducts": {
+        "n": 940,
+        "mrr25": 0.12416426525703389,
+        "top1": 0.047872340425531915,
+        "top5": 0.1925531914893617,
+        "recall25": 0.4851063829787234
+      },
+      "qtof_or_orbitrap": {
+        "n": 739,
+        "mrr25": 0.18693075165017353,
+        "top1": 0.07983761840324763,
+        "top5": 0.2895805142083897,
+        "recall25": 0.6265223274695535
+      }
+    },
+    "best_cross_metrics": {
+      "overall": {
+        "n": 1030,
+        "mrr25": 0.17984250320386583,
+        "top1": 0.08155339805825243,
+        "top5": 0.287378640776699,
+        "recall25": 0.6213592233009708
+      },
+      "massbank_ms2": {
+        "n": 230,
+        "mrr25": 0.25070327395216196,
+        "top1": 0.12608695652173912,
+        "top5": 0.41739130434782606,
+        "recall25": 0.7086956521739131
+      },
+      "qtof": {
+        "n": 291,
+        "mrr25": 0.2728465555712497,
+        "top1": 0.13745704467353953,
+        "top5": 0.45017182130584193,
+        "recall25": 0.7903780068728522
+      },
+      "orbitrap": {
+        "n": 802,
+        "mrr25": 0.14877964833068158,
+        "top1": 0.059850374064837904,
+        "top5": 0.23690773067331672,
+        "recall25": 0.5810473815461347
+      },
+      "gnps_np_ref": {
+        "n": 15,
+        "mrr25": 0.21358585858585857,
+        "top1": 0.06666666666666667,
+        "top5": 0.3333333333333333,
+        "recall25": 0.6
+      },
+      "gnps_mpx": {
+        "n": 350,
+        "mrr25": 0.06887212242895377,
+        "top1": 0.017142857142857144,
+        "top5": 0.09714285714285714,
+        "recall25": 0.42
+      },
+      "natural_product": {
+        "n": 680,
+        "mrr25": 0.23695961095565884,
+        "top1": 0.11470588235294117,
+        "top5": 0.38529411764705884,
+        "recall25": 0.725
+      },
+      "non_mh_adducts": {
+        "n": 596,
+        "mrr25": 0.1801027681504958,
+        "top1": 0.07718120805369127,
+        "top5": 0.2936241610738255,
+        "recall25": 0.6442953020134228
+      },
+      "isomer_heavy_ge5": {
+        "n": 524,
+        "mrr25": 0.11342830942534024,
+        "top1": 0.04389312977099236,
+        "top5": 0.1717557251908397,
+        "recall25": 0.517175572519084
+      }
+    },
+    "completed_epochs": 6,
+    "time_budget_exhausted": false
+  },
+  "inference_latency": {
+    "cuda": {
+      "seconds_per_100_mols_x25_cands": 2.091,
+      "projected_400_mols_x25_seconds": 8.36
+    },
+    "cpu": {
+      "seconds_per_100_mols_x25_cands": 9.088,
+      "projected_400_mols_x25_seconds": 36.35
+    }
+  }
+}

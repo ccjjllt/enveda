@@ -1,0 +1,243 @@
+{
+  "ref": "qingyu1232/enveda-075-wave23-graphspec-cpu/1",
+  "competition_submission": false,
+  "report_output": "training_result.json",
+  "report_sha256": "62c06d418694745518324af8bc7be262ada7cdeb7993d7968dd0f9cc42a491d9",
+  "status": "TRAIN_COMPLETE",
+  "arch_version": "v92_graphspec",
+  "device": "cpu",
+  "gpu": null,
+  "n_params": 8628826,
+  "elapsed_total_s": 10727.23,
+  "data_audit": {
+    "status": "prepared_v92_graphspec_strict_zero_leak",
+    "zero_leak_exclude": true,
+    "max_atoms": 96,
+    "elapsed_s": 6089.8,
+    "train_parquet_rows": 2539608,
+    "massbank_filter_stats": {
+      "raw_rows": 139744,
+      "dropped_non_ms2": 21342,
+      "dropped_casmi_subset": 648,
+      "dropped_nist": 0,
+      "dropped_gc_ei_non_esi": 704,
+      "clean_ms2_rows": 113095
+    },
+    "gnps_filter_stats": {
+      "raw_rows": 198581,
+      "dropped_nist": 117,
+      "dropped_casmi": 0,
+      "clean_rows": 198457,
+      "clean_multiplex_rows": 194652,
+      "clean_np_ref_rows": 3805
+    },
+    "corpus_canonical_overlap": {
+      "train_canonical_keys": 273791,
+      "massbank_canonical_keys": 9377,
+      "massbank_new_vs_train": 256,
+      "gnps_mpx_canonical_keys": 143350,
+      "gnps_np_ref_canonical_keys": 2947,
+      "gnps_all_new_vs_train": 141452,
+      "union_canonical_keys": 415345,
+      "net_new_keys_over_train": 141554
+    },
+    "accepted_spectra_total": 1061602,
+    "accepted_spectra_by_source": {
+      "train_parquet": 913781,
+      "massbank_ms2": 12447,
+      "gnps_multiplex": 132958,
+      "gnps_np_ref": 2416
+    },
+    "accepted_spectra_by_instrument": {
+      "unknown": 18620,
+      "timsTOF": 294906,
+      "Orbitrap": 535429,
+      "QTOF": 175543,
+      "FT": 3528,
+      "IonTrap": 14159,
+      "QQQ": 18828,
+      "other": 589
+    },
+    "rejected": {
+      "s0_excluded_or_invalid_mol": 1563083,
+      "s0_too_few_peaks": 61038,
+      "s0_dup_exact": 1706,
+      "s1_excluded_or_invalid_mol": 66459,
+      "s1_dup_cross_source": 27474,
+      "s1_too_few_peaks": 5211,
+      "s1_dup_exact": 1504,
+      "s2_excluded_or_invalid_mol": 58506,
+      "s2_dup_cross_source": 28,
+      "s2_dup_exact": 3160,
+      "s3_excluded_or_invalid_mol": 1176,
+      "s3_dup_cross_source": 213
+    },
+    "invalid_or_oversized_smiles": 503,
+    "unique_canonical_identities_raw": 415345,
+    "excluded_molecules_zero_leak": 224798,
+    "excluded_direct_key_hits": 289,
+    "excluded_direct_core_hits": 223205,
+    "excluded_scaffold_components": 1466,
+    "kept_molecules_total": 190547,
+    "total_graph_nodes": 7190936,
+    "total_graph_undir_edges": 7673583,
+    "kept_molecules_with_spectra": 190345,
+    "kept_molecules_with_train_spectra": 91633,
+    "train_molecules_with_spectra": 175106,
+    "val_molecules_with_spectra": 15239,
+    "train_np_molecules": 43205,
+    "val_np_molecules": 3722,
+    "scaffold_disjoint_verified": true,
+    "exclusions": {
+      "e180_not_in_train_all_keys": 3742,
+      "e180_not_in_train_all_cores": 3009,
+      "e180121": {
+        "matched_smiles": 124,
+        "keys": 123,
+        "cores": 185
+      },
+      "e18096": {
+        "matched_smiles": 97,
+        "keys": 98,
+        "cores": 155
+      },
+      "pluskal64": {
+        "cases": 64,
+        "keys": 64,
+        "cores": 115
+      },
+      "riken80": {
+        "cases": 80,
+        "cores": 80
+      },
+      "mb110": {
+        "cases": 110,
+        "keys": 114,
+        "cores": 149
+      },
+      "bioextract_ma200": {
+        "cases": 200,
+        "keys": 208,
+        "cores": 372
+      },
+      "total_denied_keys": 4128,
+      "total_denied_cores": 3660
+    },
+    "adduct_known_rate": 0.9962405873387579
+  },
+  "training": {
+    "best_epoch": 7,
+    "best_val_train_mrr25": 0.11316024693421867,
+    "best_val_cross_mrr25": 0.17022859075841157,
+    "best_train_metrics": {
+      "overall": {
+        "n": 512,
+        "mrr25": 0.11316024693421867,
+        "top1": 0.052734375,
+        "top5": 0.15625,
+        "recall25": 0.443359375
+      },
+      "natural_product": {
+        "n": 256,
+        "mrr25": 0.15649439801048204,
+        "top1": 0.078125,
+        "top5": 0.21875,
+        "recall25": 0.5859375
+      },
+      "isomer_heavy_ge5": {
+        "n": 256,
+        "mrr25": 0.06497023652813569,
+        "top1": 0.0234375,
+        "top5": 0.0859375,
+        "recall25": 0.3671875
+      },
+      "non_mh_adducts": {
+        "n": 316,
+        "mrr25": 0.09736991020855379,
+        "top1": 0.0379746835443038,
+        "top5": 0.14556962025316456,
+        "recall25": 0.43037974683544306
+      },
+      "qtof_or_orbitrap": {
+        "n": 248,
+        "mrr25": 0.16091376415214123,
+        "top1": 0.08064516129032258,
+        "top5": 0.22580645161290322,
+        "recall25": 0.592741935483871
+      }
+    },
+    "best_cross_metrics": {
+      "overall": {
+        "n": 1030,
+        "mrr25": 0.17022859075841157,
+        "top1": 0.07378640776699029,
+        "top5": 0.25922330097087376,
+        "recall25": 0.6174757281553398
+      },
+      "massbank_ms2": {
+        "n": 230,
+        "mrr25": 0.26685149442196004,
+        "top1": 0.13043478260869565,
+        "top5": 0.43043478260869567,
+        "recall25": 0.7260869565217392
+      },
+      "qtof": {
+        "n": 295,
+        "mrr25": 0.2678187041331521,
+        "top1": 0.13898305084745763,
+        "top5": 0.3898305084745763,
+        "recall25": 0.7661016949152543
+      },
+      "orbitrap": {
+        "n": 804,
+        "mrr25": 0.13500737141327265,
+        "top1": 0.048507462686567165,
+        "top5": 0.21144278606965175,
+        "recall25": 0.5783582089552238
+      },
+      "gnps_np_ref": {
+        "n": 11,
+        "mrr25": 0.2636928289102202,
+        "top1": 0.09090909090909091,
+        "top5": 0.45454545454545453,
+        "recall25": 0.8181818181818182
+      },
+      "gnps_mpx": {
+        "n": 350,
+        "mrr25": 0.06949568111509537,
+        "top1": 0.02,
+        "top5": 0.08571428571428572,
+        "recall25": 0.4342857142857143
+      },
+      "natural_product": {
+        "n": 680,
+        "mrr25": 0.22207641189835378,
+        "top1": 0.10147058823529412,
+        "top5": 0.34852941176470587,
+        "recall25": 0.711764705882353
+      },
+      "non_mh_adducts": {
+        "n": 609,
+        "mrr25": 0.18040624288721382,
+        "top1": 0.07389162561576355,
+        "top5": 0.2824302134646962,
+        "recall25": 0.6420361247947455
+      },
+      "isomer_heavy_ge5": {
+        "n": 506,
+        "mrr25": 0.10487863422064439,
+        "top1": 0.03557312252964427,
+        "top5": 0.1482213438735178,
+        "recall25": 0.5237154150197628
+      }
+    },
+    "completed_epochs": 7,
+    "time_budget_exhausted": true
+  },
+  "inference_latency": {
+    "cpu": {
+      "seconds_per_100_mols_x25_cands": 12.268,
+      "projected_400_mols_x25_seconds": 49.07
+    }
+  }
+}
