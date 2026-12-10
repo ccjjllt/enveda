@@ -33,5 +33,5 @@
 - 本批清理 655 个前沿工作树文件，以及 `/private/tmp` 的 244 项已结案实验包和旧公开对照副本。忽略的缓存、旧 notebook 产物、WHUF 临时标签及 `/private/tmp` 文件没有纳入标签。可重取产物按回执的精确 Kaggle 版本下载。正式评分和只读观察脚本继续保留。
 - Wave-86 与 Wave-88 的核分脚本可从 `pre-cleanup-2026-12-10-wave86-wave88` 恢复。已归档指标和封存哈希。两项私有 Kaggle 精确版本保留完整预测，`/private/tmp` 的作业包和下载副本已清理。
 - Wave-91 v1 缺少指纹校验所需的 `sha256` 导入，已由 v2 接续。临时 v1 打包副本和 Wave-90 的重复生成文件已清理。Wave-90 仍保留构建源码及 Kaggle 输出回执。 [Wave-91 v1](https://www.kaggle.com/code/zhuating/enveda-075-wave91-negative-scaffold-fusion/versions/1) · [Wave-90](../data/references/075-wave90-negative-scaffold-panel-2026-12-10.json)
-- Wave-93 深池支持、Wave-100 GNPS 扩展与 Wave-102 仪器改码的退役入口可从 `pre-cleanup-2026-12-10-wave93-wave100-wave102` 恢复。仍用到的面板和封存哈希归并到 Wave-91 构建器。三次作业的指标和版本由上表回执索引，本机重复打包可由精确 Kaggle 版本重取。
+- Wave-93 深池支持、Wave-100 GNPS 扩展与 Wave-102 仪器改码的三个退役入口可从 `pre-cleanup-2026-12-10-wave93-wave100-wave102` 恢复。仍用到的封存哈希归并到 Wave-91 构建器。三个入口和六个本机打包文件共清理 126 KiB。临时打包文件可按上表回执从精确 Kaggle 版本重取。
 - 查恢复点用 `git rev-parse pre-cleanup-2026-12-10-retired-075^{commit}`，取回源码用 `git restore --source=pre-cleanup-2026-12-10-retired-075 -- <路径>`。更早的恢复点见 `git tag -l 'pre-cleanup-*'`，其中 B3、Site 3 和严格 timsTOF 门控分别对应 `pre-cleanup-2026-12-02-b3-physslot`、`pre-cleanup-2026-12-01-site3-deep-c34-v90`、`pre-cleanup-2026-12-01-timstof-gate`。
