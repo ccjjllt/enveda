@@ -21,7 +21,7 @@
 
 ## 早期结论索引
 
-- **生产保护**。B3 后置物理合流公榜 **0.481**，强谱库首位被覆盖，预测候选膨胀并触发超时。严格 timsTOF 门控为 **0.511**，原版 **0.514**。固定强命中与前向推理预算。 [B3](../data/references/075-mega-v90-formal-submission-2026-12-02.json) · [门控](../data/references/075-exp355-timstof-terminal-formal-2026-12-01.json)
+- **生产保护**。B3 后置物理合流公榜 **0.481**，强谱库首位被覆盖，预测候选膨胀并触发超时。严格 timsTOF 门控为 **0.511**，原版 **0.514**。固定强命中与前向推理预算。旧 Mega-v90 整链入口可从 `pre-cleanup-2026-12-10-mega-v90` 恢复。 [B3](../data/references/075-mega-v90-formal-submission-2026-12-02.json) · [门控](../data/references/075-exp355-timstof-terminal-formal-2026-12-01.json)
 - **候选与质量**。原 v90 裸扫 35.5 万深池候选，极值挤占原首位，MB110 的 52 道漏题无一从百名外救回。E18057 真值通常已在质量窗，瓶颈在综合排序。 [深池](../data/references/075-scorer-v90-deep-c34-rescue-2026-12-01.json) · [非质子归因](../data/references/075-e18057-native-retrieval-gap-v2-2026-11-30.json)
 - **传统物理与外部表示**。固定碎片、失水适配、跨仪器配对和 MIST 旧权重未通过等预算或错谱对照。UltraMS 全量重排使 E180121 从 **0.76152** 降到 **0.14664**，JESTR 补位未超过移峰。 [固定碎裂](../data/references/075-native-fragment-chain-2026-12-01.json) · [失水](../data/references/075-native-dehydration-fixed-rank-2026-11-29.json) · [UltraMS](../data/references/075-ultrams-e180121-open-transfer-2026-11-29.json)
 - **公开谱嵌入**。原 GeMS/MoNA DreaMS 加 Enveda 指纹头，在 110 道弱谱库题的 PubChem 分支比原生指纹低 **0.05652 MRR@25**。新版 MassSpecGym 权重已查到发布哈希，GeMS 预训练只用正离子谱。跨极性谱库审计在 NP234 没有对侧独占的真结构，在 E18057 上 MS2DeepScore 真谱重排也低于 C34。 [DreaMS](../data/references/075-dreams-native-fp-2026-11-28.json) · [跨极性](../data/references/075-cross-polarity-supply-2026-11-28.json) · [MS2DeepScore](../data/references/075-e18057-ms2ds-measured-analog-2026-11-29.json)
