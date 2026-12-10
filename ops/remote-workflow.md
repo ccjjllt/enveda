@@ -14,4 +14,4 @@
 - 正式推理使用 Kaggle 断网 GPU。`jiyujia` 用于已绑定其私有输入的推理。用户已授权 `ccjjllt`、`qingyu1232` 和 `zhuating` 的 GPU。后两个账号已加入团队并各自完成一轮 Tesla T4 训练。按剩余配额、并发和所需产物的实际读取权限安排算力。跨账号挂载用精确版本逐项核验权限，认证只在进程内生效。[四账号配额核验](../data/references/075-kaggle-gpu-availability-2026-11-30.json) · [qingyu1232 指纹训练回执](../data/references/075-native-sccf-retrieval-2026-11-29.json) · [zhuating 难负样本训练回执](../data/references/075-native-hard-pairs-m060-2026-11-29.json) · [Colab 操作](../AGENTS.md)
 - 用私有断网作业验证完整推理，核对正式版本为 `COMPLETE`，并检查可见 `submission.csv` 的 400 行、ID 和每行 1–25 个候选。若使用 `COMMIT_MODE='fast'`，确认可见输出符合预期且 `IS_RERUN` 进入完整推理。用 `kaggle competitions submit enveda-CASMI26-molecule-id-mass-spectra -k <owner>/<slug> -v <version> -f submission.csv -m "..."` 手动提交。 [提交预检](../data/references/075-v80-c34-submission-readiness-2026-12-01.json)
 - 隐藏评测按提交版本的硬件配置从头重跑。该管线历史约 4.5–5.5 小时。可见输入是训练集副本，可见回放用于校验流程与输出。 [Kaggle 隐藏重跑说明](https://www.kaggle.com/code-competition-debugging)
-- 凭据仅在进程内切换。长作业可用 `/private/tmp` 的一次性脚本记录精确版本和终态，完成后注销看守任务，删除脚本和临时日志。
+- 凭据仅在进程内切换。使用 Kaggle Python SDK 时，在启动解释器前设置 `KAGGLE_API_TOKEN`，因为模块导入时会初始化默认客户端。长作业可用 `/private/tmp` 的一次性脚本记录精确版本和终态，完成后删除脚本和临时日志。
