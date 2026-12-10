@@ -1,0 +1,146 @@
+{
+  "client_public_lookup_lines": [
+    "statusEl.textContent = \"Loading predicted spectrum\u2026\";",
+    "btn.disabled = true;",
+    "resultEl.style.display = \"none\";",
+    "clearError();",
+    "const params = new URLSearchParams({",
+    "smiles: canonicalSmiles,",
+    "adduct,",
+    "nce,",
+    "instrument,",
+    "ce_mode: instrument === \"GC\" ? \"ev\" : \"nce\",",
+    "model: window.ACTIVE_MODEL || \"iceberg\",",
+    "});",
+    "fetch(\"/api/query_smiles?\" + params.toString())",
+    ".then(async (r) => {",
+    "const data = await r.json().catch(() => ({}));",
+    "if (!r.ok) {",
+    "const msg = escapeHtml(data.error || (\"Error \" + r.status));",
+    "showErrorHtml(r.status === 404 ? msg + NIST_NOTE : msg);",
+    "statusEl.textContent = \"\";",
+    "return;",
+    "}",
+    "statusEl.textContent = \"\";",
+    "resultEl.style.display = \"block\";"
+  ],
+  "competition_submission": false,
+  "device": "CPU",
+  "elapsed_s": 2.429,
+  "package_metadata_sha256": "08572d026498c28db302fdecf49a311028a7737061ebc295069ec1d9a5ee5a60",
+  "provided_query_spectra": false,
+  "queries": [
+    {
+      "adduct": "[M+H]+",
+      "bytes": 34331,
+      "containers": {
+        "available_ces": 20,
+        "library_meta": 4,
+        "pred_spectra": 20,
+        "pred_spectrum": 2
+      },
+      "content_range": null,
+      "content_type": "application/json",
+      "inner_fields": {
+        "pred_spectra": [
+          "collision_energy_ev",
+          "peaks"
+        ]
+      },
+      "keys": [
+        "adduct",
+        "available_ces",
+        "canonical_smiles",
+        "ce_warning",
+        "formula",
+        "inchikey",
+        "instrument",
+        "library_meta",
+        "matched_ce_ev",
+        "model",
+        "precursor_mz",
+        "pred_spectra",
+        "pred_spectrum",
+        "requested_ce_ev",
+        "requested_nce"
+      ],
+      "last_modified": null,
+      "length": "34331",
+      "messages": {
+        "inchikey": "AAFUKYNHOMTQRH-UHFFFAOYSA-N",
+        "model": "iceberg"
+      },
+      "request_structure": "C=CC(=O)Oc1c(O)cccc1O",
+      "sha256": "ccbcb434293b47d05d875befe4ab408385e4f2661f51bf9af740876331b84771",
+      "source": "https://iceberg-ms.mit.edu/api/query_smiles?smiles=C%3DCC%28%3DO%29Oc1c%28O%29cccc1O&adduct=%5BM%2BH%5D%2B&model=iceberg&instrument=Orbitrap&nce=40",
+      "status": 200
+    },
+    {
+      "adduct": "[M-H]-",
+      "bytes": 44686,
+      "containers": {
+        "available_ces": 20,
+        "library_meta": 4,
+        "pred_spectra": 20,
+        "pred_spectrum": 2
+      },
+      "content_range": null,
+      "content_type": "application/json",
+      "inner_fields": {
+        "pred_spectra": [
+          "collision_energy_ev",
+          "peaks"
+        ]
+      },
+      "keys": [
+        "adduct",
+        "available_ces",
+        "canonical_smiles",
+        "ce_warning",
+        "formula",
+        "inchikey",
+        "instrument",
+        "library_meta",
+        "matched_ce_ev",
+        "model",
+        "precursor_mz",
+        "pred_spectra",
+        "pred_spectrum",
+        "requested_ce_ev",
+        "requested_nce"
+      ],
+      "last_modified": null,
+      "length": "44686",
+      "messages": {
+        "inchikey": "AAFUKYNHOMTQRH-UHFFFAOYSA-N",
+        "model": "iceberg"
+      },
+      "request_structure": "C=CC(=O)Oc1c(O)cccc1O",
+      "sha256": "2c1dad5e7597495e69f9bd1c49e0c4329b12c461059f044f0f87dcc9aa26d399",
+      "source": "https://iceberg-ms.mit.edu/api/query_smiles?smiles=C%3DCC%28%3DO%29Oc1c%28O%29cccc1O&adduct=%5BM-H%5D-&model=iceberg&instrument=Orbitrap&nce=40",
+      "status": 200
+    },
+    {
+      "adduct": "[M+H]+",
+      "auth_scheme": "",
+      "complete_json": false,
+      "request_structure": "CC(=O)Oc1ccccc1C(=O)O",
+      "source": "https://iceberg-ms.mit.edu/api/query_smiles?smiles=CC%28%3DO%29Oc1ccccc1C%28%3DO%29O&adduct=%5BM%2BH%5D%2B&model=iceberg&instrument=Orbitrap&nce=40",
+      "status": 403
+    },
+    {
+      "adduct": "[M-H]-",
+      "auth_scheme": "",
+      "complete_json": false,
+      "request_structure": "CC(=O)Oc1ccccc1C(=O)O",
+      "source": "https://iceberg-ms.mit.edu/api/query_smiles?smiles=CC%28%3DO%29Oc1ccccc1C%28%3DO%29O&adduct=%5BM-H%5D-&model=iceberg&instrument=Orbitrap&nce=40",
+      "status": 403
+    }
+  ],
+  "ref": "zhuating/enveda-075-wave117-iceberg-atlas-candidate-access/1",
+  "report_file": "iceberg_atlas_candidate_access.json",
+  "report_sha256": "0f4c0cc7933d2a8e1551d5f58d698e453cfd35f84b2b1db057e87cdd3868d9e7",
+  "runtime_sha256": "6a8ab94dc204d27d949ed87c2f9e95e11b18b1e609adb71c48d4a08bd2b719a6",
+  "site_sha256": "7b933eebb0ca8bdde1f90ea87f31c43116d7b6f89650c7504b476e38ea4662a2",
+  "status": "AUDITED"
+}
