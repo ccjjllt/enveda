@@ -22,4 +22,6 @@
 
 结构泛化按规范身份与通用骨架整组留出，谱库增量另隔离采集来源与近复制。候选池、实际换位预算和错谱对照一起比较，先封存预测再绑定真值。公开 notebook 名称中的数字以正式提交回执为准。旧公开权重与中间文件在最终提交时需能用允许的数据和原生成代码重建。 [主办方答复](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/762314)
 
+Wave-87 的 Kaggle CPU 核查确认 scorer-v2 与公开训练作业 V80 的 `final_model.pt` 逐字节相同，训练配置仅有路径差异。ICEBERG 和 GLACIER 封装分别有 **91** 和 **264** 份张量存储与 MassSpecGym 作者发布包完全匹配。 [来源回执](../../data/references/075-wave87-base-asset-audit-2026-12-10.json)
+
 [结案归档与恢复](../../archive/research-archive.md) · [Kaggle 操作](../../ops/remote-workflow.md)
