@@ -1,6 +1,6 @@
 """Scorer v91 shared spectrum & molecule feature extraction (RDKit 2026.03.3).
 
-100% drop-in compatible with Scorer v90 / build_mega_v90_submission.py, with expanded
+Drop-in compatible with Scorer v90, with expanded
 MassBank/GNPS adduct & instrument normalization and CE-bin helper for 3-source dedup.
 """
 from __future__ import annotations
