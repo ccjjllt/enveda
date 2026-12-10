@@ -23,6 +23,6 @@
 
 ## 清理与恢复
 
-- **2026-12-10** 清理 `075-frontier` 的结案脚本、两个重复阶段说明、旧 Phase 6 运行输出，以及 `artifacts/075-frontier` 的旧 Class1 回放与 WHUF 四样本临时文件。保留现役 068a、Wave-60/63 的精确提交副本、仍需的共用模块及 `data/raw/`、`data/references/`。工作树中的退役源码和原长进度由 `pre-cleanup-2026-12-10-retired-075` 保存。
-- `/private/tmp` 只清理已核分或已结案的项目专用 Wave 临时包、旧公开对照的下载副本。忽略的缓存、旧 notebook 产物、WHUF 临时标签及 `/private/tmp` 文件没有纳入标签。结果、来源、版本可在回执中查找；可重取的临时产物按对应 Kaggle 版本下载。已运行的正式评分及其只读观察脚本继续保留。
+- **2026-12-10** 清理 `075-frontier` 的结案脚本、两个重复阶段说明、旧 Phase 6 运行输出，以及 `artifacts/075-frontier` 的旧 Class1 回放与 WHUF 四样本临时文件。保留现役 068a、Wave-60/63 的精确提交副本、仍需的共用模块及 `data/raw/`、`data/references/`。退役源码和原长进度保存在提交 `96af3de`（`pre-cleanup-2026-12-10-retired-075`）。
+- 本批清理 655 个前沿工作树文件，以及 `/private/tmp` 的 244 项已结案实验包和旧公开对照副本。忽略的缓存、旧 notebook 产物、WHUF 临时标签及 `/private/tmp` 文件没有纳入标签。可重取产物按回执的精确 Kaggle 版本下载。正式评分和只读观察脚本继续保留。
 - 查恢复点用 `git rev-parse pre-cleanup-2026-12-10-retired-075^{commit}`，取回源码用 `git restore --source=pre-cleanup-2026-12-10-retired-075 -- <路径>`。更早的恢复点见 `git tag -l 'pre-cleanup-*'`，其中 B3、Site 3 和严格 timsTOF 门控分别对应 `pre-cleanup-2026-12-02-b3-physslot`、`pre-cleanup-2026-12-01-site3-deep-c34-v90`、`pre-cleanup-2026-12-01-timstof-gate`。
