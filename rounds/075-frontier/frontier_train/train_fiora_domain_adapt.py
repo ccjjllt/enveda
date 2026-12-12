@@ -27,6 +27,10 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
 
+def _as_list(v: Any) -> list[Any]:
+    return [] if v is None else list(v)
+
+
 def locate_shard(data_dir: Path, name: str) -> Path:
     hits = sorted(data_dir.rglob(name), key=lambda p: (len(p.parts), str(p)))
     if not hits:
@@ -487,8 +491,8 @@ class Wave151FastEval:
             mid = str(r.molecule_id)
             self.mol_truth[mid] = str(r.canon_key14)
             if mid not in self.mol_cands:
-                self.mol_cands[mid] = list(r.candidate_smiles_top25 or [])
-                self.mol_ckeys[mid] = list(r.candidate_key14s_top25 or [])
+                self.mol_cands[mid] = _as_list(r.candidate_smiles_top25)
+                self.mol_ckeys[mid] = _as_list(r.candidate_key14s_top25)
             add = str(r.adduct)
             if add not in ("[M+H]+", "[M-H]-"):
                 continue

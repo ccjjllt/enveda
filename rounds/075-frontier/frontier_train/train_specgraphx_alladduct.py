@@ -191,6 +191,10 @@ def prepare_spectra_arrays(df: pd.DataFrame, mol_bank: MolGraphBank, max_rows: i
     }
 
 
+def _as_list(v: Any) -> list[Any]:
+    return [] if v is None else list(v)
+
+
 def build_hardneg_lookup(hn_df: pd.DataFrame, mol_bank: MolGraphBank) -> dict[int, np.ndarray]:
     out: dict[int, np.ndarray] = {}
     for r in hn_df.itertuples(index=False):
@@ -198,7 +202,7 @@ def build_hardneg_lookup(hn_df: pd.DataFrame, mol_bank: MolGraphBank) -> dict[in
         if mi < 0:
             continue
         negs = []
-        for k in list(r.same_formula_keys or []) + list(r.tight_mass_keys or []):
+        for k in _as_list(r.same_formula_keys) + _as_list(r.tight_mass_keys):
             ni = mol_bank.key_to_idx.get(str(k), -1)
             if ni >= 0 and ni != mi:
                 negs.append(ni)
@@ -280,7 +284,7 @@ def evaluate_dev_mrr(
 ) -> dict[str, Any]:
     model.eval()
     eval_cands = {
-        str(r.canon_key14): [str(k) for k in (r.candidate_key14s or [])]
+        str(r.canon_key14): [str(k) for k in _as_list(r.candidate_key14s)]
         for r in dev_eval_df.itertuples(index=False)
     }
     # Score per-spectrum and pool scores by molecule canon_key14
@@ -378,8 +382,8 @@ def evaluate_wave151_e180(
         mid = str(r.molecule_id)
         mol_truth[mid] = str(r.canon_key14)
         if mid not in mol_cands:
-            cands = list(r.candidate_smiles_top25 or [])
-            ckeys = list(r.candidate_key14s_top25 or [])
+            cands = [str(x) for x in _as_list(r.candidate_smiles_top25)]
+            ckeys = [str(x) for x in _as_list(r.candidate_key14s_top25)]
             mol_cands[mid] = cands
             mol_keys_map[mid] = ckeys
             for s in cands:

@@ -107,7 +107,7 @@ def build(
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True, dest="out_dir")
     p.add_argument("--owner", default="zhuating")
     p.add_argument("--shard-kernel", default="zhuating/enveda-075-wave170-leakfree-shards/2")
     p.add_argument("--epochs", type=int, default=5)
