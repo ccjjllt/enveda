@@ -1,0 +1,571 @@
+{
+  "date": "2026-12-12",
+  "wave": "075-wave181",
+  "total_391_summary": {
+    "n_mols": 391,
+    "top25_hits_final": 305,
+    "top25_misses_final": 86,
+    "misses_by_panel": {
+      "mb110": 57,
+      "e180121": 15,
+      "e18096": 14
+    },
+    "recovered_in_existing_e004_wide_pools": 16,
+    "absent_even_from_existing_e004_wide_pools": 70
+  },
+  "upstream_truncation_findings": {
+    "pc_runner_pubchem_channel": {
+      "source_cell": "FROZEN_B64 fcell[16] & fcell[24] (probe_core2.py + V17_PATCH)",
+      "mass_window_ppm": 10.0,
+      "pass1_ecfp4_topk": 5000,
+      "pop_union_topk": 200,
+      "pass2_full_fpnet_score_cutoff_K": 25,
+      "pool_dedup_filter": "Excludes structures whose key is already in pool_meta.parquet (711k train+COCONUT)",
+      "bottleneck": "K=25 hard output cap inside probe_one throws away ranks 26..5200 of PubChem pass-2 candidates BEFORE e004_pubchem / outsiders / FIORA ever see them!"
+    },
+    "base_engine1_v4n": {
+      "source_cell": "FROZEN_B64 fcell[16], fcell[29], fcell[31]",
+      "pool_size": "710,701 structures (pool_meta.parquet)",
+      "pre_iceberg_topk_TOPN": 60,
+      "post_iceberg_truncation": "fcell[31] slices BASE[m] = (smis[:25], keys[:25], lib_max); TOPN=60 only lives in BASE_TAIL_CANDIDATES.",
+      "bottleneck": "Only top-60 out of hundreds/thousands of pool isomers survive v4n LGBM ranker; 26..60 survive in BASE_TAIL_CANDIDATES."
+    },
+    "engine2_bio_afix": {
+      "source_cell": "FROZEN_B64 fcell[21] & fcell[22]",
+      "sources": "COCONUT + ChEBI/LIPID MAPS + train structures",
+      "top_k": 40,
+      "iceberg_merge_slice": "fcell[31] takes top-40 smiles/keys from ENG."
+    },
+    "phase3_widening_opportunity": [
+      "Widen pc_runner K=25 -> K=150 (or write pc_wide_lists.json with K=120 alongside K=25 pc_lists.json so Stage 1-6 gating is UNCHANGED!) + TOPN=60 -> 120 in BASE_TAIL -> feed directly to batched SpecGraphX-AllAdduct + FIORA-CASMI26-FT for Top-6..25 rescue.",
+      "Audit eval_391 misses against raw pool_meta.parquet (711k) and pc_smiles.npy (PubChem store) in Phase 3 to measure exact recall ceiling jump if K is widened 25 -> 150."
+    ]
+  },
+  "wrong_formula_and_panel_details": {
+    "wave151_217": {
+      "n_mols": 217,
+      "top25_hits_final": 188,
+      "top25_misses_final": 29,
+      "union_recall_all": 192,
+      "union_recall_misses_recovered": 4,
+      "mean_union_raw_candidates_on_misses": 245.4,
+      "hits_by_source_all": {
+        "e004_prefusion": 188,
+        "e004_engine2": 1,
+        "e004_pubchem": 192,
+        "e004_base_tail": 0,
+        "e004_fusion_overflow": 0,
+        "eng_lists": 1,
+        "analog_cands": 0,
+        "baseline_sub": 188,
+        "stage_before_analog": 188,
+        "stage_vt_analog": 188,
+        "stage_physical": 188,
+        "stage_inner": 188,
+        "stage_before_c2": 188,
+        "stage_c2": 188
+      },
+      "hits_by_source_among_misses": {
+        "e004_prefusion": 0,
+        "e004_engine2": 0,
+        "e004_pubchem": 4,
+        "e004_base_tail": 0,
+        "e004_fusion_overflow": 0,
+        "eng_lists": 0,
+        "analog_cands": 0,
+        "baseline_sub": 0,
+        "stage_before_analog": 0,
+        "stage_vt_analog": 0,
+        "stage_physical": 0,
+        "stage_inner": 0,
+        "stage_before_c2": 0,
+        "stage_c2": 0
+      },
+      "same_formula_present_among_misses": {
+        "e004_prefusion": 29,
+        "e004_engine2": 28,
+        "e004_pubchem": 28,
+        "e004_base_tail": 29,
+        "e004_fusion_overflow": 28,
+        "eng_lists": 28,
+        "analog_cands": 13,
+        "baseline_sub": 28,
+        "stage_before_analog": 28,
+        "stage_vt_analog": 28,
+        "stage_physical": 28,
+        "stage_inner": 28,
+        "stage_before_c2": 28,
+        "stage_c2": 28
+      },
+      "recovered_miss_examples": [
+        {
+          "panel": "e180121",
+          "mid": "17f3121ad375a692b9f2d7be",
+          "tf": "C18H23N5",
+          "raw_pool_sz": 207,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "e180121",
+          "mid": "3a8cd9abe214ce5edd6a480f",
+          "tf": "C18H21N3O",
+          "raw_pool_sz": 361,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "e18096",
+          "mid": "5e6781de3b19be3bb6f23a5d",
+          "tf": "C16H26N4O2",
+          "raw_pool_sz": 218,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "e18096",
+          "mid": "d94785e6bd3fa85eec48a04a",
+          "tf": "C15H18N6OS",
+          "raw_pool_sz": 234,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        }
+      ],
+      "still_missing_examples": [
+        {
+          "panel": "e180121",
+          "mid": "06d9c825102e6739beb3c188",
+          "tf": "C20H22Cl2N2O3",
+          "raw_pool_sz": 188,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e18096",
+          "mid": "1160b38f6efc1a52115ba820",
+          "tf": "C13H25N3O3",
+          "raw_pool_sz": 128,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e180121",
+          "mid": "1afafe4d6f5b6ce991d52bd0",
+          "tf": "C15H17F3N4O2",
+          "raw_pool_sz": 220,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e180121",
+          "mid": "2079ade30669a11d92444d99",
+          "tf": "C15H17FN2O4S",
+          "raw_pool_sz": 213,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e180121",
+          "mid": "28aeac016d12b376f794f3e3",
+          "tf": "C18H20N4O2",
+          "raw_pool_sz": 230,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e18096",
+          "mid": "294decaa6b23a21fe85e4739",
+          "tf": "C14H19F2NO3S",
+          "raw_pool_sz": 221,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e180121",
+          "mid": "301b03c72aae15a9ea2fbb83",
+          "tf": "C15H21NO3",
+          "raw_pool_sz": 369,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e18096",
+          "mid": "359637abdffeec61c49a6308",
+          "tf": "C18H26N4O2S",
+          "raw_pool_sz": 194,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e18096",
+          "mid": "35c3902ce7a4dce5437d43be",
+          "tf": "C17H25N5O2",
+          "raw_pool_sz": 331,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "e180121",
+          "mid": "51eb3be7727612ba207138b2",
+          "tf": "C16H18N6S",
+          "raw_pool_sz": 209,
+          "in_union": false,
+          "sources": []
+        }
+      ]
+    },
+    "wave157_174": {
+      "n_mols": 174,
+      "top25_hits_final": 117,
+      "top25_misses_final": 57,
+      "union_recall_all": 129,
+      "union_recall_misses_recovered": 12,
+      "mean_union_raw_candidates_on_misses": 206.1,
+      "hits_by_source_all": {
+        "e004_prefusion": 120,
+        "e004_engine2": 39,
+        "e004_pubchem": 59,
+        "e004_base_tail": 68,
+        "e004_fusion_overflow": 0,
+        "eng_lists": 39,
+        "analog_cands": 2,
+        "baseline_sub": 122,
+        "stage_before_analog": 117,
+        "stage_vt_analog": 117,
+        "stage_physical": 122,
+        "stage_inner": 122,
+        "stage_before_c2": 117,
+        "stage_c2": 117
+      },
+      "hits_by_source_among_misses": {
+        "e004_prefusion": 4,
+        "e004_engine2": 3,
+        "e004_pubchem": 10,
+        "e004_base_tail": 0,
+        "e004_fusion_overflow": 0,
+        "eng_lists": 3,
+        "analog_cands": 0,
+        "baseline_sub": 5,
+        "stage_before_analog": 0,
+        "stage_vt_analog": 0,
+        "stage_physical": 5,
+        "stage_inner": 5,
+        "stage_before_c2": 0,
+        "stage_c2": 0
+      },
+      "same_formula_present_among_misses": {
+        "e004_prefusion": 46,
+        "e004_engine2": 42,
+        "e004_pubchem": 48,
+        "e004_base_tail": 39,
+        "e004_fusion_overflow": 37,
+        "eng_lists": 42,
+        "analog_cands": 7,
+        "baseline_sub": 48,
+        "stage_before_analog": 46,
+        "stage_vt_analog": 46,
+        "stage_physical": 48,
+        "stage_inner": 48,
+        "stage_before_c2": 46,
+        "stage_c2": 46
+      },
+      "recovered_miss_examples": [
+        {
+          "panel": "mb110",
+          "mid": "07696f06d7e5d41d5bfd3723",
+          "tf": "C19H21NO2",
+          "raw_pool_sz": 274,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "572eb68b013f0b90356aa883",
+          "tf": "C24H29F2N5O2S",
+          "raw_pool_sz": 240,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "5f8be1d3262f49c2b49a3dab",
+          "tf": "C16H14F2N4O3S",
+          "raw_pool_sz": 180,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "6d48698b3f2e885ddb1bf392",
+          "tf": "C16H23NO",
+          "raw_pool_sz": 228,
+          "in_union": true,
+          "sources": [
+            "e004_engine2",
+            "eng_lists"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "78c11f88c8fbd69ad90a4090",
+          "tf": "C29H35N7O3",
+          "raw_pool_sz": 122,
+          "in_union": true,
+          "sources": [
+            "e004_prefusion",
+            "e004_pubchem",
+            "baseline_sub",
+            "stage_physical",
+            "stage_inner"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "7c5f06ca224be794f702e279",
+          "tf": "C23H31N3O2",
+          "raw_pool_sz": 201,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "89be26d30f63625402e93fc1",
+          "tf": "C22H22N8O2",
+          "raw_pool_sz": 220,
+          "in_union": true,
+          "sources": [
+            "e004_prefusion",
+            "e004_pubchem",
+            "baseline_sub",
+            "stage_physical",
+            "stage_inner"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "96da1a73b7498161a59f9491",
+          "tf": "C24H26N8O2",
+          "raw_pool_sz": 311,
+          "in_union": true,
+          "sources": [
+            "e004_engine2",
+            "eng_lists",
+            "baseline_sub",
+            "stage_physical",
+            "stage_inner"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "9ea3d2b44da2ab9dd11b014f",
+          "tf": "C17H21N5",
+          "raw_pool_sz": 204,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "b675a28bdb06be64f5b14281",
+          "tf": "C19H18N6O",
+          "raw_pool_sz": 206,
+          "in_union": true,
+          "sources": [
+            "e004_pubchem"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "c1775a82ef5fe97faaa060d4",
+          "tf": "C32H36N10O2",
+          "raw_pool_sz": 187,
+          "in_union": true,
+          "sources": [
+            "e004_prefusion",
+            "e004_pubchem",
+            "baseline_sub",
+            "stage_physical",
+            "stage_inner"
+          ]
+        },
+        {
+          "panel": "mb110",
+          "mid": "ff986ee3d8300e4fa81a3418",
+          "tf": "C14H15N3O",
+          "raw_pool_sz": 350,
+          "in_union": true,
+          "sources": [
+            "e004_prefusion",
+            "e004_engine2",
+            "e004_pubchem",
+            "eng_lists",
+            "baseline_sub",
+            "stage_physical",
+            "stage_inner"
+          ]
+        }
+      ],
+      "still_missing_examples": [
+        {
+          "panel": "mb110",
+          "mid": "0449051d558ceabbac510a38",
+          "tf": "C19H20N6O2",
+          "raw_pool_sz": 215,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "07d6a1374c799faa28bf9980",
+          "tf": "C19H19F4N7O",
+          "raw_pool_sz": 203,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "087422cb9b57e9ccb672866c",
+          "tf": "C16H17N3O",
+          "raw_pool_sz": 208,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "0c79d8c2fe72e0ca184f5f0f",
+          "tf": "C18H18N6",
+          "raw_pool_sz": 231,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "1166d6a5276711878309fc82",
+          "tf": "C18H19F2N5",
+          "raw_pool_sz": 193,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "142e0791f77206284ab91939",
+          "tf": "C24H28N4O3",
+          "raw_pool_sz": 202,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "1aab474e0a09e66c2dfdda29",
+          "tf": "C25H30N4O4",
+          "raw_pool_sz": 215,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "2847d3ac301403b3a8897b37",
+          "tf": "C30H37N9O2S",
+          "raw_pool_sz": 108,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "2a0d2d926734a8c80e4a7072",
+          "tf": "C25H25FN6O4",
+          "raw_pool_sz": 160,
+          "in_union": false,
+          "sources": []
+        },
+        {
+          "panel": "mb110",
+          "mid": "2ec9deb694b702c8ef3f9298",
+          "tf": "C20H13F3N4O2",
+          "raw_pool_sz": 243,
+          "in_union": false,
+          "sources": []
+        }
+      ]
+    },
+    "miss_panels_and_adducts": {
+      "e180121": {
+        "n_miss": 15,
+        "formulas_sample": [
+          "C15H17F3N4O2",
+          "C22H32N4O2",
+          "C17H21N5O3",
+          "C20H16N4O2",
+          "C15H17FN2O4S",
+          "C20H22Cl2N2O3",
+          "C17H25N5O",
+          "C16H18N6S"
+        ],
+        "exact_mass_range": [
+          263.15,
+          408.1
+        ],
+        "has_ice_out_cnt": 15,
+        "has_gl_out_cnt": 15,
+        "c2a_eligible_cnt": 15
+      },
+      "e18096": {
+        "n_miss": 14,
+        "formulas_sample": [
+          "C13H21N3O2",
+          "C13H25N3O3",
+          "C18H22N4O3",
+          "C18H26N4O2S",
+          "C15H18N6OS",
+          "C20H25N5O",
+          "C16H26N4O2",
+          "C20H22N4O3"
+        ],
+        "exact_mass_range": [
+          251.16,
+          366.17
+        ],
+        "has_ice_out_cnt": 14,
+        "has_gl_out_cnt": 14,
+        "c2a_eligible_cnt": 14
+      },
+      "mb110": {
+        "n_miss": 57,
+        "formulas_sample": [
+          "C32H36N10O2",
+          "C28H31N3O5S",
+          "C27H33N5O3",
+          "C25H25FN4O2",
+          "C26H26IN3O4",
+          "C22H22N8O2",
+          "C27H32F3NO3",
+          "C18H19F2N5"
+        ],
+        "exact_mass_range": [
+          236.16,
+          592.3
+        ],
+        "has_ice_out_cnt": 57,
+        "has_gl_out_cnt": 57,
+        "c2a_eligible_cnt": 57
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "assertions": {
+    "dev_groups_intersect_held_groups": 0,
+    "train_groups_intersect_held_groups": 0,
+    "train_keys_intersect_dev_keys": 0,
+    "train_keys_intersect_held_keys": 0,
+    "train_scafs_intersect_dev_scafs": 0,
+    "train_scafs_intersect_held_scafs": 0
+  },
+  "catalogs": {
+    "dev_2k_eval_candidate_limit": 24,
+    "dev_2k_eval_rows": 2000,
+    "hard_neg_index_rows": 163801,
+    "hard_neg_same_formula_limit": 16,
+    "hard_neg_tight_mass_limit": 8,
+    "safe_mol_catalog_rows": 165801,
+    "tight_mass_ppm": 10.0
+  },
+  "dev_2k": {
+    "adduct_rows": {
+      "[2M+C2H4O2-H]-": 4,
+      "[2M+CH2O2-H]-": 4,
+      "[2M+Ca]2+": 1,
+      "[2M+H]+": 484,
+      "[2M+K]+": 4,
+      "[2M+NH4]+": 6,
+      "[2M+Na-2H]-": 39,
+      "[2M+Na]+": 935,
+      "[2M-H]-": 222,
+      "[3M+K]+": 1,
+      "[M+2H]2+": 39,
+      "[M+2Na-H]+": 9,
+      "[M+3H]3+": 14,
+      "[M+C2H2NaO2]-": 1,
+      "[M+C2H4O2-H]-": 657,
+      "[M+CH2O2-H]-": 804,
+      "[M+Ca]2+": 7,
+      "[M+Cl]-": 291,
+      "[M+H]+": 8401,
+      "[M+K]+": 215,
+      "[M+NH4]+": 1600,
+      "[M+Na]+": 1930,
+      "[M-2H2O+H]+": 31,
+      "[M-C3H6NO2]-": 3,
+      "[M-CH3]-": 76,
+      "[M-H2O+H]+": 316,
+      "[M-H2O-H]-": 27,
+      "[M-H2O]+": 8,
+      "[M-H2]2-": 2,
+      "[M-H]-": 4297,
+      "[M]+": 188,
+      "[M]-": 6
+    },
+    "bucket_molecules": {
+      "enveda180_timsTOF": 933,
+      "negMH": 342,
+      "negMH_plus_nonMH": 198,
+      "nonMH_only": 163,
+      "other": 180,
+      "posMH": 184
+    },
+    "molecules": 2000,
+    "rows": 20622,
+    "scaffold_groups": 964,
+    "target_molecules": 2000,
+    "timsTOF_rows": 5044
+  },
+  "eval_391": {
+    "c2a_eligible_definition": "molecule not in c2a_real_audit.json fired/protected set",
+    "candidate_source": "submission_pre_strat.csv Top-25 (final c2 slate also stored)",
+    "molecules_by_panel": {
+      "e180121": 121,
+      "e18096": 96,
+      "mb110": 110,
+      "pluskal64": 64
+    },
+    "replay_dirs": {
+      "wave151_held": "/kaggle/input/notebooks/zhuating/enveda-075-wave151-0531-held-replay",
+      "wave157_external": "/kaggle/input/notebooks/zhuating/enveda-075-wave157-0531-external-replay"
+    },
+    "rows": 838
+  },
+  "held": {
+    "panel_molecules": {
+      "e180121": 121,
+      "e18096": 96,
+      "mb110": 110,
+      "pluskal64": 64
+    },
+    "records": 391,
+    "unique_generic_scaffolds": 315,
+    "unique_keys": 391,
+    "unique_scaffold_groups": 316
+  },
+  "outputs": {
+    "alladduct_train_600k.parquet": {
+      "bytes": 260231755,
+      "sha256": "e6b28064377f08daa867a027ad0d6f993b0f995e87f912b60fcba653309c52dd"
+    },
+    "dev_2k.parquet": {
+      "bytes": 6168921,
+      "sha256": "dbd89befe730c3a3512a7139ccddf9aaf87379923db1afb8d4548bcd9410119e"
+    },
+    "dev_2k_eval.parquet": {
+      "bytes": 606621,
+      "sha256": "921e09f8e125f60e1433d5e81c8d88e414b9e0816b880c01e0016dbe41e7c236"
+    },
+    "eval_391_bundle.parquet": {
+      "bytes": 1077896,
+      "sha256": "098e4a65843f1a77b5a92ef2baff939e3a61d883ac071c1b0556f66efa097c80"
+    },
+    "fiora_train_400k.parquet": {
+      "bytes": 189167752,
+      "sha256": "10ca6e68272477fc3bc20ddc611009deb8ad8d74d3b8ecfbaf7475188f6c6a2d"
+    },
+    "hard_neg_index.parquet": {
+      "bytes": 19275652,
+      "sha256": "d3d08bfef046e3682884aaffd325d08519f9241c052f3c98895a7f85c62d521d"
+    },
+    "safe_mol_catalog.parquet": {
+      "bytes": 8247424,
+      "sha256": "557f9cbc3953b630f1ab1161958e1fd4d9b6e74669cb1186ce17516eeb437b41"
+    }
+  },
+  "peak_compression": {
+    "dtypes": {
+      "ms2_ints_top64": "float32 list",
+      "ms2_mzs_top64": "float32 list"
+    },
+    "normalization": "divide_by_max_after_top64_selection",
+    "order": "intensity_descending_ties_mz_ascending",
+    "top_k": 64
+  },
+  "rdkit_version": "2026.03.3",
+  "reservoir_cap_per_mol_adduct_per_instrument_class": 24,
+  "slug": "enveda-075-wave170-leakfree-shards",
+  "splits": {
+    "alladduct_train_600k": {
+      "adduct_rows": {
+        "[2M+H]+": 36404,
+        "[2M+Na]+": 72229,
+        "[2M-H]-": 17954,
+        "[M+CH2O2-H]-": 26451,
+        "[M+Cl]-": 8942,
+        "[M+H]+": 280566,
+        "[M+K]+": 4478,
+        "[M+NH4]+": 11616,
+        "[M+Na]+": 26205,
+        "[M-H2O+H]+": 5804,
+        "[M-H]-": 109351
+      },
+      "cap_per_molecule_adduct": 6,
+      "file": "alladduct_train_600k.parquet",
+      "molecules": 161670,
+      "rows": 600000,
+      "target_rows": 600000,
+      "timsTOF_rows": 407547
+    },
+    "fiora_train_400k": {
+      "adduct_rows": {
+        "[M+H]+": 269931,
+        "[M-H]-": 130069
+      },
+      "adducts": [
+        "[M+H]+",
+        "[M-H]-"
+      ],
+      "cap_per_molecule": 6,
+      "file": "fiora_train_400k.parquet",
+      "molecules": 154426,
+      "rows": 400000,
+      "target_rows": 400000,
+      "timsTOF_rows": 290821
+    }
+  },
+  "status": "LEAKFREE_SHARDS_BUILT",
+  "train_parquet": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+  "train_rows_excluded_held_key_or_scaffold": 951447,
+  "train_rows_invalid_structure": 0,
+  "train_rows_total": 2539608,
+  "unique_normalized_smiles_cached": 284568,
+  "unique_safe_molecules": 165801,
+  "unique_train_molecules": 163801
+}
