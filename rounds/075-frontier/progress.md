@@ -6,7 +6,7 @@
 
 | 候选 | 目前证据 |
 | --- | --- |
-| Wave-159 同式换首＋锁首尾排 | 217 道同底座留出 **0.62882→0.65785 MRR@25**（**+0.02902**，95% 区间 `[+0.01377,+0.04668]`）。15 次换首修正 7 道、误降 0 道。断网可见预检完成，正式分数待验证。 [留出核分](../../data/references/075-wave158-public0531-e160-joint-replay-2026-12-11.json) · [断网预检](https://www.kaggle.com/code/zhuating/enveda-075-wave159-0531-e160-guarded/versions/1) |
+| Wave-159 同式换首＋锁首尾排 | 217 道同底座留出 **0.62882→0.65785 MRR@25**（**+0.02902**，95% 区间 `[+0.01377,+0.04668]`）。15 次换首修正 7 道、误降 0 道。断网预检的 400 行 ID、候选数和哈希已核对，正式分数待验证。 [留出核分](../../data/references/075-wave158-public0531-e160-joint-replay-2026-12-11.json) · [预检回执](../../data/references/075-wave159-public0531-joint-smoke-2026-12-12.json) |
 | Wave-164 再加跨分子式换首 | 同组留出 **0.67013**（底座差值 **+0.04131**，95% 区间 `[+0.02328,+0.06206]`）。共 22 次换首修正 12 道、误降 0 道，新增跨式收益来自 E180121。预检包已构建。 [部署回放](../../data/references/075-wave163-public0531-extended-replay-2026-12-11.json) · [构建入口](sovereign_v92/build_0531_e160_notebook.py) |
 | Wave-157 独立谱源 | MassBank 110 与 Pluskal 64，共 298 条谱、158 个通用骨架。匿名输入和同底座 GPU 回放完成，策略迁移待核分。 [输入](../../data/references/075-wave156-public0531-held-external-input-2026-12-11.json) · [GPU 回放](https://www.kaggle.com/code/zhuating/enveda-075-wave157-0531-external-replay/versions/1) |
 
