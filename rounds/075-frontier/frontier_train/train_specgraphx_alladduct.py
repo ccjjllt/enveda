@@ -613,14 +613,23 @@ def main() -> None:
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--k-cands", type=int, default=17)
     p.add_argument("--lr", type=float, default=3e-4)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--dropout", type=float, default=0.10)
+    p.add_argument("--weight-decay", type=float, default=2e-4)
     p.add_argument("--max-train-rows", type=int, default=0)
     p.add_argument("--amp", action="store_true")
     p.add_argument("--resume", type=Path, default=None)
     p.add_argument("--smoke-synthetic", action="store_true")
     args = p.parse_args()
 
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"[Init] device={device} gpus={torch.cuda.device_count()} amp={args.amp}", flush=True)
+    print(f"[Init] device={device} gpus={torch.cuda.device_count()} amp={args.amp} seed={args.seed} dropout={args.dropout} wd={args.weight_decay}", flush=True)
     if args.smoke_synthetic:
         run_synthetic_smoke(args.save_dir, device, args.amp)
         return
@@ -640,20 +649,20 @@ def main() -> None:
     dev_eval_df = pd.read_parquet(locate_shard(args.data_dir, "dev_2k_eval.parquet"))
     eval_391_df = pd.read_parquet(locate_shard(args.data_dir, "eval_391_bundle.parquet"))
 
-    base_model = SpecGraphXAllAdduct().to(device)
+    base_model = SpecGraphXAllAdduct(dropout=args.dropout).to(device)
     if args.resume and args.resume.is_file():
         ckpt = torch.load(args.resume, map_location=device, weights_only=False)
         base_model.load_state_dict(ckpt["model_state"])
         print(f"[Resume] Loaded {args.resume}", flush=True)
 
     model: nn.Module = nn.DataParallel(base_model) if torch.cuda.device_count() > 1 else base_model
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=2e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     n_train = len(tr_data["mol_idx"])
     steps_per_epoch = max(1, (n_train + args.batch_size - 1) // args.batch_size)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs * steps_per_epoch, eta_min=1e-5)
     scaler = torch.amp.GradScaler("cuda", enabled=args.amp and device.type == "cuda")
 
-    rng = np.random.default_rng(174)
+    rng = np.random.default_rng(args.seed)
     best_mrr = -1.0
     history = []
     t_start = time.monotonic()
@@ -716,7 +725,13 @@ def main() -> None:
         print(f"[Epoch {ep} DONE] {json.dumps(rec)}", flush=True)
 
         raw = model.module if isinstance(model, nn.DataParallel) else model
-        ckpt_obj = {"epoch": ep, "model_state": raw.state_dict(), "dev_2k": dev_metrics, "wave151_e180": e180_metrics}
+        ckpt_obj = {
+            "epoch": ep,
+            "config": {"dropout": args.dropout, "seed": args.seed, "weight_decay": args.weight_decay},
+            "model_state": raw.state_dict(),
+            "dev_2k": dev_metrics,
+            "wave151_e180": e180_metrics,
+        }
         torch.save(ckpt_obj, args.save_dir / "last_ckpt.pt")
         if dev_metrics["mrr25"] > best_mrr:
             best_mrr = dev_metrics["mrr25"]

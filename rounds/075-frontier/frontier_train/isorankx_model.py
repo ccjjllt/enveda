@@ -646,13 +646,13 @@ class _SetAttnBlock(nn.Module):
 class IsoRankXNet(nn.Module):
     """Complete IsoRankX Physics-Informed Cross-Candidate Set-Transformer."""
 
-    def __init__(self, d_model: int = 384, n_spec_layers: int = 4, n_set_layers: int = 3, dropout: float = 0.1):
+    def __init__(self, d_model: int = 384, n_spec_layers: int = 4, n_set_layers: int = 3, dropout: float = 0.1, n_heads: int = 6):
         super().__init__()
         self.d_model = d_model
         bit_masks = (1 << torch.arange(7, -1, -1, dtype=torch.uint8)).view(1, 8)
         self.register_buffer("bit_masks", bit_masks, persistent=False)
 
-        self.spec_enc = SpectrumDeltaTransformer(d_model=d_model, n_layers=n_spec_layers, n_heads=6, d_peak_out=256, dropout=dropout)
+        self.spec_enc = SpectrumDeltaTransformer(d_model=d_model, n_layers=n_spec_layers, n_heads=n_heads, d_peak_out=256, dropout=dropout)
         self.mol_enc = MolMultiScaleEncoder(d_model=d_model, dropout=dropout)
 
         self.cross_q = nn.Linear(d_model, 256)
@@ -667,7 +667,7 @@ class IsoRankXNet(nn.Module):
             nn.GELU(),
             nn.Dropout(dropout),
         )
-        self.set_blocks = nn.ModuleList([_SetAttnBlock(d_model=d_model, n_heads=6, dropout=dropout) for _ in range(n_set_layers)])
+        self.set_blocks = nn.ModuleList([_SetAttnBlock(d_model=d_model, n_heads=n_heads, dropout=dropout) for _ in range(n_set_layers)])
         self.set_norm = nn.LayerNorm(d_model)
         self.set_head = nn.Sequential(
             nn.Linear(d_model, 192),

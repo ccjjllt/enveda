@@ -261,6 +261,7 @@ class IsoRankXBatchDataset(IterableDataset):
         pool_prob: float = 0.30,
         seed: int = 42,
         epoch: int = 0,
+        spec_aug: bool = False,
     ):
         super().__init__()
         self.tr = train_arrays
@@ -274,6 +275,7 @@ class IsoRankXBatchDataset(IterableDataset):
         self.pool_prob = pool_prob
         self.seed = seed
         self.epoch = epoch
+        self.spec_aug = spec_aug
         self.train_cat = mol_bank["train_cat_indices"]
         self.n_cat = len(self.train_cat)
 
@@ -311,8 +313,8 @@ class IsoRankXBatchDataset(IterableDataset):
             precursor_mz = tr["precursor_mz"][b_idx]
             adduct_id = tr["adduct_id"][b_idx]
             ion_mode = tr["ion_mode"][b_idx]
-            inst_id = tr["inst_id"][b_idx]
-            ce_vec = tr["ce_vec"][b_idx]
+            inst_id = tr["inst_id"][b_idx].copy()
+            ce_vec = tr["ce_vec"][b_idx].copy()
             n_peaks_orig = tr["n_peaks_orig"][b_idx]
             truth_mol = tr["truth_idx"][b_idx]
             is_pooled = np.zeros(B, dtype=np.float32)
@@ -337,7 +339,35 @@ class IsoRankXBatchDataset(IterableDataset):
                             peak_mask[i] = pmk
                             is_pooled[i] = 1.0
 
-            # Sample K candidates per row: truth + up to 24 hard negatives + random non-dev catalog fill
+            # Spectrum + metadata robustness augmentation (training only)
+            if self.spec_aug:
+                jitter = np.exp(rng.normal(0.0, 0.15, size=peak_int.shape)).astype(np.float32)
+                peak_int = np.where(peak_mask, peak_int * jitter, np.float32(0.0))
+                drop_pks = rng.random(peak_mask.shape) < 0.05
+                for i in range(B):
+                    n_val = int(peak_mask[i].sum())
+                    if n_val > 3:
+                        top1_p = int(np.argmax(peak_int[i]))
+                        cand_drop = drop_pks[i] & peak_mask[i]
+                        cand_drop[top1_p] = False
+                        # Keep at least 3 peaks active
+                        if n_val - int(cand_drop.sum()) >= 3:
+                            peak_mask[i, cand_drop] = False
+                            peak_mz[i, cand_drop] = 0.0
+                            peak_int[i, cand_drop] = 0.0
+                    mx = float(peak_int[i].max())
+                    if mx > 0.0:
+                        peak_int[i] = peak_int[i] / np.float32(mx)
+                ce_drop = rng.random(B) < 0.15
+                if ce_drop.any():
+                    ce_vec[ce_drop] = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 1.0], dtype=np.float32)
+                inst_drop = rng.random(B) < 0.15
+                if inst_drop.any():
+                    inst_id[inst_drop] = 0
+
+            # Sample K candidates per row: truth + hard negatives + random non-dev catalog fill
+            max_sf = 20 if K <= 32 else min(30, K - 10)
+            max_hard = 24 if K <= 32 else min(36, K - 6)
             cand_idx = np.empty((B, K), dtype=np.int32)
             target_pos = rng.integers(0, K, size=B, dtype=np.int64)
             # Random negative pool pre-sampled vectorized
@@ -350,27 +380,27 @@ class IsoRankXBatchDataset(IterableDataset):
 
                 sf = self.hard_sf.get(t_id)
                 if sf is not None and len(sf) > 0:
-                    if len(sf) <= 20:
+                    if len(sf) <= max_sf:
                         sel_sf = sf
                     else:
-                        sel_sf = sf[rng.choice(len(sf), size=20, replace=False)]
+                        sel_sf = sf[rng.choice(len(sf), size=max_sf, replace=False)]
                     for nid in sel_sf:
                         nint = int(nid)
                         if nint not in used:
                             used.add(nint)
                             negs.append(nint)
-                            if len(negs) >= 20:
+                            if len(negs) >= max_sf:
                                 break
 
                 tm = self.hard_tm.get(t_id)
-                if tm is not None and len(tm) > 0 and len(negs) < 24:
-                    perm_tm = tm if len(tm) <= (24 - len(negs)) else rng.permutation(tm)
+                if tm is not None and len(tm) > 0 and len(negs) < max_hard:
+                    perm_tm = tm if len(tm) <= (max_hard - len(negs)) else rng.permutation(tm)
                     for nid in perm_tm:
                         nint = int(nid)
                         if nint not in used:
                             used.add(nint)
                             negs.append(nint)
-                            if len(negs) >= 24:
+                            if len(negs) >= max_hard:
                                 break
 
                 for nid in rand_pool[i]:
@@ -833,6 +863,15 @@ def main() -> None:
     p.add_argument("--lr", type=float, default=6e-4)
     p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--d-model", type=int, default=384)
+    p.add_argument("--n-heads", type=int, default=6)
+    p.add_argument("--n-spec-layers", type=int, default=4)
+    p.add_argument("--n-set-layers", type=int, default=3)
+    p.add_argument("--dropout", type=float, default=0.1)
+    p.add_argument("--spec-aug", action="store_true")
+    p.add_argument("--swa-top2", action="store_true")
+    p.add_argument("--ckpt-name", type=str, default="best_isorankx.pt")
+    p.add_argument("--wave-tag", type=str, default="075-wave184")
     p.add_argument("--smoke-test", action="store_true")
     p.add_argument("--eval-only", type=Path, default=None)
     args = p.parse_args()
@@ -876,17 +915,25 @@ def main() -> None:
     print(f"[VERIFIED] Zero key/scaffold leakage (train_keys={len(tr_keys):,}, dev_keys={len(dv_keys):,}, eval_keys={len(ev_keys):,})", flush=True)
 
     # Model setup
-    cfg = {"d_model": 384, "n_spec_layers": 4, "n_set_layers": 3, "dropout": 0.1}
-    model = IsoRankXNet(**cfg).to(device)
-    n_params = sum(p.numel() for p in model.parameters())
-    print(f"[Model] IsoRankXNet params={n_params/1e6:.2f}M", flush=True)
-
+    cfg = {
+        "d_model": args.d_model,
+        "n_heads": args.n_heads,
+        "n_spec_layers": args.n_spec_layers,
+        "n_set_layers": args.n_set_layers,
+        "dropout": args.dropout,
+    }
     if args.eval_only is not None:
         ckpt = torch.load(args.eval_only, map_location="cpu")
+        cfg_eval = ckpt.get("config", cfg)
+        model = IsoRankXNet(**cfg_eval).to(device)
         model.load_state_dict({k: v.float() for k, v in ckpt["model"].items()})
         res391 = score_and_eval_391(model, args.data_dir, mol_bank, device, amp_dtype, args.save_dir, args.fiora_json)
         print("[EvalOnly 391]", json.dumps(res391, indent=2), flush=True)
         return
+
+    model = IsoRankXNet(**cfg).to(device)
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"[Model] IsoRankXNet params={n_params/1e6:.2f}M cfg={cfg} spec_aug={args.spec_aug} swa_top2={args.swa_top2}", flush=True)
 
     # 3. Extract Dev arrays & evaluation index
     dev_arrays = extract_spectrum_arrays(dev_df, key_to_idx=key_to_idx)
@@ -958,7 +1005,8 @@ def main() -> None:
     scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda" and amp_dtype == torch.float16))
 
     best_mrr = -1.0
-    best_ckpt = args.save_dir / "best_isorankx.pt"
+    best_ckpt = args.save_dir / args.ckpt_name
+    top2_states: list[tuple[float, int, dict]] = []
     history = []
     global_step = 0
 
@@ -977,6 +1025,7 @@ def main() -> None:
             pool_prob=0.30,
             seed=args.seed,
             epoch=ep,
+            spec_aug=args.spec_aug,
         )
         nw = 0 if args.smoke_test else args.num_workers
         loader = DataLoader(
@@ -1105,6 +1154,15 @@ def main() -> None:
             mb = save_compact_checkpoint(model, best_ckpt, cfg, dev_m)
             print(f"[Checkpoint] New best dev_2k mol_mrr25_all={best_mrr:.5f} (nt={dev_m['mol_mrr25_nontrivial']:.5f}) saved {mb:.2f} MB", flush=True)
 
+        if args.swa_top2 and not args.smoke_test:
+            fp16_st = {
+                k: (v.detach().cpu().half() if v.is_floating_point() else v.detach().cpu().clone())
+                for k, v in model.state_dict().items()
+            }
+            top2_states.append((float(dev_m["mol_mrr25_all"]), ep, fp16_st))
+            top2_states.sort(key=lambda x: -x[0])
+            top2_states = top2_states[:2]
+
         # Save progress history every epoch
         (args.save_dir / "train_history.json").write_text(json.dumps(history, indent=2))
 
@@ -1112,24 +1170,54 @@ def main() -> None:
             print("[SMOKE TEST COMPLETE] Finite losses & equivariance verified.", flush=True)
             return
 
+    swa_eval = None
+    if args.swa_top2 and len(top2_states) == 2:
+        (m1, ep1, st1), (m2, ep2, st2) = top2_states
+        avg_st = {}
+        for k in st1:
+            v1, v2 = st1[k], st2[k]
+            avg_st[k] = 0.5 * (v1.float() + v2.float()) if v1.is_floating_point() else v1
+        model.load_state_dict(avg_st)
+        swa_m = evaluate_dev_mrr(
+            model=model,
+            dev_arrays=dev_arrays,
+            dev_eval_items=dev_eval_items,
+            mol_to_dev_spec_rows=mol_to_dev_rows,
+            mol_bank=mol_bank,
+            device=device,
+            amp_dtype=amp_dtype,
+        )
+        swa_eval = {"epochs": [ep1, ep2], "indiv_mrr": [m1, m2], **swa_m}
+        print(f"[SWA Top-2 eps=({ep1},{ep2})] dev_2k={json.dumps(swa_eval)}", flush=True)
+        if swa_m["mol_mrr25_all"] > best_mrr:
+            best_mrr = swa_m["mol_mrr25_all"]
+            mb = save_compact_checkpoint(model, best_ckpt, cfg, swa_eval)
+            print(f"[Checkpoint] SWA beat single! New best={best_mrr:.5f} saved {mb:.2f} MB", flush=True)
+    top2_states.clear()
+
     # Load best checkpoint strictly selected by dev_2k MRR@25 and score ALL 391
     best_state = torch.load(best_ckpt, map_location="cpu")["model"]
     model.load_state_dict({k: v.float() for k, v in best_state.items()})
     res391 = score_and_eval_391(model, args.data_dir, mol_bank, device, amp_dtype, args.save_dir, args.fiora_json)
+    summary_name = "w186_summary.json" if "186" in args.wave_tag else ("w184_summary.json" if args.wave_tag == "075-wave184" else f"{args.wave_tag}_summary.json")
     summary = {
-        "date": "2026-12-12",
-        "wave": "075-wave184",
+        "date": "2026-12-13",
+        "wave": args.wave_tag,
         "model": "IsoRankXNet",
+        "config": cfg,
+        "spec_aug": bool(args.spec_aug),
+        "swa_eval": swa_eval,
         "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
         "amp_dtype": str(amp_dtype),
         "n_params": n_params,
+        "ckpt_name": args.ckpt_name,
         "ckpt_mb": round(best_ckpt.stat().st_size / (1024.0 * 1024.0), 2),
         "best_dev2k_mrr25": best_mrr,
         "history": history,
         "eval_391": res391,
     }
-    (args.save_dir / "w184_summary.json").write_text(json.dumps(summary, indent=2))
-    print("\n=== WAVE-184 ISORANKX FINAL SUMMARY ===", flush=True)
+    (args.save_dir / summary_name).write_text(json.dumps(summary, indent=2))
+    print(f"\n=== {args.wave_tag.upper()} ISORANKX FINAL SUMMARY ===", flush=True)
     print(json.dumps(res391, indent=2), flush=True)
 
 
