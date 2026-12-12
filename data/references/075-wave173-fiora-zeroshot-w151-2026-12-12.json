@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-12",
+  "wave": "075-wave173",
+  "model": "FIORA OS v1.0.0 (MSnLib v7, MIT code + CC BY 4.0 weights, zero NIST)",
+  "dataset": "Wave-151 Enveda-180 held-out replay (217 molecules, 13375 simulated predictions on [M+H]+)",
+  "summary": {
+    "n_mols": 217,
+    "elapsed_s": 1038.83,
+    "n_predictions": 13375,
+    "pred_per_sec_end_to_end_with_rdkit_eval": 12.88,
+    "sim_pred_per_sec_unbatched": 21.6,
+    "mean_truth_explained_tic": 0.5119,
+    "stock_c2_mrr25": 0.62882,
+    "fiora_zs_standalone_mrr25": 0.52642,
+    "best_keep1_blend_mrr25": 0.64379,
+    "best_keep1_alpha": 0.8,
+    "best_keep1_delta": 0.01497,
+    "best_allrank_blend_mrr25": 0.6507,
+    "best_allrank_alpha": 0.8,
+    "best_allrank_delta": 0.02188
+  },
+  "batched_fwd_benchmark_showcmile_t4": {
+    "batch_size": 64,
+    "featurize_mol_per_sec": 74.6,
+    "batched_fwd_pred_per_sec": 321.5,
+    "speedup_vs_unbatched_21_6": 14.88,
+    "segment_ptr_supported": true
+  },
+  "breakdown": {
+    "all_w151": {
+      "n_mols": 217,
+      "stock_c2_mrr25": 0.62882,
+      "fiora_standalone_mrr25": 0.52642,
+      "keep1_blend_mrr25": 0.64379,
+      "keep1_alpha": 0.8,
+      "keep1_delta": 0.01497,
+      "allrank_blend_mrr25": 0.6507,
+      "allrank_alpha": 0.8,
+      "allrank_delta": 0.02188
+    },
+    "has_pos_MH": {
+      "n_mols": 217,
+      "stock_c2_mrr25": 0.62882,
+      "fiora_standalone_mrr25": 0.52642,
+      "keep1_blend_mrr25": 0.64379,
+      "keep1_alpha": 0.8,
+      "keep1_delta": 0.01497,
+      "allrank_blend_mrr25": 0.6507,
+      "allrank_alpha": 0.8,
+      "allrank_delta": 0.02188
+    },
+    "has_neg_MH": {
+      "n_mols": 0,
+      "note": "Wave-151 effective_query_spectra ([M+H]+ positive e180 held set) contains only [M+H]+ queries; [M-H]- and other adducts will be evaluated separately once Wave-170 eval_391_bundle (which includes Wave-157 MB110 + Pluskal64) is inspected."
+    }
+  },
+  "gate_decision": {
+    "tic_gate_ge_0_25": true,
+    "keep1_delta_gate_ge_0_002": true,
+    "batched_throughput_gate_ge_100_pred_s": true,
+    "passed": true,
+    "recommendation": "FIORA-OS passes all gates decisively (+0.01497 KEEP1, +0.02188 all-rank, TIC=0.5119, 321.5 pred/s batched). Proceed with FIORA timsTOF/[M-H]-/HCD+TOF domain adaptation on Wave-170 fiora_train_400k.parquet as Kaggle GPU Job #2."
+  }
+}
