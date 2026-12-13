@@ -111,7 +111,7 @@ class MolBank:
         for name, array in arrays.items():
             src = torch.from_numpy(array)
             if name not in self.tensors:
-                dtype = torch.bfloat16 if name == "x" and self.device.type == "cuda" else src.dtype
+                dtype = _amp_dtype(self.device) if name == "x" and self.device.type == "cuda" else src.dtype
                 self.tensors[name] = torch.empty((capacity, *src.shape[1:]), dtype=dtype,
                                                  device=self.device)
             self.tensors[name][start:start + len(vkeys)].copy_(src)
@@ -270,15 +270,23 @@ def load_data(directory, device, workers):
                          columns=["canon_key14", "same_formula_keys", "tight_mass_keys"])
     hard = build_hardneg_lookup(hn.itertuples(index=False), bank, train_pool)
     del hn
-    train = pd.read_parquet(directory / "alladduct_train_600k.parquet")
-    tr = prepare_scans(train.itertuples(index=False), len(train), bank, set(train_pool))
-    dv = prepare_scans(dev.itertuples(index=False), len(dev), bank, held)
     candidates = {}
     for row in panel.itertuples(index=False):
         key = str(row.canon_key14)
         if key in bank.index:
             keys = dict.fromkeys([key, *_keys(row.candidate_key14s)])
             candidates[bank.index[key]] = [bank.index[k] for k in keys if k in bank.index]
+    eval_held = {i for i in held if len(candidates.get(i, ())) >= 2}
+    print(
+        f"[DevPanel] held={len(held)} eval_held_ge2={len(eval_held)} dropped_lt2={len(held) - len(eval_held)}",
+        flush=True,
+    )
+    min_req = max(1, int(0.8 * len(held))) if len(held) >= 10 else 1
+    if len(eval_held) < min_req:
+        raise ValueError(f"Too few dev molecules with >=2 candidates: {len(eval_held)}/{len(held)}")
+    train = pd.read_parquet(directory / "alladduct_train_600k.parquet")
+    tr = prepare_scans(train.itertuples(index=False), len(train), bank, set(train_pool))
+    dv = prepare_scans(dev.itertuples(index=False), len(dev), bank, eval_held)
     if any(len(candidates.get(i, ())) < 2 for i in dv.truths):
         raise ValueError("Missing dev candidate list or no available negatives")
     print(f"[Scans] train={tr.ptr[-1]}/{len(train)} dev={dv.ptr[-1]}/{len(dev)} "
@@ -319,8 +327,14 @@ def compute_loss(model, out, owner, weights, n_mol):
             + 1e-3 * model.tau.square().sum())
 
 
+def _amp_dtype(device):
+    if device.type != "cuda":
+        return torch.float32
+    return torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+
+
 def _amp(device):
-    return torch.autocast("cuda", dtype=torch.bfloat16, enabled=device.type == "cuda")
+    return torch.autocast("cuda", dtype=_amp_dtype(device), enabled=device.type == "cuda")
 
 
 @torch.no_grad()
@@ -334,11 +348,11 @@ def mine_hard_negatives(model, bank, train, train_pool, hard, batch_size):
         for start in range(0, len(train_pool), 1024):
             ix = _device_index(train_pool[start:start + 1024], device)
             _, z, _ = model.fragment(bank.gather(ix))
-            z_c.index_copy_(0, ix, z)
+            z_c.index_copy_(0, ix, z.float())
         for start in range(0, len(train.owner), batch_size):
             sl = slice(start, start + batch_size)
             sp = model.encode_spectrum({k: v[sl] for k, v in train.data.items()})
-            z_q.index_add_(0, train.owner[sl], sp["z_q"] * train.weights[sl, None])
+            z_q.index_add_(0, train.owner[sl], sp["z_q"].float() * train.weights[sl, None])
 
     # Only score each training molecule's own whitelisted neighborhood. Sorting by
     # length avoids padding every neighborhood to the largest one in the bank.
@@ -403,9 +417,11 @@ def learning_rate(step, total, peak, floor):
 
 
 def train_h100(args):
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
-        raise RuntimeError("Full training requires a BF16 CUDA device")
+    if not torch.cuda.is_available():
+        raise RuntimeError("Full training requires a CUDA device")
     device = torch.device("cuda")
+    amp_dt = _amp_dtype(device)
+    scaler = torch.amp.GradScaler("cuda", enabled=(amp_dt == torch.float16))
     start = time.monotonic()
     bank, train, dev, candidates, hard, pool = load_data(args.data_dir, device, args.workers)
     model = GraphSpecFormer().to(device)
@@ -415,7 +431,7 @@ def train_h100(args):
     plan = [train.batches(args.batch_size, shuffle) for _ in range(args.epochs)]
     total_steps = sum(map(len, plan))
     step, best, history = 0, -1., []
-    print(f"[Init] gpu={torch.cuda.get_device_name()} parameters={sum(p.numel() for p in model.parameters())} "
+    print(f"[Init] gpu={torch.cuda.get_device_name()} amp_dtype={amp_dt} parameters={sum(p.numel() for p in model.parameters())} "
           f"steps={total_steps} setup_s={time.monotonic() - start:.1f}", flush=True)
     for epoch, batches in enumerate(plan, 1):
         t0 = time.monotonic()
@@ -437,9 +453,11 @@ def train_h100(args):
             with _amp(device):
                 out = score_batch(model, bank, scans, owner, mat, augment=True)
                 loss = compute_loss(model, out, owner, weights, len(groups))
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
             nn.utils.clip_grad_norm_(model.parameters(), 1.)
-            opt.step()
+            scaler.step(opt)
+            scaler.update()
             running += loss.detach()
             done_specs += len(owner)
             step += 1
@@ -466,6 +484,9 @@ def train_h100(args):
             torch.save(state, args.save_dir / "best_model.pt")
         (args.save_dir / "train_metrics.json").write_text(
             json.dumps(dict(best_dev_mrr25=best, history=history), indent=2), encoding="utf-8")
+        if time.monotonic() - start > args.max_hours * 3600:
+            print("[TimeGuard] stopping cleanly", flush=True)
+            break
 
 
 def run_synthetic_smoke(save_dir):
@@ -551,6 +572,7 @@ def main():
     p.add_argument("--min-lr", type=float, default=2e-5)
     p.add_argument("--weight-decay", type=float, default=.01)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--max-hours", type=float, default=7.5)
     p.add_argument("--smoke-synthetic", action="store_true")
     args = p.parse_args()
     if not args.smoke_synthetic and args.data_dir is None:
