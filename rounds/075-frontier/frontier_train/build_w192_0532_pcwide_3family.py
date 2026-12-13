@@ -189,10 +189,6 @@ W192_SGX_BS = 16
 W192_SGX_CHUNK = 45
 W192_CHUNK_MOLS = 40
 
-_W192_ISO_MOD = None
-_W192_SGX_MOD = None
-
-
 def _w192_load_mod(name: str, path: str):
     import importlib.util
     sp = importlib.util.spec_from_file_location(name, path)
@@ -201,32 +197,9 @@ def _w192_load_mod(name: str, path: str):
     return mod
 
 
-def _w192_init_iso(mod_path: str):
-    global _W192_ISO_MOD
-    _W192_ISO_MOD = _w192_load_mod("w192_iso_pool", mod_path)
-
-
-def _w192_feat_iso(smi: str):
-    try:
-        return _W192_ISO_MOD.featurize_molecule(smi)
-    except Exception:
-        return None
-
-
-def _w192_init_sgx(mod_path: str):
-    global _W192_SGX_MOD
-    _W192_SGX_MOD = _w192_load_mod("w192_sgx_pool", mod_path)
-
-
-def _w192_feat_sgx(smi: str):
-    try:
-        return _W192_SGX_MOD.featurize_molecule(smi)
-    except Exception:
-        return None
-
-
 def _run_w192_3fam_pcwide_cell():
     import gc
+    import importlib
     import json
     import math
     import multiprocessing as mp
@@ -243,6 +216,39 @@ def _run_w192_3fam_pcwide_cell():
 
     import numpy as np
     import pandas as pd
+
+    _worker_py = Path("/tmp/w192_mp_worker.py")
+    _worker_py.write_text(
+        "\n".join([
+            "import importlib.util",
+            "_MODS = {}",
+            "def _load(name, path):",
+            "    sp = importlib.util.spec_from_file_location(name, path)",
+            "    mod = importlib.util.module_from_spec(sp)",
+            "    sp.loader.exec_module(mod)",
+            "    return mod",
+            "def init_iso(mod_path):",
+            "    _MODS['iso'] = _load('w192_iso_pool', mod_path)",
+            "def feat_iso(smi):",
+            "    try:",
+            "        return _MODS['iso'].featurize_molecule(smi)",
+            "    except Exception:",
+            "        return None",
+            "def init_sgx(mod_path):",
+            "    _MODS['sgx'] = _load('w192_sgx_pool', mod_path)",
+            "def feat_sgx(smi):",
+            "    try:",
+            "        return _MODS['sgx'].featurize_molecule(smi)",
+            "    except Exception:",
+            "        return None",
+            "",
+        ]),
+        encoding="utf-8",
+    )
+    if "/tmp" not in sys.path:
+        sys.path.insert(0, "/tmp")
+    import w192_mp_worker
+    w192_mp_worker = importlib.reload(w192_mp_worker)
     import torch
     import torch.nn.functional as F
 
@@ -570,8 +576,8 @@ def _run_w192_3fam_pcwide_cell():
 
     if len(all_uniq) > 200:
         ctx_s = mp.get_context("spawn")
-        with ctx_s.Pool(4, initializer=_w192_init_iso, initargs=(str(iso_mod_path),)) as pool:
-            iso_feats = pool.map(_w192_feat_iso, all_uniq, chunksize=256)
+        with ctx_s.Pool(4, initializer=w192_mp_worker.init_iso, initargs=(str(iso_mod_path),)) as pool:
+            iso_feats = pool.map(w192_mp_worker.feat_iso, all_uniq, chunksize=256)
     elif len(all_uniq) > 0:
         iso_feats = []
         for s in all_uniq:
@@ -716,12 +722,18 @@ def _run_w192_3fam_pcwide_cell():
 
     # ---------------- Stage 2: SpecGraphX-AllAdduct across ALL c2 union wide ----------------
     t_sgx0 = time.time()
+    def _safe_sgx_feat(s):
+        try:
+            return sgx_mod.featurize_molecule(s)
+        except Exception:
+            return None
+
     if len(all_uniq) > 200:
         ctx_s = mp.get_context("spawn")
-        with ctx_s.Pool(4, initializer=_w192_init_sgx, initargs=(str(sgx_mod_path),)) as pool:
-            sgx_feats = pool.map(_w192_feat_sgx, all_uniq, chunksize=256)
+        with ctx_s.Pool(4, initializer=w192_mp_worker.init_sgx, initargs=(str(sgx_mod_path),)) as pool:
+            sgx_feats = pool.map(w192_mp_worker.feat_sgx, all_uniq, chunksize=256)
     elif len(all_uniq) > 0:
-        sgx_feats = [_w192_feat_sgx(s) for s in all_uniq]
+        sgx_feats = [_safe_sgx_feat(s) for s in all_uniq]
     else:
         sgx_feats = []
 
@@ -764,7 +776,7 @@ def _run_w192_3fam_pcwide_cell():
         }
 
     def _verify_sgx_chunk_equiv():
-        feats = [_w192_feat_sgx(s) for s in test_smis]
+        feats = [sgx_mod.featurize_molecule(s) for s in test_smis]
         feats = feats * 5  # 20 candidates vs 10+10
         assert all(f is not None for f in feats)
         peaks = torch.zeros((1, sgx_mod.MAX_PEAKS, 2), device=device)
