@@ -1494,46 +1494,66 @@ def _run_w200_cell():
             if bj >= 0:
                 used[bj], ua[i] = True, True
                 merged.append(float(a[i] + b[bj]))
-        if not merged:
-            return 0.0
-        ma, mb, mm_v = a[~ua], b[~used], np.asarray(merged, dtype=np.float64)
-        s = 0.0
-        if len(ma): s -= float(np.sum(ma * np.log2(ma)))
-        if len(mb): s -= float(np.sum(mb * np.log2(mb)))
-        return max(0.0, float(1.0 - (s - float(np.sum(mm_v * np.log2(mm_v)))) * 0.5))
+        rest = np.concatenate([a[~ua], b[~used], np.asarray(merged, dtype=np.float64)])
+        ab = rest / 2.0
+        ab = ab[ab > 0.0]
+        sa = float(-np.sum(a[a > 0.0] * np.log(a[a > 0.0])))
+        sb = float(-np.sum(b[b > 0.0] * np.log(b[b > 0.0])))
+        sab = float(-np.sum(ab * np.log(ab)))
+        return float(max(0.0, 1.0 - (2.0 * sab - sa - sb) / math.log(4.0)))
 
-    def _probs_to_spec(probs, slots):
-        nz = np.flatnonzero(probs > 1e-4)
-        if not len(nz):
-            return np.zeros(0, dtype=np.float64), np.zeros(0, dtype=np.float64)
-        mzs, its = np.asarray([slots[i // m_stride][i % m_stride] for i in nz], dtype=np.float64), probs[nz].astype(np.float64)
-        kp = np.isfinite(mzs) & (mzs > 0.0) & np.isfinite(its) & (its > 0.0)
-        mzs, its = mzs[kp], its[kp]
-        if not len(mzs):
-            return np.zeros(0, dtype=np.float64), np.zeros(0, dtype=np.float64)
-        o = np.argsort(mzs)
-        mzs, its = mzs[o], its[o]
-        umz, inv = np.unique(np.round(mzs, 5), return_inverse=True)
-        uit = np.zeros(len(umz), dtype=np.float64)
-        np.add.at(uit, inv, its)
-        tot = float(uit.sum())
-        return (umz, uit / tot) if tot > 0.0 else (np.zeros(0, dtype=np.float64), np.zeros(0, dtype=np.float64))
+    def _probs_to_spec(probs, slots_add):
+        mz_acc = {}
+        for fidx, mz_val, annot in slots_add:
+            inten = float(probs[-1] if fidx < 0 else probs[fidx])
+            if inten > 0.001 or fidx < 0:
+                k = (mz_val, annot)
+                mz_acc[k] = mz_acc.get(k, 0.0) + inten
+        if mz_acc:
+            mzs = np.asarray([k[0] for k in mz_acc], dtype=np.float64)
+            its = np.asarray(list(mz_acc.values()), dtype=np.float64)
+            o = np.argsort(mzs)
+            return mzs[o], its[o]
+        return np.zeros(0, dtype=np.float64), np.zeros(0, dtype=np.float64)
 
     def _featurize_fiora(smi):
         m = Metabolite(smi)
+        if not m.is_single_connected_structure():
+            return None
         m.create_molecular_structure_graph()
         m.compute_graph_attributes(node_enc, bond_enc)
+        if len(m.edges_as_tuples) == 0:
+            return None
         m.fragment_MOL(depth=1)
-        slots = [
-            [(abs(m.match_fragment_to_ion(ion, d["fragments"][fn]["apex"]) or 0.0)) for d in m.fragment_breaks for fn in ("left", "right")]
-            for ion in DEFAULT_MODE_MAP
-        ]
         m.add_metadata({"name": "q", "collision_energy": 40.0, "instrument": "HCD", "precursor_mode": "[M+H]+"}, setup_enc, rt_enc)
+        emap = m.fragmentation_tree.edge_map
+        root = emap[None]
+        slots = {}
+        for pm in ("[M+H]+", "[M-H]-"):
+            items = [(-1, float(root.mz[pm]), f"{root.smiles}//{pm}")]
+            for ei, edge in enumerate(m.edges_as_tuples):
+                if edge[0] > edge[1]:
+                    continue
+                fr = emap.get(edge)
+                if not fr:
+                    continue
+                for side, off in (("left", 0), ("right", len(DEFAULT_MODE_MAP))):
+                    f = fr.get(side)
+                    if f:
+                        for mode, midx in DEFAULT_MODE_MAP.items():
+                            mstr = mode if pm == "[M+H]+" else mode.replace("]+", "]-")
+                            items.append((ei * m_stride + ((midx + off) % m_stride), float(f.mz[mode]), f"{f.smiles}//{mstr}"))
+            slots[pm] = items
+        lv = int((m.subgraph_idx_left >= 0).sum(dim=1).max().item())
+        rv = int((m.subgraph_idx_right >= 0).sum(dim=1).max().item())
+        sw = max(1, lv, rv)
         d = m.as_geometric_data(with_labels=False)
         return dict(
-            mol=m, slots=dict(zip(DEFAULT_MODE_MAP, slots)), x=d.x, edge_index=d.edge_index, edge_type=d.edge_type,
-            edge_attr=d.edge_attr, edge_elem_comp=d.edge_elem_comp, sub_left=d.subgraph_idx_left, sub_right=d.subgraph_idx_right,
-            sub_w=int(d.subgraph_idx_left.shape[1]),
+            mol=m, slots=slots, x=d.x, edge_index=d.edge_index, edge_type=d.edge_type,
+            edge_attr=d.edge_attr, edge_elem_comp=d.edge_elem_comp,
+            sub_left=d.subgraph_idx_left[:, :sw].to(torch.long),
+            sub_right=d.subgraph_idx_right[:, :sw].to(torch.long),
+            sub_w=sw,
         )
 
     def _score_fiora_mols(active_mids, c2_m, cand_map):
@@ -1545,7 +1565,11 @@ def _run_w200_cell():
             ccache = {}
             for s in smis:
                 try:
-                    ccache[s] = _featurize_fiora(s)
+                    frec = _featurize_fiora(s)
+                    if frec is not None:
+                        ccache[s] = frec
+                    else:
+                        n_failed += 1
                 except Exception:
                     n_failed += 1
             jobs = sorted({(s, sp[0], sp[1]) for m in cmids for sp in fiora_specs[m] for s in cand_map[m] if s in ccache})
@@ -1602,10 +1626,17 @@ def _run_w200_cell():
             ccache.clear(); sim_zs.clear(); sim_ft.clear(); gc.collect()
         return out_scores, n_scored, n_failed
 
-    fiora_main_scores, _, _ = _score_fiora_mols(main_active, main_c2_map, main_fiora_map)
+    fiora_main_scores, fiora_main_scored, fiora_main_failed = _score_fiora_mols(main_active, main_c2_map, main_fiora_map)
+    if not is_rerun and any(m in fiora_specs for m in main_active):
+        assert fiora_main_scored > 0, f"FIORA scored 0 (failed={fiora_main_failed})"
+    fiora_main_nz = sum(1 for m in main_active for v in fiora_main_scores.get(m, ([], []))[0] if v is not None and v > 0.05)
+    if not is_rerun and fiora_main_scored > 0:
+        assert fiora_main_nz >= max(1, fiora_main_scored // 4), f"FIORA near-zero: nz={fiora_main_nz}/{fiora_main_scored}"
     fiora_st_scores = {}
     if st_active is not None:
-        fiora_st_scores, _, _ = _score_fiora_mols(st_active, st_c2_map, st_fiora_map)
+        fiora_st_scores, fiora_st_scored, fiora_st_failed = _score_fiora_mols(st_active, st_c2_map, st_fiora_map)
+        if not is_rerun and any(m in fiora_specs for m in st_active):
+            assert fiora_st_scored > 0, f"FIORA st scored 0 (failed={fiora_st_failed})"
     fiora_sec = round(time.time() - t_f0, 2)
     del model_zs, model_ft
     if torch.cuda.is_available():
@@ -2378,6 +2409,7 @@ def _run_w200_cell():
         "dreamsfp_fp32_diff": dreamsfp_fp32_diff,
         "pb_st_fp32_diff": pb_st_fp32_diff,
         "fiora_zs_batch_diff": fiora_zs_batch_diff, "fiora_ft_batch_diff": fiora_ft_batch_diff,
+        "fiora_main_scored": fiora_main_scored, "fiora_main_failed": fiora_main_failed, "fiora_main_nz": fiora_main_nz,
         "iso_seconds": iso_sec, "sgx_seconds": sgx_sec, "gsf_seconds": gsf_sec,
         "dreams_seconds": dr_sec, "fiora_seconds": fiora_sec, "pb_seconds": pb_sec,
         "total_seconds": round(time.time() - t_cell0, 2),
